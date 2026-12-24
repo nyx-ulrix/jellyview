@@ -3,7 +3,7 @@ icons_launcher:
   platforms:
     android:
       adaptive_foreground_image: "icons/production/fladder_icon.png"
-      adaptive_background_color: "#3a2101"
+      adaptive_background_color: "#0b0a0e"
       adaptive_monochrome_image: "icons/production/fladder_adaptive_icon.png"
       notification_image: icons/fladder_notification_icon.png
       enable: true

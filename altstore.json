@@ -2,7 +2,7 @@
 	"name": "DonutWare Repository",
 	"subtitle": "A source for Fladder and co.",
 	"iconURL": "https://avatars.githubusercontent.com/u/42371342",
-	"tintColor": "#3A2101",
+	"tintColor": "#FF4FA3",
 	"apps": [
 	  {
 	    "name": "Fladder",
