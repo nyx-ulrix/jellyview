@@ -117,8 +117,6 @@ class _FladderApp extends ConsumerWidget {
             canvasColor: amoledOverwrite,
             colorScheme: darkTheme.colorScheme.copyWith(
               surface: amoledOverwrite,
-              surfaceContainerHighest: amoledOverwrite,
-              surfaceContainerLow: amoledOverwrite,
             ),
           ),
           themeMode: themeMode,

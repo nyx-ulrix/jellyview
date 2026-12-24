@@ -475,6 +475,7 @@ Future<void> showSubSelection(BuildContext context) {
                 return ListTile(
                   title: Text(subModel.label(context)),
                   tileColor: selected ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3) : null,
+                  trailing: selected ? const Icon(Icons.check_rounded) : null,
                   subtitle: subModel.language.isNotEmpty
                       ? Opacity(opacity: 0.6, child: Text(subModel.language.capitalize()))
                       : null,
@@ -516,6 +517,7 @@ Future<void> showAudioSelection(BuildContext context) {
                 return ListTile(
                     title: Text(audioStream.label(context)),
                     tileColor: selected ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3) : null,
+                    trailing: selected ? const Icon(Icons.check_rounded) : null,
                     subtitle: audioStream.language.isNotEmpty
                         ? Opacity(opacity: 0.6, child: Text(audioStream.language.capitalize()))
                         : null,

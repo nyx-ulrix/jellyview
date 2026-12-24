@@ -23,6 +23,7 @@ class _QualityOptionsDialogue extends ConsumerWidget {
     final qualityOptions = playbackModel?.bitRateOptions;
 
     return Dialog(
+      constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

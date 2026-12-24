@@ -19,9 +19,9 @@ class Ratings extends StatelessWidget {
     return Row(
       children: [
         if (communityRating != null) ...{
-          const Icon(
+          Icon(
             Icons.star_rounded,
-            color: Colors.yellow,
+            color: Theme.of(context).brightness == Brightness.dark ? Colors.yellow : Colors.orange.shade900,
           ),
           Text(
             communityRating?.toStringAsFixed(1) ?? "",

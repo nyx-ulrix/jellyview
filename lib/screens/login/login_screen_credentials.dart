@@ -198,7 +198,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(context.localized.connectWithAuthLink),
+                    Flexible(child: Text(context.localized.connectWithAuthLink)),
                     const SizedBox(width: 8),
                     const Icon(IconsaxPlusBold.link),
                   ],

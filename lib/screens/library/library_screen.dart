@@ -12,7 +12,9 @@ import 'package:fladder/models/recommended_model.dart';
 import 'package:fladder/models/view_model.dart';
 import 'package:fladder/providers/library_screen_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
+import 'package:fladder/providers/views_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
+import 'package:fladder/screens/deluge/get_widgets.dart';
 import 'package:fladder/screens/home_screen.dart';
 import 'package:fladder/screens/metadata/refresh_metadata.dart';
 import 'package:fladder/screens/shared/media/poster_row.dart';
@@ -54,6 +56,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with SingleTicker
     });
     final libraryScreenState = ref.watch(libraryScreenProvider);
     final views = libraryScreenState.views;
+    final serverFailed = ref.watch(viewsProvider.select((value) => value.failed));
     final recommendations = libraryScreenState.recommendations;
     final favourites = libraryScreenState.favourites;
     final selectedView = libraryScreenState.selectedViewModel;
@@ -99,6 +102,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with SingleTicker
                     route: LibrarySearchRoute(),
                     parent: context,
                   ),
+                if (serverFailed) ServerFailedSliver(onRetry: () => refreshKey?.currentState?.show()),
                 if (views.isNotEmpty)
                   SliverToBoxAdapter(
                     child: LibraryRow(

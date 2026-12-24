@@ -43,6 +43,7 @@ class ViewsNotifier extends StateNotifier<ViewsModel> {
     try {
       final showAllCollections = ref.read(clientSettingsProvider.select((value) => value.showAllCollectionTypes));
       final response = await api.usersUserIdViewsGet();
+      if (!response.isSuccessful) return state = state.copyWith(loading: false, failed: true);
       final previousViews = {for (final view in state.views) view.id: view};
       final newList = response.body?.items
               ?.map((e) => ViewModel.fromBodyDto(e, ref))
@@ -52,10 +53,13 @@ class ViewsNotifier extends StateNotifier<ViewsModel> {
           [];
 
       state = state.copyWith(
-          views: _applyLibraryOrdering(newList), dashboardViews: _dashboardViews(newList), loading: false);
+          views: _applyLibraryOrdering(newList),
+          dashboardViews: _dashboardViews(newList),
+          loading: false,
+          failed: false);
       return state;
     } catch (e) {
-      return state.copyWith(loading: false);
+      return state = state.copyWith(loading: false, failed: true);
     }
   }
 

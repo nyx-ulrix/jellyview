@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/providers/items/item_details_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
+import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/util/fladder_image.dart';
 
 @RoutePage()
@@ -60,6 +61,8 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
             });
           } else {
             const DashboardRoute().navigate(context);
+            FladderSnack.show("Can't open this title. The server didn't answer, and it isn't downloaded.",
+                context: context);
           }
         }
       }

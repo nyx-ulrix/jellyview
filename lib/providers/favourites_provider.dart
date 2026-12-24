@@ -57,8 +57,12 @@ class FavouritesNotifier extends StateNotifier<FavouritesModel> {
 
       _fetched = true;
       state = state.copyWith(loading: true);
+      if (ref.read(viewsProvider).dashboardViews.isEmpty) await ref.read(viewsProvider.notifier).fetchViews();
       await _fetchMoviesAndSeries();
       await _fetchPeople();
+      state = state.copyWith(failed: ref.read(viewsProvider).failed);
+    } catch (_) {
+      state = state.copyWith(failed: true);
     } finally {
       state = state.copyWith(loading: false);
     }

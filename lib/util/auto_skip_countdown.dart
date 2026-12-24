@@ -4,6 +4,9 @@ import 'dart:async';
 class AutoSkipCountdown {
   static const delay = Duration(seconds: 5);
 
+  /// Whether it is counting down to a skip right now.
+  bool get running => _timer?.isActive == true;
+
   Timer? _timer;
   String? _segment;
   String? _declined;

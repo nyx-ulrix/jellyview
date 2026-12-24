@@ -8,6 +8,7 @@ import 'package:fladder/models/library_filter_model.dart';
 import 'package:fladder/providers/favourites_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
+import 'package:fladder/screens/deluge/get_widgets.dart';
 import 'package:fladder/screens/home_screen.dart';
 import 'package:fladder/screens/shared/media/poster_row.dart';
 import 'package:fladder/screens/shared/nested_scaffold.dart';
@@ -59,6 +60,13 @@ class FavouritesScreen extends ConsumerWidget {
                       PosterSizeWidget(),
                     ],
                   ),
+                ),
+              if (favourites.failed)
+                ServerFailedSliver(onRetry: () => ref.read(favouritesProvider.notifier).fetchFavourites())
+              else if (!favourites.loading && favourites.favourites.isEmpty && favourites.people.isEmpty)
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(child: Text('Nothing here yet. Tap the heart on a show or movie to keep it here.')),
                 ),
               ...[
                 ...favourites.favourites.entries.where((element) => element.value.isNotEmpty).map(

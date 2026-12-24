@@ -134,6 +134,11 @@ class GlobalFallbackTraversalPolicy extends ReadingOrderTraversalPolicy {
 
   GlobalFallbackTraversalPolicy({required this.fallbackNode}) : super(requestFocusCallback: railAwareRequestFocus);
 
+  /// An empty scope (a closed suggestions box) would swallow Tab and send it back to the start.
+  @override
+  Iterable<FocusNode> sortDescendants(Iterable<FocusNode> descendants, FocusNode currentNode) => super.sortDescendants(
+      descendants.where((node) => node is! FocusScopeNode || node.traversalDescendants.isNotEmpty), currentNode);
+
   @override
   bool inDirection(FocusNode currentNode, TraversalDirection direction) {
     final isRtl = Directionality.of(currentNode.context!) == TextDirection.rtl;

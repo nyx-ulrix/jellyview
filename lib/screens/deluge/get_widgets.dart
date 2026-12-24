@@ -107,6 +107,18 @@ class GetFailed extends StatelessWidget {
       );
 }
 
+/// On Home, Libraries and Favourites when the server didn't answer.
+class ServerFailedSliver extends StatelessWidget {
+  final VoidCallback onRetry;
+  const ServerFailedSliver({required this.onRetry, super.key});
+
+  @override
+  Widget build(BuildContext context) => SliverPadding(
+        padding: AdaptiveLayout.adaptivePadding(context),
+        sliver: SliverToBoxAdapter(child: GetFailed("Can't reach your server.", onRetry: onRetry)),
+      );
+}
+
 class GetPill extends StatelessWidget {
   final String text;
   final bool positive;
@@ -397,7 +409,7 @@ class DriveAlert extends ConsumerWidget {
         spacing: 8,
         children: [
           Text(reachable ? 'Remounting the drive' : "The external drive can't be reached.",
-              style: theme.textTheme.titleMedium),
+              style: theme.textTheme.titleMedium?.copyWith(color: reachable ? null : theme.colorScheme.error)),
           if (!reachable)
             Text('Nothing can play, download into the library or be filed until it is back. Plug it in, then remount.',
                 style: theme.textTheme.bodyMedium),

@@ -11,6 +11,7 @@ import 'package:fladder/models/syncing/download_stream.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/screens/shared/default_alert_dialog.dart';
+import 'package:fladder/screens/syncing/sync_list_item.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
@@ -122,7 +123,9 @@ class DownloadRow extends ConsumerWidget {
                   ],
                 ),
               ),
-              if (isContainer)
+              if (selected)
+                AppIcon(AppGlyph.check, color: scheme.primary)
+              else if (isContainer)
                 Icon(IconsaxPlusLinear.arrow_right_3, color: scheme.onSurfaceVariant)
               else if (failed)
                 IconButton(
@@ -277,7 +280,7 @@ Future<void> showDownloadOptions(BuildContext context, WidgetRef ref, SyncedItem
             title: Text(hasFile ? 'Delete download' : 'Cancel download'),
             onTap: () async {
               Navigator.pop(sheetContext);
-              await _removeDownload(context, ref, item);
+              await (hasFile ? confirmDeleteDownload : confirmCancelDownload)(context, ref, item);
             },
           ),
         ],

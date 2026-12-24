@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:async' as async show AsyncError;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -120,7 +121,7 @@ class _GetLibraryScreenState extends ConsumerState<GetLibraryScreen> {
         error = null;
       });
     } on ParallelWaitError catch (e) {
-      final (s, m, _, _) = e.errors as (AsyncError?, AsyncError?, AsyncError?, AsyncError?);
+      final (s, m, _, _) = e.errors as (async.AsyncError?, async.AsyncError?, async.AsyncError?, async.AsyncError?);
       if (mounted) setState(() => error = errorText((s ?? m)?.error ?? e));
     } catch (e) {
       if (mounted) setState(() => error = errorText(e));

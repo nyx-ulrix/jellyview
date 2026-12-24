@@ -164,6 +164,9 @@ class FladderTheme {
       chipTheme: ChipThemeData(
         side: BorderSide(width: 1, color: scheme?.onSurface.withValues(alpha: 0.05) ?? Colors.white),
         shape: buttonShape,
+        // Selected is pink everywhere; green stays for things you press.
+        selectedColor: scheme?.primaryContainer,
+        checkmarkColor: scheme?.onPrimaryContainer,
       ),
       popupMenuTheme: PopupMenuThemeData(
         shape: defaultShape,

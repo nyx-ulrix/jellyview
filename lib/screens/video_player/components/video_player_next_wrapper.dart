@@ -165,62 +165,74 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
             AnimatedAlign(
               duration: animSpeed,
               alignment: portraitMode ? Alignment.bottomCenter : Alignment.centerRight,
-              child: AnimatedOpacity(
-                duration: animSpeed,
-                opacity: show ? 1 : 0,
-                child: Padding(
-                  padding: MediaQuery.paddingOf(context).add(const EdgeInsets.all(32)),
-                  child: FractionallySizedBox(
-                    widthFactor: portraitMode ? null : 0.35,
-                    heightFactor: portraitMode ? 0.5 : null,
-                    child: Card(
-                      elevation: 10,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    context.localized.nextUp,
-                                    softWrap: false,
-                                    overflow: TextOverflow.fade,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge
-                                        ?.copyWith(fontWeight: FontWeight.bold, fontSize: 24.0),
+              child: ExcludeFocus(
+                excluding: !show,
+                child: AnimatedOpacity(
+                  duration: animSpeed,
+                  opacity: show ? 1 : 0,
+                  child: Padding(
+                    padding: MediaQuery.paddingOf(context).add(const EdgeInsets.all(32)),
+                    child: FractionallySizedBox(
+                      widthFactor: portraitMode ? null : 0.35,
+                      heightFactor: portraitMode ? 0.5 : null,
+                      child: Card(
+                        elevation: 10,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      context.localized.nextUp,
+                                      softWrap: false,
+                                      overflow: TextOverflow.fade,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge
+                                          ?.copyWith(fontWeight: FontWeight.bold, fontSize: 24.0),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Play now',
+                                    onPressed: onTimeOut,
+                                    icon: const Icon(Icons.skip_next_rounded),
+                                  ),
+                                  Tooltip(
+                                    message: 'Stop or restart the countdown to the next episode',
+                                    child: SizedBox.square(
+                                      dimension: 45.0,
+                                      child: ProgressFloatingButton(
+                                        controller: timerController,
+                                        seconds: true,
+                                      ),
+                                    ),
+                                  ),
+                                ].addInBetween(
+                                  const SizedBox(
+                                    height: 16,
+                                    width: 16,
                                   ),
                                 ),
-                                SizedBox.square(
-                                  dimension: 45.0,
-                                  child: ProgressFloatingButton(
-                                    controller: timerController,
+                              ),
+                              const Divider(),
+                              Flexible(
+                                child: SingleChildScrollView(
+                                  child: _NextUpInformation(
+                                    item: nextUp,
                                   ),
                                 ),
-                              ].addInBetween(
-                                const SizedBox(
-                                  height: 16,
-                                  width: 16,
-                                ),
                               ),
-                            ),
-                            const Divider(),
-                            Flexible(
-                              child: SingleChildScrollView(
-                                child: _NextUpInformation(
-                                  item: nextUp,
-                                ),
-                              ),
-                            ),
-                          ].addInBetween(const SizedBox(
-                            height: 8,
-                            width: 8,
-                          )),
+                            ].addInBetween(const SizedBox(
+                              height: 8,
+                              width: 8,
+                            )),
+                          ),
                         ),
                       ),
                     ),

@@ -98,6 +98,7 @@ class PosterImage extends ConsumerWidget {
       tag: myKey,
       child: FocusButton(
         zoom: true,
+        label: poster.title,
         onTap: () async {
           if (onPressed != null) {
             onPressed?.call(() async {

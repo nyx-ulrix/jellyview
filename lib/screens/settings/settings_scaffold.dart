@@ -56,8 +56,14 @@ class SettingsScaffold extends ConsumerWidget {
                             .add(const EdgeInsets.symmetric(horizontal: 16)),
                         title: Row(
                           children: [
-                            Text(label, style: Theme.of(context).textTheme.headlineLarge),
-                            const Spacer(),
+                            Expanded(
+                              child: Text(
+                                label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.headlineLarge,
+                              ),
+                            ),
                             if (showUserIcon)
                               SizedBox.fromSize(
                                 size: const Size.fromRadius(14),

@@ -7,6 +7,7 @@ import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/screens/shared/animated_fade_size.dart';
 import 'package:fladder/screens/video_player/components/video_player_chapters.dart';
 import 'package:fladder/screens/video_player/components/video_player_queue.dart';
+import 'package:fladder/util/auto_skip_countdown.dart';
 import 'package:fladder/util/localization_helper.dart';
 
 /// Opens the list of chapters. Hidden when the video has none.
@@ -73,11 +74,15 @@ class SkipSegmentButton extends ConsumerWidget {
   final SegmentVisibility visibility;
 
   final Function() pressedSkip;
+
+  /// It will be pressed by itself: a bar fills up over those seconds, so the skip is no surprise.
+  final bool counting;
   const SkipSegmentButton({
     required this.segment,
     this.skipType,
     required this.visibility,
     required this.pressedSkip,
+    this.counting = false,
     super.key,
   });
 
@@ -88,7 +93,7 @@ class SkipSegmentButton extends ConsumerWidget {
           ? AnimatedOpacity(
               opacity: switch (visibility) {
                 SegmentVisibility.hidden => 0.0,
-                SegmentVisibility.partially => 0.15,
+                SegmentVisibility.partially => 0.6,
                 SegmentVisibility.visible => 1.0,
               },
               duration: const Duration(milliseconds: 500),
@@ -97,11 +102,24 @@ class SkipSegmentButton extends ConsumerWidget {
                 style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5))),
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: Row(
+                  child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(context.localized.skipButtonLabel(segment!.type.label(context))),
-                      const Icon(Icons.skip_next_rounded)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(context.localized.skipButtonLabel(segment!.type.label(context))),
+                          const Icon(Icons.skip_next_rounded)
+                        ],
+                      ),
+                      if (counting)
+                        TweenAnimationBuilder<double>(
+                          key: ValueKey(segment!.start),
+                          tween: Tween(begin: 0, end: 1),
+                          duration: AutoSkipCountdown.delay,
+                          builder: (context, value, _) =>
+                              SizedBox(width: 96, child: LinearProgressIndicator(value: value, minHeight: 2)),
+                        ),
                     ],
                   ),
                 ),

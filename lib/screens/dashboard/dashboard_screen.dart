@@ -29,6 +29,7 @@ import 'package:fladder/providers/views_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/dashboard/home_banner_widget.dart';
 import 'package:fladder/screens/dashboard/music_dashboard_screen.dart';
+import 'package:fladder/screens/deluge/get_widgets.dart';
 import 'package:fladder/screens/home_screen.dart';
 import 'package:fladder/screens/shared/media/poster_row.dart';
 import 'package:fladder/screens/shared/nested_scaffold.dart';
@@ -236,6 +237,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     route: LibrarySearchRoute(),
                     parent: context,
                   ),
+                if (views.failed) ServerFailedSliver(onRetry: () => _refreshIndicatorKey.currentState?.show()),
                 if (showsBanner) ...{
                   SliverToBoxAdapter(
                     child: HomeBannerWidget(

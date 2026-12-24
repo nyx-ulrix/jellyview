@@ -20,7 +20,6 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/people_extension.dart';
 import 'package:fladder/util/string_extensions.dart';
-import 'package:fladder/util/theme_extensions.dart';
 import 'package:fladder/util/widget_extensions.dart';
 import 'package:fladder/widgets/shared/selectable_icon_button.dart';
 
@@ -97,16 +96,10 @@ class _SeasonDetailScreenState extends ConsumerState<SeasonDetailScreen> {
                   Row(
                     children: [
                       SegmentedButton(
-                        style: ButtonStyle(
-                          backgroundColor: WidgetStateProperty.resolveWith((state) {
-                            if (state.contains(WidgetState.selected)) {
-                              return context.colors.primaryContainer;
-                            }
-                            return context.colors.surfaceContainer;
-                          }),
-                          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 8, horizontal: 16)),
-                          elevation: const WidgetStatePropertyAll(5),
-                          side: const WidgetStatePropertyAll(BorderSide.none),
+                        style: const ButtonStyle(
+                          padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 8, horizontal: 16)),
+                          elevation: WidgetStatePropertyAll(5),
+                          side: WidgetStatePropertyAll(BorderSide.none),
                         ),
                         showSelectedIcon: true,
                         segments: EpisodeDetailsViewType.values

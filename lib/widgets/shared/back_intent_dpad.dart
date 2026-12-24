@@ -36,7 +36,9 @@ class BackIntentDpad extends StatelessWidget {
             return KeyEventResult.ignored;
           }
 
-          if (event.logicalKey == LogicalKeyboardKey.backspace) {
+          // The player has its own Esc.
+          if (event.logicalKey == LogicalKeyboardKey.backspace ||
+              (swipeBack && event.logicalKey == LogicalKeyboardKey.escape)) {
             if (isEditableTextFocused()) {
               return KeyEventResult.ignored;
             } else {

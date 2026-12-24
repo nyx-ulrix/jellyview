@@ -92,7 +92,7 @@ class LibraryScreen extends _$LibraryScreen {
   Future<void> fetchAllLibraries() async {
     final views = await ref.read(viewsProvider.notifier).fetchViews();
     state = state.copyWith(
-      views: views?.views.toList() ?? [],
+      views: views?.views.toList() ?? state.views,
     );
     if (state.views.isEmpty) return;
     final viewModel = state.selectedViewModel ?? state.views.firstOrNull;

@@ -16,7 +16,7 @@ class BannerPlayButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Align(
-      alignment: Alignment.bottomRight,
+      alignment: AlignmentDirectional.bottomEnd,
       child: Opacity(
         opacity: 0.9,
         child: Padding(

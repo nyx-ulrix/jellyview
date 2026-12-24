@@ -72,7 +72,7 @@ class MediaStreamsModel {
     return "${stream.width}x${stream.height}";
   }
 
-  String? get mediaInfoTag => '${displayProfile?.value} ${resolution?.value}';
+  String? get mediaInfoTag => [displayProfile?.value, resolution?.value].nonNulls.join(' ');
 
   Widget? audioIcon(
     BuildContext context,

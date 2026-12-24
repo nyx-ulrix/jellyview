@@ -110,7 +110,16 @@ class ProgressFloatingButton extends ConsumerStatefulWidget {
   final RestartableTimerController? controller;
   final Function()? onTimeOut;
   final Function(Duration? newDuration)? onLongPress;
-  const ProgressFloatingButton({this.controller, this.onTimeOut, this.onLongPress, super.key});
+
+  /// Shows the seconds left while it runs, instead of a pause sign.
+  final bool seconds;
+  const ProgressFloatingButton({
+    this.controller,
+    this.onTimeOut,
+    this.onLongPress,
+    this.seconds = false,
+    super.key,
+  });
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ProgressFloatingButtonState();
@@ -182,7 +191,10 @@ class _ProgressFloatingButtonState extends ConsumerState<ProgressFloatingButton>
               strokeWidth: 4,
               value: timeLeft.inMilliseconds / timer._duration.inMilliseconds,
             ),
-            AppIcon(isActive ? AppGlyph.pause : AppGlyph.play)
+            if (isActive && widget.seconds)
+              Center(child: Text('${(timeLeft.inMilliseconds / 1000).ceil()}'))
+            else
+              AppIcon(isActive ? AppGlyph.pause : AppGlyph.play)
           ],
         ),
       ),

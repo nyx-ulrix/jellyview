@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,10 +23,14 @@ class SyncListItem extends ConsumerWidget {
   final bool selected;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
+
+  /// Ctrl+click starts picking downloads.
+  final VoidCallback? onControlTap;
   const SyncListItem({
     this.selected = false,
     this.onTap,
     this.onLongPress,
+    this.onControlTap,
     required this.syncedItem,
     super.key,
   });
@@ -71,7 +76,8 @@ class SyncListItem extends ConsumerWidget {
           episodes: episodes,
           isContainer: isContainer,
           selected: selected,
-          onTap: onTap ?? open,
+          onTap: () =>
+              HardwareKeyboard.instance.isControlPressed && onControlTap != null ? onControlTap!() : (onTap ?? open)(),
           onLongPress: onLongPress ?? () => openDownloads(context, ref, syncedItem),
         ),
       ),

@@ -399,7 +399,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                   }
                 : null,
             label: Text(context.localized.markAsUnwatched),
-            icon: const AppIcon(AppGlyph.check),
+            icon: const Icon(IconsaxPlusLinear.eye_slash),
           ),
           if (librarySearchResults.folderOverwrite.included.firstOrNull is BoxSetModel)
             ItemActionButton(
@@ -824,7 +824,8 @@ class LibraryAppBar extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.single)
+                  if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.single &&
+                      AdaptiveLayout.viewSizeOf(context) != ViewSize.phone)
                     SizedBox.square(
                       dimension: toolbarHeight,
                       child: const PositionRoundedClip(

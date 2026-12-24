@@ -363,6 +363,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             skipType: skipType,
             visibility: visibility,
             pressedSkip: () => skipToSegmentEnd(segment, null),
+            counting: _autoSkip.running,
           ),
         );
       },
@@ -517,6 +518,9 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     child: Row(
                       children: <Widget>[
                         IconButton(
+                            tooltip: context.localized.moreOptions,
+                            constraints: isPhone ? const BoxConstraints(minWidth: 36, minHeight: 48) : null,
+                            padding: isPhone ? EdgeInsets.zero : null,
                             onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
                             icon: const AppIcon(AppGlyph.more)),
                         if (pipPlatformSupported &&
@@ -536,10 +540,12 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                           ),
                         if (AdaptiveLayout.layoutOf(context) == ViewSize.tablet) ...[
                           IconButton(
+                            tooltip: context.localized.subtitles,
                             onPressed: () => showSubSelection(context),
                             icon: const Icon(IconsaxPlusLinear.subtitle),
                           ),
                           IconButton(
+                            tooltip: context.localized.audio(1),
                             onPressed: () => showAudioSelection(context),
                             icon: const Icon(IconsaxPlusLinear.volume_high),
                           ),
@@ -634,7 +640,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         final playbackModel = ref.watch(playBackModel);
         final item = playbackModel?.item;
         final List<String?> details = [
-          if (AdaptiveLayout.of(context).isDesktop) item?.label(context.localized),
+          item?.label(context.localized),
           context.localized.endsAt(DateTime.now().add(Duration(
             milliseconds: (mediaPlayback.duration.inMilliseconds - mediaPlayback.position.inMilliseconds) ~/
                 ref.read(playbackRateProvider),

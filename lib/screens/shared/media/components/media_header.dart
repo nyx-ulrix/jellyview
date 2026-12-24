@@ -26,11 +26,14 @@ class MediaHeader extends ConsumerWidget {
     final textWidget = Container(
       constraints: const BoxConstraints(minHeight: 10, maxHeight: 200),
       alignment: alignment,
-      child: SelectableText(
+      child: Text(
         name,
         textAlign: textAlign,
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-              fontSize: 55,
+              fontSize: MediaQuery.sizeOf(context).width < 600 ? 32 : 48,
+              height: 1.1,
             ),
       ),
     );

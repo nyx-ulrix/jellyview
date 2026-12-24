@@ -291,7 +291,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                               : [
                                   Theme.of(context).colorScheme.surface.withValues(alpha: 0),
                                   Theme.of(context).colorScheme.surface.withValues(alpha: 0.10),
-                                  Theme.of(context).colorScheme.surface.withValues(alpha: 0.35),
+                                  Theme.of(context).colorScheme.surface.withValues(alpha: 0.6),
                                   Theme.of(context).colorScheme.surface.withValues(alpha: 0.85),
                                   Theme.of(context).colorScheme.surface,
                                 ],
@@ -331,24 +331,23 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                   child: IgnorePointer(
                     child: AnimatedBuilder(
                       animation: _scrollController,
-                      builder: (context, _) => Opacity(
-                        opacity: _scrollController.hasClients ? (_scrollController.offset / 200).clamp(0.0, 1.0) : 0,
-                        child: Container(
+                      builder: (context, _) {
+                        // Always some shade, so the buttons stay visible over a bright picture.
+                        final scrolled =
+                            _scrollController.hasClients ? (_scrollController.offset / 200).clamp(0.0, 1.0) : 0.0;
+                        final surface = Theme.of(context).colorScheme.surface.withValues(alpha: 0.6 + 0.4 * scrolled);
+                        return Container(
                           height: topRowPadding.resolve(Directionality.of(context)).top + 96,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               stops: const [0, 0.7, 1],
-                              colors: [
-                                Theme.of(context).colorScheme.surface,
-                                Theme.of(context).colorScheme.surface,
-                                Theme.of(context).colorScheme.surface.withValues(alpha: 0),
-                              ],
+                              colors: [surface, surface, surface.withValues(alpha: 0)],
                             ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -361,6 +360,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                     child: Row(
                       children: [
                         IconButton(
+                          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                           onPressed: () => context.router.popBack(),
                           icon: Padding(
                             padding:
@@ -394,6 +394,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                               )) &&
                                               item?.syncAble == true) {
                                             return IconButton(
+                                              tooltip: 'Download',
                                               onPressed: () =>
                                                   ref.read(syncProvider.notifier).addSyncItem(context, item!),
                                               icon: const AppIcon(
@@ -402,6 +403,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                             );
                                           } else if (syncedItem != null) {
                                             return IconButton(
+                                              tooltip: 'Download options',
                                               onPressed: () => onDownloadIcon(context, ref, syncedItem),
                                               icon: SyncButton(item: item!, syncedItem: syncedItem),
                                             );

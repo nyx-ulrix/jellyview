@@ -48,6 +48,8 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
     final titleBarHeight = widget.height ?? defaultTitleBarHeight;
 
     return ExcludeFocus(
+      // Tab reaches the window buttons; a remote never needs them.
+      excluding: AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad,
       child: MouseRegion(
         onEnter: (event) => setState(() => hovering = true),
         onExit: (event) => setState(() => hovering = false),
