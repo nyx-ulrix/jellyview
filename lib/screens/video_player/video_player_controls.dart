@@ -12,7 +12,6 @@ import 'package:screen_brightness/screen_brightness.dart';
 import 'package:volume_controller/volume_controller.dart';
 
 import 'package:fladder/models/item_base_model.dart';
-import 'package:fladder/models/items/chapters_model.dart';
 import 'package:fladder/models/items/media_segments_model.dart';
 import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
@@ -26,6 +25,7 @@ import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/screens/shared/default_title_bar.dart';
 import 'package:fladder/screens/shared/media/components/item_logo.dart';
+import 'package:fladder/screens/video_player/components/mini_viewer_controls.dart';
 import 'package:fladder/screens/video_player/components/video_playback_information.dart';
 import 'package:fladder/screens/video_player/components/video_player_brightness_indicator.dart';
 import 'package:fladder/screens/video_player/components/video_player_controls_extras.dart';
@@ -155,6 +155,10 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
       return Stack(
         children: [
           if (pipSubtitleWidget != null) Positioned.fill(child: pipSubtitleWidget),
+          if (pipIsDesktopWindow) ...[
+            Positioned.fill(child: MiniViewerControls(onClose: closePlayer)),
+            Align(alignment: Alignment.centerRight, child: skipButton(context)),
+          ],
         ],
       );
     }
@@ -512,7 +516,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                         IconButton(
                             onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
                             icon: const AppIcon(AppGlyph.more)),
-                        if (pipPlatformSupported && MediaQuery.orientationOf(context) == Orientation.landscape)
+                        if (pipPlatformSupported &&
+                            (pipIsDesktopWindow || MediaQuery.orientationOf(context) == Orientation.landscape))
                           IconButton(
                             tooltip: context.localized.pictureInPictureTitle,
                             onPressed: () async {
@@ -571,7 +576,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     ),
                   ),
                   previousButton,
-                  previousChapterButton(ref),
                   seekBackwardButton(ref),
                   PlayPauseButton(
                     playing: playing,
@@ -579,7 +583,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
                   ),
                   seekForwardButton(ref),
-                  nextChapterButton(ref),
                   nextVideoButton,
                   Flexible(
                     flex: 2,
@@ -685,12 +688,12 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             const SizedBox(height: 4),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   mediaPlayback.position.readAbleDuration,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
+                const ChapterButton(),
                 Text(
                   "-${(mediaPlayback.duration - mediaPlayback.position).readAbleDuration}",
                   style: Theme.of(context).textTheme.bodyMedium,
@@ -816,57 +819,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         ],
       ),
     );
-  }
-
-  Widget nextChapterButton(WidgetRef ref) {
-    if (AdaptiveLayout.viewSizeOf(context) < ViewSize.tablet) {
-      return const SizedBox.shrink();
-    }
-    return Consumer(builder: (context, ref2, child) {
-      final chapters = ref.read(playBackModel.select((value) => value?.chapters)) ?? [];
-      final position = ref.read(mediaPlaybackProvider).position;
-      final enabled = chapters.nextChapter(position) != null;
-      return IconButton(
-        onPressed: enabled ? () => _nextChapter(ref) : null,
-        iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30,
-        tooltip: context.localized.nextChapter,
-        icon: const Icon(Icons.arrow_right_outlined),
-      );
-    });
-  }
-
-  Widget previousChapterButton(WidgetRef ref) {
-    if (AdaptiveLayout.viewSizeOf(context) < ViewSize.tablet) {
-      return const SizedBox.shrink();
-    }
-    return Consumer(builder: (context, ref2, child) {
-      final chapters = ref.read(playBackModel.select((value) => value?.chapters));
-      final enabled = chapters?.isNotEmpty == true;
-      return IconButton(
-        onPressed: enabled ? () => _previousChapter(ref) : null,
-        iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30,
-        tooltip: context.localized.prevChapter,
-        icon: const Icon(Icons.arrow_left_outlined),
-      );
-    });
-  }
-
-  void _previousChapter(WidgetRef ref) {
-    final chapters = ref.read(playBackModel.select((value) => value?.chapters)) ?? [];
-    final position = ref.read(mediaPlaybackProvider).position;
-    final target = chapters.previousChapter(position);
-    if (target == null) return;
-    ref.read(videoPlayerProvider).seek(target.startPosition);
-    resetTimer();
-  }
-
-  void _nextChapter(WidgetRef ref) {
-    final chapters = ref.read(playBackModel.select((value) => value?.chapters)) ?? [];
-    final position = ref.read(mediaPlaybackProvider).position;
-    final next = chapters.nextChapter(position);
-    if (next == null) return;
-    ref.read(videoPlayerProvider).seek(next.startPosition);
-    resetTimer();
   }
 
   void skipToSegmentEnd(MediaSegment? mediaSegment, String? segmentId) {

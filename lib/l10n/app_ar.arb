@@ -671,7 +671,7 @@
     "segmentActionNone": "لا شيء",
     "loading": "جارٍ التحميل",
     "segmentActionAskToSkip": "طلب التخطي",
-    "clientSettingsShowAllCollectionsDesc": "عند التمكين، يتم عرض جميع أنواع المجموعات، بما في ذلك تلك غير المدعومة بواسطة Fladder",
+    "clientSettingsShowAllCollectionsDesc": "عند التمكين، يتم عرض جميع أنواع المجموعات، بما في ذلك تلك غير المدعومة بواسطة JellyView",
     "settingsVisual": "مرئي",
     "stop": "توقف",
     "segmentActionSkip": "تخطي",
@@ -987,7 +987,7 @@
         }
     },
     "television": "التلفاز",
-    "exitFladderDesc": "هل أنت متأكد من أنك تريد إغلاق Fladder؟",
+    "exitFladderDesc": "هل أنت متأكد من أنك تريد إغلاق JellyView؟",
     "keyboardShortCuts": "اختصارات الكيبورد",
     "speedUp": "تسريع",
     "speedDown": "‬‬تبطيء",
@@ -1036,7 +1036,7 @@
     "playerSettingsScreensaverDesc": "اختر شاشة التوقف التي ستظهر بعد فترة من عدم النشاط في المشغّل",
     "settingsLocalUrlTitle": "رابط Jellyfin المحلي",
     "settingsLocalUrlSetTitle": "إعداد رابط Jellyfin المحلي",
-    "settingsLocalUrlSetDesc": "حدّد عنوان Jellyfin المحلي. سيستخدم Fladder هذا الرابط تلقائيًا عندما يكون جهازك على نفس الشبكة.",
+    "settingsLocalUrlSetDesc": "حدّد عنوان Jellyfin المحلي. سيستخدم JellyView هذا الرابط تلقائيًا عندما يكون جهازك على نفس الشبكة.",
     "takeScreenshot": "التقط لقطة شاشة",
     "takeScreenshotClean": "التقط لقطة شاشة (بدون ترجمات)",
     "screenshots": "لقطات الشاشة",
@@ -1559,7 +1559,7 @@
     "updateCheckInterval": "فترة التحقق من التحديثات",
     "updateCheckIntervalDesc": "عدد مرات تشغيل المهمة في الخلفية",
     "notificationsIntervalClientReminder": "فترة الإشعارات محددة لجميع المستخدمين.",
-    "batteryOptimizationDesc": "تحسينات البطارية قد تؤخر إشعارات الخلفية لتطبيق Fladder.\nاضغط لفتح إعدادات النظام وتعطيل تحسينات Fladder لتحسين موثوقية الإشعارات.",
+    "batteryOptimizationDesc": "تحسينات البطارية قد تؤخر إشعارات الخلفية لتطبيق JellyView.\nاضغط لفتح إعدادات النظام وتعطيل تحسينات JellyView لتحسين موثوقية الإشعارات.",
     "lastUpdateAt": "آخر تحديث في {date} عند {time}",
     "@lastUpdateAt": {
         "description": "lastUpdateAt",
@@ -1597,7 +1597,7 @@
     "linkData": "بيانات الرابط",
     "passwordNotRequired": "غير مطلوب، اتركه فارغاً لعدم تضمين كلمة المرور في الرابط",
     "connectWithAuthLink": "الاتصال باستخدام رابط المصادقة",
-    "pasteFladderAuthLink": "لصق رابط مصادقة Fladder fladder://login?authLink=...",
+    "pasteFladderAuthLink": "لصق رابط مصادقة JellyView fladder://login?authLink=...",
     "connect": "اتصال",
     "authLinkDesc": "اطلب من مدير الخادم تزويدك برابط المصادقة. يحتوي الرابط على معلومات المصادقة، لذا تأكد من الحفاظ على أمانه.",
     "deletedItem": "تم حذف {itemName}",
@@ -1778,7 +1778,7 @@
     "@pictureInPictureNotSupported": {
         "description": "Snackbar shown when the user taps the PiP button and the OS reports it unsupported"
     },
-    "quitMultipleWindowsDesc": "لديك {count} نوافذ مفتوحة. إغلاق Fladder سيغلقها جميعاً. هل تريد المتابعة؟",
+    "quitMultipleWindowsDesc": "لديك {count} نوافذ مفتوحة. إغلاق JellyView سيغلقها جميعاً. هل تريد المتابعة؟",
     "@quitMultipleWindowsDesc": {
         "placeholders": {
             "count": {

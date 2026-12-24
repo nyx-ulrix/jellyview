@@ -39,7 +39,7 @@
     "stop": "Durdur",
     "layoutModeSingle": "Tek",
     "loading": "Yükleniyor",
-    "exitFladderTitle": "Fladder'dan Çık",
+    "exitFladderTitle": "JellyView'dan Çık",
     "rememberAudioSelectionsDesc": "Ses kanalını, son videodakiyle en yakın eşleşecek şekilde ayarlamaya çalışır.",
     "similarToRecentlyPlayed": "Son oynatılanlara benzer",
     "hasLikedDirector": "Beğenilen yönetmen içerir",
@@ -329,7 +329,7 @@
     "settingsBlurredPlaceholderDesc": "Afişler yüklenirken bulanık bir arka plan göster",
     "settingsBlurredPlaceholderTitle": "Bulanık yer tutucu",
     "settingsClientDesc": "Genel, Zaman Aşımı, Düzen, Tema",
-    "settingsClientTitle": "Fladder",
+    "settingsClientTitle": "JellyView",
     "settingsEnableOsMediaControls": "İşletim sistemi medya kontrollerini etkinleştir",
     "settingsEnableOsMediaControlsDesc": "Medya tuşlarını kullanarak oynatmayı kontrol etmeye ve mevcut oynatılan medyayı işletim sisteminde göstermeye izin ver",
     "settingsHomeBannerDescription": "Slayt gösterisi, dönen galeri olarak göster veya başlığı gizle",
@@ -575,7 +575,7 @@
     "clientSettingsRequireWifiTitle": "Wi-Fi gerektir",
     "clientSettingsRequireWifiDesc": "Yalnızca bir Wi-Fi ağına bağlıyken indir",
     "clientSettingsShowAllCollectionsTitle": "Tüm koleksiyon türlerini göster",
-    "clientSettingsShowAllCollectionsDesc": "Etkinleştirildiğinde, Fladder tarafından desteklenmeyenler de dahil olmak üzere tüm koleksiyon türlerini göster",
+    "clientSettingsShowAllCollectionsDesc": "Etkinleştirildiğinde, JellyView tarafından desteklenmeyenler de dahil olmak üzere tüm koleksiyon türlerini göster",
     "resumeVideo": "Videoya devam et",
     "closeVideo": "Videoyu kapat",
     "playNextVideo": "Sıradaki videoyu oynat",
@@ -987,7 +987,7 @@
         }
     },
     "keyboardShortCuts": "Kısayol tuşları",
-    "exitFladderDesc": "Fladder'ı kapatmak istediğinizden emin misiniz?",
+    "exitFladderDesc": "JellyView'ı kapatmak istediğinizden emin misiniz?",
     "television": "Televizyon",
     "quickConnectEnterCodeDescription": "Giriş yapmak için aşağıdaki kodu giriniz",
     "showMore": "Daha fazla göster",
@@ -1133,7 +1133,7 @@
     "advancedVideoOptionsTitle": "Gelişmiş video seçenekleri",
     "advancedVideoOptionsDesc": "HDR'ı etkinleştir, ton eşleme ve gelişmiş renk yönetimi (bazı cihazlar için kararsız olabilir)",
     "segmentActionSkipOnce": "Bir kere atla",
-    "quitMultipleWindowsDesc": "{count} tane pencereniz açık. Fladder'dan çıkmak hepsini kapatacak. Devam etmek istiyor musunuz?",
+    "quitMultipleWindowsDesc": "{count} tane pencereniz açık. JellyView'dan çıkmak hepsini kapatacak. Devam etmek istiyor musunuz?",
     "@quitMultipleWindowsDesc": {
         "placeholders": {
             "count": {
@@ -1205,7 +1205,7 @@
     "playerSettingsScreensaverDesc": "Oynatıcıda etkinlik olmadığında gösterilecek ekran koruyucuyu seçin",
     "settingsLocalUrlTitle": "Yerel Jellyfin URL'si",
     "settingsLocalUrlSetTitle": "Yerel Jellyfin URL'sini değiştir",
-    "settingsLocalUrlSetDesc": "Yerel Jellyfin adresini belirtin. Cihazınız aynı ağa bağlı olduğunda Fladder bu bağlantıyı otomatik olarak kullanır.",
+    "settingsLocalUrlSetDesc": "Yerel Jellyfin adresini belirtin. Cihazınız aynı ağa bağlı olduğunda JellyView bu bağlantıyı otomatik olarak kullanır.",
     "regenerateTrickplayImages": "Trickplay fotoğraflarını yeniden oluştur",
     "controlPanel": "Kontrol Paneli",
     "controlPanelDesc": "Sunucu, Aktivite, Kullanıcılar, Kütüphane",

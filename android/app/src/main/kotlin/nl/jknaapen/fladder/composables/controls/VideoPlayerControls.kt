@@ -60,7 +60,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import io.github.rabehx.iconsax.Iconsax
 import io.github.rabehx.iconsax.filled.AudioSquare
 import io.github.rabehx.iconsax.filled.Backward
-import io.github.rabehx.iconsax.filled.Check
 import io.github.rabehx.iconsax.filled.Flash
 import io.github.rabehx.iconsax.filled.Forward
 import io.github.rabehx.iconsax.filled.SliderVertical
@@ -562,7 +561,7 @@ internal fun RowScope.LeftButtons(
                 enabled = chapters?.isNotEmpty() == true
             ) {
                 Icon(
-                    Iconsax.Filled.Check,
+                    ChaptersGlyph,
                     contentDescription = "Show chapters",
                 )
             }

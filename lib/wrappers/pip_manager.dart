@@ -4,10 +4,15 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:pip/pip.dart';
 
+import 'package:fladder/wrappers/desktop_pip_client.dart';
+
 bool get pipPlatformSupported {
   if (kIsWeb) return false;
-  return Platform.isAndroid || Platform.isIOS;
+  return Platform.isAndroid || Platform.isIOS || pipIsDesktopWindow;
 }
+
+/// On a computer the mini viewer is the app's own window made small, so the app draws its controls.
+bool get pipIsDesktopWindow => !kIsWeb && (Platform.isWindows || Platform.isMacOS || Platform.isLinux);
 
 abstract class PipClient {
   Future<bool> isSupported();
@@ -88,7 +93,7 @@ class _RealPipClient implements PipClient {
 
 // Only file that imports `package:pip` — everything else depends on PipManager.
 class PipManager {
-  PipManager({PipClient? client}) : _client = client ?? _RealPipClient() {
+  PipManager({PipClient? client}) : _client = client ?? (pipIsDesktopWindow ? DesktopPipClient() : _RealPipClient()) {
     _client.registerStateChangedObserver(_onStateChanged);
   }
 
@@ -127,6 +132,9 @@ class PipManager {
     if (!await _ensureSupported()) return false;
     return _client.start();
   }
+
+  /// Leaves the mini viewer but keeps playing.
+  Future<void> leave() => _client.stop();
 
   Future<void> dispose() async {
     await _client.dispose();

@@ -83,7 +83,7 @@ class _PlayerSettingsPageState extends ConsumerState<PlayerSettingsPage> {
                   ),
                 ],
               ),
-            if (pipPlatformSupported)
+            if (pipPlatformSupported && !pipIsDesktopWindow)
               SettingsListTile(
                 label: Text(context.localized.pictureInPictureAutoTitle),
                 subLabel: Text(context.localized.pictureInPictureSubtitle),

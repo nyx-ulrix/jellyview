@@ -118,7 +118,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                             : Colors.white.withValues(alpha: 0.2),
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2))),
                                     onPressed: () async {
-                                      fullScreenHelper.closeFullScreen(ref);
+                                      await fullScreenHelper.closeFullScreen(ref);
                                       if (isMinimized) {
                                         windowManager.restore();
                                       } else {
@@ -138,8 +138,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                 }),
                                 FutureBuilder<List<bool>>(
                                   future: Future.microtask(() async {
-                                    final isMaximized = await windowManager.isMaximized();
-                                    return [isMaximized];
+                                    return [await windowManager.isMaximized() || await windowManager.isFullScreen()];
                                   }),
                                   builder: (BuildContext context, AsyncSnapshot<List<bool>> snapshot) {
                                     final maximized = snapshot.data?.firstOrNull ?? false;
@@ -151,24 +150,21 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
                                       ),
                                       onPressed: () async {
-                                        fullScreenHelper.closeFullScreen(ref);
-                                        if (maximized) {
-                                          await windowManager.unmaximize();
-                                          return;
-                                        }
+                                        await fullScreenHelper.closeFullScreen(ref);
                                         if (!maximized) {
                                           await windowManager.maximize();
-                                        } else {
+                                        } else if (await windowManager.isMaximized()) {
                                           await windowManager.unmaximize();
                                         }
                                       },
-                                      icon: Transform.translate(
-                                        offset: const Offset(0, 0),
+                                      // Half a turn puts the front square bottom left, as Windows draws it.
+                                      icon: RotatedBox(
+                                        quarterTurns: maximized ? 2 : 0,
                                         child: Icon(
-                                          maximized ? Icons.maximize_sharp : Icons.crop_square_sharp,
+                                          maximized ? Icons.filter_none_sharp : Icons.crop_square_sharp,
                                           semanticLabel: maximized ? 'Restore' : 'Maximize',
                                           color: iconColor,
-                                          size: 19,
+                                          size: maximized ? 16 : 19,
                                         ),
                                       ),
                                     );
@@ -206,7 +202,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                       ),
                     ),
                   TargetPlatform.macOS => const SizedBox.shrink(),
-                  _ => Text(widget.label ?? "Fladder"),
+                  _ => Text(widget.label ?? "JellyView"),
                 },
               const StatusBanners()
             ],

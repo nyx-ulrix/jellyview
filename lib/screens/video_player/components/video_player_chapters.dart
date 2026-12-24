@@ -69,13 +69,16 @@ class VideoPlayerChapters extends ConsumerWidget {
                   Align(
                     alignment: Alignment.bottomRight,
                     child: Card(
-                      color: isCurrent ? Theme.of(context).colorScheme.onPrimary : null,
+                      color: isCurrent ? Theme.of(context).colorScheme.primary : null,
                       margin: const EdgeInsets.all(8),
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                           chapter.name,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: isCurrent ? Theme.of(context).colorScheme.onPrimary : null,
+                              ),
                         ),
                       ),
                     ),

@@ -629,7 +629,7 @@
     "libraryShuffleAndPlayItems": "Mescola e riproduci gli elementi",
     "libraryPlayItems": "Riproduci elementi",
     "clientSettingsShowAllCollectionsTitle": "Mostra tutti i tipi di collezione",
-    "clientSettingsShowAllCollectionsDesc": "Se abilitato, mostra tutti i tipi di raccolta, inclusi quelli non supportati da Fladder",
+    "clientSettingsShowAllCollectionsDesc": "Se abilitato, mostra tutti i tipi di raccolta, inclusi quelli non supportati da JellyView",
     "stop": "Ferma",
     "resumeVideo": "Riprendi video",
     "closeVideo": "Chiudi video",
@@ -691,7 +691,7 @@
     "segmentActionAskToSkip": "Chiedi di saltare",
     "segmentActionSkip": "Salta",
     "loading": "Caricamento in corso",
-    "exitFladderTitle": "Esci da Fladder",
+    "exitFladderTitle": "Esci da JellyView",
     "castAndCrew": "Cast e troupe",
     "playbackTrackSelection": "Selezione della traccia di riproduzione",
     "rememberSubtitleSelections": "Imposta la traccia dei sottotitoli in base all'elemento precedente",
@@ -813,7 +813,7 @@
             }
         }
     },
-    "settingsClientTitle": "Fladder",
+    "settingsClientTitle": "JellyView",
     "studio": "{count, plural, other{Studi} one{Studio}}",
     "@studio": {
         "description": "studio",
@@ -855,7 +855,7 @@
         }
     },
     "television": "Televisione",
-    "exitFladderDesc": "Sei sicuro di voler chiudere Fladder?",
+    "exitFladderDesc": "Sei sicuro di voler chiudere JellyView?",
     "syncAllItemsTitle": "Sincronizza tutti gli elementi da {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -947,7 +947,7 @@
     "playerSettingsScreensaverDesc": "Seleziona un salvaschermo che verrà mostrato dopo un tempo di inattività",
     "settingsLocalUrlTitle": "URL del server jellyfin locale",
     "settingsLocalUrlSetTitle": "Configura URL locale",
-    "settingsLocalUrlSetDesc": "Specifica l'indirizzo del server locale. Fladder userà automaticamente questo URL quando il tuo dispositivo è nella stessa rete.",
+    "settingsLocalUrlSetDesc": "Specifica l'indirizzo del server locale. JellyView userà automaticamente questo URL quando il tuo dispositivo è nella stessa rete.",
     "regenerateTrickplayImages": "Rigenera anteprime",
     "actor": "{count, plural, other{Attori} one{Attore}}",
     "@actor": {
@@ -1571,7 +1571,7 @@
     },
     "includeHiddenItems": "Includi librerie nascoste",
     "includeHiddenItemsDesc": "Includi librerie nascoste dalla dashboard",
-    "batteryOptimizationDesc": "Le ottimizzazioni della batteria possono ritardare le notifiche in background per Fladder.\nTocca per aprire le impostazioni di sistema e disattivare le ottimizzazioni per Fladder per migliorare l'affidabilità delle notifiche.",
+    "batteryOptimizationDesc": "Le ottimizzazioni della batteria possono ritardare le notifiche in background per JellyView.\nTocca per aprire le impostazioni di sistema e disattivare le ottimizzazioni per JellyView per migliorare l'affidabilità delle notifiche.",
     "settingsBlurEffectsTitle": "Abilita effetti di sfocatura",
     "settingsBlurEffectsDesc": "Abilita gli effetti di sfocatura nell'interfaccia. Disabilitare questa opzione può migliorare le prestazioni su dispositivi di fascia bassa.",
     "profileSettingsOpenAuthAtLaunch": "Mostra metodo di autenticazione sul blocco app",
@@ -1681,7 +1681,7 @@
             }
         }
     },
-    "quitMultipleWindowsDesc": "Hai {count} finestre aperte. Uscire da Fladder le chiuderà tutte. Sei sicuro di voler continuare?",
+    "quitMultipleWindowsDesc": "Hai {count} finestre aperte. Uscire da JellyView le chiuderà tutte. Sei sicuro di voler continuare?",
     "@quitMultipleWindowsDesc": {
         "placeholders": {
             "count": {

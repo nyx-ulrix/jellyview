@@ -9,31 +9,30 @@ import 'package:fladder/screens/video_player/components/video_player_chapters.da
 import 'package:fladder/screens/video_player/components/video_player_queue.dart';
 import 'package:fladder/util/localization_helper.dart';
 
+/// Opens the list of chapters. Hidden when the video has none.
 class ChapterButton extends ConsumerWidget {
-  final Duration position;
-  const ChapterButton({super.key, required this.position});
+  const ChapterButton({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentChapters = ref.watch(playBackModel.select((value) => value?.chapters));
-    if (currentChapters != null) {
-      return IconButton(
+    if (currentChapters?.isNotEmpty == true) {
+      return ElevatedButton.icon(
         onPressed: () {
           showPlayerChapterDialogue(
             context,
             chapters: currentChapters,
-            currentPosition: position,
+            currentPosition: ref.read(mediaPlaybackProvider).position,
             onChapterTapped: (chapter) => ref.read(videoPlayerProvider).seek(
                   chapter.startPosition,
                 ),
           );
         },
-        icon: const Icon(
-          Icons.video_collection_sharp,
-        ),
+        icon: const Icon(Icons.toc_sharp),
+        label: Text(context.localized.chapter(currentChapters!.length)),
       );
     } else {
-      return Container();
+      return const SizedBox.shrink();
     }
   }
 }

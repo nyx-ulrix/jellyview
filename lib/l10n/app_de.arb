@@ -443,7 +443,7 @@
     },
     "settings": "Einstellungen",
     "settingsBlurEpisodesDesc": "Alle anstehenden Folgen verschwommen anzeigen",
-    "settingsClientTitle": "Fladder",
+    "settingsClientTitle": "JellyView",
     "settingsContinue": "Weiter",
     "settingsEnableOsMediaControls": "Betriebssystemweite Mediensteuerung aktivieren",
     "settingsHomeCarouselDesc": "Zeigt ein Karusell auf dem Dashboard an",
@@ -812,7 +812,7 @@
     "closeVideo": "Video schließen",
     "autoNextOffSmartTitle": "Smart",
     "clientSettingsRequireWifiDesc": "Nur herunterladen, wenn Sie mit einem Wlan-Netzwerk verbunden sind",
-    "clientSettingsShowAllCollectionsDesc": "Wenn aktiviert, werden alle Sammlungstypen angezeigt, einschließlich derjenigen, die von Fladder nicht unterstützt werden",
+    "clientSettingsShowAllCollectionsDesc": "Wenn aktiviert, werden alle Sammlungstypen angezeigt, einschließlich derjenigen, die von JellyView nicht unterstützt werden",
     "downloadFile": "{type} herunterladen",
     "@downloadFile": {
         "placeholders": {
@@ -877,7 +877,7 @@
     },
     "settingsPlayerBufferSizeTitle": "Videopuffergröße",
     "settingsPlayerBufferSizeDesc": "Konfiguriere die Puffergröße für die Videowiedergabe und lege fest, wie viele Daten in den Cache geladen werden.",
-    "exitFladderTitle": "Fladder Beenden",
+    "exitFladderTitle": "JellyView Beenden",
     "rememberSubtitleSelections": "Untertitelspur basierend auf vorherigem Element einstellen",
     "rememberAudioSelections": "Audiospur basierend auf vorherigem Element einstellen",
     "similarToRecentlyPlayed": "Ähnlich wie kürzlich gespielt",
@@ -961,7 +961,7 @@
     "clientSettingsUseSystemIMETitle": "Systemtastatur verwenden",
     "clientSettingsUseSystemIMEDesc": "Verwende die vom System bereitgestellte integrierte Tastatur",
     "television": "Fernsehen",
-    "exitFladderDesc": "Möchten Sie Fladder wirklich beenden?",
+    "exitFladderDesc": "Möchten Sie JellyView wirklich beenden?",
     "syncAllItemsDesc": "Dies synchronisiert ({itemCount}) Elemente von '{itemName}' zu Ihrem Gerät.\nDies kann eine Weile dauern, abhängig von der Menge der Elemente.",
     "@syncAllItemsDesc": {
         "description": "syncAllitemsFromDesc",
@@ -1039,7 +1039,7 @@
     "screensaverBlack": "Schwarz",
     "playerSettingsScreensaverTitle": "Bildschirmschoner",
     "settingsLocalUrlSetTitle": "Konfiguriere lokale Jellyfin URL",
-    "settingsLocalUrlSetDesc": "Geben Sie die lokale Jellyfinadresse an. Fladder wird diese URL automatisch verwenden, wenn Ihr Gerät im selben Netzwerk ist.",
+    "settingsLocalUrlSetDesc": "Geben Sie die lokale Jellyfinadresse an. JellyView wird diese URL automatisch verwenden, wenn Ihr Gerät im selben Netzwerk ist.",
     "takeScreenshot": "Screenshot aufnehmen",
     "takeScreenshotClean": "Screenshot aufnehmen (ohne Untertitel)",
     "screenshots": "Screenshots",
@@ -1579,7 +1579,7 @@
     },
     "includeHiddenItems": "Versteckte Bibliotheken einschließen",
     "includeHiddenItemsDesc": "Bibliotheken einschließen, die in der Übersicht ausgeblendet sind",
-    "batteryOptimizationDesc": "Batterieoptimierungen können Hintergrundbenachrichtigungen für Fladder verzögern. \nTippe hier, um die Systemeinstellungen zu öffnen und die Optimierungen für Fladder zu deaktivieren, um die Zuverlässigkeit der Benachrichtigungen zu verbessern.",
+    "batteryOptimizationDesc": "Batterieoptimierungen können Hintergrundbenachrichtigungen für JellyView verzögern. \nTippe hier, um die Systemeinstellungen zu öffnen und die Optimierungen für JellyView zu deaktivieren, um die Zuverlässigkeit der Benachrichtigungen zu verbessern.",
     "settingsBlurEffectsTitle": "Unschärfe Effekt aktivieren",
     "settingsBlurEffectsDesc": "Aktiviert den Unschärfeeffekte in der Benutzeroberfläche. Das Deaktivieren kann die Leistung auf Geräten mit niedrigerer Leistung verbessern.",
     "profileSettingsOpenAuthAtLaunch": "Authentifizierungsmethode beim App sperren anzeigen",
@@ -1599,7 +1599,7 @@
     "linkData": "Link Daten",
     "passwordNotRequired": "Nicht erforderlich, leer lassen damit dem Link kein Passwort beigefügt wird",
     "connectWithAuthLink": "Mit Auth Link verbinden",
-    "pasteFladderAuthLink": "Fladder Auth Link einfügen fladder://login?authLink=...",
+    "pasteFladderAuthLink": "JellyView Auth Link einfügen fladder://login?authLink=...",
     "connect": "Verbinden",
     "authLinkDesc": "Frage den Server-Admin, um den Auth-Link zu erhalten. Der Link enthält Authentifizierungsinformationen, behandle diesen daher vertraulich.",
     "advancedVideoOptionsTitle": "Erweiterte Videooptionen",
@@ -1787,7 +1787,7 @@
     "setAs": "Festlegen als",
     "settingsPlayerCrossfadeDurationTitle": "Crossfade Dauer",
     "settingsPlayerCrossfadeDurationDesc": "Dauer des Crossfades",
-    "quitMultipleWindowsDesc": "Du hast {count} Fenster geöffnet. Beim Beenden von Fladder werden alle geschlossen. Willst du fortfahren ?",
+    "quitMultipleWindowsDesc": "Du hast {count} Fenster geöffnet. Beim Beenden von JellyView werden alle geschlossen. Willst du fortfahren ?",
     "@quitMultipleWindowsDesc": {
         "placeholders": {
             "count": {

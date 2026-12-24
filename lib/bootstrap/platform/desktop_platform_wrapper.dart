@@ -17,6 +17,7 @@ import 'package:fladder/src/application_menu.g.dart';
 import 'package:fladder/util/macos_window_helpers.dart';
 import 'package:fladder/util/protocol_registration.dart';
 import 'package:fladder/util/window_helper.dart';
+import 'package:fladder/wrappers/desktop_pip_client.dart';
 import 'package:fladder/wrappers/multi_window_media_session.dart';
 
 class DesktopAppWrapper extends BaseAppWrapper {
@@ -80,6 +81,7 @@ class _DesktopAppWrapperState extends BaseAppWrapperState<DesktopAppWrapper> wit
 
   @override
   void onWindowResize() async {
+    if (DesktopPipClient.active) return;
     final size = await windowManager.getSize();
     ref.read(clientSettingsProvider.notifier).setWindowSize(size);
     super.onWindowResize();
@@ -87,6 +89,7 @@ class _DesktopAppWrapperState extends BaseAppWrapperState<DesktopAppWrapper> wit
 
   @override
   void onWindowResized() async {
+    if (DesktopPipClient.active) return;
     final size = await windowManager.getSize();
     ref.read(clientSettingsProvider.notifier).setWindowSize(size);
     super.onWindowResized();
@@ -94,6 +97,7 @@ class _DesktopAppWrapperState extends BaseAppWrapperState<DesktopAppWrapper> wit
 
   @override
   void onWindowMove() async {
+    if (DesktopPipClient.active) return;
     final position = await windowManager.getPosition();
     ref.read(clientSettingsProvider.notifier).setWindowPosition(position);
     super.onWindowMove();
@@ -101,6 +105,7 @@ class _DesktopAppWrapperState extends BaseAppWrapperState<DesktopAppWrapper> wit
 
   @override
   void onWindowMoved() async {
+    if (DesktopPipClient.active) return;
     final position = await windowManager.getPosition();
     ref.read(clientSettingsProvider.notifier).setWindowPosition(position);
     super.onWindowMoved();

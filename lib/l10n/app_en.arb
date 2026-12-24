@@ -914,7 +914,7 @@
   "@settingsBlurredPlaceholderTitle": {},
   "settingsClientDesc": "General, Time-out, Layout, Theme",
   "@settingsClientDesc": {},
-  "settingsClientTitle": "Fladder",
+  "settingsClientTitle": "JellyView",
   "@settingsClientTitle": {},
   "settingsContinue": "Continue",
   "@settingsContinue": {},
@@ -1134,6 +1134,8 @@
   "@pictureInPictureSubtitle": {
     "description": "Subtitle of the auto-enter Picture-in-Picture setting toggle"
   },
+  "miniViewerReturn": "Back to normal size",
+  "miniViewerTransparency": "Transparency",
   "pictureInPictureNotSupported": "Picture-in-Picture is not available on this device",
   "@pictureInPictureNotSupported": {
     "description": "Snackbar shown when the user taps the PiP button and the OS reports it unsupported"
@@ -1342,7 +1344,7 @@
   "libraryShuffleAndPlayItems": "Shuffle and play items",
   "libraryPlayItems": "Play items",
   "clientSettingsShowAllCollectionsTitle": "Show all collection types",
-  "clientSettingsShowAllCollectionsDesc": "When enabled, show all collection types, including those not supported by Fladder",
+  "clientSettingsShowAllCollectionsDesc": "When enabled, show all collection types, including those not supported by JellyView",
   "stop": "Stop",
   "resumeVideo": "Resume video",
   "closeVideo": "Close video",
@@ -1420,9 +1422,9 @@
   "segmentActionSkipOnce": "Skip once",
   "segmentActionSkip": "Skip",
   "loading": "Loading",
-  "exitFladderTitle": "Exit Fladder",
-  "exitFladderDesc": "Are you sure you want to close Fladder?",
-  "quitMultipleWindowsDesc": "You have {count} windows open. Quitting Fladder will close all of them. Do you want to continue?",
+  "exitFladderTitle": "Exit JellyView",
+  "exitFladderDesc": "Are you sure you want to close JellyView?",
+  "quitMultipleWindowsDesc": "You have {count} windows open. Quitting JellyView will close all of them. Do you want to continue?",
   "@quitMultipleWindowsDesc": {
     "placeholders": {
       "count": {
@@ -1649,7 +1651,7 @@
   "settingsServerUrlSetDesc": "Change the address used to connect to your Jellyfin server. The new URL must point to the same server.",
   "settingsLocalUrlTitle": "Local Jellyfin URL",
   "settingsLocalUrlSetTitle": "Configure Local Jellyfin URL",
-  "settingsLocalUrlSetDesc": "Specify the local Jellyfin address. Fladder will automatically use this URL when your device is on the same network.",
+  "settingsLocalUrlSetDesc": "Specify the local Jellyfin address. JellyView will automatically use this URL when your device is on the same network.",
   "localNetworkPermissionRequest": "Allow local network access to discover servers.",
   "requestPermission": "Request Permission",
   "localNetworkPermissionDenied": "Local network access is required. Enable devices nearby permission in system settings.",
@@ -2363,7 +2365,7 @@
     }
   },
   "notificationTimerIOSWarning": " iOS decides when/if updates actually run, notifications may be delayed or not show up at all.",
-  "batteryOptimizationDesc": "Battery optimizations may delay background notifications for Fladder.\nTap to open system settings and disable optimizations for Fladder to improve notification reliability.",
+  "batteryOptimizationDesc": "Battery optimizations may delay background notifications for JellyView.\nTap to open system settings and disable optimizations for JellyView to improve notification reliability.",
   "@batteryOptimizationDesc": {},
   "updateCheckInterval": "Update check interval",
   "updateCheckIntervalDesc": "How often the background task runs",
@@ -2391,7 +2393,7 @@
   "linkData": "Link data",
   "passwordNotRequired": "Not required, leave empty to not include password in the link",
   "connectWithAuthLink": "Connect with auth link",
-  "pasteFladderAuthLink": "Paste fladder auth link fladder://login?authLink=...",
+  "pasteFladderAuthLink": "Paste JellyView auth link fladder://login?authLink=...",
   "connect": "Connect",
   "authLinkDesc": "Ask the server admin to provide the auth link. The link contains authentication information, so be sure to keep it secure.",
   "deletedItem": "Deleted {itemName}",

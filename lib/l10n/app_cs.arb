@@ -532,7 +532,7 @@
     "settingsBlurredPlaceholderDesc": "Zobrazit rozmazané pozadí při načítání posterů",
     "settingsBlurredPlaceholderTitle": "Rozmazané placeholdery",
     "settingsClientDesc": "Obecné, Časový limit, Rozvržení, Vzhled",
-    "settingsClientTitle": "Fladder",
+    "settingsClientTitle": "JellyView",
     "settingsContinue": "Pokračovat",
     "settingsHomeBannerDescription": "Zobrazit jako prezentaci, kolotoč nebo skrýt banner",
     "settingsHomeBannerTitle": "Domovský banner",
@@ -768,7 +768,7 @@
         }
     },
     "deviceOrientationLandscapeLeft": "Horizontálně vlevo",
-    "clientSettingsShowAllCollectionsDesc": "Pokud je povoleno, zobrazit všechny typy kolekcí, včetně těch, které Fladder nepodporuje",
+    "clientSettingsShowAllCollectionsDesc": "Pokud je povoleno, zobrazit všechny typy kolekcí, včetně těch, které JellyView nepodporuje",
     "skipButtonLabel": "Přeskočit {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -868,7 +868,7 @@
     "mediaSegmentActions": "Akce segmentu médií",
     "segmentActionNone": "Žádný",
     "loading": "Načítání",
-    "exitFladderTitle": "Ukončit Fladder",
+    "exitFladderTitle": "Ukončit JellyView",
     "similarToRecentlyPlayed": "Podobné položce, kterou jste nedávno viděli",
     "hasActorFromRecentlyPlayed": "Stejný/á herec/herečka jako nedávno shlédnutá položka",
     "hasLikedDirector": "Oblíbený/á režisér/ka",
@@ -906,7 +906,7 @@
     "settingsEnableOsMediaControlsDesc": "Povolit ovládání přehrávání pomocí mediálních kláves a ukázat aktuální přehrávané v systému",
     "enableBackgroundPostersDesc": "Zobrazit náhodné postery na příslušných obrazovkách",
     "television": "Televize",
-    "exitFladderDesc": "Opravdu chcete ukončit Fladder?",
+    "exitFladderDesc": "Opravdu chcete ukončit JellyView?",
     "syncAllItemsTitle": "Sychronizovat všechny položky z {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -1434,7 +1434,7 @@
     "advancedVideoOptionsTitle": "Pokročilé možnosti videa",
     "advancedVideoOptionsDesc": "Povolit HDR, mapování tónů a pokročilé zpracování barev (nestabilní na některých zařízení)",
     "segmentActionSkipOnce": "Přeskočit jednou",
-    "quitMultipleWindowsDesc": "Máte otevřených {count} oken. Ukončením Fladderu se všechna zavřou. Chcete pokračovat?",
+    "quitMultipleWindowsDesc": "Máte otevřených {count} oken. Ukončením JellyViewu se všechna zavřou. Chcete pokračovat?",
     "@quitMultipleWindowsDesc": {
         "placeholders": {
             "count": {
@@ -1458,7 +1458,7 @@
     "errorTakingScreenshot": "Při pořizování snímku obrazovky došlo k chybě",
     "settingsLocalUrlTitle": "Místní URL adresa Jellyfinu",
     "settingsLocalUrlSetTitle": "Konfigurace lokální URL adresy Jellyfinu",
-    "settingsLocalUrlSetDesc": "Zadejte lokální adresu Jellyfinu. Fladder tuto URL adresu automaticky použije, když je vaše zařízení ve stejné síti.",
+    "settingsLocalUrlSetDesc": "Zadejte lokální adresu Jellyfinu. JellyView tuto URL adresu automaticky použije, když je vaše zařízení ve stejné síti.",
     "localNetworkPermissionRequest": "Povolte přístup k místní síti pro vyhledávání serverů.",
     "requestPermission": "Žádost o povolení",
     "localNetworkPermissionDenied": "Je vyžadován přístup k místní síti. V nastavení systému povolte přístup k zařízením v okolí.",
@@ -1754,7 +1754,7 @@
         }
     },
     "notificationTimerIOSWarning": " iOS rozhoduje o tom, kdy/zda se aktualizace skutečně spustí, oznámení se mohou zpozdit nebo se vůbec nezobrazit.",
-    "batteryOptimizationDesc": "Optimalizace baterie může zpozdit oznámení na pozadí pro Fladder.\nKlepnutím otevřete nastavení systému a deaktivujte optimalizace pro Fladder, abyste zlepšili spolehlivost oznámení.",
+    "batteryOptimizationDesc": "Optimalizace baterie může zpozdit oznámení na pozadí pro JellyView.\nKlepnutím otevřete nastavení systému a deaktivujte optimalizace pro JellyView, abyste zlepšili spolehlivost oznámení.",
     "updateCheckInterval": "Interval kontroly aktualizací",
     "updateCheckIntervalDesc": "Jak často se spouští úloha na pozadí",
     "notificationsIntervalClientReminder": "Interval oznámení je nastaven pro všechny uživatele.",
@@ -1777,7 +1777,7 @@
     "linkData": "Propojení dat",
     "passwordNotRequired": "Není povinné, ponechte prázdné, pokud chcete, aby odkaz nezahrnoval heslo",
     "connectWithAuthLink": "Připojit pomocí autorizačního odkazu",
-    "pasteFladderAuthLink": "Vložit fladder odkaz pro ověření fladder:///login?authLink=...",
+    "pasteFladderAuthLink": "Vložit JellyView odkaz pro ověření fladder:///login?authLink=...",
     "connect": "Připojit",
     "authLinkDesc": "Požádejte administrátora serveru o poskytnutí autorizačního odkazu. Odkaz obsahuje ověřovací informace, proto jej uchovávejte v bezpečí.",
     "deletedItem": "Smazáno: {itemName}",
