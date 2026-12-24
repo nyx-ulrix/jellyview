@@ -53,7 +53,7 @@ class _VideoPlayerBrightnessIndicatorState extends ConsumerState<VideoPlayerBrig
           child: Container(
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16.0),

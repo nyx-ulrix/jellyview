@@ -26,10 +26,7 @@ class ItemLogo extends StatelessWidget {
         textAlign: TextAlign.start,
         maxLines: 2,
         overflow: TextOverflow.fade,
-        style: textStyle ??
-            Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  fontSize: 55,
-                ),
+        style: textStyle ?? Theme.of(context).textTheme.displayLarge,
       ),
     );
     return logo != null

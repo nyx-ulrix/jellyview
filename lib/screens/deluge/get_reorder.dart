@@ -218,7 +218,7 @@ class _ReorderColumnState<T> extends State<ReorderColumn<T>> {
             child: Material(
               elevation: 8,
               color: Theme.of(context).colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(6),
               child: row(lifted),
             ),
           ),
@@ -283,7 +283,7 @@ class _Grip extends StatelessWidget {
                 width: 40,
                 height: 48,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(4),
                   border: Border.all(width: 3, color: focus.hasFocus ? colors.onPrimaryContainer : Colors.transparent),
                 ),
                 child: Icon(Icons.drag_indicator_rounded, color: colors.onSurfaceVariant),

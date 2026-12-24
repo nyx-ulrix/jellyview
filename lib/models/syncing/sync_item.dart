@@ -224,26 +224,14 @@ extension StatusExtension on TaskStatus {
       };
 
   Color color(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return isDarkMode
-        ? switch (this) {
-            TaskStatus.enqueued => Colors.blueAccent,
-            TaskStatus.running => Colors.greenAccent,
-            TaskStatus.complete => Colors.limeAccent,
-            TaskStatus.notFound => const Color.fromARGB(255, 221, 135, 23),
-            TaskStatus.canceled || TaskStatus.failed => Theme.of(context).colorScheme.error,
-            TaskStatus.waitingToRetry => Colors.yellowAccent,
-            TaskStatus.paused => Colors.tealAccent,
-          }
-        : switch (this) {
-            TaskStatus.enqueued => Colors.blue,
-            TaskStatus.running => Colors.green,
-            TaskStatus.complete => Colors.lime,
-            TaskStatus.notFound => const Color.fromARGB(255, 221, 135, 23),
-            TaskStatus.canceled || TaskStatus.failed => Theme.of(context).colorScheme.error,
-            TaskStatus.waitingToRetry => Colors.yellow,
-            TaskStatus.paused => Colors.teal,
-          };
+    final scheme = Theme.of(context).colorScheme;
+    return switch (this) {
+      TaskStatus.enqueued || TaskStatus.paused => scheme.onSurfaceVariant,
+      TaskStatus.running => scheme.primary,
+      TaskStatus.complete => scheme.secondary,
+      TaskStatus.waitingToRetry || TaskStatus.notFound => scheme.tertiary,
+      TaskStatus.canceled || TaskStatus.failed => scheme.error,
+    };
   }
 
   String name(BuildContext context) => switch (this) {

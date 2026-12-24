@@ -248,7 +248,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                                       child: Container(
                                         decoration: BoxDecoration(
                                           color: Colors.black.withValues(alpha: 0.7),
-                                          borderRadius: BorderRadius.circular(60),
+                                          borderRadius: BorderRadius.circular(6),
                                         ),
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: 24),

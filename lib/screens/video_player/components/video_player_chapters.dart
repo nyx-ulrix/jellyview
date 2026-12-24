@@ -17,7 +17,7 @@ void showPlayerChapterDialogue(
     context: context,
     builder: (context) => Dialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: VideoPlayerChapters(
         chapters: chapters,

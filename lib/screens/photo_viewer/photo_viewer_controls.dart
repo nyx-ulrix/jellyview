@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:square_progress_indicator/square_progress_indicator.dart';
@@ -156,7 +155,7 @@ class _PhotoViewerControllsState extends ConsumerState<PhotoViewerControls> with
                                   Positioned.fill(
                                     child: Container(
                                       decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(4),
                                           color: Theme.of(context).colorScheme.onPrimary),
                                       child: SquareProgressIndicator(
                                         value: widget.currentIndex / (totalItemCount - 1),
@@ -240,12 +239,9 @@ class _PhotoViewerControllsState extends ConsumerState<PhotoViewerControls> with
                                 selected: false,
                                 icon:
                                     widget.photo.userData.isFavourite ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
-                                backgroundColor: Theme.of(context)
-                                    .colorScheme
-                                    .onPrimary
-                                    .harmonizeWith(Colors.red)
-                                    .withValues(alpha: 0.25),
-                                iconColor: widget.photo.userData.isFavourite ? Colors.red : null,
+                                backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.25),
+                                iconColor:
+                                    widget.photo.userData.isFavourite ? Theme.of(context).colorScheme.primary : null,
                               ),
                               ProgressFloatingButton(
                                 controller: timerController,

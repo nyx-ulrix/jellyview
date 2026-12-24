@@ -45,20 +45,11 @@ class _SelectableIconButtonState extends ConsumerState<SelectableIconButton> {
     const duration = Duration(milliseconds: 250);
     const iconSize = 24.0;
     final theme = Theme.of(context).colorScheme;
-    final buttonState = WidgetStateProperty.resolveWith(
-      (states) {
-        return BorderSide(
-          width: 2,
-          color: theme.onPrimaryContainer.withValues(alpha: states.contains(WidgetState.focused) ? 0.9 : 0.0),
-        );
-      },
-    );
     return Tooltip(
       message: widget.label ?? "",
       child: ElevatedButton(
         autofocus: widget.autofocus,
         style: ButtonStyle(
-          side: buttonState,
           elevation: const WidgetStatePropertyAll(0),
           backgroundColor: WidgetStatePropertyAll(
               widget.backgroundColor ?? (widget.selected ? theme.primaryContainer : theme.surfaceContainerLow)),
@@ -109,7 +100,7 @@ class _SelectableIconButtonState extends ConsumerState<SelectableIconButton> {
                           child: CircularProgressIndicator(
                             strokeCap: StrokeCap.round,
                             color: widget.selected
-                                ? Theme.of(context).colorScheme.onPrimary
+                                ? Theme.of(context).colorScheme.onPrimaryContainer
                                 : Theme.of(context).colorScheme.primary,
                           ),
                         ),

@@ -128,7 +128,7 @@ abstract class ClientSettingsModel with _$ClientSettingsModel {
     final lightweightDefaults = leanBackMode || lowResourceDevice;
     return ClientSettingsModel.internal(
       transcodeDownloadModel: TranscodeDownloadModel.fromDefaults(),
-      themeColor: ColorThemes.netflix,
+      themeColor: ColorThemes.neon,
       posterSize: 0.8,
       amoledBlack: true,
       deriveColorsFromItem: false,

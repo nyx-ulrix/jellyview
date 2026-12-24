@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,27 +10,17 @@ class FladderIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
+    final scheme = Theme.of(context).colorScheme;
+    Widget ink(Color color) => SvgPicture.asset(
+          "icons/fladder_icon.svg",
+          width: size,
+          colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+        );
+    // Two inks, the green one printed slightly off register.
+    return Stack(
       children: [
-        ShaderMask(
-          shaderCallback: (Rect bounds) {
-            return ui.Gradient.linear(
-              const Offset(30, 30),
-              const Offset(80, 80),
-              [
-                Theme.of(context).colorScheme.primary,
-                Theme.of(context).colorScheme.secondary,
-              ],
-            );
-          },
-          child: SvgPicture.asset(
-            "icons/fladder_icon.svg",
-            width: size,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-          ),
-        ),
+        Transform.translate(offset: Offset(size * 0.04, size * 0.04), child: ink(scheme.secondary)),
+        ink(scheme.primary),
       ],
     );
   }

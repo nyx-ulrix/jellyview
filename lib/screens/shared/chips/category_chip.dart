@@ -213,7 +213,7 @@ class _CategoryChipEditorState<T> extends State<CategoryChipEditor<T>> {
                 fillColor: WidgetStateProperty.resolveWith(
                   (states) {
                     if (currentState[element.key] == null) {
-                      return Colors.redAccent;
+                      return Theme.of(context).colorScheme.error;
                     }
                     return null;
                   },
@@ -238,7 +238,7 @@ class _CategoryChipEditorState<T> extends State<CategoryChipEditor<T>> {
               fillColor: WidgetStateProperty.resolveWith(
                 (states) {
                   if (currentState[element.key] == null || states.contains(WidgetState.selected)) {
-                    return Colors.greenAccent;
+                    return Theme.of(context).colorScheme.secondary;
                   }
                   return null;
                 },

@@ -39,6 +39,7 @@ import 'package:fladder/screens/video_player/components/video_player_subtitle_of
 import 'package:fladder/screens/video_player/components/video_player_volume_indicator.dart';
 import 'package:fladder/screens/video_player/components/video_progress_bar.dart';
 import 'package:fladder/screens/video_player/components/video_volume_slider.dart';
+import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/auto_skip_countdown.dart';
 import 'package:fladder/util/duration_extensions.dart';
@@ -204,7 +205,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                             decoration: ShapeDecoration(
                               color: Colors.black.withValues(alpha: 0.75),
-                              shape: const StadiumBorder(),
+                              shape: FladderTheme.smallShape,
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -711,7 +712,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           message: previousVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(4),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,
@@ -741,7 +742,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           message: nextVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(4),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,

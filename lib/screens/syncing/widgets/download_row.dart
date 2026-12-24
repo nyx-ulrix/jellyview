@@ -74,7 +74,7 @@ class DownloadRow extends ConsumerWidget {
 
     return Material(
       color: selected ? scheme.primaryContainer.withValues(alpha: 0.35) : Colors.transparent,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(4),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -185,7 +185,7 @@ class _StatusIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (hasFile) return AppIcon(AppGlyph.check, color: scheme.primary);
+    if (hasFile) return AppIcon(AppGlyph.check, color: scheme.secondary);
     if (stream.task == null || stream.status.isFinalState) {
       return stream.status == TaskStatus.failed
           ? Icon(IconsaxPlusLinear.danger, color: scheme.error)

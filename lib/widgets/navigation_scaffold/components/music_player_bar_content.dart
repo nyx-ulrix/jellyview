@@ -203,7 +203,7 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                             }
                           },
                           iconSize: 32,
-                          color: item.userData.isFavourite ? Colors.red : null,
+                          color: item.userData.isFavourite ? Theme.of(context).colorScheme.primary : null,
                           icon: item.userData.isFavourite
                               ? const AppIcon(AppGlyph.heart)
                               : const AppIcon(AppGlyph.heartOutline),
@@ -211,9 +211,7 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                         IconButton(
                           onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
                           iconSize: 32,
-                          icon: playbackState.playing
-                              ? const AppIcon(AppGlyph.pause)
-                              : const AppIcon(AppGlyph.play),
+                          icon: playbackState.playing ? const AppIcon(AppGlyph.pause) : const AppIcon(AppGlyph.play),
                         ),
                       },
                       if (viewSize > ViewSize.phone)

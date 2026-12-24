@@ -1,16 +1,19 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import 'package:json_annotation/json_annotation.dart';
 
 import 'package:fladder/theme.dart';
 
 enum ColorThemes {
-  netflix(
-    name: 'Netflix Red',
-    color: Color(0xFFE50914),
+  // Saved under the old default's name, so installs (and synced settings) still on it move here by themselves.
+  @JsonValue('netflix')
+  neon(
+    name: 'Neon Riso',
+    color: Color(0xFFFF4FA3),
   ),
   fladder(
     name: 'Fladder',
-    color: kDebugMode ? Colors.purpleAccent : Colors.orange,
+    color: Colors.orange,
   ),
   deepOrange(
     name: 'Deep Orange',
@@ -78,11 +81,11 @@ enum ColorThemes {
   final String name;
   final Color color;
 
-  ColorScheme get schemeLight => this == netflix
-      ? FladderTheme.netflixScheme(Brightness.light)
+  ColorScheme get schemeLight => this == neon
+      ? FladderTheme.neonScheme(Brightness.light)
       : ColorScheme.fromSeed(seedColor: color, brightness: Brightness.light);
 
-  ColorScheme get schemeDark => this == netflix
-      ? FladderTheme.netflixScheme(Brightness.dark)
+  ColorScheme get schemeDark => this == neon
+      ? FladderTheme.neonScheme(Brightness.dark)
       : ColorScheme.fromSeed(seedColor: color, brightness: Brightness.dark);
 }

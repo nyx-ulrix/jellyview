@@ -29,9 +29,9 @@ enum EpisodeStatus {
   const EpisodeStatus();
 
   Color get color => switch (this) {
-        EpisodeStatus.available => Colors.lightGreenAccent,
-        EpisodeStatus.unaired => Colors.indigoAccent,
-        EpisodeStatus.missing => Colors.redAccent,
+        EpisodeStatus.available => const Color(0xFF3DFF8F),
+        EpisodeStatus.unaired => const Color(0xFFF5E663),
+        EpisodeStatus.missing => const Color(0xFFFF8A4C),
       };
 
   String label(AppLocalizations l10n, DateTime? airDate) => switch (this) {

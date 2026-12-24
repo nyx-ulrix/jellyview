@@ -267,7 +267,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> with Widg
                     height: MediaQuery.sizeOf(context).height * 0.5,
                     child: IconButton(
                       style:
-                          IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+                          IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
                       onPressed: viewer.next,
                       icon: const Icon(IconsaxPlusBold.arrow_right_1),
                     ),
@@ -290,7 +290,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> with Widg
                     height: MediaQuery.sizeOf(context).height * 0.5,
                     child: IconButton(
                       style:
-                          IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+                          IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
                       onPressed: viewer.previous,
                       icon: const Icon(IconsaxPlusBold.arrow_left),
                     ),

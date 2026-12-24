@@ -1,115 +1,40 @@
 import 'package:flutter/material.dart';
 
-class FladderFonts {
-  static TextTheme rubikTextTheme([TextTheme? textTheme]) {
-    textTheme ??= ThemeData.light().textTheme;
+/// Button labels and section headings.
+const monoLabel = TextStyle(
+  fontFamily: 'Space Mono',
+  // Space Mono has no Cyrillic, Greek or Vietnamese; those fall through to Geist, then the system font.
+  fontFamilyFallback: ['Geist'],
+  fontWeight: FontWeight.w700,
+  fontSize: 13,
+  letterSpacing: 0,
+);
 
-    return TextTheme(
-      displayLarge: TextStyle(
+/// Two faces: Space Mono Bold for titles and button labels, Geist for everything that is read.
+TextTheme fladderTextTheme() {
+  TextStyle mono(double size, {double spacing = -0.5}) => monoLabel.copyWith(fontSize: size, letterSpacing: spacing);
+
+  TextStyle geist(double weight) => TextStyle(
         fontFamily: 'Geist',
-        fontSize: textTheme.displayLarge?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 300),
-        ],
-      ),
-      displayMedium: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.displayMedium?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 400),
-        ],
-      ),
-      displaySmall: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.displaySmall?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 500),
-        ],
-      ),
-      headlineLarge: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.headlineLarge?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 600),
-        ],
-      ),
-      headlineMedium: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.headlineMedium?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 700),
-        ],
-      ),
-      headlineSmall: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.headlineSmall?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 800),
-        ],
-      ),
-      titleLarge: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.titleLarge?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 400),
-        ],
-      ),
-      titleMedium: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.titleMedium?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 500),
-        ],
-      ),
-      titleSmall: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.titleSmall?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 600),
-        ],
-      ),
-      bodyLarge: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.bodyLarge?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 400),
-        ],
-      ),
-      bodyMedium: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.bodyMedium?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 500),
-        ],
-      ),
-      bodySmall: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.bodySmall?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 400),
-        ],
-      ),
-      labelLarge: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.labelLarge?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 600),
-        ],
-      ),
-      labelMedium: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.labelMedium?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 500),
-        ],
-      ),
-      labelSmall: TextStyle(
-        fontFamily: 'Geist',
-        fontSize: textTheme.labelSmall?.fontSize,
-        fontVariations: [
-          const FontVariation('wght', 400),
-        ],
-      ),
-    );
-  }
+        fontVariations: [FontVariation('wght', weight)],
+      );
+
+  return TextTheme(
+    // Sizes sit a step under Material's because monospace letters run wider.
+    displayLarge: mono(44, spacing: -2),
+    displayMedium: mono(38, spacing: -1.5),
+    displaySmall: mono(32, spacing: -1),
+    headlineLarge: mono(28, spacing: -1),
+    headlineMedium: mono(25),
+    headlineSmall: mono(21),
+    titleLarge: mono(19),
+    titleMedium: geist(600),
+    titleSmall: geist(600),
+    bodyLarge: geist(400),
+    bodyMedium: geist(500),
+    bodySmall: geist(400),
+    labelLarge: geist(500),
+    labelMedium: geist(500),
+    labelSmall: geist(500).copyWith(letterSpacing: 0.2),
+  );
 }

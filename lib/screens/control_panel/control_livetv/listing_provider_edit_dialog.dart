@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/providers/control_panel/control_tuner_edit_provider.dart';
 import 'package:fladder/screens/shared/outlined_text_field.dart';
@@ -305,11 +304,11 @@ class _TagInput extends StatelessWidget {
             children: items
                 .map(
                   (t) => FocusButton(
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(6),
                     child: Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.primaryContainer.withAlpha(175),
-                        borderRadius: BorderRadius.circular(32),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

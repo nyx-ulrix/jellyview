@@ -67,9 +67,9 @@ class ErrorLogModel {
   String get clipBoard => [_label, content].toString();
 
   Color get color => switch (type) {
-        ErrorType.severe => Colors.redAccent,
-        ErrorType.warning => Colors.orange,
-        ErrorType.shout => Colors.yellowAccent,
+        ErrorType.severe => const Color(0xFFFF8A4C),
+        ErrorType.warning => const Color(0xFFF5E663),
+        ErrorType.shout => Colors.white,
       };
 
   Map<String, dynamic> toJson() => {

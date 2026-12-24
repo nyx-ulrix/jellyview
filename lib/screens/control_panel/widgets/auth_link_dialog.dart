@@ -116,7 +116,7 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
                         width: 275,
                         height: 275,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         clipBehavior: Clip.hardEdge,
                         child: PrettyQrView(
@@ -133,7 +133,7 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
                               color: Theme.of(context).colorScheme.surfaceContainer,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               linkUrl,

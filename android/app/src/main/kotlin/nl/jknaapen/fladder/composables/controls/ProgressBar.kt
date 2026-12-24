@@ -722,7 +722,7 @@ internal fun RowScope.SimpleProgressBar(
 
 val MediaSegment.color: Color
     get() = when (this.type) {
-        MediaSegmentType.COMMERCIAL -> Color.Magenta
+        MediaSegmentType.COMMERCIAL -> Color(0xFFFF8A4C)
         MediaSegmentType.PREVIEW -> Color(255, 128, 0)
         MediaSegmentType.RECAP -> Color(135, 206, 250)
         MediaSegmentType.OUTRO -> Color.Yellow

@@ -146,7 +146,7 @@ class SettingsListTile extends StatelessWidget {
               duration: const Duration(milliseconds: 125),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: selected ? 1 : 0),
-                borderRadius: BorderRadius.circular(selected ? 5 : 20),
+                borderRadius: BorderRadius.circular(4),
               ),
               child: Padding(
                 padding: const EdgeInsetsDirectional.all(12),
@@ -160,8 +160,8 @@ class SettingsListTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? Theme.of(context).colorScheme.surfaceContainerLow : Colors.transparent,
           borderRadius: const BorderRadiusDirectional.only(
-            topStart: Radius.circular(8),
-            bottomStart: Radius.circular(8),
+            topStart: Radius.circular(4),
+            bottomStart: Radius.circular(4),
           ),
         ),
         margin: EdgeInsets.zero,

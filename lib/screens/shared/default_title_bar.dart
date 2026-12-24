@@ -129,6 +129,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                       offset: const Offset(0, -2),
                                       child: Icon(
                                         Icons.minimize_rounded,
+                                        semanticLabel: isMinimized ? 'Restore' : 'Minimize',
                                         color: iconColor,
                                         size: 20,
                                       ),
@@ -165,6 +166,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                         offset: const Offset(0, 0),
                                         child: Icon(
                                           maximized ? Icons.maximize_rounded : Icons.crop_square_rounded,
+                                          semanticLabel: maximized ? 'Restore' : 'Maximize',
                                           color: iconColor,
                                           size: 19,
                                         ),
@@ -173,11 +175,17 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                   },
                                 ),
                                 IconButton(
-                                  style: IconButton.styleFrom(
-                                    hoverColor: Colors.red,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(2),
-                                    ),
+                                  style: ButtonStyle(
+                                    backgroundColor: WidgetStateProperty.resolveWith((states) =>
+                                        states.contains(WidgetState.hovered)
+                                            ? Theme.of(context).colorScheme.primary
+                                            : Colors.transparent),
+                                    foregroundColor: WidgetStateProperty.resolveWith((states) =>
+                                        states.contains(WidgetState.hovered)
+                                            ? Theme.of(context).colorScheme.onPrimary
+                                            : iconColor),
+                                    shape: WidgetStatePropertyAll(
+                                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(2))),
                                   ),
                                   onPressed: () async {
                                     windowManager.close();
@@ -186,7 +194,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                     offset: const Offset(0, -2),
                                     child: Icon(
                                       Icons.close_rounded,
-                                      color: iconColor,
+                                      semanticLabel: MaterialLocalizations.of(context).closeButtonLabel,
                                       size: 23,
                                     ),
                                   ),

@@ -428,20 +428,20 @@ class MetadataLabels extends StatelessWidget {
         if (favourite != null)
           SimpleLabel(
             icon: favourite == true ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
-            color: Theme.of(context).colorScheme.error,
-            iconColor: Theme.of(context).colorScheme.onError,
+            color: Theme.of(context).colorScheme.primary,
+            iconColor: Theme.of(context).colorScheme.onPrimary,
           ),
         if (playState case PartiallyPlayed(:final label))
           SimpleLabel(
-            color: Theme.of(context).colorScheme.onPrimary,
-            iconColor: Theme.of(context).colorScheme.primary,
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            iconColor: Theme.of(context).colorScheme.onSecondaryContainer,
             label: Text(label),
           )
         else if (playState case Played())
           SimpleLabel(
             icon: Icons.check_rounded,
-            color: Theme.of(context).colorScheme.onPrimary,
-            iconColor: Theme.of(context).colorScheme.primary,
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            iconColor: Theme.of(context).colorScheme.onSecondaryContainer,
           ),
         ...additionalLabels,
       ].addInBetween(CircleAvatar(

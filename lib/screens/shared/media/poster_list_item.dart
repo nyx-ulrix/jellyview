@@ -188,9 +188,9 @@ class PosterListItem extends ConsumerWidget {
                             ),
                           ),
                       if (poster.userData.isFavourite)
-                        const AppIcon(
+                        AppIcon(
                           AppGlyph.heart,
-                          color: Colors.red,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       if (AdaptiveLayout.of(context).isDesktop)
                         Tooltip(

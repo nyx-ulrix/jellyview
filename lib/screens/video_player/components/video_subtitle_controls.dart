@@ -61,7 +61,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
       width: MediaQuery.sizeOf(context).width * 0.85,
       duration: const Duration(milliseconds: 250),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         color:
             controlsHidden ? Theme.of(context).colorScheme.surfaceContainer.withValues(alpha: 0.8) : Colors.transparent,
       ),
@@ -248,7 +248,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                                         child: e == Colors.transparent
                                             ? const Icon(
                                                 Icons.disabled_by_default_outlined,
-                                                color: Colors.red,
+                                                color: Colors.black,
                                               )
                                             : null,
                                       ),

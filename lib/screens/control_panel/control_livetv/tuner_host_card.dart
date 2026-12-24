@@ -23,7 +23,7 @@ class TunerHostCard extends StatelessWidget {
       onLongPress: onDelete,
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(4),
           color: Theme.of(context).colorScheme.surfaceContainer,
         ),
         child: ListTile(

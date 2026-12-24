@@ -6,12 +6,11 @@ import 'package:dynamic_color/dynamic_color.dart';
 
 import 'package:fladder/theme/fonts.dart';
 import 'package:fladder/theme/rounded_predictive_back.dart';
-import 'package:fladder/util/custom_color_themes.dart';
 
 ColorScheme? generateDynamicColourSchemes(ColorScheme? theme, DynamicSchemeVariant dynamicSchemeVariant) {
   if (theme == null) return null;
-  // The Netflix scheme is hand-built; re-seeding would turn its red into tone-80 pink.
-  if (theme.primary == ColorThemes.netflix.color) return theme;
+  // The neon scheme is hand-picked for contrast; re-seeding would wash out both inks.
+  if (theme.primary == FladderTheme.neonScheme(theme.brightness).primary) return theme;
   var base = ColorScheme.fromSeed(
     seedColor: theme.primary,
     dynamicSchemeVariant: dynamicSchemeVariant,
@@ -35,9 +34,9 @@ ColorScheme _insertAdditionalColours(ColorScheme scheme) => scheme.copyWith(
     );
 
 class FladderTheme {
-  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
-  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
-  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(32));
+  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(4));
+  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
+  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
 
   static BoxDecoration get defaultPosterDecoration => BoxDecoration(
         borderRadius: FladderTheme.smallShape.borderRadius,
@@ -47,19 +46,16 @@ class FladderTheme {
   static ThemeData theme(ColorScheme? colorScheme, DynamicSchemeVariant dynamicSchemeVariant) {
     final ColorScheme? scheme = generateDynamicColourSchemes(colorScheme, dynamicSchemeVariant);
 
+    // Keyboard and TV focus: a green outline just outside the button, so it shows as a shape on any fill.
     final buttonSides = WidgetStateProperty.resolveWith(
-      (states) {
-        return BorderSide(
-          width: 3,
-          color: scheme?.onPrimaryContainer.withValues(alpha: states.contains(WidgetState.focused) ? 1.0 : 0.0) ??
-              Colors.transparent,
-        );
-      },
+      (states) => states.contains(WidgetState.focused) && scheme != null
+          ? BorderSide(width: 3, color: scheme.secondary, strokeAlign: BorderSide.strokeAlignOutside)
+          : BorderSide.none,
     );
 
-    final textTheme = FladderFonts.rubikTextTheme(
-      const TextTheme(),
-    );
+    final textTheme = fladderTextTheme();
+    final outlinedShape = defaultShape.copyWith(side: BorderSide(color: scheme?.outlineVariant ?? Colors.transparent));
+
     return ThemeData(
       useMaterial3: true,
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -72,8 +68,10 @@ class FladderTheme {
         },
       ),
       colorScheme: scheme,
+      focusColor: scheme?.secondary.withValues(alpha: 0.24),
       sliderTheme: SliderThemeData(
         trackHeight: 8,
+        inactiveTrackColor: scheme?.outline.withValues(alpha: 0.5),
         thumbColor: colorScheme?.onSurface,
         valueIndicatorColor: colorScheme?.primaryContainer,
         valueIndicatorShape: const PaddleSliderValueIndicatorShape(),
@@ -93,12 +91,15 @@ class FladderTheme {
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        shape: const CircleBorder(),
-        backgroundColor: scheme?.secondaryContainer,
-        foregroundColor: scheme?.onSecondaryContainer,
+        shape: defaultShape,
+        backgroundColor: scheme?.primary,
+        foregroundColor: scheme?.onPrimary,
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: scheme?.secondary,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: scheme?.onSecondary),
+        actionTextColor: scheme?.onSecondary,
+        closeIconColor: scheme?.onSecondary,
         behavior: SnackBarBehavior.fixed,
         shape: RoundedRectangleBorder(borderRadius: FladderTheme.defaultShape.borderRadius),
         elevation: 5,
@@ -112,7 +113,8 @@ class FladderTheme {
         ),
         decoration: BoxDecoration(
           borderRadius: defaultShape.borderRadius,
-          color: scheme?.surface,
+          color: scheme?.surfaceContainerHigh,
+          border: Border.all(color: scheme?.outlineVariant ?? Colors.transparent),
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -125,9 +127,9 @@ class FladderTheme {
         trackOutlineWidth: const WidgetStatePropertyAll(1),
       ),
       navigationBarTheme: const NavigationBarThemeData(),
-      dialogTheme: DialogThemeData(shape: defaultShape),
+      dialogTheme: DialogThemeData(shape: outlinedShape),
       scrollbarTheme: ScrollbarThemeData(
-          radius: const Radius.circular(16),
+          radius: const Radius.circular(2),
           thumbColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.hovered)) {
               return colorScheme?.primary;
@@ -136,7 +138,7 @@ class FladderTheme {
           })),
       checkboxTheme: CheckboxThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(2),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -144,14 +146,13 @@ class FladderTheme {
       ),
       buttonTheme: ButtonThemeData(shape: defaultShape),
       chipTheme: ChipThemeData(
-        side: BorderSide(width: 1, color: scheme?.onSurface.withValues(alpha: 0.05) ?? Colors.white),
-        shape: defaultShape,
+        side: BorderSide(width: 1, color: scheme?.outlineVariant ?? Colors.white),
+        shape: smallShape,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        shape: defaultShape,
-        color: scheme?.secondaryContainer,
-        iconColor: scheme?.onSecondaryContainer,
-        surfaceTintColor: scheme?.onSecondaryContainer,
+        shape: outlinedShape,
+        color: scheme?.surfaceContainerHigh,
+        iconColor: scheme?.onSurface,
       ),
       listTileTheme: ListTileThemeData(
         shape: defaultShape,
@@ -159,80 +160,158 @@ class FladderTheme {
       dividerTheme: DividerThemeData(
         indent: 6,
         endIndent: 6,
-        color: scheme?.onSurface.withAlpha(30),
+        color: scheme?.outlineVariant,
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.resolveWith((state) {
-            if (state.contains(WidgetState.selected)) {
-              return scheme?.primaryContainer;
-            }
-            return scheme?.surfaceContainer;
-          }),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (state) => state.contains(WidgetState.selected) ? scheme?.primary : scheme?.surfaceContainer,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (state) => state.contains(WidgetState.selected) ? scheme?.onPrimary : scheme?.onSurface,
+          ),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 8, horizontal: 12)),
-          elevation: const WidgetStatePropertyAll(5),
-          side: const WidgetStatePropertyAll(BorderSide.none),
+          elevation: const WidgetStatePropertyAll(0),
+          side: WidgetStatePropertyAll(BorderSide(color: scheme?.outlineVariant ?? Colors.transparent)),
+          shape: WidgetStatePropertyAll(smallShape),
         ),
       ),
-      // Round everywhere: icon buttons are circles, labelled buttons are pills.
+      // One tight corner for every button.
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(CircleBorder()),
+          shape: WidgetStatePropertyAll(smallShape),
           side: buttonSides,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
+          textStyle: const WidgetStatePropertyAll(monoLabel),
           // Neutral icons/text on secondary buttons; the accent stays reserved for the main action.
           foregroundColor: scheme != null ? WidgetStatePropertyAll(scheme.onSurface) : null,
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          shape: WidgetStatePropertyAll(smallShape),
           side: buttonSides,
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          textStyle: const WidgetStatePropertyAll(monoLabel),
+          shape: WidgetStatePropertyAll(smallShape),
           side: buttonSides,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
-          side: buttonSides,
+          textStyle: const WidgetStatePropertyAll(monoLabel),
+          shape: WidgetStatePropertyAll(smallShape),
+          side: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.focused)
+                ? buttonSides.resolve(states)
+                : BorderSide(color: scheme?.outline ?? Colors.transparent),
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          textStyle: const WidgetStatePropertyAll(monoLabel),
+          shape: WidgetStatePropertyAll(smallShape),
           side: buttonSides,
         ),
       ),
-      textTheme: textTheme.copyWith(
-        titleMedium: textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      textTheme: textTheme,
     );
   }
 
-  static ColorScheme defaultScheme(Brightness brightness) => netflixScheme(brightness);
+  /// The second ink printed a little off register: a hard green edge under the few main actions.
+  static List<BoxShadow> printOffset(ColorScheme scheme) =>
+      [BoxShadow(color: scheme.secondary, offset: const Offset(3, 3))];
 
-  /// Netflix look: neutral greys with the true red as the only accent.
-  static ColorScheme netflixScheme(Brightness brightness) {
-    final red = ColorThemes.netflix.color;
-    return ColorScheme.fromSeed(
-      seedColor: red,
-      brightness: brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
-    ).copyWith(
-      primary: red,
-      onPrimary: Colors.white,
-      // Tonal chips/buttons stay neutral grey so red is only the main action (Netflix style).
-      primaryContainer: brightness == Brightness.dark ? const Color(0xFF2B2B2B) : const Color(0xFFE6E6E6),
-      onPrimaryContainer: brightness == Brightness.dark ? Colors.white : Colors.black,
-      error: const Color(0xFFFF6B6B),
-    );
-  }
+  static ColorScheme defaultScheme(Brightness brightness) => neonScheme(brightness);
+
+  /// Neon risograph: pink and green ink on near-black (or cool paper), everything else neutral.
+  /// Errors are orange so they never read as the pink accent. Contrast is checked in test/theme_contrast_test.dart.
+  static ColorScheme neonScheme(Brightness brightness) => brightness == Brightness.dark
+      ? const ColorScheme(
+          brightness: Brightness.dark,
+          primary: Color(0xFFFF4FA3),
+          onPrimary: Color(0xFF16050E),
+          primaryContainer: Color(0xFF2A2630),
+          onPrimaryContainer: Color(0xFFF4F1F6),
+          primaryFixed: Color(0xFFFF4FA3),
+          primaryFixedDim: Color(0xFFFF4FA3),
+          onPrimaryFixed: Color(0xFF16050E),
+          onPrimaryFixedVariant: Color(0xFF16050E),
+          secondary: Color(0xFF3DFF8F),
+          onSecondary: Color(0xFF03140A),
+          secondaryContainer: Color(0xFF12301F),
+          onSecondaryContainer: Color(0xFFB4FFD2),
+          tertiary: Color(0xFFF5E663),
+          onTertiary: Color(0xFF171400),
+          tertiaryContainer: Color(0xFF35310F),
+          onTertiaryContainer: Color(0xFFFBF3A6),
+          error: Color(0xFFFF8A4C),
+          onError: Color(0xFF1C0900),
+          errorContainer: Color(0xFF47200A),
+          onErrorContainer: Color(0xFFFFD9C4),
+          surface: Color(0xFF0B0A0E),
+          surfaceDim: Color(0xFF0B0A0E),
+          surfaceBright: Color(0xFF35313D),
+          surfaceContainerLowest: Color(0xFF060508),
+          surfaceContainerLow: Color(0xFF121117),
+          surfaceContainer: Color(0xFF18161E),
+          surfaceContainerHigh: Color(0xFF211E29),
+          surfaceContainerHighest: Color(0xFF2A2630),
+          onSurface: Color(0xFFF4F1F6),
+          onSurfaceVariant: Color(0xFFBDB7C6),
+          outline: Color(0xFF8A8296),
+          outlineVariant: Color(0xFF3A3544),
+          inverseSurface: Color(0xFFF4F1F6),
+          onInverseSurface: Color(0xFF17141B),
+          inversePrimary: Color(0xFFBE0064),
+          surfaceTint: Colors.transparent,
+          shadow: Colors.black,
+          scrim: Colors.black,
+        )
+      : const ColorScheme(
+          brightness: Brightness.light,
+          primary: Color(0xFFC20068),
+          onPrimary: Color(0xFFFFFFFF),
+          primaryContainer: Color(0xFFE6E2EA),
+          onPrimaryContainer: Color(0xFF17141B),
+          primaryFixed: Color(0xFFC20068),
+          primaryFixedDim: Color(0xFFC20068),
+          onPrimaryFixed: Color(0xFFFFFFFF),
+          onPrimaryFixedVariant: Color(0xFFFFFFFF),
+          secondary: Color(0xFF00733A),
+          onSecondary: Color(0xFFFFFFFF),
+          secondaryContainer: Color(0xFFC4F2D6),
+          onSecondaryContainer: Color(0xFF00301A),
+          tertiary: Color(0xFF6B5F00),
+          onTertiary: Color(0xFFFFFFFF),
+          tertiaryContainer: Color(0xFFF7EC9C),
+          onTertiaryContainer: Color(0xFF221E00),
+          error: Color(0xFFA63A00),
+          onError: Color(0xFFFFFFFF),
+          errorContainer: Color(0xFFFFDBCA),
+          onErrorContainer: Color(0xFF3A1300),
+          surface: Color(0xFFF8F7F9),
+          surfaceDim: Color(0xFFDCD8E0),
+          surfaceBright: Color(0xFFFFFFFF),
+          surfaceContainerLowest: Color(0xFFFFFFFF),
+          surfaceContainerLow: Color(0xFFF4F2F6),
+          surfaceContainer: Color(0xFFF0EDF2),
+          surfaceContainerHigh: Color(0xFFEBE8EE),
+          surfaceContainerHighest: Color(0xFFE6E2EA),
+          onSurface: Color(0xFF17141B),
+          onSurfaceVariant: Color(0xFF504A58),
+          outline: Color(0xFF787082),
+          outlineVariant: Color(0xFFC8C2D0),
+          inverseSurface: Color(0xFF17141B),
+          onInverseSurface: Color(0xFFF4F1F6),
+          inversePrimary: Color(0xFFFF4FA3),
+          surfaceTint: Colors.transparent,
+          shadow: Colors.black,
+          scrim: Colors.black,
+        );
 
   /// Apply Chinese system font to a light theme (for Windows, macOS, Android, iOS)
   static ThemeData applyChineseFontToTheme({

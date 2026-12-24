@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:dynamic_color/dynamic_color.dart';
-
 List<Widget> settingsListGroup(BuildContext context, Widget? label, List<Widget> children) {
   return [
     if (label != null) SettingsListGroupTitle(label: label),
@@ -26,9 +24,9 @@ class SettingsListGroupTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(24);
-    final radiusSmall = const Radius.circular(6);
-    final color = Theme.of(context).colorScheme.surfaceContainerLow.harmonizeWith(Colors.red);
+    final radius = BorderRadius.circular(6);
+    final radiusSmall = const Radius.circular(2);
+    final color = Theme.of(context).colorScheme.surfaceContainerLow;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(
@@ -54,9 +52,9 @@ class SettingsListChild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(24);
-    final radiusSmall = const Radius.circular(6);
-    final color = Theme.of(context).colorScheme.surfaceContainerLow.harmonizeWith(Colors.red);
+    final radius = BorderRadius.circular(6);
+    final radiusSmall = const Radius.circular(2);
+    final color = Theme.of(context).colorScheme.surfaceContainerLow;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(

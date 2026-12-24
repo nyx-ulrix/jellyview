@@ -211,8 +211,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                         alignment: Alignment.centerRight,
                         child: Tooltip(
                             message: context.localized.stop,
-                            child: IconButton(
-                                onPressed: () => closePlayer(), icon: const Icon(Icons.close_rounded))),
+                            child: IconButton(onPressed: () => closePlayer(), icon: const Icon(Icons.close_rounded))),
                       ),
                   ],
                 ),
@@ -468,7 +467,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           message: previousVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(4),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,
@@ -498,7 +497,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           message: nextVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(4),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,

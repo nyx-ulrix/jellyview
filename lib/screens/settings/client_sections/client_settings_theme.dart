@@ -31,7 +31,7 @@ List<Widget> buildClientSettingsTheme(BuildContext context, WidgetRef ref) {
           onChanged: (value) => tap(),
           title: Text(type.label(context)),
           contentPadding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         ),
       ),
     ),

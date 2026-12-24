@@ -100,8 +100,8 @@ enum MediaSegmentType {
 
   Color get color => switch (this) {
         MediaSegmentType.unknown => Colors.black,
-        MediaSegmentType.commercial => Colors.purpleAccent,
-        MediaSegmentType.preview => Colors.deepOrangeAccent,
+        MediaSegmentType.commercial => const Color(0xFFFF8A4C),
+        MediaSegmentType.preview => Colors.white,
         MediaSegmentType.recap => Colors.lightBlueAccent,
         MediaSegmentType.outro => Colors.yellowAccent,
         MediaSegmentType.intro => Colors.greenAccent,

@@ -312,7 +312,7 @@ class LibraryViews extends ConsumerWidget {
           child: Container(
             decoration: BoxDecoration(
               color: context.colors.surface.withValues(alpha: 0.9),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

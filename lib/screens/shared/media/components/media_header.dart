@@ -29,9 +29,7 @@ class MediaHeader extends ConsumerWidget {
       child: SelectableText(
         name,
         textAlign: textAlign,
-        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-              fontSize: 55,
-            ),
+        style: Theme.of(context).textTheme.displayLarge,
       ),
     );
 

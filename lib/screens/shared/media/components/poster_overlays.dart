@@ -58,14 +58,15 @@ class FavouriteOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    final color = Theme.of(context).colorScheme.primary;
+    return Row(
       children: [
         StatusCard(
-          color: Colors.red,
+          color: color,
           child: AppIcon(
             AppGlyph.heart,
             size: 21,
-            color: Colors.red,
+            color: color,
           ),
         ),
       ],
@@ -99,9 +100,9 @@ class ProgressOverlay extends StatelessWidget {
             shadowColor: Colors.transparent,
             child: LinearProgressIndicator(
               minHeight: height,
-              backgroundColor: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.5),
+              backgroundColor: Colors.black.withValues(alpha: 0.6),
               value: progress / 100,
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: BorderRadius.circular(1),
             ),
           ),
         ),
@@ -148,7 +149,7 @@ class UnplayedWatchedOverlay extends StatelessWidget {
               Played() => Icon(
                   Icons.check_rounded,
                   size: 20,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               Unplayed() => const SizedBox.shrink(),
             },

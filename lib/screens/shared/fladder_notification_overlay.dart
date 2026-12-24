@@ -431,13 +431,7 @@ class _NotificationCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: radius,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withAlpha(75),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          boxShadow: FladderTheme.printOffset(Theme.of(context).colorScheme),
         ),
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -467,6 +461,7 @@ class _NotificationCard extends StatelessWidget {
                 ),
               if (showAction)
                 FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: foregroundColor, foregroundColor: backgroundColor),
                   onPressed: () {
                     onActionPressed!();
                     onDismiss();

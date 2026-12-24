@@ -930,7 +930,7 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
           child: Container(
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),

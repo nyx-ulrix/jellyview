@@ -109,7 +109,7 @@ const _$ThemeModeEnumMap = {
 };
 
 const _$ColorThemesEnumMap = {
-  ColorThemes.netflix: 'netflix',
+  ColorThemes.neon: 'netflix',
   ColorThemes.fladder: 'fladder',
   ColorThemes.deepOrange: 'deepOrange',
   ColorThemes.amber: 'amber',

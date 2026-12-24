@@ -230,7 +230,7 @@ flutter:
     - assets/
 
   fonts:
-    # Geist (SIL OFL 1.1, assets/fonts/geist/OFL.txt): the UI font, matching the Nothing-style design.
+    # Geist (SIL OFL 1.1, assets/fonts/geist/OFL.txt): body text and small labels.
     - family: Geist
       fonts:
         - asset: assets/fonts/geist/Geist-VariableFont_wght.ttf
@@ -238,12 +238,11 @@ flutter:
         - asset: assets/fonts/geist/Geist-Italic-VariableFont_wght.ttf
           style: italic
 
-    - family: Rubik
+    # Space Mono Bold (SIL OFL 1.1, assets/fonts/spacemono/OFL.txt): titles and button labels.
+    - family: Space Mono
       fonts:
-        - asset: assets/fonts/rubik/Rubik-VariableFont_wght.ttf
-          style: normal
-        - asset: assets/fonts/rubik/Rubik-Italic-VariableFont_wght.ttf
-          style: italic
+        - asset: assets/fonts/spacemono/SpaceMono-Bold.ttf
+          weight: 700
 
     - family: OpenSans
       fonts:
@@ -253,8 +252,8 @@ flutter:
           style: italic
 
 flutter_native_splash:
-  color: "#210000"
-  color_dark: "#210000"
+  color: "#0B0A0E"
+  color_dark: "#0B0A0E"
   image: icons/production/fladder_icon.png
   image_dark: icons/production/fladder_icon.png
   android: true

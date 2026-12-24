@@ -97,7 +97,7 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
       ItemActionButton(
         label: Text(isFavourite ? context.localized.removeAsFavorite : context.localized.addAsFavorite),
         icon: Icon(
-          color: isFavourite ? Colors.red : null,
+          color: isFavourite ? Theme.of(context).colorScheme.primary : null,
           isFavourite ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
         ),
         action: () async {

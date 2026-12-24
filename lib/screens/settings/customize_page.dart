@@ -131,7 +131,7 @@ class _Preview extends ConsumerWidget {
               itemCount: posters.length,
               separatorBuilder: (_, __) => const SizedBox(width: 8),
               itemBuilder: (context, i) => ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(4),
                 child: SizedBox(
                   width: posterWidth,
                   child: posters[i]?.getPosters?.primary != null
@@ -151,7 +151,7 @@ class _Preview extends ConsumerWidget {
           ),
           // A frame of "video" with a subtitle line drawn exactly as the player will draw it.
           ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(4),
             child: AspectRatio(
               aspectRatio: 21 / 9,
               child: Stack(

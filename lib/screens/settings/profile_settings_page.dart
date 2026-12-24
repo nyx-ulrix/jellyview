@@ -366,7 +366,7 @@ class _UserSettingsPageState extends ConsumerState<ProfileSettingsPage> with Wid
                       height: 8,
                       decoration: BoxDecoration(
                         color: ref.watch(localConnectionAvailableProvider)
-                            ? Colors.greenAccent
+                            ? Theme.of(context).colorScheme.secondary
                             : Theme.of(context).colorScheme.error,
                         shape: BoxShape.circle,
                       ),

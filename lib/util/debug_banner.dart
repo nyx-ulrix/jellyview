@@ -29,14 +29,14 @@ class DebugBanner extends ConsumerWidget {
                   padding: const EdgeInsets.all(4.0),
                   child: Card(
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-                    color: Colors.purpleAccent.withValues(alpha: 0.8),
+                    color: Theme.of(context).colorScheme.secondary,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       child: Text(
                         "Debug",
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.onSecondary,
                             ),
                       ),
                     ),

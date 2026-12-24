@@ -100,7 +100,7 @@ class ControlActiveTasksPage extends ConsumerWidget {
                                                   ? (e.currentProgressPercentage! / 100)
                                                   : null,
                                               minHeight: 8,
-                                              borderRadius: BorderRadius.circular(16),
+                                              borderRadius: BorderRadius.circular(6),
                                               backgroundColor: Theme.of(context).colorScheme.primary,
                                               color: Theme.of(context).colorScheme.primaryContainer,
                                             ),
@@ -429,7 +429,7 @@ class _TaskTriggerItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface.withAlpha(128),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(4),
       ),
       padding: const EdgeInsets.all(12),
       child: Row(

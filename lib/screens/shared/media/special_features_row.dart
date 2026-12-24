@@ -159,15 +159,15 @@ class SpecialFeaturePoster extends ConsumerWidget {
                           ),
                       },
                       if (specialFeature.userData.isFavourite)
-                        const StatusCard(
-                          color: Colors.red,
-                          child: Icon(
+                        StatusCard(
+                          color: Theme.of(context).colorScheme.primary,
+                          child: const Icon(
                             Icons.favorite_rounded,
                           ),
                         ),
                       if (specialFeature.userData.played)
                         StatusCard(
-                          color: Theme.of(context).colorScheme.primary,
+                          color: Theme.of(context).colorScheme.secondary,
                           child: const Icon(
                             Icons.check_rounded,
                           ),
