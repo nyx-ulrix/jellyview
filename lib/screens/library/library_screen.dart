@@ -72,7 +72,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with SingleTicker
         ],
       ),
       body: PullToRefresh(
-        refreshOnStart: true,
+        loadedTab: views.isEmpty ? null : HomeTabs.library,
         contextRefresh: false,
         refreshKey: refreshKey,
         onRefresh: () async {

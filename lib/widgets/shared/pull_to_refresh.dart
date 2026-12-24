@@ -13,6 +13,10 @@ class PullToRefresh extends ConsumerStatefulWidget {
   final GlobalKey<RefreshIndicatorState>? refreshKey;
   final double? displacement;
   final bool refreshOnStart;
+
+  /// Set on a main tab that already has something to show: opened again within a minute of its last refresh, it
+  /// doesn't load everything again (live updates from the server keep it current).
+  final Object? loadedTab;
   final bool autoFocus;
   final bool contextRefresh;
   final String? serverUpdateItemId;
@@ -23,6 +27,7 @@ class PullToRefresh extends ConsumerStatefulWidget {
     this.displacement,
     this.autoFocus = true,
     this.refreshOnStart = true,
+    this.loadedTab,
     this.contextRefresh = true,
     this.serverUpdateItemId,
     required this.onRefresh,
@@ -37,6 +42,7 @@ class PullToRefresh extends ConsumerStatefulWidget {
 class _PullToRefreshState extends ConsumerState<PullToRefresh> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = GlobalKey<RefreshIndicatorState>();
   final FocusNode focusNode = FocusNode();
+  static final _tabRefreshed = <Object, DateTime>{};
   Timer? _serverUpdateTimer;
   DateTime? _lastRefreshStart;
   bool _refreshing = false;
@@ -48,7 +54,9 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
   @override
   void initState() {
     super.initState();
-    if (widget.refreshOnStart) {
+    final last = _tabRefreshed[widget.loadedTab];
+    final fresh = last != null && DateTime.now().difference(last) < const Duration(minutes: 1);
+    if (widget.refreshOnStart && !fresh) {
       Future.microtask(
         () => refreshKey.currentState?.show(),
       );
@@ -116,7 +124,11 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
                 onRefresh: () {
                   _lastRefreshStart = DateTime.now();
                   _refreshing = true;
-                  return widget.onRefresh!().whenComplete(() => _refreshing = false);
+                  return widget.onRefresh!().whenComplete(() {
+                    _refreshing = false;
+                    if (!mounted) return;
+                    if (widget.loadedTab case final tab?) _tabRefreshed[tab] = DateTime.now();
+                  });
                 },
                 color: Theme.of(context).colorScheme.onPrimaryContainer,
                 backgroundColor: Theme.of(context).colorScheme.primaryContainer,

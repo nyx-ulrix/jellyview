@@ -218,6 +218,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
       body: PullToRefresh(
         refreshKey: _refreshIndicatorKey,
+        loadedTab: dashboardData.loadedSections.isEmpty ? null : HomeTabs.dashboard,
         contextRefresh: false,
         displacement: 80 + MediaQuery.of(context).viewPadding.top,
         onRefresh: () async => await _refreshHome(),

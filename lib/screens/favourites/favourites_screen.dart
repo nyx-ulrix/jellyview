@@ -33,6 +33,7 @@ class FavouritesScreen extends ConsumerWidget {
     final useTVExpandedLayout = ref.watch(clientSettingsProvider.select((value) => value.useTVExpandedLayout));
 
     return PullToRefresh(
+      loadedTab: favourites.favourites.isEmpty ? null : HomeTabs.favorites,
       contextRefresh: false,
       onRefresh: () async => await ref.read(favouritesProvider.notifier).fetchFavourites(),
       child: (context) => NestedScaffold(
