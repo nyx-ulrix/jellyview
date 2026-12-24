@@ -83,7 +83,6 @@
     "contentType": "نوع محتوا",
     "selectFolderToAdd": "انتخاب پوشه برای افزودن",
     "recentlyAdded": "به‌تازگی اضافه‌شده",
-    "transcodeInfoNoMetadata": "هیچ متادیتای تبدیل فرمتی در دسترس نیست.",
     "about": "درباره",
     "epgProviderDeletedSuccessfully": "ارائه‌دهنده راهنمای برنامه‌ها با موفقیت حذف شد",
     "failedToDeleteEpgProvider": "حذف ارائه‌دهنده راهنمای برنامه‌ها ناموفق بود: {error}",
@@ -98,10 +97,7 @@
     "movieCategories": "دسته‌بندی‌های فیلم",
     "allowHWTranscoding": "اجازه تبدیل فرمت سخت‌افزاری",
     "authLinkDesc": "از مدیر سرور بخواهید پیوند احراز هویت را ارائه دهد. این پیوند حاوی اطلاعات احراز هویت است، بنابراین حتماً آن را امن نگه دارید.",
-    "transcodeDetailsTitle": "جزئیات تبدیل فرمت",
-    "bitrateLabel": "نرخ بیت",
     "kbps": "kbps",
-    "resolutionLabel": "وضوح",
     "watchChannel": "تماشای {channel}",
     "@watchChannel": {
         "placeholders": {
@@ -138,7 +134,6 @@
     "pasteFladderAuthLink": "پیوند احراز هویت fladder را جای‌گذاری کنید fladder://login?authLink=...",
     "connect": "اتصال",
     "groupedFoldersTitle": "کتابخانه‌های رسانه گروه‌بندی‌شده",
-    "homeBannerDetailed": "با جزئیات",
     "libraryFetchNoItemsFound": "هیچ موردی یافت نشد. تنظیمات دیگری را امتحان کنید.",
     "list": "فهرستی",
     "password": "گذرواژه",
@@ -260,7 +255,6 @@
     "moreOptions": "گزینه‌های بیشتر",
     "mouseDragSupport": "کشیدن با استفاده از ماوس",
     "name": "نام",
-    "navigation": "ناوبری",
     "navigationDashboard": "داشبورد",
     "navigationFavorites": "علاقه‌مندی‌ها",
     "noRating": "بدون امتیاز",
@@ -300,7 +294,6 @@
     "settingsHomeNextUpDesc": "نوع پوسترهایی که در صفحه داشبورد نمایش داده می‌شوند",
     "settingsHomeNextUpTitle": "پوسترهای قسمت بعدی",
     "settingsNextUpCutoffDays": "روزهای cutoff قسمت بعدی",
-    "settingsPlayerMobileWarning": "روشن کردن شتاب‌دهنده سخت‌افزاری و زیرنویس‌های بومی libass در اندروید ممکن است باعث شود برخی از زیرنویس‌ها رندر نشوند.",
     "settingsPlayerNativeLibassAccelDesc": "استفاده از رندرکننده زیرنویس libass پخش‌کننده ویدیو",
     "settingsPlayerNativeLibassAccelTitle": "زیرنویس‌های بومی libass",
     "settingsPlayerBufferSizeTitle": "اندازه حافظه بافر ویدیو",
@@ -356,7 +349,6 @@
             }
         }
     },
-    "aboutCreatedBy": "ایجاد شده توسط DonutWare",
     "aboutSocials": "شبکه‌های اجتماعی",
     "aboutLicenses": "مجوزها",
     "subtitle": "زیرنویس",
@@ -377,8 +369,6 @@
     "libraryShuffleAndPlayItems": "پخش تصادفی و پخش موارد",
     "clientSettingsShowAllCollectionsDesc": "در صورت فعال بودن، همه انواع مجموعه‌ها، از جمله آن‌هایی که توسط Fladder پشتیبانی نمی‌شوند، نمایش داده می‌شوند",
     "stop": "توقف",
-    "noVideoPlayerOptions": "Backend انتخاب‌شده هیچ گزینه‌ای ندارد",
-    "mdkExperimental": "MDK هنوز در مرحله آزمایشی است",
     "settingsLayoutModesDesc": "کنترل کنید که آیا برنامه می‌تواند از چیدمان‌های تک‌پنل یا دوپنل استفاده کند",
     "phone": "تلفن",
     "tablet": "تبلت",
@@ -402,7 +392,6 @@
     "exitFladderTitle": "خروج از Fladder",
     "exitFladderDesc": "آیا مطمئن هستید که می‌خواهید Fladder را ببندید؟",
     "castAndCrew": "بازیگران و عوامل",
-    "maxConcurrentDownloadsTitle": "حداکثر دانلودهای همزمان",
     "hasActorFromRecentlyPlayed": "دارای بازیگر از پخش‌شده‌های اخیر",
     "hasLikedDirector": "دارای کارگردان مورد علاقه",
     "hasLikedActor": "دارای بازیگر مورد علاقه",
@@ -415,9 +404,6 @@
     "newUpdateFoundOnGithub": "به‌روزرسانی جدیدی در گیت‌هاب یافت شد",
     "enableBackgroundPostersTitle": "فعال‌سازی پوسترهای پس‌زمینه",
     "enableBackgroundPostersDesc": "نمایش پوسترهای تصادفی در صفحات مربوطه",
-    "notificationDownloadingPaused": "دانلود متوقف شد",
-    "notificationDownloadingFinished": "دانلود تمام شد",
-    "notificationDownloadingError": "خطای دانلود",
     "skipMediaSegment": "رد کردن بخش رسانه",
     "exit": "خروج",
     "quickConnectPostFailed": "دریافت کد اتصال سریع ناموفق بود",
@@ -472,8 +458,6 @@
         }
     },
     "shareQRCode": "اشتراک‌گذاری کد QR",
-    "copyLoginLink": "کپی پیوند",
-    "includePassword": "شامل گذرواژه",
     "goTo": "رفتن به",
     "group": "گروه",
     "hideEmpty": "پنهان کردن موارد خالی",
@@ -500,7 +484,6 @@
         }
     },
     "recursive": "بازگشتی",
-    "libraryFiltersRemoveAll": "حذف همه فیلترها",
     "mediaSegmentCommercial": "تبلیغات",
     "formattedTime": "{time}",
     "@formattedTime": {
@@ -564,7 +547,6 @@
     "editMetadata": "ویرایش متادیتا",
     "empty": "خالی",
     "enabled": "روشن",
-    "homeBannerTV": "تلویزیون",
     "identify": "شناسایی",
     "immediately": "فوراً",
     "incorrectPinTryAgain": "پین نادرست است. دوباره تلاش کنید.",
@@ -707,7 +689,6 @@
     "grid": "شبکه‌ای",
     "hide": "پنهان کردن",
     "home": "صفحه اصلی",
-    "homeBannerCarousel": "چرخ‌وفلک",
     "label": "{count, plural, one{برچسب} other{برچسب‌ها}}",
     "@label": {
         "description": "label",
@@ -891,7 +872,6 @@
             }
         }
     },
-    "navigationSync": "همگام‌سازی‌شده",
     "page": "صفحه {index}",
     "@page": {
         "description": "page",
@@ -938,7 +918,6 @@
             }
         }
     },
-    "reWatch": "تماشای مجدد",
     "refreshPopup": "تازه‌سازی - {name}",
     "@refreshPopup": {
         "placeholders": {
@@ -1007,15 +986,6 @@
         }
     },
     "sync": "همگام‌سازی",
-    "syncDeleteItemDesc": "حذف همه داده‌های همگام‌سازی‌شده برای {item}؟",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "tag": "{count, plural, one{برچسب} other{برچسب‌ها}}",
     "@tag": {
         "description": "tag",
@@ -1141,7 +1111,6 @@
         }
     },
     "playbackTypeTranscode": "تبدیل فرمت",
-    "notificationDownloadingDownloading": "در حال دانلود",
     "syncAllItemsTitle": "همگام‌سازی همه موارد از {itemName}؟",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -1322,8 +1291,6 @@
         }
     },
     "username": "نام کاربری",
-    "transcodeInfoTitle": "اطلاعات تبدیل فرمت",
-    "containerLabel": "کانتینر",
     "watch": "تماشا",
     "switchChannelDesc": "آیا می‌خواهید «{programName}» را در {channelName} تماشا کنید؟",
     "@switchChannelDesc": {
@@ -1356,17 +1323,8 @@
             }
         }
     },
-    "maxConcurrentStreams": "حداکثر استریم‌های همزمان",
     "addEpgProvider": "افزودن ارائه‌دهنده راهنمای برنامه‌ها",
     "concurrentStreams": "حداکثر استریم‌های همزمان",
-    "failedToDiscoverDevices": "شناسایی دستگاه‌ها ناموفق بود: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "maxConcurrentStreamsLabel": "حداکثر استریم‌های همزمان",
     "notificationNewItems": "{count, plural, one{{count} مورد جدید} other{{count} مورد جدید}}",
     "@notificationNewItems": {
@@ -1392,7 +1350,6 @@
     "light": "روشن",
     "metadataRefreshValidation": "جستجو برای متادیتای مفقود",
     "never": "هرگز",
-    "noItemsSynced": "هیچ موردی همگام‌سازی نشده است",
     "noItemsToShow": "هیچ موردی برای نمایش نیست",
     "notPartOfAlbum": "جزئی از آلبوم نیست",
     "openParent": "باز کردن والد",
@@ -1466,7 +1423,6 @@
     "syncplayAccessNone": "هیچ‌کدام",
     "passwordResetFailed": "بازنشانی گذرواژه ناموفق بود",
     "enabledEmbeddedTitles": "عناوین جاسازی‌شده فعال‌شده",
-    "downloadTranscoded": "دانلود تبدیل فرمت شده",
     "stepForward": "گام به جلو",
     "stepBack": "گام به عقب",
     "nextVideo": "ویدیوی بعدی",
@@ -1569,8 +1525,6 @@
     "metadataImageLongPressTouch": "فشار طولانی برای حذف تصویر",
     "metadataImageLongPressClick": "کلیک راست برای حذف تصویر",
     "systemRootFolder": "پوشه ریشه سیستم",
-    "videoCodecLabel": "کدک ویدیو",
-    "audioCodecLabel": "کدک صدا",
     "sponsorMessage": "اگر از استفاده از Fladder لذت می‌برید، لطفاً برای حمایت از توسعه و بهبودهای مداوم پروژه، از آن حمایت مالی کنید. از حمایت شما سپاسگزاریم!",
     "noPrograms": "هیچ برنامه‌ای در دسترس نیست",
     "switchChannel": "تغییر کانال",
@@ -1605,14 +1559,12 @@
     "detectDevices": "شناسایی دستگاه‌ها",
     "path": "مسیر",
     "showNewItemNotificationTitle": "اعلان‌ها برای موارد کتابخانه رسانه",
-    "notificationChannelDescription": "اعلان‌ها برای موارد به‌تازگی اضافه‌شده",
     "notificationNewEpisodes": "قسمت‌های جدید اضافه شدند",
     "notificationTimerIOSWarning": " iOS تصمیم می‌گیرد که چه زمانی/آیا به‌روزرسانی‌ها واقعاً اجرا شوند، اعلان‌ها ممکن است به تأخیر بیفتند یا اصلاً نمایش داده نشوند.",
     "batteryOptimizationDesc": "بهینه‌سازی‌های باتری ممکن است اعلان‌های پس‌زمینه Fladder را به تأخیر بیندازند.\nبرای باز کردن تنظیمات سیستم و غیرفعال کردن بهینه‌سازی‌ها برای Fladder جهت بهبود قابلیت اطمینان اعلان‌ها ضربه بزنید.",
     "settingsBlurEffectsDesc": "جلوه‌های تاری را در رابط کاربری فعال کنید. غیرفعال کردن این گزینه می‌تواند عملکرد را در دستگاه‌های ضعیف‌تر بهبود بخشد.",
     "toggleSidebar": "تغییر وضعیت نوار کناری",
     "linkData": "داده‌های پیوند",
-    "authLinkButtonToolTip": "باز کردن کادر محاوره‌ای پیوند احراز هویت",
     "connectWithAuthLink": "اتصال با پیوند احراز هویت",
     "personBirthPlace": "متولد {place}",
     "@personBirthPlace": {
@@ -1627,10 +1579,7 @@
     "somethingWentWrongPasswordCheck": "مشکلی پیش آمد. گذرواژه خود را بررسی کنید.",
     "subtitleConfiguratorPlaceHolder": "این یک متن جایگزین است، چیزی برای دیدن اینجا نیست.",
     "switchUser": "تغییر کاربر",
-    "syncRemoveDataDesc": "حذف داده‌های ویدیویی همگام‌سازی‌شده؟ این عمل دائمی است و باید فایل‌ها را دوباره همگام‌سازی کنید",
-    "syncRemoveDataTitle": "حذف داده‌های همگام‌سازی‌شده؟",
     "themeModeDark": "تاریک",
-    "libraryFiltersRemoveAllConfirm": "این کار تمام فیلترهای ذخیره‌شده برای هر کتابخانه رسانه را حذف می‌کند",
     "playerSettingsOrientationTitle": "جهت‌گیری پخش‌کننده",
     "libraryPlayItems": "پخش موارد",
     "syncAllItemsDesc": "این کار ({itemCount}) مورد از '{itemName}' را با دستگاه شما همگام‌سازی می‌کند.\nبسته به تعداد موارد، ممکن است مدتی طول بکشد.",
@@ -1669,14 +1618,9 @@
     "showAlbum": "نمایش آلبوم",
     "showDetails": "نمایش جزئیات",
     "showEmpty": "نمایش موارد خالی",
-    "shuffleVideos": "پخش تصادفی ویدیوها",
     "somethingWentWrong": "مشکلی پیش آمد",
     "sortOrder": "ترتیب مرتب‌سازی",
     "subtitles": "زیرنویس‌ها",
-    "syncDeleteItemTitle": "حذف مورد همگام‌سازی‌شده",
-    "syncDetails": "جزئیات همگام‌سازی",
-    "syncOpenParent": "باز کردن والد",
-    "syncedItems": "موارد همگام‌سازی‌شده",
     "theme": "پوسته",
     "themeModeSystem": "سیستم",
     "timeAndAnnotation": "{minutes} و {seconds}",
@@ -1692,14 +1636,6 @@
         }
     },
     "timeOut": "مهلت زمانی",
-    "totalSize": "اندازه کل: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "unableToConnectHost": "اتصال به میزبان امکان‌پذیر نیست",
     "unknown": "ناشناخته",
     "useDefaults": "استفاده از پیش‌فرض‌ها",
@@ -1744,7 +1680,6 @@
     "errorOpeningMedia": "هنگام تلاش برای پخش این رسانه مشکلی پیش آمد",
     "unableToPlayBooksOnWeb": "کتاب‌ها در حال حاضر در وب پشتیبانی نمی‌شوند",
     "updateFilterForLibrary": "به‌روزرسانی فیلتر",
-    "libraryFiltersLimitReached": "به محدودیت فیلتر (۱۰) رسیدید، برخی از فیلترها را حذف کنید",
     "playerSettingsOrientationDesc": "اجبار پخش‌کننده ویدیو به جهت‌گیری‌های خاص",
     "deviceOrientationPortraitUp": "عمودی رو به بالا",
     "clientSettingsSchemeVariantTitle": "نوع طرح رنگ",
@@ -1778,7 +1713,6 @@
     "advancedVideoOptionsDesc": "فعال‌سازی HDR، نگاشت تن و مدیریت رنگ پیشرفته (برای برخی دستگاه‌ها ناپایدار است)",
     "segmentActionSkip": "رد کردن",
     "loading": "در حال بارگذاری",
-    "maxConcurrentDownloadsDesc": "حداکثر تعداد دانلودهایی که می‌توانند همزمان اجرا شوند را تنظیم می‌کند. برای غیرفعال کردن محدودیت روی ۰ تنظیم کنید.",
     "playbackTrackSelection": "انتخاب تراک پخش",
     "rememberSubtitleSelections": "تنظیم تراک زیرنویس بر اساس مورد قبلی",
     "rememberAudioSelections": "تنظیم تراک صدا بر اساس مورد قبلی",
@@ -1795,8 +1729,6 @@
             }
         }
     },
-    "syncPauseAll": "توقف موقت همه",
-    "syncResumeAll": "ادامه همه",
     "syncStopAll": "توقف همه",
     "syncDeleteAll": "حذف همه فایل‌ها",
     "syncAllFiles": "همگام‌سازی همه فایل‌ها",
@@ -1824,7 +1756,6 @@
     "min": "حداقل",
     "hidePlayedInLatestDescription": "پنهان کردن محتوای تماشا‌شده از 'رسانه به‌تازگی اضافه‌شده'",
     "groupedFoldersDescription": "محتوای کتابخانه‌های رسانه زیر را به صورت خودکار در نماهایی مانند 'فیلم‌ها'، 'موسیقی' و 'تلویزیون' گروه‌بندی کنید.",
-    "downloadOriginal": "دانلود نسخه اصلی",
     "personBirthday": "تاریخ تولد: {date}",
     "@personBirthday": {
         "description": "Birthday label with formatted date",
@@ -1848,7 +1779,6 @@
     "xmltvPathUrl": "مسیر/نشانی XMLTV",
     "enableAllTuners": "فعال‌سازی برای همه تیونرها",
     "enabledTuners": "تیونرهای فعال‌شده",
-    "selectTuners": "انتخاب تیونرها",
     "moviePrefix": "پیشوند فیلم",
     "concurrentStreamsHint": "0 = نامحدود",
     "allowFmp4Container": "اجازه کانتینر تبدیل فرمت fMP4",
@@ -1873,7 +1803,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "گزینه‌های پخش",
     "audioPlayerRepeatAll": "تکرار همه",
     "audioPlayerRepeatOff": "بدون تکرار",
     "audioPlayerRepeatOne": "تکرار یکی",
@@ -2039,8 +1968,6 @@
             }
         }
     },
-    "playItems": "پخش موارد",
-    "shuffleItems": "پخش تصادفی موارد",
     "disc": "دیسک {number}",
     "@disc": {
         "description": "disc",
@@ -2054,9 +1981,7 @@
     "incognitoModeGlobal": "حالت ناشناس (برنامه)",
     "incognitoModeLocal": "حالت ناشناس (نمایه)",
     "incognitoModeDesc": "حالت ناشناس ارسال وضعیت پخش به سرور را غیرفعال می‌کند",
-    "showInSideBar": "نمایش در نوار کناری",
     "hideInSideBar": "پنهان کردن از نوار کناری",
-    "showInSideBarDesc": "نمایش این فیلتر در نوار کناری برای دسترسی سریع",
     "applyFilter": "اعمال فیلتر",
     "playerSettingsAmbientBlurTitle": "فعال‌سازی تاری محیطی",
     "playerSettingsAmbientBlurDesc": "تاری محیطی را در پخش‌کننده فعال کنید. این کار پس‌زمینه پشت پخش‌کننده را تار می‌کند تا حواس‌پرتی کاهش یابد.",

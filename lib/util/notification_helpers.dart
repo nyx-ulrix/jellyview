@@ -7,9 +7,6 @@ import 'package:fladder/models/last_seen_notifications_model.dart';
 import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/deep_link_helper.dart';
 
-const String updateTaskName = 'nl.jknaapen.fladder.update_notifications_check';
-const String updateTaskNameDebug = 'nl.jknaapen.fladder.update_notifications_check_debug';
-
 class NotificationHelpers {
   static String buildDetailsDeepLink(String id, {String? userId, String? serverId}) =>
       buildDeepLink('details', {'id': id, 'userId': userId, 'serverId': serverId});

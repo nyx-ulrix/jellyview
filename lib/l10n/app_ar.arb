@@ -119,7 +119,6 @@
     "hideEmpty": "إخفاء الفارغ",
     "home": "الصفحة الرئيسية",
     "homeBannerSlideshow": "عرض الشرائح",
-    "homeBannerCarousel": "كاروسيل",
     "immediately": "فوراً",
     "identify": "تحديد",
     "info": "معلومات",
@@ -185,12 +184,9 @@
     "mouseDragSupport": "السحب باستخدام الماوس",
     "musicAlbum": "{count, plural, one{ألبوم موسيقي} other{ألبومات موسيقية}}",
     "name": "الاسم",
-    "navigation": "التنقل",
     "navigationDashboard": "لوحة التنقل",
     "navigationFavorites": "المفضلة",
-    "navigationSync": "تمت المزامنة",
     "never": "أبداً",
-    "noItemsSynced": "لا توجد عناصر تمت مزامنتها",
     "noItemsToShow": "لا توجد عناصر لعرضها",
     "noRating": "لا يوجد تقييم",
     "noResults": "لا توجد نتائج",
@@ -252,7 +248,6 @@
     },
     "playVideos": "تشغيل الفيديوهات",
     "quickConnectInputACode": "إدخال الرمز",
-    "reWatch": "إعادة مشاهدة",
     "readFromStart": "اقرأ {item} من البداية",
     "@readFromStart": {
         "description": "Read book from start",
@@ -356,7 +351,6 @@
     "showDetails": "عرض التفاصيل",
     "showEmpty": "عرض فارغ",
     "shuffleGallery": "خلط المعرض",
-    "shuffleVideos": "خلط مقاطع الفيديو",
     "somethingWentWrong": "حدث خطأ ما",
     "somethingWentWrongPasswordCheck": "حدث خطأ ما. تحقق من كلمة المرور الخاصة بك.",
     "sortBy": "فرز حسب",
@@ -368,10 +362,6 @@
     "subtitles": "الترجمات",
     "switchUser": "تبديل المستخدم",
     "sync": "مزامنة",
-    "syncDeleteItemTitle": "حذف العنصر الذي تمت مزامنته",
-    "syncDetails": "تفاصيل المزامنة",
-    "syncRemoveDataDesc": "حذف بيانات الفيديو التي تمت مزامنتها؟ هذا الإجراء دائم وستحتاج إلى إعادة مزامنة الملفات",
-    "syncRemoveDataTitle": "إزالة البيانات التي تمت مزامنتها؟",
     "theme": "المظهر",
     "themeColor": "لون المظهر",
     "themeModeDark": "داكن",
@@ -451,7 +441,6 @@
             }
         }
     },
-    "aboutCreatedBy": "تم إنشاؤه بواسطة DonutWare",
     "aboutSocials": "وسائل التواصل الاجتماعي",
     "aboutLicenses": "التراخيص",
     "unableToSyncItem": "تعذر مزامنة {item}، حدث خطأ ما",
@@ -576,17 +565,6 @@
         }
     },
     "syncDeletePopupPermanent": "هذا الإجراء دائم وسيزيل جميع الملفات التي تمت مزامنتها محلياً",
-    "syncDeleteItemDesc": "حذف جميع البيانات التي تمت مزامنتها ل {item}؟",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncedItems": "العناصر التي تمت مزامنتها",
-    "settingsPlayerMobileWarning": "قد يؤدي تشغيل تسريع الأجهزة والترجمة الأصلية libass على أندرويد إلى عدم عرض بعض الترجمات.",
     "settingsPlayerNativeLibassAccelTitle": "ترجمات libass الأصلية",
     "settingsProfileDesc": "شاشة القفل، الرابط المحلي",
     "settingsProfileTitle": "ملف التعريف",
@@ -595,14 +573,6 @@
     "settingsShowScaleSlider": "عرض شريط تمرير حجم الملصق",
     "settingsPosterSlider": "عرض مقياس الشريحة",
     "timeOut": "انتهاء المهلة",
-    "totalSize": "الحجم الكلي: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "unPlayed": "لم تُشغَل",
     "unableToConnectHost": "غير قادر على الاتصال بالمضيف",
     "unableToReverseAction": "لا يمكن التراجع عن هذا الإجراء. سيؤدي إلى إزالة جميع الإعدادات.",
@@ -615,8 +585,6 @@
     "unableToPlayMedia": "حدث خطأ في العثور على نوع وسائط متوافق",
     "defaultFilterForLibrary": "إعداد الفلتر الافتراضي للمكتبة",
     "updateFilterForLibrary": "تحديث الفلتر",
-    "libraryFiltersLimitReached": "تم الوصول إلى حد الفلاتر (10) قم بإزالة بعض الفلتره",
-    "libraryFiltersRemoveAll": "إزالة جميع الفلاتر",
     "playerSettingsOrientationTitle": "اتجاه المُشغِّل",
     "playerSettingsOrientationDesc": "فرض مُشغِّل الفيديو على اتجاهات مُحددة",
     "deviceOrientationPortraitUp": "عمودي لأعلى",
@@ -630,7 +598,6 @@
     "libraryShuffleAndPlayItems": "تشغيل العناصر عشوائياً والبدء في التشغيل",
     "clientSettingsRequireWifiTitle": "يتطلب اتصال Wi-Fi",
     "unknown": "مجهول",
-    "libraryFiltersRemoveAllConfirm": "سيؤدي ذلك إلى حذف جميع الفلاتر المحفوظة لكل مكتبة",
     "deleteFilterConfirmation": "هل أنت متأكد من أنك تريد حذف هذا الفلتر؟",
     "unableToPlayBooksOnWeb": "الكتب غير مدعومة على الويب في الوقت الحالي",
     "removeFilterForLibrary": "إزالة {filter}؟",
@@ -647,7 +614,6 @@
     "schemeSettingsContent": "محتوى",
     "deviceOrientationLandscapeRight": "أفقي لليمين",
     "schemeSettingsFruitSalad": "سلطة فواكه",
-    "syncOpenParent": "فتح المجلد الأصلي",
     "clientSettingsSchemeVariantTitle": "النسق",
     "schemeSettingsFidelity": "دقة",
     "libraryPlayItems": "تشغيل العناصر",
@@ -660,8 +626,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "mdkExperimental": "MDK لا يزال في مرحلة تجريبية",
-    "noVideoPlayerOptions": "الواجهة الخلفية المختارة ليس لديها خيارات",
     "playerSettingsBackendTitle": "الواجهة الخلفية لمُشغِّل الوسائط",
     "skipButtonLabel": "تخطي {segment}",
     "@skipButtonLabel": {
@@ -909,8 +873,6 @@
     },
     "settingsPlayerBufferSizeTitle": "حجم التخزين المؤقت للفيديو",
     "settingsPlayerBufferSizeDesc": "قم بتهيئة حجم ذاكرة التخزين المؤقت لتشغيل الفيديو، مما يحدد كمية البيانات التي يتم تحميلها في الذاكرة المؤقتة.",
-    "maxConcurrentDownloadsTitle": "الحد الأقصى للتنزيلات المتزامنة",
-    "maxConcurrentDownloadsDesc": "يحدد العدد الأقصى للتنزيلات التي يمكن أن تتم في نفس الوقت. اضبطه على 0 لتعطيل الحد.",
     "playbackTrackSelection": "اختيار مسار التشغيل",
     "rememberSubtitleSelections": "تذكر اختيارات الترجمة بناءً على العنصر السابق",
     "rememberAudioSelections": "تذكر اختيارات الصوت بناءً على العنصر السابق",
@@ -943,10 +905,6 @@
     "enableBackgroundPostersDesc": "عرض ملصقات عشوائية في الشاشات المناسبة",
     "enableBackgroundPostersTitle": "تفعيل الملصقات الخلفية",
     "settingsEnableOsMediaControlsDesc": "يرجى السماح بالتحكم في التشغيل باستخدام مفاتيح الوسائط وعرض الوسائط المشغلة حالياً في نظام التشغيل",
-    "notificationDownloadingDownloading": "جار التنزيل",
-    "notificationDownloadingPaused": "تم إيقاف التنزيل مؤقتاً",
-    "notificationDownloadingFinished": "اكتمل التنزيل",
-    "notificationDownloadingError": "خطأ في التنزيل",
     "syncAllItemsTitle": "هل ترغب في مزامنة جميع العناصر من {itemName}؟",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -989,8 +947,6 @@
             }
         }
     },
-    "syncPauseAll": "إيقاف الكل مؤقتاً",
-    "syncResumeAll": "استئناف الكل",
     "syncStopAll": "إيقاف الكل",
     "syncDeleteAll": "حذف جميع الملفات",
     "syncAllFiles": "مزامنة جميع الملفات",
@@ -1465,8 +1421,6 @@
             }
         }
     },
-    "homeBannerDetailed": "تفصيلي",
-    "homeBannerTV": "التلفاز",
     "enableSpeedBoostTitle": "تفعيل تعزيز السرعة",
     "enableSpeedBoostDesc": "اضغط مطولاً على الشاشة (الهاتف) أو زر المسافة (الحاسوب) لزيادة سرعة التشغيل مؤقتاً",
     "speedBoostRateTitle": "معدل تعزيز السرعة",
@@ -1556,13 +1510,11 @@
     "url": "الرابط (URL)",
     "userAgent": "وكيل المستخدم (User Agent)",
     "userAgentOptional": "وكيل المستخدم (اختياري)",
-    "maxConcurrentStreams": "الحد الأقصى للتدفقات المتزامنة",
     "addEpgProvider": "إضافة مزود دليل البرامج",
     "editEpgProvider": "تعديل مزود دليل البرامج",
     "xmltvPathUrl": "مسار/رابط XMLTV",
     "enableAllTuners": "تفعيل لجميع أجهزة الاستقبال",
     "enabledTuners": "الأجهزة المفعّلة",
-    "selectTuners": "اختيار أجهزة الاستقبال",
     "moviePrefix": "بادئة الأفلام",
     "movieCategories": "فئات الأفلام",
     "newsCategories": "فئات الأخبار",
@@ -1583,14 +1535,6 @@
     "detectDevices": "اكتشاف الأجهزة",
     "discoveredDevices": "الأجهزة المكتشفة",
     "noDevicesFound": "لم يتم العثور على أجهزة",
-    "failedToDiscoverDevices": "فشل في اكتشاف الأجهزة: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "المسار",
     "maxConcurrentStreamsLabel": "الحد الأقصى للتدفقات المتزامنة",
     "noCategories": "لا توجد فئات",
@@ -1601,7 +1545,6 @@
     "kidsCategoriesSubLabel": "الفئات المخصصة للقنوات التي تطابق بادئة الأطفال",
     "notifications": "الإشعارات",
     "showNewItemNotificationTitle": "إشعارات لعناصر المكتبة",
-    "notificationChannelDescription": "إشعارات للعناصر المضافة حديثاً",
     "notificationNewEpisodes": "تمت إضافة حلقات جديدة",
     "notificationNewItems": "{count, plural, one{{count} عنصر جديد} other{{count} عناصر جديدة}}",
     "@notificationNewItems": {
@@ -1648,14 +1591,11 @@
     },
     "shareLoginLink": "مشاركة رابط تسجيل الدخول",
     "shareQRCode": "مشاركة رمز QR",
-    "copyLoginLink": "نسخ الرابط",
-    "includePassword": "تضمين كلمة المرور",
     "invalidAuthLink": "رابط تسجيل دخول غير صالح",
     "advancedVideoOptionsTitle": "خيارات الفيديو المتقدمة",
     "advancedVideoOptionsDesc": "تفعيل HDR، ومعالجة النغمات، وإدارة الألوان المتقدمة (قد تكون غير مستقرة لبعض الأجهزة)",
     "linkData": "بيانات الرابط",
     "passwordNotRequired": "غير مطلوب، اتركه فارغاً لعدم تضمين كلمة المرور في الرابط",
-    "authLinkButtonToolTip": "فتح نافذة رابط المصادقة",
     "connectWithAuthLink": "الاتصال باستخدام رابط المصادقة",
     "pasteFladderAuthLink": "لصق رابط مصادقة Fladder fladder://login?authLink=...",
     "connect": "اتصال",
@@ -1675,17 +1615,7 @@
     "hidePlayedInLatestDescription": "إخفاء المحتوى المُشاهد من قسم \"الوسائط المضافة حديثاً\"",
     "groupedFoldersTitle": "المكتبات المجمّعة",
     "groupedFoldersDescription": "تجميع المحتوى تلقائياً من المكتبات التالية في أقسام مثل \"الأفلام\"، \"الموسيقى\"، و\"التلفاز\".",
-    "transcodeInfoTitle": "معلومات التحويل",
-    "transcodeInfoNoMetadata": "لا تتوفر بيانات وصفية للتحويل.",
-    "transcodeDetailsTitle": "تفاصيل التحويل",
-    "containerLabel": "الحاوية",
-    "videoCodecLabel": "ترميز الفيديو",
-    "audioCodecLabel": "ترميز الصوت",
-    "bitrateLabel": "معدل البث",
     "kbps": "كيلوبت/ثانية",
-    "resolutionLabel": "الدقة",
-    "downloadTranscoded": "تنزيل النسخة المحوّلة",
-    "downloadOriginal": "تنزيل النسخة الأصلية",
     "airsIn": "يُعرض خلال {count} {duration}",
     "@airsIn": {
         "description": "airsIn",
@@ -1756,7 +1686,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "خيارات التشغيل",
     "audioPlayerRepeatAll": "تكرار الكل",
     "audioPlayerRepeatOff": "إيقاف التكرار",
     "audioPlayerRepeatOne": "تكرار واحد",
@@ -1885,8 +1814,6 @@
             }
         }
     },
-    "playItems": "تشغيل العناصر",
-    "shuffleItems": "تشغيل العناصر عشوائياً",
     "disc": "القرص {number}",
     "@disc": {
         "description": "disc",
@@ -1911,9 +1838,7 @@
     "incognito": "التخفي",
     "incognitoModeGlobal": "وضع التخفي (التطبيق)",
     "incognitoModeLocal": "وضع التخفي (الملف الشخصي)",
-    "showInSideBar": "إظهار في الشريط الجانبي",
     "hideInSideBar": "إخفاء من الشريط الجانبي",
-    "showInSideBarDesc": "إظهار هذا الفلتر في الشريط الجانبي للوصول السريع",
     "applyFilter": "تطبيق الفلتر",
     "playerSettingsAmbientBlurTitle": "تفعيل التمويه المحيطي",
     "playerSettingsAmbientBlurDesc": "تفعيل التمويه المحيطي في المشغّل. سيؤدي ذلك إلى تمويه الخلفية خلف المشغّل لتقليل التشتت.",
@@ -1970,7 +1895,6 @@
     "openSettings": "فتح الإعدادات",
     "sideBar": "الشريط الجانبي",
     "musicSideBar": "الشريط الجانبي للموسيقى",
-    "showOnDashboard": "إظهار في لوحة التحكم",
     "libraryFilters": "فلاتر المكتبة",
     "editYourLibraryFilters": "تعديل فلاتر المكتبة الخاصة بك",
     "libraryFiltersTitle": "فلاتر المكتبة",

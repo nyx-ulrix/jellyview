@@ -127,7 +127,6 @@
     "metadataRefreshFull": "Substituir todos os metadados",
     "metadataRefreshValidation": "Pesquisar por metadados ausentes",
     "mode": "Modo",
-    "noItemsSynced": "Nenhum item sincronizado",
     "noItemsToShow": "Nenhum item para mostrar",
     "noRating": "Sem classificação",
     "noResults": "Nenhum resultado",
@@ -244,10 +243,8 @@
         }
     },
     "musicAlbum": "{count, plural, one{Álbum} other{Álbums}}",
-    "navigation": "Navegação",
     "name": "Nome",
     "navigationFavorites": "Favoritos",
-    "navigationSync": "Sincronizado",
     "never": "Nunca",
     "none": "Nenhum",
     "normal": "Normal",
@@ -294,7 +291,6 @@
             }
         }
     },
-    "reWatch": "Assistir novamente",
     "recursive": "Recursivo",
     "readFromStart": "Ler {item} desde o início",
     "@readFromStart": {
@@ -552,15 +548,12 @@
     "settingsNextUpCutoffDays": "Próximos dias de corte",
     "settingsPlayerCustomSubtitlesDesc": "Personalize o tamanho, a cor, a posição e o contorno",
     "settingsSecurity": "Segurança",
-    "settingsPlayerMobileWarning": "Ativar a aceleração de hardware e as legendas nativas do Libass no Android pode fazer com que algumas legendas não sejam renderizadas.",
     "settingsPosterPinch": "Aperte o zoom para dimensionar os pôsteres",
     "settingsProfileTitle": "Perfil",
     "settingsQuickConnectTitle": "Conexão rapida",
     "settingsProfileDesc": "Ecrã de bloqueio, URL local",
     "settingsShowScaleSlider": "Mostrar slide do tamanho do pôster",
     "settingsVisual": "Visuais",
-    "shuffleVideos": "Vídeos aleatórios",
-    "syncDeleteItemTitle": "Excluir item sincronizado",
     "subtitleConfigurator": "Configurador de legendas",
     "studio": "{count, plural, other{Estúdios} one{Estúdio}}",
     "@studio": {
@@ -573,33 +566,13 @@
         }
     },
     "start": "Iniciar",
-    "syncDeleteItemDesc": "Exclua todos os dados sincronizados de {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "subtitleConfiguratorPlaceHolder": "Este é um texto de espaço reservado, nada para ver aqui.",
     "switchUser": "Trocar usuário",
     "syncDeletePopupPermanent": "Esta ação é permanente e removerá todos os ficheiros sincronizados localmente",
     "sync": "Sincronizar",
-    "syncDetails": "Detalhes de sincronização",
-    "syncOpenParent": "Abrir diretório",
-    "syncRemoveDataDesc": "Excluir dados de vídeo sincronizados? Isso é permanente e você precisará sincronizar os arquivos novamente",
     "theme": "Tema",
     "themeModeSystem": "Sistema",
     "timeOut": "Tempo esgotado",
-    "totalSize": "Tamanho total: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Tipos} one{Tipo}}",
     "@type": {
         "description": "type",
@@ -626,8 +599,6 @@
     "unableToReverseAction": "Esta ação não pode ser revertida. Ela removerá todas as configurações.",
     "videoScalingScaleDown": "Diminuir escala",
     "viewPhotos": "Ver fotos",
-    "syncedItems": "Itens sincronizados",
-    "syncRemoveDataTitle": "Remover dados sincronizados?",
     "tag": "{count, plural, other{Etiquetas} one{Etiqueta}}",
     "@tag": {
         "description": "tag",
@@ -776,10 +747,8 @@
             }
         }
     },
-    "aboutCreatedBy": "Criado por DonutWare",
     "aboutSocials": "Sociais",
     "aboutLicenses": "Licenças",
-    "homeBannerCarousel": "Carrossel",
     "syncStatusRunning": "Em execução",
     "syncStatusFailed": "Falha",
     "syncNoFolderSetup": "Nenhuma configuração de pasta de sincronização",
@@ -814,17 +783,13 @@
         }
     },
     "deleteFilterConfirmation": "Tem certeza de que deseja apagar este filtro?",
-    "libraryFiltersLimitReached": "Limite de filtros atingido (10). Remova alguns filtros",
-    "libraryFiltersRemoveAll": "Remover todos os filtros",
     "schemeSettingsExpressive": "Expressivo",
     "schemeSettingsContent": "Conteúdo",
     "clientSettingsShowAllCollectionsTitle": "Mostrar todos os tipos de coleção",
-    "libraryFiltersRemoveAllConfirm": "Isto irá apagar todos os filtros gravados para todas as bibliotecas",
     "schemeSettingsFidelity": "Fidelidade",
     "schemeSettingsVibrant": "Vibrante",
     "clientSettingsShowAllCollectionsDesc": "Quando ativado, mostra todos os tipos de coleção, incluindo aqueles não suportados pelo Fladder",
     "playerSettingsBackendTitle": "Backend do player de vídeo",
-    "mdkExperimental": "MDK ainda está em fase experimental",
     "mediaSegmentPreview": "Prévia",
     "tablet": "Tablet",
     "desktop": "Desktop",
@@ -869,7 +834,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "O back-end selecionado não tem opções",
     "copiedToClipboard": "Copiado para a área de transferência",
     "libraryShuffleAndPlayItems": "Baralhar e reproduzir os elementos",
     "libraryPlayItems": "Reproduzir os elementos",
@@ -915,8 +879,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "Máximo de descargas simultâneas",
-    "maxConcurrentDownloadsDesc": "Define o número máximo de descargas que podem ser executadas ao mesmo tempo. Defina como 0 para desativar o limite.",
     "playbackTrackSelection": "Seleção de faixa",
     "rememberSubtitleSelections": "Definir a legenda com base no elemento anterior",
     "rememberAudioSelections": "Definir o áudio com base no elemento anterior",
@@ -947,11 +909,6 @@
     "newUpdateFoundOnGithub": "Nova actualização encontrada no Github",
     "enableBackgroundPostersTitle": "Ativar imagens de fundo",
     "enableBackgroundPostersDesc": "Mostra imagens de fundo aleatórias em ecrãs aplicáveis",
-    "notificationDownloadingDownloading": "A descarregar",
-    "notificationDownloadingPaused": "Descarga pausada",
-    "notificationDownloadingFinished": "Descarga concluída",
-    "notificationDownloadingError": "Erro ao descarregar",
-    "syncPauseAll": "Pausar tudo",
     "syncStopAll": "Parar tudo",
     "syncDeleteAll": "Apagar todos ficheiros",
     "syncAllFiles": "Sincronizar todo ficheiros",
@@ -966,10 +923,7 @@
     },
     "shareLoginLink": "Partilhar link de início de sessão",
     "shareQRCode": "Partilhar código QR",
-    "copyLoginLink": "Copiar link",
-    "includePassword": "Incluir palavra-passe",
     "invalidAuthLink": "Link de início de sessão inválido",
-    "homeBannerTV": "TV",
     "mediaTypeTV": "{count, plural, one{Canal de TV} other{Canais de TV}}",
     "@mediaTypeTV": {
         "description": "TV Channel (plural)",
@@ -1058,7 +1012,6 @@
     "showMore": "Mostrar mais",
     "showLess": "Mostrar menos",
     "advancedVideoOptionsDesc": "Activar HDR, mapeamento de tons e gestão avançada de cores (instável em alguns dispositivos)",
-    "downloadOriginal": "Descarregar original",
     "enableNewTVLayout": "Activar novo layout da TV",
     "liveTV": "Televisão em Direto",
     "dayOfTheWeek": "Dia da semana",
@@ -1156,7 +1109,6 @@
     "serverNameLabel": "Nome do servidor",
     "userInformation": "Informações do Utilizador",
     "allowManageServer": "Permitir que este utilizador administre o servidor",
-    "syncResumeAll": "Retomar tudo",
     "formattedTime": "{time}",
     "@formattedTime": {
         "description": "Formatted time",
@@ -1210,15 +1162,7 @@
     "request": "Pedido",
     "username": "Nome do utilizador",
     "ok": "OK",
-    "transcodeInfoTitle": "Informações de transcodificação",
-    "transcodeInfoNoMetadata": "Não existem metadados de transcodificação disponíveis.",
-    "transcodeDetailsTitle": "Detalhes da Transcodificação",
-    "containerLabel": "Contentor",
-    "videoCodecLabel": "Codec de vídeo",
-    "audioCodecLabel": "Codec de áudio",
-    "bitrateLabel": "Taxa de bits",
     "kbps": "kbps",
-    "resolutionLabel": "Resolução",
     "offline": "Offline",
     "nextChapter": "Próximo Capítulo",
     "prevChapter": "Capítulo Anterior",
@@ -1385,13 +1329,11 @@
     "url": "URL",
     "userAgent": "User Agent",
     "userAgentOptional": "User Agent (opcional)",
-    "maxConcurrentStreams": "Max de Streams Simultâneas",
     "addEpgProvider": "Adicionar Fornecedor EPG",
     "editEpgProvider": "Editar Fornecedor EPG",
     "xmltvPathUrl": "Caminho/URL XMLTV",
     "enableAllTuners": "Activar para todos os sintonizadores",
     "enabledTuners": "Sintonizadores activados",
-    "selectTuners": "Selecionar sintonizadores",
     "moviePrefix": "Prefixo de filmes",
     "kidsCategories": "Categorias infantis",
     "fileOrUrl": "Ficheiro ou URL",
@@ -1405,14 +1347,6 @@
     "readAtNativeFramerate": "Ler à taxa de frames nativa",
     "importFavoritesOnly": "Importar apenas canais favoritos",
     "allowHWTranscoding": "Permitir transcodificação por hardware",
-    "failedToDiscoverDevices": "Falha ao detectar dispositivos: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Caminho",
     "maxConcurrentStreamsLabel": "Max de Streams Simultâneas",
     "noCategories": "Sem categorias",
@@ -1423,7 +1357,6 @@
     "kidsCategoriesSubLabel": "Categorias a atribuir aos canais que correspondam ao prefixo infantil",
     "enableNewTVLayoutDesc": "Mostrar banners maiores no estilo TV no painel. Este layout tornar-se-á o padrão numa versão futura.",
     "showNewItemNotificationTitle": "Notificações para itens da biblioteca",
-    "notificationChannelDescription": "Notificações para itens adicionados recentemente",
     "notificationTimerIOSWarning": " O iOS decide quando/se as atualizações realmente correm; as notificações podem ser atrasadas ou nem aparecer.",
     "batteryOptimizationDesc": "As optimizações de bateria podem atrasar as notificações em segundo plano do Fladder.\nToque para abrir as definições do sistema e desativar optimizações para o Fladder para melhorar a fiabilidade das notificações.",
     "updateCheckInterval": "Intervalo de verificação de actualizações",
@@ -1437,7 +1370,6 @@
     "toggleSidebar": "Alternar barra lateral",
     "linkData": "Ligar dados",
     "passwordNotRequired": "Não é necessário, deixe vazio para não incluir palavra-passe no link",
-    "authLinkButtonToolTip": "Abrir diálogo de link de autenticação",
     "connectWithAuthLink": "Ligar com link de autenticação",
     "pasteFladderAuthLink": "Cole o link de autenticação do Fladder fladder://login?authLink=...",
     "connect": "Ligar",
@@ -1456,7 +1388,6 @@
     "hidePlayedInLatestTitle": "Ocultar conteúdo já visto",
     "groupedFoldersTitle": "Bibliotecas Agrupadas",
     "groupedFoldersDescription": "Agrupe automaticamente o conteúdo das seguintes bibliotecas em vistas como 'Filmes', 'Música' e 'TV'.",
-    "downloadTranscoded": "Descarregar transcodificado",
     "syncAllItemsDesc": "Isto irá sincronizar ({itemCount}) itens de '{itemName}' para o seu dispositivo.\nIsto pode demorar algum tempo dependendo da quantidade de itens.",
     "@syncAllItemsDesc": {
         "description": "syncAllitemsFromDesc",
@@ -1681,7 +1612,6 @@
     },
     "downloading": "a transferir",
     "hidePlayedInLatestDescription": "Ocultar conteúdo já visto de 'Adicionados recentemente'",
-    "homeBannerDetailed": "Detalhado",
     "backgroundColor": "Cor de fundo",
     "gestures": "Gestos",
     "reverseEdgeGesturesTitle": "Inverter gestos de borda",

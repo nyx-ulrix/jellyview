@@ -52,14 +52,16 @@ enum HomeTabs {
         HomeTabs.sync => IconsaxPlusBold.arrow_down_2,
       };
 
+  PageRouteInfo get route => switch (this) {
+        HomeTabs.dashboard => const DashboardRoute(),
+        HomeTabs.library => const LibraryRoute(),
+        HomeTabs.favorites => const FavouritesRoute(),
+        HomeTabs.get => const GetRoute(),
+        HomeTabs.sync => const SyncedRoute(),
+      };
+
   Future navigate(BuildContext context) {
-    final route = switch (this) {
-      HomeTabs.dashboard => const DashboardRoute(),
-      HomeTabs.library => const LibraryRoute(),
-      HomeTabs.favorites => const FavouritesRoute(),
-      HomeTabs.get => const GetRoute(),
-      HomeTabs.sync => const SyncedRoute(),
-    };
+    final route = this.route;
     // Swap the tab's page stack in one step (Home underneath, so Back still returns there). Popping back to
     // Home first and then opening the tab made Home flash for a frame on every switch.
     final tabs = context.router.innerRouterOf<StackRouter>(HomeRoute.name);

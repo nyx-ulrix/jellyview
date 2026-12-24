@@ -142,8 +142,6 @@
             }
         }
     },
-    "navigation": "Navigasjon",
-    "@navigation": {},
     "moreFrom": "Mer fra {info}",
     "@moreFrom": {
         "description": "More from",
@@ -197,8 +195,6 @@
     "@played": {},
     "quickConnectAction": "Skriv inn hurtigtilkoblingskode for",
     "@quickConnectAction": {},
-    "reWatch": "Se igjen",
-    "@reWatch": {},
     "read": "Les {item}",
     "@read": {
         "description": "read",
@@ -259,8 +255,6 @@
     "@showDetails": {},
     "shuffleGallery": "Omstokking av galleri",
     "@shuffleGallery": {},
-    "shuffleVideos": "Omstokking av videoer",
-    "@shuffleVideos": {},
     "somethingWentWrong": "Noe gikk galt",
     "@somethingWentWrong": {},
     "sortName": "Navn",
@@ -299,14 +293,6 @@
     "@videoScalingCover": {},
     "themeModeLight": "Lys",
     "@themeModeLight": {},
-    "totalSize": "Total størrelse: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "unknown": "Ukjent",
     "@unknown": {},
     "themeColor": "Draktfarge",
@@ -415,8 +401,6 @@
     "@mediaTypeBoxset": {},
     "mouseDragSupport": "Dra med musen",
     "@mouseDragSupport": {},
-    "navigationSync": "Synkronisert",
-    "@navigationSync": {},
     "noItemsToShow": "Ingen elementer å vise",
     "@noItemsToShow": {},
     "noRating": "Ingen vurdering",
@@ -452,8 +436,6 @@
             }
         }
     },
-    "noItemsSynced": "Ingen elementer synkronisert",
-    "@noItemsSynced": {},
     "pathClearTitle": "Tøm nedlastninigssti",
     "@pathClearTitle": {},
     "pathEditSelect": "Velg nedlastningsmål",
@@ -819,25 +801,6 @@
     "@settingsPlayerNativeLibassAccelDesc": {},
     "sync": "Synkroniser",
     "@sync": {},
-    "syncDeleteItemDesc": "Slett all synkronisert data for?\n{item}",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Slett synkronisert element",
-    "@syncDeleteItemTitle": {},
-    "syncDetails": "Synkroniseringsdetaljer",
-    "@syncDetails": {},
-    "syncOpenParent": "Åpne inneholdende",
-    "@syncOpenParent": {},
-    "syncRemoveDataTitle": "Fjern synkronisert data?",
-    "@syncRemoveDataTitle": {},
-    "syncedItems": "Synkroniserte elementer",
-    "@syncedItems": {},
     "timeOut": "Tidsavbrudd",
     "@timeOut": {},
     "type": "{count, plural, other{Typer} one{Type}}",
@@ -886,8 +849,6 @@
     },
     "syncDeletePopupPermanent": "Denne handlingen kan ikke angres og vil fjerne alle lokalt synkroniserte filer.",
     "@syncDeletePopupPermanent": {},
-    "syncRemoveDataDesc": "Slett synkronisert videodata? Dette kan ikke angres og du vil måtte re-synkronisere filene.",
-    "@syncRemoveDataDesc": {},
     "videoScalingFillScreenNotif": "Fylling av skjermen overstyrer videotilpasning, i vannrett sideretning",
     "@videoScalingFillScreenNotif": {},
     "tag": "{count, plural, one{Tagg} other{Tagger}}",
@@ -937,8 +898,6 @@
     "@settingsPosterSlider": {},
     "somethingWentWrongPasswordCheck": "Noe gikk galt. Sjekk passordet ditt.",
     "@somethingWentWrongPasswordCheck": {},
-    "settingsPlayerMobileWarning": "Å skru på maskinvareaskelerasjon og systemspesifikke libass-undertekster på Android kan føre til at noen undertekster ikke vises.",
-    "@settingsPlayerMobileWarning": {},
     "nativeName": "Norsk bokmål",
     "@nativeName": {}
 }

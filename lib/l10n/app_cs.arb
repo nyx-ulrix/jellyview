@@ -154,10 +154,7 @@
     "metadataRefreshFull": "Nahradit všechna metadata",
     "metadataRefreshValidation": "Vyhledat chybějící metadata",
     "name": "Název",
-    "navigation": "Navigace",
     "navigationFavorites": "Oblíbené",
-    "navigationSync": "Synchronizováno",
-    "noItemsSynced": "Žádné synchronizované položky",
     "noItemsToShow": "Žádné položky k zobrazení",
     "noRating": "Žádné hodnocení",
     "noResults": "Žádné výsledky",
@@ -306,7 +303,6 @@
     "mediaTypeFolder": "{count, plural, one{Složka} few{Složky} many{Složky} other{Složek}}",
     "failedToLoadImage": "Nepodařilo se načíst obrázek",
     "favorites": "Oblíbené",
-    "homeBannerCarousel": "Kolotoč",
     "identify": "Identifikovat",
     "library": "{count, plural, other{knihoven} few{knihovny} one{knihovna}}",
     "@library": {
@@ -372,7 +368,6 @@
             }
         }
     },
-    "syncedItems": "Synchronizované položky",
     "syncStatusWaitingToRetry": "Čekání na opakování",
     "themeColor": "Barva téma",
     "themeModeLight": "Světlý",
@@ -442,7 +437,6 @@
             }
         }
     },
-    "reWatch": "Znovu se podívat",
     "read": "Přečíst {item}",
     "@read": {
         "description": "read",
@@ -565,7 +559,6 @@
     "shadow": "Stín",
     "showEmpty": "Zobrazit prázdné",
     "showDetails": "Zobrazit detaily",
-    "shuffleVideos": "Náhodné přehrávání videa",
     "somethingWentWrong": "Něco se pokazilo",
     "somethingWentWrongPasswordCheck": "Něco se pokazilo. Zkontrolujte si heslo.",
     "sortBy": "Seřadit podle",
@@ -584,19 +577,9 @@
     },
     "subtitleConfigurator": "Konfigurátor titulků",
     "switchUser": "Přepnout uživatele",
-    "syncDetails": "Podrobnosti synchronizace",
-    "syncOpenParent": "Otevřít nadřazený element",
     "theme": "Vzhled",
     "themeModeSystem": "Podle systému",
     "timeOut": "Časový limit",
-    "totalSize": "Celková velikost: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "unPlayed": "Nepřehrané",
     "useDefaults": "Použít výchozí nastavení",
     "videoScalingContain": "Přizpůsobit",
@@ -693,7 +676,6 @@
         "context": "Set 'time'"
     },
     "settingsPlayerCustomSubtitlesTitle": "Přizpůsobení titulků",
-    "settingsPlayerMobileWarning": "Zapnutí hardwarové akcelerace a nativních titulků libass v systému Android může způsobit, že se některé titulky nebudou vykreslovat.",
     "settingsPosterPinch": "Zvětšení posterů pomocí přiblížení dvěma prsty",
     "showAlbum": "Zobrazit album",
     "year": "{count, plural, other{Let} one{Rok} few{Roky}}",
@@ -719,18 +701,7 @@
         }
     },
     "syncOverlayDeleting": "Odebírání synchronizované položky",
-    "syncDeleteItemDesc": "Smazat všechna synchronizovaná data pro {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "unknown": "Neznámý",
-    "syncRemoveDataTitle": "Odstranit synchronizovaná data?",
-    "syncDeleteItemTitle": "Smazat synchronizovanou položku",
     "writer": "{count, plural, other{Spisovatelů} few{Spisovatelé} one{Spisovatel}}",
     "@writer": {
         "description": "writer",
@@ -761,7 +732,6 @@
         }
     },
     "shuffleGallery": "Náhodné přehrávání galerie",
-    "syncRemoveDataDesc": "Smazat synchronizovaná video data? Toto je trvalé a budete muset soubory znovu synchronizovat",
     "pathEditTitle": "Změnit umístění",
     "aboutVersion": "Verze: {version}",
     "@aboutVersion": {
@@ -779,7 +749,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Vytvořil DonutWare",
     "autoNextOffStaticDesc": "Zobrazit nadcházející obrazovku, když zbývá 30 sekund přehrávání",
     "phone": "Telefon",
     "mediaSegmentPreview": "Náhled",
@@ -799,7 +768,6 @@
         }
     },
     "deviceOrientationLandscapeLeft": "Horizontálně vlevo",
-    "noVideoPlayerOptions": "Vybraný backend nemá žádné možnosti",
     "clientSettingsShowAllCollectionsDesc": "Pokud je povoleno, zobrazit všechny typy kolekcí, včetně těch, které Fladder nepodporuje",
     "skipButtonLabel": "Přeskočit {segment}",
     "@skipButtonLabel": {
@@ -813,7 +781,6 @@
     "rememberSubtitleSelectionsDesc": "Zkusit nastavit titulkovou stopu tak, aby se co nejvíce shodovala s posledním videem.",
     "copyStreamUrl": "Kopírovat URL streamu",
     "mediaSegmentRecap": "Shrnutí",
-    "mdkExperimental": "MDK je stále v experimentální fázi",
     "mediaSegmentOutro": "Konec",
     "layoutModeSingle": "Jeden",
     "copiedToClipboard": "Zkopírováno do schránky",
@@ -863,9 +830,6 @@
     "unableToPlayBooksOnWeb": "Knihy momentálně nejsou na webu podporovány",
     "defaultFilterForLibrary": "Nastavit výchozí filtr pro knihovnu",
     "updateFilterForLibrary": "Aktualizovat filtr",
-    "libraryFiltersLimitReached": "Dosažen limit filtrů (10), odstraňte některé filtry",
-    "libraryFiltersRemoveAll": "Odebrat všechny filtry",
-    "libraryFiltersRemoveAllConfirm": "Toto smaže všechny uložené filtry pro každou knihovnu",
     "playerSettingsOrientationTitle": "Orientace přehrávače",
     "playerSettingsOrientationDesc": "Vynucení určité orientace přehrávače videa",
     "deviceOrientationPortraitUp": "Vertikálně nahoru",
@@ -905,8 +869,6 @@
     "segmentActionNone": "Žádný",
     "loading": "Načítání",
     "exitFladderTitle": "Ukončit Fladder",
-    "maxConcurrentDownloadsTitle": "Maximální počet souběžných stahování",
-    "maxConcurrentDownloadsDesc": "Nastavuje maximální počet stahování, která mohou být spuštěna současně. Nastavením na 0 limit deaktivujete.",
     "similarToRecentlyPlayed": "Podobné položce, kterou jste nedávno viděli",
     "hasActorFromRecentlyPlayed": "Stejný/á herec/herečka jako nedávno shlédnutá položka",
     "hasLikedDirector": "Oblíbený/á režisér/ka",
@@ -945,10 +907,6 @@
     "enableBackgroundPostersDesc": "Zobrazit náhodné postery na příslušných obrazovkách",
     "television": "Televize",
     "exitFladderDesc": "Opravdu chcete ukončit Fladder?",
-    "notificationDownloadingDownloading": "Stahuji",
-    "notificationDownloadingPaused": "Stahování pozastaveno",
-    "notificationDownloadingFinished": "Stahování dokončeno",
-    "notificationDownloadingError": "Chyba při stahování",
     "syncAllItemsTitle": "Sychronizovat všechny položky z {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -979,8 +937,6 @@
             }
         }
     },
-    "syncPauseAll": "Pozastavit vše",
-    "syncResumeAll": "Pokračovat vše",
     "syncStopAll": "Zastavit vše",
     "syncAllFiles": "Synchronizovat všechny soubory",
     "usePostersForLibraryIconsTitle": "Zobrazit postery pro ikony knihovny",
@@ -1077,7 +1033,6 @@
     "showMore": "Zobrazit více",
     "itemColorsTitle": "Barva položky",
     "clientSettingsUseSystemIMETitle": "Použití systémové klávesnice",
-    "homeBannerTV": "TV",
     "instantMix": "Okamžitý mix",
     "addedToQueue": "{count, plural, one{Přidána {count} skladba do fronty} few{Přidány {count} skladby do fronty} many{Přidáno {count} skladby do fronty} other{Přidáno {count} skladeb do fronty}}",
     "@addedToQueue": {
@@ -1156,7 +1111,6 @@
         }
     },
     "addToQueue": "Přidat do fronty",
-    "audioPlayerPlaybackOptionsTitle": "Možnosti přehrávání",
     "generateLoginLink": "Kód pro {userName}",
     "@generateLoginLink": {
         "description": "Code for a user to share",
@@ -1166,8 +1120,6 @@
             }
         }
     },
-    "copyLoginLink": "Kopírovat odkaz",
-    "includePassword": "Zahrnout heslo",
     "invalidAuthLink": "Neplatný přihlašovací odkaz",
     "dashboardRecentlyAddedItems": "Nedávno přidané {name}",
     "@dashboardRecentlyAddedItems": {
@@ -1191,7 +1143,6 @@
     "enableSpeedBoostDesc": "Držte obrazovku (mobil) nebo mezerník (počítač) pro dočasně zvýšení rychlosti přehrávání",
     "speedBoostRateTitle": "Míra zrychlení",
     "speedBoostRateDesc": "Rychlost přehrávání po aktivaci zrychlení",
-    "homeBannerDetailed": "Detailní",
     "posterColorsTitle": "Generované barvy posterů",
     "posterColorsDesc": "Použít generované barvy pro postery místo výchozí barvy",
     "incognitoModeGlobal": "Anonymní režim (Aplikace)",
@@ -1350,7 +1301,6 @@
     "editTunerDevice": "Upravit tuner",
     "enableAllTuners": "Povolit pro všechny tunery",
     "enabledTuners": "Povolit tunery",
-    "selectTuners": "Vyber tunery",
     "tunerIpAddress": "IP Adresa tuneru",
     "epgGuideProviders": "Poskytovatelé EPG průvodců",
     "noEpgProvidersConfigured": "Žádný EPG poskytovatelé není nastaven",
@@ -1412,14 +1362,6 @@
     "detectDevices": "Detekovat zařízení",
     "discoveredDevices": "Objevená zařízení",
     "noDevicesFound": "Žádná zařízení nenalezena",
-    "failedToDiscoverDevices": "Nepodařilo se najít zařízení: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Cesta",
     "maxConcurrentStreamsLabel": "Max současných streamů",
     "noCategories": "Žádné kategorie",
@@ -1431,7 +1373,6 @@
     "enableNewTVLayoutDesc": "Zobrazovat větší bannery televizního vysílání. Toto se v budoucí verzi stane výchozím rozvržením.",
     "importFavoritesOnly": "Importovat pouze oblíbené kanály",
     "fileOrUrl": "Soubor nebo odkaz (URL)",
-    "maxConcurrentStreams": "Max současných streamů",
     "url": "Odkaz (URL)",
     "userAgent": "Uživatelský agent",
     "userAgentOptional": "Uživatelský agent (volitelné)",
@@ -1739,15 +1680,7 @@
     "request": "Žádost",
     "username": "Uživatelské jméno",
     "ok": "OK",
-    "transcodeInfoTitle": "Informace o překódování",
-    "transcodeInfoNoMetadata": "Nejsou k dispozici žádná metadata překódování.",
-    "transcodeDetailsTitle": "Podrobnosti překódování",
-    "containerLabel": "Kontejner",
-    "videoCodecLabel": "Video kodek",
-    "audioCodecLabel": "Audio kodek",
-    "bitrateLabel": "Bitrate",
     "kbps": "kbps",
-    "resolutionLabel": "Rozlišení",
     "sponsor": "Sponzorovat",
     "sponsorMessage": "Pokud rádi používáte Fladder, zvažte sponzorování projektu, abyste podpořili jeho neustálý vývoj a vylepšení. Děkujeme za vaši podporu!",
     "min": "min",
@@ -1810,7 +1743,6 @@
     "playerSettingsReplayGainDesc": "Normalizovat hlasitost hudby pomocí štítků ReplayGain.",
     "playerSettingsReplayGainLevelTitle": "ReplayGain úroveň",
     "playerSettingsReplayGainLevelDesc": "Nastavte cílovou úroveň hlasitosti pro normalizaci ReplayGain. Běžný standard je -14 dB, ale můžete si ji upravit podle svých preferencí.",
-    "notificationChannelDescription": "Oznámení o nově přidaných položkách",
     "notificationNewEpisodes": "Přidány nové epizody",
     "notificationNewItems": "{count, plural, one {{count} nová položka} few {{count} nové položky} many {{count} nové položky} other {{count} nových položek}}",
     "@notificationNewItems": {
@@ -1844,7 +1776,6 @@
     "includeHiddenItemsDesc": "Zahrnout knihovny skryté z řídicího panelu",
     "linkData": "Propojení dat",
     "passwordNotRequired": "Není povinné, ponechte prázdné, pokud chcete, aby odkaz nezahrnoval heslo",
-    "authLinkButtonToolTip": "Otevřít dialogové okno autorizačního odkazu",
     "connectWithAuthLink": "Připojit pomocí autorizačního odkazu",
     "pasteFladderAuthLink": "Vložit fladder odkaz pro ověření fladder:///login?authLink=...",
     "connect": "Připojit",
@@ -1864,8 +1795,6 @@
     "hidePlayedInLatestDescription": "Skrýt již shlédnutý obsah z 'Nedávno přidaných'",
     "groupedFoldersTitle": "Seskupené knihovny",
     "groupedFoldersDescription": "Automaticky seskupovat obsah z následujících knihoven do zobrazení, jako například 'Filmy', 'Hudba' a 'TV'.",
-    "downloadTranscoded": "Stáhnout překódované",
-    "downloadOriginal": "Stáhnout originál",
     "personBirthday": "Narozeniny: {date}",
     "@personBirthday": {
         "description": "Birthday label with formatted date",
@@ -1909,8 +1838,6 @@
             }
         }
     },
-    "playItems": "Přehrát položky",
-    "shuffleItems": "Náhodné přehrávání položek",
     "disc": "Disk {number}",
     "@disc": {
         "description": "disc",
@@ -1921,9 +1848,7 @@
         }
     },
     "incognito": "Incognito",
-    "showInSideBar": "Zobrazit v bočním panelu",
     "hideInSideBar": "Skrýt z bočního panelu",
-    "showInSideBarDesc": "Zobrazit tento filtr v bočním panelu pro rychlý přístup",
     "applyFilter": "Použít filtr",
     "playerSettingsAmbientBlurTitle": "Povolit ambientní rozmazání",
     "playerSettingsAmbientBlurDesc": "Povolit v přehrávači ambientní rozmazání. Tím se rozmaže pozadí za přehrávačem, aby se snížilo rušení.",

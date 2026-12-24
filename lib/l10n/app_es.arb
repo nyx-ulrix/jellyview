@@ -299,13 +299,10 @@
     "mouseDragSupport": "Arrastrar con el ratón",
     "musicAlbum": "{count, plural, one{Álbum} other{Álbumes}}",
     "name": "Nombre",
-    "navigation": "Navegación",
     "navigationDashboard": "Tablero",
     "navigationFavorites": "Favoritos",
-    "navigationSync": "Sincronizado",
     "never": "Nunca",
     "nextUp": "Siguiente",
-    "noItemsSynced": "No hay elementos sincronizados",
     "noItemsToShow": "No hay elementos para mostrar",
     "noRating": "Sin calificación",
     "noResults": "Sin resultados",
@@ -383,7 +380,6 @@
             }
         }
     },
-    "reWatch": "Volver a ver",
     "read": "Leer {item}",
     "@read": {
         "description": "leer",
@@ -525,7 +521,6 @@
     "settingsPlayerCustomSubtitlesDesc": "Personalizar tamaño, color, posición, contorno",
     "settingsPlayerCustomSubtitlesTitle": "Personalizar subtítulos",
     "settingsPlayerDesc": "Relación de aspecto, Avanzado",
-    "settingsPlayerMobileWarning": "Activar la aceleración por hardware y los subtítulos nativos libass en Android puede provocar que algunos subtítulos no se rendericen.",
     "settingsPlayerNativeLibassAccelDesc": "Usar el renderizador de subtítulos libass del reproductor de video",
     "settingsPlayerNativeLibassAccelTitle": "Subtítulos nativos libass",
     "settingsPlayerTitle": "Reproductor",
@@ -545,7 +540,6 @@
     "showDetails": "Mostrar detalles",
     "showEmpty": "Mostrar vacío",
     "shuffleGallery": "Galería aleatoria",
-    "shuffleVideos": "Videos aleatorios",
     "somethingWentWrong": "Algo salió mal",
     "somethingWentWrongPasswordCheck": "Algo salió mal. Verifiqué su contraseña.",
     "sortBy": "Ordenar por",
@@ -567,22 +561,7 @@
     "subtitles": "Subtítulos",
     "switchUser": "Cambiar usuario",
     "sync": "Sincronizar",
-    "syncDeleteItemDesc": "¿Eliminar todos los datos sincronizados para {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Ventana emergente de eliminación de elemento sincronizado",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Eliminar elemento sincronizado",
     "syncDeletePopupPermanent": "Esta acción es permanente y eliminará todos los archivos sincronizados localmente",
-    "syncDetails": "Sincronizar detalles",
-    "syncOpenParent": "Abrir padre",
-    "syncRemoveDataDesc": "¿Eliminar los datos de video sincronizados? Esto es permanente y necesitarás volver a sincronizar los archivos",
-    "syncRemoveDataTitle": "¿Eliminar datos sincronizados?",
-    "syncedItems": "Elementos sincronizados",
     "tag": "{count, plural, one{Etiqueta} other{Etiquetas}}",
     "@tag": {
         "description": "etiqueta",
@@ -611,14 +590,6 @@
         }
     },
     "timeOut": "Tiempo de espera",
-    "totalSize": "Tamaño total: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Tipos} one{Tipo}}",
     "@type": {
         "description": "tipo",
@@ -669,7 +640,6 @@
         }
     },
     "homeBannerBanner": "Banner",
-    "homeBannerCarousel": "Carrusel",
     "settingsHomeBannerDescription": "Mostrar como una presentación de diapositivas, carrusel, o ocultar el baner",
     "settingsHomeBannerTitle": "Banner de inicio",
     "syncStatusWaitingToRetry": "Esperando para reintentar",
@@ -757,7 +727,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Creado por DonutWare",
     "aboutLicenses": "Licencias",
     "addedToCollection": "Añadido a la colección {collectionName}",
     "@addedToCollection": {
@@ -803,13 +772,10 @@
             }
         }
     },
-    "libraryFiltersRemoveAllConfirm": "Esto eliminará todos los filtros guardados para cada biblioteca",
     "playerSettingsOrientationTitle": "Orientación del reproductor",
     "deviceOrientationLandscapeRight": "Horizontal a la derecha",
     "schemeSettingsFidelity": "Fidelidad",
     "deleteFilterConfirmation": "¿Está seguro de que desea eliminar este filtro?",
-    "libraryFiltersLimitReached": "Límite de filtros alcanzado (10) eliminar algunos filtros",
-    "libraryFiltersRemoveAll": "Eliminar todos los filtros",
     "playerSettingsOrientationDesc": "Forzar el reproductor de vídeo a adoptar determinadas orientaciones",
     "deviceOrientationPortraitUp": "Vertical",
     "deviceOrientationLandscapeLeft": "Horizontal a la izquierda",
@@ -835,12 +801,10 @@
     "stop": "Detener",
     "playerSettingsBackendTitle": "Reproductor de medios en segundo plano",
     "playerSettingsBackendDesc": "Elija su reproductor multimedia preferido para una experiencia de reproducción óptima",
-    "mdkExperimental": "MDK todavía está en una etapa experimental",
     "defaultLabel": "Por defecto",
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "El backend seleccionado no tiene opciones",
     "mediaSegmentRecap": "Resumen",
     "mediaSegmentIntro": "Introducción",
     "mediaSegmentUnknown": "Desconocido",
@@ -897,8 +861,6 @@
     "segmentActionSkip": "Omitir",
     "loading": "Cargando",
     "exitFladderTitle": "Salir de Fladder",
-    "maxConcurrentDownloadsTitle": "Max. descargas simultáneas",
-    "maxConcurrentDownloadsDesc": "Establece el número máximo de descargas que pueden ejecutarse al mismo tiempo. Se establece a 0 para desactivar el límite.",
     "playbackTrackSelection": "Selección de pista de reproducción",
     "rememberSubtitleSelections": "Establecer pista de subtítulo basado en el item anterior",
     "rememberAudioSelections": "Establecer pista de audio basado en el item anterior",
@@ -917,10 +879,6 @@
     "newUpdateFoundOnGithub": "Se encontró una nueva actualización en Github",
     "enableBackgroundPostersTitle": "Habilitar posters de fondo",
     "enableBackgroundPostersDesc": "Mostrar posters aleatorios en pantallas aplicables",
-    "notificationDownloadingDownloading": "Descargando",
-    "notificationDownloadingPaused": "Descarga pausada",
-    "notificationDownloadingFinished": "Descarga finalizada",
-    "notificationDownloadingError": "Error de descarga",
     "syncAllItemsTitle": "¿Sincronizar todos los elementos de {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -963,8 +921,6 @@
             }
         }
     },
-    "syncPauseAll": "Pausar todo",
-    "syncResumeAll": "Resumir todo",
     "syncStopAll": "Detener todo",
     "syncDeleteAll": "Eliminar todos los archivos",
     "usePostersForLibraryIconsTitle": "Mostrar posters para iconos de la biblioteca",
@@ -1455,8 +1411,6 @@
             }
         }
     },
-    "homeBannerDetailed": "Detallado",
-    "homeBannerTV": "TV",
     "backgroundColor": "Color de fondo",
     "enableSpeedBoostTitle": "Activar aumento de velocidad",
     "enableSpeedBoostDesc": "Mantén pulsada la pantalla (móvil) o la barra espaciadora (escritorio) para aumentar temporalmente la velocidad de reproducción",
@@ -1477,8 +1431,6 @@
     },
     "shareLoginLink": "Compartir enlace de inicio de sesión",
     "shareQRCode": "Compartir código QR",
-    "copyLoginLink": "Copiar enlace",
-    "includePassword": "Incluir contraseña",
     "invalidAuthLink": "Enlace de inicio de sesión inválido",
     "gestures": "Gestos",
     "anyLanguage": "Cualquier idioma",
@@ -1510,15 +1462,7 @@
             }
         }
     },
-    "transcodeInfoTitle": "Información de transcodificación",
-    "transcodeInfoNoMetadata": "No hay metadata de transcodificación disponible.",
-    "transcodeDetailsTitle": "Detalles de Transcodificación",
-    "containerLabel": "Contenedor",
-    "videoCodecLabel": "Codec de video",
-    "audioCodecLabel": "Codec de audio",
-    "bitrateLabel": "Bitrate",
     "kbps": "kbps",
-    "resolutionLabel": "Resolución",
     "enableNewTVLayout": "Habilitar nuevo diseño de TV",
     "liveTV": "TV en vivo",
     "liveTvManageTunersEpg": "Administrar sintonizadores y proveedores de EPG",
@@ -1596,13 +1540,11 @@
     "editTunerDevice": "Editar Sintonizador",
     "userAgent": "Agente de usuario",
     "userAgentOptional": "Agente de usuario (opcional)",
-    "maxConcurrentStreams": "Máximo de transmisiones simultáneas",
     "addEpgProvider": "Agregar proovedor EPG",
     "editEpgProvider": "Editar proveedor EPG",
     "xmltvPathUrl": "Ruta/URL de XMLTV",
     "enableAllTuners": "Habilitar para todos los sintonizadores",
     "enabledTuners": "Sintonizadores habilitados",
-    "selectTuners": "Seleccionar sintonizadores",
     "sportsCategories": "Categorías de deportes",
     "kidsCategories": "Categorías infantiles",
     "fileOrUrl": "Archivo o URL",
@@ -1615,14 +1557,6 @@
     "enableStreamLooping": "Habilitar reproducción en bucle",
     "ignoreDts": "Ignorar marcas de tiempo DTS",
     "readAtNativeFramerate": "Leer con la tasa de fotogramas nativa",
-    "failedToDiscoverDevices": "No se pudieron encontrar dispositivos: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Ruta",
     "friendlyName": "Nombre amistoso",
     "url": "URL",
@@ -1646,7 +1580,6 @@
     "maxConcurrentStreamsLabel": "Transmisiones simultáneas máximas",
     "notifications": "Notificaciones",
     "showNewItemNotificationTitle": "Notificaciones para elementos de la biblioteca",
-    "notificationChannelDescription": "Notificaciones para elementos recién agregados",
     "notificationNewEpisodes": "Nuevos episodios agregados",
     "notificationNewItems": "{count, plural, one{{count} elemento nuevo} other{{count} elementos nuevos}}",
     "@notificationNewItems": {
@@ -1683,7 +1616,6 @@
     "profileSettingsOpenAuthAtLaunch": "Mostrar método de autenticación en el bloqueo de la app",
     "toggleSidebar": "Alternar barra lateral",
     "passwordNotRequired": "No requerido, déjalo vacío para no incluir contraseña en el enlace",
-    "authLinkButtonToolTip": "Abrir ventana de enlace de autenticación",
     "connectWithAuthLink": "Conectar con enlace de autenticación",
     "pasteFladderAuthLink": "Pega el enlace de autenticación de Fladder: fladder://login?authLink=...",
     "connect": "Conectar",
@@ -1703,8 +1635,6 @@
     "hidePlayedInLatestDescription": "Ocultar contenido visto de 'Medios Agregados Recientemente'",
     "groupedFoldersTitle": "Bibliotecas agrupadas",
     "groupedFoldersDescription": "Agrupa automáticamente el contenido de las siguientes bibliotecas en vistas como 'Películas', 'Música' y 'TV'.",
-    "downloadTranscoded": "Descargar transcodificado",
-    "downloadOriginal": "Descargar original",
     "personBirthday": "Cumpleaños: {date}",
     "@personBirthday": {
         "description": "Birthday label with formatted date",
@@ -1751,7 +1681,6 @@
     "seekBackInstant": "Busca atrás (Instante)",
     "share": "Compartir",
     "setAs": "Poner como",
-    "audioPlayerPlaybackOptionsTitle": "Opciones de reproducción",
     "audioPlayerRepeatAll": "Repetir todo",
     "showArtist": "Mostrar artista",
     "playerSettingsReplayGainLevelDesc": "Establecer el nivel de ruido destino para la normalización ReplayGain. Un estándar común es -14 dB, pero puede ajustarlo a su preferencia.",

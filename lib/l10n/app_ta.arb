@@ -3,7 +3,6 @@
     "dateAdded": "தேதி சேர்க்கப்பட்டது",
     "groupBy": "மூலம் குழு",
     "home": "வீடு",
-    "homeBannerCarousel": "கொணர்வி",
     "libraryPageSizeTitle": "நூலக பக்க அளவு",
     "logoutUserPopupTitle": "வெளியேறு {userName}?",
     "@logoutUserPopupTitle": {
@@ -17,7 +16,6 @@
     "loop": "லூப்",
     "markAsWatched": "பார்த்தபடி குறி",
     "mediaTypeBook": "நூல்",
-    "noItemsSynced": "எந்த பொருட்களும் ஒத்திசைக்கப்படவில்லை",
     "noServersFound": "புதிய சேவையகங்கள் எதுவும் கிடைக்கவில்லை",
     "normal": "சாதாரண",
     "notPartOfAlbum": "ஆல்பத்தின் ஒரு பகுதியாக இல்லை",
@@ -329,10 +327,8 @@
     "musicAlbum": "ஆல்பம்",
     "mouseDragSupport": "சுட்டியைப் பயன்படுத்தி இழுக்கவும்",
     "name": "பெயர்",
-    "navigation": "வானோடல்",
     "navigationDashboard": "முகப்புப்பெட்டி",
     "navigationFavorites": "பிடித்தவை",
-    "navigationSync": "ஒத்திசைக்கப்பட்டது",
     "never": "ஒருபோதும்",
     "noItemsToShow": "காட்ட உருப்படிகள் இல்லை",
     "noRating": "மதிப்பீடு இல்லை",
@@ -403,7 +399,6 @@
             }
         }
     },
-    "reWatch": "மீண்டும் பார்க்க",
     "read": "{item} படிக்கவும்",
     "@read": {
         "description": "read",
@@ -541,7 +536,6 @@
     "settingsHomeBannerInformationTitle": "பேனர் செய்தி",
     "settingsPlayerCustomSubtitlesTitle": "வசன வரிகள் தனிப்பயனாக்கு",
     "settingsPlayerDesc": "அம்சம்-விகித, மேம்பட்டது",
-    "settingsPlayerMobileWarning": "ஆண்ட்ராய்டு இல் வன்பொருள் முடுக்கம் மற்றும் சொந்த லிபாச் வசன வரிகள் ஆகியவற்றை இயக்குவது சில வசன வரிகள் வழங்கக்கூடாது.",
     "settingsHomeNextUpDesc": "டாச்போர்டு திரையில் காட்டப்பட்டுள்ள சுவரொட்டிகளின் வகை",
     "settingsHomeNextUpTitle": "அடுத்த சுவரொட்டிகள்",
     "settingsNextUpCutoffDays": "அடுத்த வெட்டு நாட்கள்",
@@ -564,7 +558,6 @@
     "showDetails": "விவரங்களைக் காட்டு",
     "showEmpty": "காலியாகக் காட்டு",
     "shuffleGallery": "கலக்கு கேலரி",
-    "shuffleVideos": "வீடியோக்களை மாற்றவும்",
     "somethingWentWrong": "ஏதோ தவறு நடந்தது",
     "somethingWentWrongPasswordCheck": "ஏதோ தவறு நடந்தது. உங்கள் கடவுச்சொல்லை சரிபார்க்கவும்.",
     "sortBy": "வரிசைப்படுத்தவும்",
@@ -586,23 +579,8 @@
     "subtitles": "வசன வரிகள்",
     "switchUser": "பயனரை மாற்றவும்",
     "sync": "ஒத்திசைவு",
-    "syncDeleteItemDesc": "{item} க்கான அனைத்து ஒத்திசைக்கப்பட்ட தரவையும் நீக்கவா?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "ஒத்திசைக்கப்பட்ட உருப்படியை நீக்கு",
     "syncDeletePopupPermanent": "இந்த நடவடிக்கை நிரந்தரமானது மற்றும் உள்நாட்டில் ஒத்திசைக்கப்பட்ட அனைத்து கோப்புகளையும் அகற்றும்",
-    "syncDetails": "விவரங்களை ஒத்திசைக்கவும்",
-    "syncOpenParent": "திறந்த பெற்றோர்",
-    "syncRemoveDataDesc": "ஒத்திசைக்கப்பட்ட வீடியோ தரவை நீக்கவா? இது நிரந்தரமானது மற்றும் நீங்கள் கோப்புகளை மீண்டும் ஒத்திசைக்க வேண்டும்",
     "themeModeDark": "இருண்ட",
-    "syncRemoveDataTitle": "ஒத்திசைக்கப்பட்ட தரவை அகற்றவா?",
-    "syncedItems": "ஒத்திசைக்கப்பட்ட உருப்படிகள்",
     "tag": "{count, plural, one{குறிச்சொல்} other{குறிச்சொற்கள்}}",
     "@tag": {
         "description": "tag",
@@ -630,14 +608,6 @@
         }
     },
     "timeOut": "நேரம்-அவுட்",
-    "totalSize": "மொத்த அளவு: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{வகைகள்} one{வகை}}",
     "@type": {
         "description": "type",
@@ -778,7 +748,6 @@
             }
         }
     },
-    "aboutCreatedBy": "டோனுட்வேர் உருவாக்கியது",
     "aboutSocials": "சமூகங்கள்",
     "subtitle": "வசன வரிகள்",
     "subtitleConfiguration": "வசன கட்டமைப்பு",
@@ -806,9 +775,6 @@
         }
     },
     "deleteFilterConfirmation": "இந்த வடிப்பானை நீக்க விரும்புகிறீர்களா?",
-    "libraryFiltersLimitReached": "வடிகட்டி வரம்பு அடைந்தது (10) சில வடிப்பான்களை அகற்றவும்",
-    "libraryFiltersRemoveAll": "அனைத்து வடிப்பான்களையும் அகற்றவும்",
-    "libraryFiltersRemoveAllConfirm": "இது ஒவ்வொரு நூலகத்திற்கும் சேமிக்கப்பட்ட அனைத்து வடிப்பான்களையும் நீக்கிவிடும்",
     "playerSettingsOrientationTitle": "பிளேயர் நோக்குநிலை",
     "playerSettingsOrientationDesc": "வீடியோ பிளேயரை சில நோக்குநிலைகளுக்கு கட்டாயப்படுத்தவும்",
     "deviceOrientationPortraitUp": "உருவப்படம்",
@@ -840,8 +806,6 @@
         "description": "To indicate a default value, default video player backend"
     },
     "playerSettingsBackendDesc": "உகந்த பின்னணி அனுபவத்திற்கு உங்களுக்கு விருப்பமான மீடியா பிளேயரைத் தேர்வுசெய்க",
-    "noVideoPlayerOptions": "தேர்ந்தெடுக்கப்பட்ட பின்தளத்தில் விருப்பங்கள் இல்லை",
-    "mdkExperimental": "எம்.டி.கே இன்னும் ஒரு சோதனை கட்டத்தில் உள்ளது",
     "skipButtonLabel": "{segment} ஐத் தவிர்",
     "@skipButtonLabel": {
         "placeholders": {
@@ -911,7 +875,6 @@
     },
     "addToQueue": "வரிசையில் சேர்க்கவும்",
     "instantMix": "Instant mix",
-    "audioPlayerPlaybackOptionsTitle": "பின்னணி விருப்பங்கள்",
     "audioPlayerRepeatAll": "Repeat அனைத்தும்",
     "audioPlayerRepeatOff": "Repeat அணை",
     "audioPlayerRepeatOne": "Repeat one",
@@ -938,8 +901,6 @@
     },
     "shareLoginLink": "பங்கு புகுபதிவு இணைப்பு",
     "shareQRCode": "பங்கு QR குறியீடு",
-    "copyLoginLink": "இணைப்பை நகலெடுக்கவும்",
-    "includePassword": "Include password",
     "invalidAuthLink": "தவறான உள்நுழைவு இணைப்பு",
     "gestures": "சைகைகள்",
     "dashboardRecentlyAddedItems": "அண்மைக் காலத்தில் added {name}",
@@ -951,8 +912,6 @@
             }
         }
     },
-    "homeBannerDetailed": "Detailed",
-    "homeBannerTV": "டி.வி",
     "playMusic": "இசையை இயக்கவும்",
     "authenticateWithBiometrics": "{user}ஐ அங்கீகரிக்க பயோமெட்ரிக்சைப் பயன்படுத்தவும்",
     "@authenticateWithBiometrics": {
@@ -1032,8 +991,6 @@
         }
     },
     "closeWindow": "சாளரத்தை மூடு",
-    "maxConcurrentDownloadsTitle": "அதிகபட்ச ஒரே நேரத்தில் பதிவிறக்கங்கள்",
-    "maxConcurrentDownloadsDesc": "Sets the பெருமம் எண் of downloads that can ஓடு at the same time. Set பெறுநர் 0 பெறுநர் முடக்கு the limit.",
     "playbackTrackSelection": "பின்னணி டிராக் தேர்வு",
     "rememberSubtitleSelections": "முந்தைய உருப்படியின் அடிப்படையில் வசன வரிகளை அமைக்கவும்",
     "rememberAudioSelections": "முந்தைய உருப்படியின் அடிப்படையில் ஆடியோ டிராக்கை அமைக்கவும்",
@@ -1065,10 +1022,6 @@
     "newUpdateFoundOnGithub": "Github இல் புதிய அப்டேட் கிடைத்தது",
     "enableBackgroundPostersTitle": "பின்னணி சுவரொட்டிகளை இயக்கவும்",
     "enableBackgroundPostersDesc": "பொருந்தக்கூடிய திரைகளில் சீரற்ற சுவரொட்டிகளைக் காட்டு",
-    "notificationDownloadingDownloading": "பதிவிறக்குகிறது",
-    "notificationDownloadingPaused": "பதிவிறக்கம் இடைநிறுத்தப்பட்டது",
-    "notificationDownloadingFinished": "பதிவிறக்கம் முடிந்தது",
-    "notificationDownloadingError": "பதிவிறக்க பிழை",
     "syncAllItemsTitle": "Sync அனைத்தும் items இருந்து {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -1111,8 +1064,6 @@
             }
         }
     },
-    "syncPauseAll": "அனைத்தையும் இடைநிறுத்து",
-    "syncResumeAll": "அனைத்தையும் தொடரவும்",
     "syncStopAll": "அனைத்தையும் நிறுத்து",
     "syncDeleteAll": "எல்லா கோப்புகளையும் நீக்கு",
     "syncAllFiles": "எல்லா கோப்புகளையும் ஒத்திசைக்கவும்",
@@ -1509,15 +1460,7 @@
     "request": "கோரிக்கை",
     "username": "பயனர் பெயர்",
     "ok": "சரி",
-    "transcodeInfoTitle": "டிரான்ச்கோட் செய்தி",
-    "transcodeInfoNoMetadata": "இல்லை transcoding metadata is available.",
-    "transcodeDetailsTitle": "டிரான்ச்கோட் விவரங்கள்",
-    "containerLabel": "சரக்குப் பெட்டகம்",
-    "videoCodecLabel": "வீடியோ கோடெக்",
-    "audioCodecLabel": "ஆடியோ கோடெக்",
-    "bitrateLabel": "பிட்ரேட்",
     "kbps": "கேபிஎச்",
-    "resolutionLabel": "பகுத்தல்",
     "sponsor": "ஒப்புரவாளர்",
     "sponsorMessage": "நீங்கள் ஃபிளாடரைப் பயன்படுத்துவதை விரும்புகிறீர்கள் என்றால், தற்போதைய மேம்பாடு மற்றும் மேம்பாடுகளை ஆதரிக்க திட்டத்திற்கு நிதியளிப்பதைக் கருத்தில் கொள்ளுங்கள். உங்கள் ஆதரவுக்கு நன்றி!",
     "min": "மணித்துளி",
@@ -1640,13 +1583,11 @@
     "url": "முகவரி",
     "userAgent": "பயனர் முகவர்",
     "userAgentOptional": "பயனர் முகவர் (விரும்பினால்)",
-    "maxConcurrentStreams": "அதிகபட்ச ஒரே நேரத்தில் நீரோடைகள்",
     "addEpgProvider": "EPG வழங்குநரைச் சேர்க்கவும்",
     "editEpgProvider": "EPG வழங்குநரைத் திருத்து",
     "xmltvPathUrl": "எக்ச்எம்எல்டிவி பாதை/URL",
     "enableAllTuners": "அனைத்து ட்யூனர்களுக்கும் இயக்கு",
     "enabledTuners": "இயக்கப்பட்ட ட்யூனர்கள்",
-    "selectTuners": "ட்யூனர்களைத் தேர்ந்தெடுக்கவும்",
     "moviePrefix": "திரைப்பட முன்னொட்டு",
     "movieCategories": "திரைப்பட வகைகள்",
     "newsCategories": "செய்தி வகைகள்",
@@ -1667,14 +1608,6 @@
     "detectDevices": "சாதனங்களைக் கண்டறியவும்",
     "discoveredDevices": "கண்டுபிடிக்கப்பட்ட சாதனங்கள்",
     "noDevicesFound": "சாதனங்கள் எதுவும் இல்லை",
-    "failedToDiscoverDevices": "சாதனங்களைக் கண்டறிய முடியவில்லை: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "பாதை",
     "maxConcurrentStreamsLabel": "அதிகபட்ச ஒரே நேரத்தில் நீரோடைகள்",
     "noCategories": "பிரிவுகள் இல்லை",
@@ -1686,7 +1619,6 @@
     "enableNewTVLayoutDesc": "பெரிய டிவி பாணி பேனர்களை டாச்போர்டில் காட்டு. இது எதிர்கால வெளியீட்டில் இயல்புநிலை அமைப்பாக மாறும்.",
     "notifications": "அறிவிப்புகள்",
     "showNewItemNotificationTitle": "Notifications க்கு library items",
-    "notificationChannelDescription": "புதிதாக சேர்க்கப்பட்ட உருப்படிகளுக்கான அறிவிப்புகள்",
     "notificationNewEpisodes": "புதிய அத்தியாயங்கள் சேர்க்கப்பட்டன",
     "notificationNewItems": "{count, plural, one{{count} புதிய item} other{{count} புதிய items}}",
     "@notificationNewItems": {
@@ -1724,7 +1656,6 @@
     "toggleSidebar": "பக்கப்பட்டியை மாற்றவும்",
     "linkData": "இணைப்பு தரவு",
     "passwordNotRequired": "தேவையில்லை, இணைப்பில் கடவுச்சொல்லை சேர்க்காமல் இருக்க காலியாக விடவும்",
-    "authLinkButtonToolTip": "அங்கீகார இணைப்பு உரையாடலைத் திறக்கவும்",
     "connectWithAuthLink": "அங்கீகார இணைப்புடன் இணைக்கவும்",
     "pasteFladderAuthLink": "flutter auth இணைப்பை ஒட்டவும் flutter:///login?authLink=...",
     "connect": "இணை",
@@ -1744,8 +1675,6 @@
     "hidePlayedInLatestDescription": "'அண்மைக் காலத்தில் சேர்க்கப்பட்ட மீடியா' இலிருந்து பார்த்த உள்ளடக்கத்தை மறை",
     "groupedFoldersTitle": "தொகுக்கப்பட்ட நூலகங்கள்",
     "groupedFoldersDescription": "பின்வரும் நூலகங்களிலிருந்து உள்ளடக்கத்தை 'திரைப்படங்கள்', 'இசை' மற்றும் 'டிவி' போன்ற காட்சிகளாகத் தானாகவே குழுவாக்கவும்.",
-    "downloadTranscoded": "பதிவிறக்கம் குறியிடப்பட்டது",
-    "downloadOriginal": "அசல் பதிவிறக்க",
     "personBirthday": "பிறந்த நாள்: {date}",
     "@personBirthday": {
         "description": "Birthday label with formatted date",

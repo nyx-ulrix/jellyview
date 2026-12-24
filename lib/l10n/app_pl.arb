@@ -179,7 +179,6 @@
     "hideEmpty": "Ukryj puste",
     "home": "Strona główna",
     "homeBannerSlideshow": "Pokaz slajdów",
-    "homeBannerCarousel": "Karuzela",
     "heightOffset": "Odchylenie wysokości",
     "info": "Informacje",
     "invalidUrl": "Nieprawidłowy URL",
@@ -236,11 +235,8 @@
     "mouseDragSupport": "Przeciągnij za pomocą myszy",
     "name": "Nazwa",
     "musicAlbum": "{count, plural, one{Album} few{Albumy} many{Albumów} other{Albumów}}",
-    "navigation": "Nawigacja",
     "navigationDashboard": "Kokpit",
     "navigationFavorites": "Ulubione",
-    "navigationSync": "Pobrane",
-    "noItemsSynced": "Brak pobranych treści",
     "noItemsToShow": "Brak treści do pokazania",
     "noRating": "Brak oceny",
     "noSuggestionsFound": "Nie znaleziono sugestii",
@@ -283,7 +279,6 @@
     "quickConnectAction": "Wprowadź kod szybkiego połączenia dla",
     "quickConnectTitle": "Szybkie połączenie",
     "quickConnectWrongCode": "Kod niepoprawny",
-    "reWatch": "Obejrzyj ponownie",
     "recursive": "Rekurencyjnie",
     "refresh": "Odśwież",
     "refreshMetadata": "Odśwież metadane",
@@ -364,21 +359,10 @@
     "subtitles": "Napisy",
     "switchUser": "Zmień użytkownika",
     "sync": "Pobierz",
-    "syncOpenParent": "Otwórz nadrzędny",
-    "syncRemoveDataTitle": "Usunąć pobrane dane?",
-    "syncedItems": "Pobrane elementy",
     "themeModeDark": "Ciemny",
     "themeModeLight": "Jasny",
     "themeModeSystem": "Systemowy",
     "timeOut": "Przerwa",
-    "totalSize": "Całkowity rozmiar: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "unableToReverseAction": "Ta akcja jest nieodwracalna. Usunie wszystkie istniejące ustawienia.",
     "unknown": "Nieznany",
     "useDefaults": "Użyj domyślnych",
@@ -443,7 +427,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Stworzone przez DonutWare",
     "aboutVersion": "Wersja: {version}",
     "@aboutVersion": {
         "placeholders": {
@@ -471,7 +454,6 @@
             }
         }
     },
-    "libraryFiltersRemoveAll": "Usuń wszystkie filtry",
     "schemeSettingsMonochrome": "Monochromatyczny",
     "schemeSettingsVibrant": "Żywy",
     "schemeSettingsExpressive": "Ekspresywny",
@@ -491,8 +473,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "Wybrany backend nie ma żadnych opcji",
-    "mdkExperimental": "MDK jest dalej w fazie eksperymentalnej",
     "skipButtonLabel": "Pomiń {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -599,7 +579,6 @@
     },
     "playLabel": "Odtwórz",
     "somethingWentWrongPasswordCheck": "Coś poszło nie tak. Zweryfikuj swoje hasło.",
-    "syncDeleteItemTitle": "Usuń pobrany element",
     "never": "Nigdy",
     "other": "Inne",
     "search": "Wyszukaj",
@@ -652,7 +631,6 @@
             }
         }
     },
-    "syncDetails": "Szczegóły pobranego pliku",
     "save": "Zapisz",
     "settingSecurityApplockTitle": "Blokada aplikacji",
     "scanYourFingerprintToAuthenticate": "Zeskanuj swój odcisk palca, żeby uwierzytelnić {user}",
@@ -665,7 +643,6 @@
     },
     "selectTime": "Wybierz czas",
     "settingsClientDesc": "Ogólne, Przerwa, Układ, Motyw",
-    "settingsPlayerMobileWarning": "Włączenie akceleracji sprzętowej i natywnej biblioteki napisów \"libass\" na Androidzie może spowodować, że niektóre napisy się nie wyrenderują.",
     "settingsNextUpCutoffDays": "Dni do ukrycia w sekcji \"Następne\"",
     "settingsQuickConnectTitle": "Szybkie łączenie",
     "videoScalingScaleDown": "Skaluj w Dół",
@@ -725,15 +702,6 @@
     "showDetails": "Pokaż szczegóły",
     "themeColor": "Kolor motywu",
     "addToNewPlaylist": "Nowa playlista",
-    "syncDeleteItemDesc": "Czy chcesz usunąć wszystkie pobrane dane dla {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "userName": "Nazwa użytkownika",
     "viewPhotos": "Pokaż zdjęcia",
     "continuePage": "Kontynuuj - strona {page}",
@@ -782,7 +750,6 @@
     "controls": "Sterowanie",
     "parentalRating": "Klasyfikacja wiekowa",
     "shuffleGallery": "Losuj galerie",
-    "shuffleVideos": "Losuj wideo",
     "addedToPlaylist": "Dodano do playlisty {playlistName}",
     "@addedToPlaylist": {
         "placeholders": {
@@ -826,7 +793,6 @@
         }
     },
     "pathEditDesc": "Ta lokalizacja jest ustawiana dla wszystkich użytkowników, dotychczas pobrane treści nie będą już dostępne, ale pozostaną na urządzeniu.",
-    "syncRemoveDataDesc": "Usunąć pobrane dane? Ta operacja jest nieodwracalna w związku z czym konieczne będzie ponowne pobranie plików",
     "writer": "{count, plural, one{Scenarzysta} few{Scenarzyści} many{Scenarzystów} other{Scenarzystów}}",
     "@writer": {
         "description": "writer",
@@ -864,7 +830,6 @@
             }
         }
     },
-    "libraryFiltersLimitReached": "Limit filtrów osiągnięty (10), usuń niektóre filtry",
     "deviceOrientationPortraitUp": "Pionowo Góra",
     "deviceOrientationPortraitDown": "Pionowo Dół",
     "version": "Wersja",
@@ -895,12 +860,6 @@
     "newUpdateFoundOnGithub": "Znaleziono nową aktualizacje na Githubie",
     "enableBackgroundPostersTitle": "Włącz plakaty w tle",
     "enableBackgroundPostersDesc": "Pokazuj losowe plakaty w odpowiednich miejscach",
-    "notificationDownloadingDownloading": "Pobieranie",
-    "notificationDownloadingPaused": "Pobieranie zatrzymane",
-    "notificationDownloadingFinished": "Pobieranie zakończone",
-    "notificationDownloadingError": "Błąd pobierania",
-    "syncPauseAll": "Zatrzymaj wszystkie",
-    "syncResumeAll": "Wznów wszystkie",
     "syncStopAll": "Zatrzymaj wszystkie",
     "syncDeleteAll": "Usuń wszystkie pliki",
     "syncAllFiles": "Pobierz wszystkie pliki",
@@ -943,11 +902,7 @@
     },
     "shareLoginLink": "Udostępnij link do logowania",
     "shareQRCode": "Udostępnij kod QR",
-    "copyLoginLink": "Skopiuj link",
-    "includePassword": "Uwzględnij hasło",
     "invalidAuthLink": "Nieprawidłowy link logowania",
-    "homeBannerDetailed": "Szczegółowy",
-    "homeBannerTV": "TV",
     "mediaTypeTV": "{count, plural, one{Kanał TV} few{Kanały TV} many{Kanałów TV} other{Kanałów TV}}",
     "@mediaTypeTV": {
         "description": "TV Channel (plural)",
@@ -978,7 +933,6 @@
     },
     "autoNextOffSmartDesc": "Pokazuje ekran następnego elementu gdy napisy końcowe się zaczynają jeśli pozostało nie więcej niż 10 sekund po napisach. Inaczej pokazuje ekran następnego elementu z 30 sekundami czasu odtwarzania pozostałego",
     "unableToPlayMedia": "Wystąpił błąd podczas wyszukiwania kompatybilnego typu mediów",
-    "libraryFiltersRemoveAllConfirm": "To usunie wszystkie zapisane filtry dla każdej biblioteki",
     "deviceOrientationLandscapeLeft": "Poziomo Lewy",
     "deviceOrientationLandscapeRight": "Poziomo Prawy",
     "settingsLayoutSizesTitle": "Rozmiary Układu",
@@ -1003,8 +957,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "Maksymalna ilość jednoczesnego pobierania",
-    "maxConcurrentDownloadsDesc": "Ustawia maksymalną liczbę pobrań, które mogą być uruchamiane jednocześnie. Ustaw 0 aby wyłączyć limit.",
     "playbackTrackSelection": "Wybór ścieżki odtwarzania",
     "rememberSubtitleSelections": "Ustaw ścieżkę napisów na podstawie poprzedniego elementu",
     "rememberAudioSelections": "Ustaw ścieżkę audio na podstawie poprzedniego elementu",
@@ -1446,15 +1398,7 @@
     "request": "Żądanie",
     "username": "Nazwa użytkownika",
     "ok": "OK",
-    "transcodeInfoTitle": "Informacje o Transkodowaniu",
-    "transcodeInfoNoMetadata": "Brak dostępnych metadanych transkodowania.",
-    "transcodeDetailsTitle": "Szczegóły Transkodowania",
-    "containerLabel": "Kontener",
-    "videoCodecLabel": "Koder wideo",
-    "audioCodecLabel": "Koder audio",
-    "bitrateLabel": "Bitrate",
     "kbps": "kbps",
-    "resolutionLabel": "Rozdzielczość",
     "sponsor": "Sponsor",
     "sponsorMessage": "Jeśli lubisz używać Fladdera, rozważ wspieranie projektu aby wspomóc ciągły rozwój i ulepszenia. Dzięki za Twoje wsparcie!",
     "min": "min",
@@ -1574,13 +1518,11 @@
     "url": "URL",
     "userAgent": "User Agent",
     "userAgentOptional": "User Agent (opcjonalnie)",
-    "maxConcurrentStreams": "Maksimum Równoczesnych Strumieni",
     "addEpgProvider": "Dodaj Dostawcę EPG",
     "editEpgProvider": "Edytuj Dostawcę EPG",
     "xmltvPathUrl": "Ścieżka/URL XMLTV",
     "enableAllTuners": "Włącz dla wszystkich tunerów",
     "enabledTuners": "Włączone tunery",
-    "selectTuners": "Wybierz tunery",
     "moviePrefix": "Przedrostek filmu",
     "movieCategories": "Kategorie filmów",
     "newsCategories": "Kategorie wiadomości",
@@ -1601,14 +1543,6 @@
     "detectDevices": "Wykryj Urządzenia",
     "discoveredDevices": "Odkryte Urządzenia",
     "noDevicesFound": "Brak znalezionych urządzeń",
-    "failedToDiscoverDevices": "Nie udało się odkryć urządzeń: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Ścieżka",
     "maxConcurrentStreamsLabel": "Maksimum Równoczesnych Strumieni",
     "noCategories": "Brak kategorii",
@@ -1620,7 +1554,6 @@
     "enableNewTVLayoutDesc": "Pokaż większe bannery w stylu TV na pulpicie. To stanie się domyślnym układem w przyszłej wersji.",
     "notifications": "Powiadomienia",
     "showNewItemNotificationTitle": "Powiadomienia dla elementów biblioteki",
-    "notificationChannelDescription": "Powiadomienia dla nowo dodanych elementów",
     "notificationNewEpisodes": "Nowe dodane odcinki",
     "notificationNewItems": "{count, plural, one{{count} nowy element} few{{count} nowe elementy} many{{count} nowych elementów} other{{count} nowych elementów}}",
     "@notificationNewItems": {
@@ -1658,7 +1591,6 @@
     "toggleSidebar": "Przełącz pasek boczny",
     "linkData": "Dane Łącza",
     "passwordNotRequired": "Nie wymagane, pozostaw puste aby nie uwzględniać hasła w łączu",
-    "authLinkButtonToolTip": "Otwórz dialog łącza auth",
     "connectWithAuthLink": "Połącz z linkiem uwierzytelniania",
     "pasteFladderAuthLink": "Wklej fladder auth link fladder://login?authLink=...",
     "connect": "Połącz",
@@ -1678,8 +1610,6 @@
     "hidePlayedInLatestDescription": "Ukryj obejrzaną zawartość z 'Ostatnio Dodane Multimedia'",
     "groupedFoldersTitle": "Zgrupowane Biblioteki",
     "groupedFoldersDescription": "Automatycznie grupuj zawartość z następujących bibliotek w widoki takie jak 'Filmy', 'Muzyka' i 'TV'.",
-    "downloadTranscoded": "Pobierz transkodowane",
-    "downloadOriginal": "Pobierz oryginalne",
     "airsIn": "Emisja za {count} {duration}",
     "@airsIn": {
         "description": "airsIn",
@@ -1741,7 +1671,6 @@
     "seekForwardInstant": "Przewiń do przodu (natychmiast)",
     "seekBackInstant": "Przewiń do tyłu (natychmiast)",
     "addToQueue": "Dodaj do kolejki",
-    "audioPlayerPlaybackOptionsTitle": "Ustawienia odtwarzania",
     "audioPlayerRepeatAll": "Powtarzaj wszystkie",
     "audioPlayerRepeatOff": "Powtarzanie wyłączone",
     "audioPlayerRepeatOne": "Powtarzaj jeden",
@@ -1868,9 +1797,7 @@
     },
     "settingsPlayerPlayPauseFadeTitle": "Zanikanie głośności przy pauzie",
     "applyFilter": "Zastosuj filtry",
-    "showInSideBar": "Pokaż w pasku bocznym",
     "hideInSideBar": "Ukryj z paska bocznego",
-    "showInSideBarDesc": "Pokaż ten filtr w pasku bocznym dla szybkiego dostępu",
     "mediaTypeCollection": "{count, plural, one{Kolekcja} other{Kolekcje}}",
     "@mediaTypeCollection": {
         "description": "Collection (plural)",
@@ -1893,8 +1820,6 @@
             }
         }
     },
-    "playItems": "Odtwórz elementy",
-    "shuffleItems": "Miksuj elementy",
     "disc": "Płyta {number}",
     "@disc": {
         "description": "disc",
@@ -1968,6 +1893,5 @@
     "libraryNoFiltersSaved": "Nie zapisano żadnych filtrów biblioteki",
     "addTo": "Dodaj do",
     "sideBar": "Panel boczny",
-    "musicSideBar": "Panel z muzyką",
-    "showOnDashboard": "Pokaż w panelu głównym"
+    "musicSideBar": "Panel z muzyką"
 }

@@ -224,12 +224,8 @@
     "@musicAlbum": {},
     "name": "Naziv",
     "@name": {},
-    "navigation": "Navigacija",
-    "@navigation": {},
     "navigationFavorites": "Favoriti",
     "@navigationFavorites": {},
-    "navigationSync": "Sinkronizirano",
-    "@navigationSync": {},
     "never": "Nikada",
     "@never": {},
     "noRating": "Nema ratinga",
@@ -278,8 +274,6 @@
     "@forceRefresh": {},
     "grid": "Mreža",
     "@grid": {},
-    "reWatch": "Ponovno gledaj",
-    "@reWatch": {},
     "played": "Reproducirano",
     "@played": {},
     "server": "Server",
@@ -500,8 +494,6 @@
     },
     "subtitleConfigurator": "Konfigurator titlova",
     "@subtitleConfigurator": {},
-    "syncedItems": "Sinkronizirane stavke",
-    "@syncedItems": {},
     "timeAndAnnotation": "{minutes} i {seconds}",
     "@timeAndAnnotation": {
         "description": "timeAndAnnotation",
@@ -510,14 +502,6 @@
                 "type": "String"
             },
             "seconds": {
-                "type": "String"
-            }
-        }
-    },
-    "totalSize": "Ukupna veličina: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
                 "type": "String"
             }
         }
@@ -583,8 +567,6 @@
     "@fetchingLibrary": {},
     "homeBannerSlideshow": "Prikaz slajdova",
     "@homeBannerSlideshow": {},
-    "homeBannerCarousel": "Vrtuljak",
-    "@homeBannerCarousel": {},
     "loggedIn": "Prijavljen",
     "@loggedIn": {},
     "metaDataSavedFor": "Meta podaci spremljeni za {item}",
@@ -615,8 +597,6 @@
     "@mouseDragSupport": {},
     "navigationDashboard": "Nadzorna ploča",
     "@navigationDashboard": {},
-    "noItemsSynced": "Nema sinkroniziranih stavki",
-    "@noItemsSynced": {},
     "noItemsToShow": "Nema stavki za prikaz",
     "@noItemsToShow": {},
     "none": "Ništa",

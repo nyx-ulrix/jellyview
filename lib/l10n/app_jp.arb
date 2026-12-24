@@ -299,13 +299,10 @@
     "mouseDragSupport": "マウスでドラッグ",
     "musicAlbum": "アルバム",
     "name": "名前",
-    "navigation": "ナビゲーション",
     "navigationDashboard": "ダッシュボード",
     "navigationFavorites": "お気に入り",
-    "navigationSync": "同期済み",
     "never": "なし",
     "nextUp": "次へ",
-    "noItemsSynced": "同期されたアイテムはありません",
     "noItemsToShow": "表示するアイテムがありません",
     "noRating": "評価なし",
     "noResults": "結果がありません",
@@ -383,7 +380,6 @@
             }
         }
     },
-    "reWatch": "再視聴",
     "read": "{item}を読む",
     "@read": {
         "description": "読む",
@@ -525,7 +521,6 @@
     "settingsPlayerCustomSubtitlesDesc": "サイズ、色、位置、アウトラインをカスタマイズする",
     "settingsPlayerCustomSubtitlesTitle": "字幕のカスタマイズ",
     "settingsPlayerDesc": "アスペクト比, 高度な",
-    "settingsPlayerMobileWarning": "Androidでハードウェアアクセラレーションとネイティブlibass字幕を有効にすると、一部の字幕がレンダリングされない場合があります。",
     "settingsPlayerNativeLibassAccelDesc": "ビデオプレーヤーlibass字幕レンダラーを使用する",
     "settingsPlayerNativeLibassAccelTitle": "ネイティブlibass字幕",
     "settingsPlayerTitle": "プレーヤー",
@@ -545,7 +540,6 @@
     "showDetails": "詳細を表示",
     "showEmpty": "空を表示",
     "shuffleGallery": "ギャラリーをシャッフル",
-    "shuffleVideos": "ビデオをシャッフル",
     "somethingWentWrong": "問題が発生しました",
     "somethingWentWrongPasswordCheck": "何かがうまくいかなかった、パスワードを確認してください",
     "sortBy": "並び替え",
@@ -567,22 +561,7 @@
     "subtitles": "字幕",
     "switchUser": "ユーザーを切り替える",
     "sync": "同期",
-    "syncDeleteItemDesc": "すべての同期されたデータを削除しますか？\n{item}",
-    "@syncDeleteItemDesc": {
-        "description": "同期削除アイテムのポップアップウィンドウ",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "同期されたアイテムを削除",
     "syncDeletePopupPermanent": "この操作は恒久的であり、すべてのローカルに同期されたファイルを削除します",
-    "syncDetails": "詳細を同期",
-    "syncOpenParent": "親を開く",
-    "syncRemoveDataDesc": "同期されたビデオデータを削除しますか？これは永久的なもので、ファイルを再同期する必要があります",
-    "syncRemoveDataTitle": "同期データを削除しますか？",
-    "syncedItems": "同期されたアイテム",
     "tag": "{count, plural, one{タグ} other{タグ}}",
     "@tag": {
         "description": "タグ",
@@ -611,14 +590,6 @@
         }
     },
     "timeOut": "タイムアウト",
-    "totalSize": "合計サイズ: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{タイプ} one{タイプ}}",
     "@type": {
         "description": "タイプ",
@@ -681,7 +652,6 @@
     },
     "shareLoginLink": "ログインリンクをシェア",
     "shareQRCode": "QRコードをスキャン",
-    "copyLoginLink": "リンクをコピー",
     "invalidAuthLink": "ログインリンクが無効です",
     "homeBannerSlideshow": "スライドショー"
 }

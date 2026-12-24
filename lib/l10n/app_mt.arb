@@ -47,8 +47,6 @@
     },
     "libraryPageSizeDesc": "Issettja l-ammont biex tgħabbi kull darba. 0 titfi l-ippejġjar.",
     "@libraryPageSizeDesc": {},
-    "homeBannerCarousel": "Karużell",
-    "@homeBannerCarousel": {},
     "metadataRefreshFull": "Ibdel il-metadejta kollha",
     "@metadataRefreshFull": {},
     "parentalRating": "Klassifikazzjoni tal-Ġenituri",
@@ -103,8 +101,6 @@
     },
     "fontSize": "Daqs tal-font",
     "@fontSize": {},
-    "navigationSync": "Sinkronizzat",
-    "@navigationSync": {},
     "hideEmpty": "Aħbi l-vojt",
     "@hideEmpty": {},
     "library": "{count, plural, other{Libreriji} one{Librerija}}",
@@ -119,8 +115,6 @@
     },
     "mediaTypeBook": "Ktieb",
     "@mediaTypeBook": {},
-    "noItemsSynced": "Ebda item issinkronizzat",
-    "@noItemsSynced": {},
     "outlineColor": "Kulur tal-kontorn",
     "@outlineColor": {},
     "playFromStart": "Ibda {name} mill-bidu",
@@ -460,8 +454,6 @@
     },
     "close": "Agħlaq",
     "@close": {},
-    "navigation": "Navigazzjoni",
-    "@navigation": {},
     "mediaTypeEpisode": "Episodju",
     "@mediaTypeEpisode": {},
     "mediaTypeFolder": "Fowlder",
@@ -525,8 +517,6 @@
     "@openShow": {},
     "playLabel": "Ibda",
     "@playLabel": {},
-    "reWatch": "Erġa ara",
-    "@reWatch": {},
     "incorrectPinTryAgain": "PIN żbaljat. Erġa ’pprova.",
     "@incorrectPinTryAgain": {},
     "readFromStart": "Aqra {item} mill-bidu",
@@ -700,23 +690,8 @@
     "@subtitles": {},
     "sync": "Issinkronizza",
     "@sync": {},
-    "syncDeleteItemDesc": "Ħassar id-dejta ssinkronizzata kollha għal {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "syncDeletePopupPermanent": "Din l-azzjoni hija permanenti u se tneħħi l-fajls kollha ssinkronizzati lokalment",
     "@syncDeletePopupPermanent": {},
-    "syncOpenParent": "Iftaħ il-ġenitur",
-    "@syncOpenParent": {},
-    "syncRemoveDataDesc": "Ħassar id-dejta tal-vidjo ssinkronizzata? Dan huwa permanenti u se jkollok bżonn biex tissinkronizza mill-ġdid il-fajls",
-    "@syncRemoveDataDesc": {},
-    "syncedItems": "Items issinkronizzati",
-    "@syncedItems": {},
     "tag": "{count, plural, one{Tikketta} other{Tikketti}}",
     "@tag": {
         "description": "tag",
@@ -733,14 +708,6 @@
     "@themeColor": {},
     "themeModeDark": "Skur",
     "@themeModeDark": {},
-    "totalSize": "Daqs totali: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Tipi} one{Tip}}",
     "@type": {
         "description": "type",
@@ -851,8 +818,6 @@
     "@settingsBlurEpisodesDesc": {},
     "settingsPlayerBufferSizeTitle": "Daqs tal-bafer tal-vidjo",
     "@settingsPlayerBufferSizeTitle": {},
-    "shuffleVideos": "Ħarbat il-vidjows",
-    "@shuffleVideos": {},
     "settingsPlayerVideoHWAccelDesc": "Uża l-GPU biex turi l-vidjo (rakkomandat)",
     "@settingsPlayerVideoHWAccelDesc": {},
     "settingsPosterSize": "Daqs tal-kartellun",
@@ -901,8 +866,6 @@
     "@settingsEnableOsMediaControls": {},
     "settingsPlayerCustomSubtitlesTitle": "Ippersonalizza s-sottotitoli",
     "@settingsPlayerCustomSubtitlesTitle": {},
-    "settingsPlayerMobileWarning": "Meta tixgħel l-aċċellerazzjoni tal-ħardwer u s-sottotitoli tal-libass nattivi fuq l-Android dan jista’ jikkawża li xi sottotitoli ma jirrendux.",
-    "@settingsPlayerMobileWarning": {},
     "settingsHomeNextUpDesc": "Tip ta’ posters murija fid-daxxbord",
     "@settingsHomeNextUpDesc": {},
     "settingsShowScaleSlider": "Uri s-slajd tad-daqs tal-powster",
@@ -927,10 +890,6 @@
     "@syncNoFolderSetup": {},
     "sortBy": "Issortja skont",
     "@sortBy": {},
-    "syncRemoveDataTitle": "Neħħi d-dejta ssinkronizzata?",
-    "@syncRemoveDataTitle": {},
-    "syncDetails": "Issinkronizza d-dettalji",
-    "@syncDetails": {},
     "addedToCollection": "Miżjud mal-kollezzjoni ta' {collectionName}",
     "@addedToCollection": {
         "placeholders": {
@@ -969,8 +928,6 @@
     "@settingsQuickConnectTitle": {},
     "start": "Ibda",
     "@start": {},
-    "syncDeleteItemTitle": "Ħassar l-oġġett issinkronizzat",
-    "@syncDeleteItemTitle": {},
     "writer": "{count, plural, other{Kittieb} two{Kittieba}}",
     "@writer": {
         "description": "writer",
@@ -1032,10 +989,6 @@
             }
         }
     },
-    "libraryFiltersRemoveAll": "Neħħi l-filtri kollha",
-    "@libraryFiltersRemoveAll": {},
-    "libraryFiltersRemoveAllConfirm": "Dan se jħassar il-filtri kollha ssejvjati għal kull librerija",
-    "@libraryFiltersRemoveAllConfirm": {},
     "playerSettingsOrientationTitle": "Orjentazzjoni tal-plejer",
     "@playerSettingsOrientationTitle": {},
     "playerSettingsOrientationDesc": "Ġiegħel lill-video player f ’ċerti orjentazzjonijiet",
@@ -1062,8 +1015,6 @@
     "@deviceOrientationLandscapeLeft": {},
     "deleteFilterConfirmation": "Żgur tixtieq tħassar dan il-filtru?",
     "@deleteFilterConfirmation": {},
-    "libraryFiltersLimitReached": "Il-limitu tal-filtru milħuq (10) neħħi xi filtri",
-    "@libraryFiltersLimitReached": {},
     "unableToSyncItem": "Ma jistax jissinkronizza {item}, ġrat xi ħaġa ħażina",
     "@unableToSyncItem": {
         "placeholders": {
@@ -1074,8 +1025,6 @@
     },
     "updateFilterForLibrary": "Aġġorna l-filtru",
     "@updateFilterForLibrary": {},
-    "aboutCreatedBy": "Maħluqa minn DonutWare",
-    "@aboutCreatedBy": {},
     "clientSettingsSchemeVariantTitle": "Varjant tal-iskema",
     "@clientSettingsSchemeVariantTitle": {},
     "schemeSettingsFidelity": "Fidelta’",
@@ -1104,10 +1053,6 @@
     "@resumeVideo": {},
     "playerSettingsBackendTitle": "Backend tal-plejer tal-vidjow",
     "@playerSettingsBackendTitle": {},
-    "noVideoPlayerOptions": "Il-backend magħżul m' għandux għażliet",
-    "@noVideoPlayerOptions": {},
-    "mdkExperimental": "L-MDK għadha fi stadju sperimentali",
-    "@mdkExperimental": {},
     "skipButtonLabel": "(A)qbeż {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -1160,10 +1105,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "Massimu ta’ tniżżil fl-istess ħin",
-    "@maxConcurrentDownloadsTitle": {},
-    "maxConcurrentDownloadsDesc": "Jistabbilixxi n-numru massimu ta’ tniżżil li jista’ jaħdem fl-istess ħin. Issettja għal 0 biex tneħħi l-limitu.",
-    "@maxConcurrentDownloadsDesc": {},
     "playbackTrackSelection": "Għażla tat-trekk tad-daqq",
     "@playbackTrackSelection": {},
     "rememberSubtitleSelections": "Issettja t-trekk tas-sottotitlu bbażat fuq l-oġġett preċedenti",

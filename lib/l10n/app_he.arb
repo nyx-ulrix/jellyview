@@ -99,7 +99,6 @@
     "groupBy": "לקבץ לפי",
     "addToQueue": "הוסף לתור",
     "ascending": "בסדר עולה",
-    "audioPlayerPlaybackOptionsTitle": "אפשרויות השמעה",
     "audioPlayerRepeatAll": "חזור על הכל",
     "audioPlayerShuffle": "ערבב",
     "showArtist": "הצג אמן",
@@ -125,7 +124,6 @@
     },
     "shareLoginLink": "שתף קישור התחברות",
     "shareQRCode": "שתף קוד QR",
-    "copyLoginLink": "העתק קישור",
     "invalidAuthLink": "קישור התחברות לא תקין",
     "continuePage": "המשך - עמוד {page}",
     "@continuePage": {
@@ -221,11 +219,8 @@
             }
         }
     },
-    "includePassword": "כולל סיסמה",
     "hide": "הסתר",
     "home": "בית",
-    "homeBannerDetailed": "מפורט",
-    "homeBannerTV": "טלוויזיה",
     "info": "מידע",
     "libraryFetchNoItemsFound": "לא נמצאו פריטים. נסו הגדרות שונות.",
     "list": "רשימה",
@@ -424,11 +419,8 @@
         }
     },
     "name": "שם",
-    "navigation": "ניווט",
     "navigationFavorites": "מועדפים",
-    "navigationSync": "סונכרן",
     "never": "אף פעם",
-    "noItemsSynced": "לא סונכרנו פריטים",
     "noItemsToShow": "אין פריטים להצגה",
     "noRating": "ללא דירוג",
     "noResults": "אין תוצאות",
@@ -494,7 +486,6 @@
             }
         }
     },
-    "reWatch": "צפה מחדש",
     "read": "קרא {item}",
     "@read": {
         "description": "read",

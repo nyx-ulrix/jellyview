@@ -299,13 +299,10 @@
     "mouseDragSupport": "Glisser avec la souris",
     "musicAlbum": "{count, plural, one{Album} other{Albums}}",
     "name": "Nom",
-    "navigation": "Navigation",
     "navigationDashboard": "Tableau de bord",
     "navigationFavorites": "Favoris",
-    "navigationSync": "Synchronisé",
     "never": "Jamais",
     "nextUp": "Suivant",
-    "noItemsSynced": "Aucun élément synchronisé",
     "noItemsToShow": "Aucun élément à afficher",
     "noRating": "Pas de note",
     "noResults": "Aucun résultat",
@@ -383,7 +380,6 @@
             }
         }
     },
-    "reWatch": "Revoir",
     "read": "Lire {item}",
     "@read": {
         "description": "lire",
@@ -525,7 +521,6 @@
     "settingsPlayerCustomSubtitlesDesc": "Personnaliser la taille, couleur, position, contour",
     "settingsPlayerCustomSubtitlesTitle": "Personnaliser les sous-titres",
     "settingsPlayerDesc": "Ratio d'aspect, Avancé",
-    "settingsPlayerMobileWarning": "Activer l'accélération matérielle et les sous-titres libass natifs sur Android peut entraîner un rendu incorrect de certains sous-titres.",
     "settingsPlayerNativeLibassAccelDesc": "Utiliser le moteur de sous-titres libass du lecteur vidéo",
     "settingsPlayerNativeLibassAccelTitle": "Sous-titres libass natifs",
     "settingsPlayerTitle": "Lecteur",
@@ -545,7 +540,6 @@
     "showDetails": "Afficher les détails",
     "showEmpty": "Afficher les vides",
     "shuffleGallery": "Mélanger la galerie",
-    "shuffleVideos": "Lecture aléatoire des vidéos",
     "somethingWentWrong": "Une erreur s'est produite",
     "somethingWentWrongPasswordCheck": "Une erreur s'est produite. Vérifiez votre mot de passe.",
     "sortBy": "Trier par",
@@ -567,22 +561,7 @@
     "subtitles": "Sous-titres",
     "switchUser": "Changer d'utilisateur",
     "sync": "Synchroniser",
-    "syncDeleteItemDesc": "Supprimer toutes les données synchronisées pour {item} ?",
-    "@syncDeleteItemDesc": {
-        "description": "Fenêtre contextuelle de suppression d'élément synchronisé",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Supprimer l'élément synchronisé",
     "syncDeletePopupPermanent": "Cette action est permanente et supprimera tous les fichiers synchronisés localement",
-    "syncDetails": "Détails de synchronisation",
-    "syncOpenParent": "Ouvrir le parent",
-    "syncRemoveDataDesc": "Supprimer les données vidéo synchronisées ? Cette action est permanente et vous devrez resynchroniser les fichiers",
-    "syncRemoveDataTitle": "Supprimer les données synchronisées ?",
-    "syncedItems": "Éléments synchronisés",
     "tag": "{count, plural, one{Étiquette} other{Étiquettes}}",
     "@tag": {
         "description": "étiquette",
@@ -611,14 +590,6 @@
         }
     },
     "timeOut": "Délai d'attente",
-    "totalSize": "Taille totale : {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Types} one{Type}}",
     "@type": {
         "description": "type",
@@ -691,7 +662,6 @@
     },
     "syncStatusNotFound": "Introuvable",
     "settingsHomeBannerTitle": "Bannière d'accueil",
-    "aboutCreatedBy": "Créé par DonutWare",
     "unableToSyncItem": "Impossible de synchroniser {item}, une erreur s'est produite",
     "@unableToSyncItem": {
         "placeholders": {
@@ -753,7 +723,6 @@
     "screenBrightness": "Luminosité de l'écran",
     "scale": "Échelle",
     "playBackSettings": "Paramètres de lecture",
-    "homeBannerCarousel": "Carrousel",
     "settingsHomeBannerDescription": "Afficher sous forme de diaporama, carrousel ou masquer la bannière",
     "removedFromCollection": "Retiré de la collection {collectionName}",
     "@removedFromCollection": {
@@ -782,7 +751,6 @@
     "defaultFilterForLibrary": "Définir le filtre par défaut pour la bibliothèque",
     "updateFilterForLibrary": "Mettre à jour le filtre",
     "deleteFilterConfirmation": "Voulez-vous vraiment supprimer ce filtre ?",
-    "libraryFiltersLimitReached": "Limite de filtres atteinte (10), supprimez-en quelques-uns",
     "removeFilterForLibrary": "Supprimer {filter} ?",
     "@removeFilterForLibrary": {
         "description": "removeFilterForLibrary",
@@ -793,7 +761,6 @@
         }
     },
     "syncStatusRunning": "En cours",
-    "libraryFiltersRemoveAll": "Supprimer tous les filtres",
     "schemeSettingsFidelity": "Fidélité",
     "schemeSettingsContent": "Contenu",
     "autoNextOffSmartDesc": "Affiche l'écran suivant quand les génériques commencent s'il reste moins de 10 secondes après. Sinon, affiche l'écran suivant avec 30 secondes restantes",
@@ -802,7 +769,6 @@
     "playerSettingsOrientationTitle": "Orientation du lecteur",
     "settingsAutoNextDesc": "Affiche un aperçu du prochain épisode vers la fin si un autre élément est en file d'attente",
     "errorOpeningMedia": "Une erreur s'est produite lors de la lecture de ce média",
-    "libraryFiltersRemoveAllConfirm": "Cela supprimera tous les filtres enregistrés pour chaque bibliothèque",
     "clientSettingsSchemeVariantTitle": "Variante de schéma",
     "deviceOrientationPortraitUp": "Portrait normal",
     "deviceOrientationPortraitDown": "Portrait inversé",
@@ -848,13 +814,11 @@
     "desktop": "Bureau",
     "layoutModeSingle": "Simple",
     "layoutModeDual": "Double",
-    "noVideoPlayerOptions": "Le moteur sélectionné n'a pas d'options",
     "playerSettingsBackendDesc": "Choisissez votre lecteur multimédia préféré pour une expérience de lecture optimale",
     "defaultLabel": "Par défaut",
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "mdkExperimental": "MDK est encore en phase expérimentale",
     "playerSettingsBackendTitle": "Moteur du lecteur vidéo",
     "copiedToClipboard": "Copié dans le presse-papiers",
     "internetStreamingQualityDesc": "Qualité de streaming maximale sur Internet (mobile)",
@@ -893,7 +857,6 @@
     "segmentActionNone": "Aucune",
     "segmentActionSkip": "Passer",
     "mediaSegmentActions": "Actions sur les segments médias",
-    "maxConcurrentDownloadsDesc": "Définit le nombre maximum de téléchargements pouvant s'exécuter simultanément. Mettre 0 pour désactiver la limite.",
     "rememberAudioSelections": "Définir la piste audio selon l'élément précédent",
     "rememberSubtitleSelectionsDesc": "Essayer de définir la piste de sous-titres la plus proche de la dernière vidéo.",
     "exitFladderTitle": "Quitter Fladder",
@@ -925,7 +888,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "Téléchargements simultanés max",
     "playbackTrackSelection": "Sélection des pistes de lecture",
     "rememberSubtitleSelections": "Définir la piste de sous-titres selon l'élément précédent",
     "similarToRecentlyPlayed": "Similaire à ce qui a été récemment lu",
@@ -938,10 +900,6 @@
     "playbackType": "Type de lecture",
     "enableBackgroundPostersTitle": "Activer les affiches d'arrière-plan",
     "enableBackgroundPostersDesc": "Afficher des affiches aléatoires sur les écrans applicables",
-    "notificationDownloadingDownloading": "Téléchargement en cours",
-    "notificationDownloadingPaused": "Téléchargement en pause",
-    "notificationDownloadingFinished": "Téléchargement terminé",
-    "notificationDownloadingError": "Erreur de téléchargement",
     "syncAllItemsTitle": "Synchroniser tous les éléments de {itemName} ?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -984,8 +942,6 @@
             }
         }
     },
-    "syncPauseAll": "Tout mettre en pause",
-    "syncResumeAll": "Tout reprendre",
     "syncStopAll": "Tout arrêter",
     "syncDeleteAll": "Supprimer tous les fichiers",
     "syncAllFiles": "Synchroniser tous les fichiers",
@@ -1426,7 +1382,6 @@
         }
     },
     "enableNewTVLayoutDesc": "Afficher des bannières TV plus grandes sur le tableau de bord. Cette mise en page deviendra la disposition par défaut dans une prochaine version.",
-    "homeBannerDetailed": "Détaillé",
     "mediaTypeTV": "{count, plural, one{Chaîne TV} other{Chaînes TV}}",
     "@mediaTypeTV": {
         "description": "TV Channel (plural)",
@@ -1450,7 +1405,6 @@
     "switchChannel": "Changer de chaîne",
     "activeTvChannels": "Chaînes TV actives",
     "enableNewTVLayout": "Activer la nouvelle mise en page TV",
-    "homeBannerTV": "TV",
     "playbackTypeTV": "TV",
     "now": "Maintenant",
     "noPrograms": "Aucun programme disponible",
@@ -1550,13 +1504,11 @@
     "url": "URL",
     "userAgent": "Agent utilisateur",
     "userAgentOptional": "Agent utilisateur (facultatif)",
-    "maxConcurrentStreams": "Flux simultanés max",
     "addEpgProvider": "Ajouter un fournisseur EPG",
     "editEpgProvider": "Modifier le fournisseur EPG",
     "xmltvPathUrl": "Chemin/URL XMLTV",
     "enableAllTuners": "Activer pour tous les tuners",
     "enabledTuners": "Tuners activés",
-    "selectTuners": "Sélectionner les tuners",
     "moviePrefix": "Préfixe de film",
     "movieCategories": "Catégories de films",
     "newsCategories": "Catégories d'actualités",
@@ -1577,14 +1529,6 @@
     "detectDevices": "Détecter les appareils",
     "discoveredDevices": "Appareils détectés",
     "noDevicesFound": "Aucun appareil trouvé",
-    "failedToDiscoverDevices": "Échec de la détection des appareils : {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Chemin",
     "maxConcurrentStreamsLabel": "Flux simultanés max",
     "noCategories": "Aucune catégorie",
@@ -1595,7 +1539,6 @@
     "kidsCategoriesSubLabel": "Catégories à attribuer aux chaînes correspondant au préfixe enfants",
     "notifications": "Notifications",
     "showNewItemNotificationTitle": "Notifications pour les éléments de bibliothèque",
-    "notificationChannelDescription": "Notifications pour les nouveaux éléments ajoutés",
     "notificationNewEpisodes": "Nouveaux épisodes ajoutés",
     "notificationNewItems": "{count, plural, one{{count} nouvel élément} other{{count} nouveaux éléments}}",
     "@notificationNewItems": {
@@ -1642,8 +1585,6 @@
     },
     "shareLoginLink": "Partager le lien de connexion",
     "shareQRCode": "Partager le code QR",
-    "copyLoginLink": "Copier le lien",
-    "includePassword": "Inclure le mot de passe",
     "invalidAuthLink": "Lien de connexion invalide",
     "pasteFladderAuthLink": "Collez le lien d’authentification Fladder fladder://login?authLink=...",
     "connect": "Connexion",
@@ -1668,7 +1609,6 @@
     "advancedVideoOptionsDesc": "Activer le HDR, le tone mapping et la gestion avancée des couleurs (instable sur certains appareils)",
     "linkData": "Données du lien",
     "passwordNotRequired": "Non requis, laissez vide pour ne pas inclure le mot de passe dans le lien",
-    "authLinkButtonToolTip": "Ouvrir la fenêtre du lien d’authentification",
     "today": "Aujourd'hui",
     "airsIn": "Diffusé dans {count} {duration}",
     "@airsIn": {
@@ -1684,17 +1624,7 @@
             }
         }
     },
-    "transcodeInfoTitle": "Info de transcodage",
-    "transcodeDetailsTitle": "Détails de transcodage",
-    "videoCodecLabel": "Codec Vidéo",
-    "audioCodecLabel": "Codec Audio",
-    "bitrateLabel": "Débit",
-    "resolutionLabel": "Définition",
-    "downloadTranscoded": "Télécharger la version transcodée",
-    "downloadOriginal": "Télécharger la version originale",
-    "transcodeInfoNoMetadata": "Aucune métadonnées de transcodage n ' est disponible.",
     "kbps": "kbps",
-    "containerLabel": "Conteneur",
     "gestures": "Gestes",
     "anyLanguage": "Toutes les langues",
     "enableEdgeGesturesTitle": "Activer les gestes sur les bords",
@@ -1746,7 +1676,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "Options de lecture",
     "audioPlayerRepeatAll": "Tout répéter",
     "audioPlayerRepeatOff": "Répétition désactivée",
     "audioPlayerRepeatOne": "Répéter (1)",
@@ -1841,9 +1770,7 @@
         }
     },
     "incognito": "Incognito",
-    "showInSideBar": "Afficher dans la barre latérale",
     "hideInSideBar": "Cacher de la barre latérale",
-    "showInSideBarDesc": "Afficher ce filtre dans la barre latérale pour un accès rapide",
     "playerSettingsAmbientBlurTitle": "Activer le flou ambiant",
     "posterColorsTitle": "Couleurs d'affiche générées",
     "setAs": "Définir comme",
@@ -1903,8 +1830,6 @@
         }
     },
     "selectRandom": "Sélection aléatoire",
-    "playItems": "Jouer la sélection",
-    "shuffleItems": "Mélanger la sélection",
     "incognitoModeLocal": "Mode Incognito (Profil)",
     "incognitoModeDesc": "Le mode Incognito désactive l'envoi du statut de lecture au serveur",
     "playerSettingsAmbientBlurDesc": "Activer le flou ambiant dans le lecteur. Cela floutera le fond derrière le lecteur pour réduire les distractions.",
