@@ -505,8 +505,6 @@ class EpisodePoster extends ConsumerWidget {
                             episode.status.label(context.localized, episode.dateAired),
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  // Every status colour is a light ink, so its label is always dark.
-                                  color: Colors.black,
                                 ),
                           ),
                         ),
@@ -539,7 +537,7 @@ class EpisodePoster extends ConsumerWidget {
                         ),
                       if (episode.userData.played)
                         StatusCard(
-                          color: Theme.of(context).colorScheme.secondary,
+                          color: Theme.of(context).colorScheme.primary,
                           child: const Icon(
                             Icons.check_rounded,
                           ),

@@ -304,11 +304,11 @@ class _TagInput extends StatelessWidget {
             children: items
                 .map(
                   (t) => FocusButton(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(32),
                     child: Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.primaryContainer.withAlpha(175),
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(32),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

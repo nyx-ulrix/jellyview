@@ -1540,7 +1540,6 @@
     "ok": "Tamam",
     "kbps": "kbps",
     "sponsor": "Sponsor",
-    "sponsorMessage": "Fladder'ı kullanmaktan keyif alıyorsanız, devam eden geliştirmeleri ve iyileştirmeleri desteklemek için projeye sponsor olmayı düşünebilirsiniz. Desteğiniz için teşekkürler!",
     "min": "min",
     "max": "maks",
     "mediaTypeCollection": "{count, plural, one{Koleksiyon} other{Koleksiyonlar}}",

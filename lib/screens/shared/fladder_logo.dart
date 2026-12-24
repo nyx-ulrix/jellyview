@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:fladder/screens/shared/fladder_icon.dart';
-import 'package:fladder/util/application_info.dart';
-import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/util/theme_extensions.dart';
 
-class FladderLogo extends ConsumerWidget {
+class FladderLogo extends StatelessWidget {
   const FladderLogo({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Hero(
       tag: "Fladder_Logo_Tag",
       child: Wrap(
@@ -23,9 +19,8 @@ class FladderLogo extends ConsumerWidget {
         children: [
           const FladderIcon(),
           Text(
-            ref.read(applicationInfoProvider).name.capitalize(),
-            style: context.textTheme.displayLarge
-                ?.copyWith(fontFamily: 'Geist', fontVariations: const [FontVariation('wght', 700)]),
+            'JellyView',
+            style: context.textTheme.displayLarge,
             textAlign: TextAlign.center,
           )
         ],

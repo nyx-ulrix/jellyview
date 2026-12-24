@@ -108,7 +108,7 @@ class _AddToCollectionState extends ConsumerState<AddToCollection> {
                         onTap: () => toggleCollection(e.key, e.value == true),
                         child: Container(
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(8),
                             color: e.value == true
                                 ? Theme.of(context).colorScheme.primaryContainer
                                 : Theme.of(context).colorScheme.surfaceContainer,

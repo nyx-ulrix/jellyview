@@ -122,23 +122,7 @@ class _ControlPanelActivityCardState extends State<ControlPanelActivityCard> {
                         ),
                       ),
                     ),
-                    if (playState?.isPaused == true)
-                      Align(
-                        alignment: Alignment.center,
-                        child: Container(
-                          decoration: const BoxDecoration(
-                            color: Colors.black45,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: AppIcon(
-                              AppGlyph.pause,
-                              size: 32,
-                            ),
-                          ),
-                        ),
-                      ),
+                    if (playState?.isPaused == true) const Center(child: HollowPlayIcon(size: 40, pause: true)),
                     if (nowPlayingItem != null)
                       Align(
                         alignment: Alignment.topRight,

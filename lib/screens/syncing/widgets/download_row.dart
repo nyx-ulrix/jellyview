@@ -74,7 +74,7 @@ class DownloadRow extends ConsumerWidget {
 
     return Material(
       color: selected ? scheme.primaryContainer.withValues(alpha: 0.35) : Colors.transparent,
-      borderRadius: BorderRadius.circular(4),
+      borderRadius: BorderRadius.circular(8),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -94,20 +94,7 @@ class DownloadRow extends ConsumerWidget {
                       fit: StackFit.expand,
                       children: [
                         FladderImage(image: _artwork(item), fit: BoxFit.cover),
-                        if (hasFile)
-                          Center(
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.45),
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white70),
-                              ),
-                              child: const Padding(
-                                padding: EdgeInsets.all(6),
-                                child: AppIcon(AppGlyph.play, color: Colors.white, size: 18),
-                              ),
-                            ),
-                          ),
+                        if (hasFile) const Center(child: HollowPlayIcon(size: 28)),
                       ],
                     ),
                   ),
@@ -185,7 +172,7 @@ class _StatusIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (hasFile) return AppIcon(AppGlyph.check, color: scheme.secondary);
+    if (hasFile) return AppIcon(AppGlyph.check, color: scheme.primary);
     if (stream.task == null || stream.status.isFinalState) {
       return stream.status == TaskStatus.failed
           ? Icon(IconsaxPlusLinear.danger, color: scheme.error)

@@ -95,10 +95,10 @@ class _ChannelProgramItemState extends State<ChannelProgramItem> with SingleTick
                 });
               }
             },
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(8),
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(8),
                 color: Theme.of(context).colorScheme.surfaceContainerLow,
               ),
               child: Column(

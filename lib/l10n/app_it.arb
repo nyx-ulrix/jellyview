@@ -1392,7 +1392,6 @@
     "username": "Nome utente",
     "ok": "OK",
     "sponsor": "Sostieni",
-    "sponsorMessage": "Se ti piace usare Fladder, considera di sostenere il progetto per supportarne lo sviluppo continuo e i miglioramenti. Grazie per il tuo supporto!",
     "processing": "In elaborazione",
     "watch": "Guarda",
     "watchChannel": "Guarda {channel}",
@@ -1580,7 +1579,7 @@
     "linkData": "Dati del link",
     "passwordNotRequired": "Non richiesta, lascia vuoto per non includere la password nel link",
     "connectWithAuthLink": "Connetti con link di autenticazione",
-    "pasteFladderAuthLink": "Incolla link di autenticazione fladder://login?authLink=...",
+    "pasteFladderAuthLink": "Incolla link di autenticazione jellyview://login?authLink=...",
     "authLinkDesc": "Chiedi all’amministratore del server di fornirti il link di autenticazione. Il link contiene informazioni di autenticazione, quindi tienilo al sicuro.",
     "generateLoginLink": "Codice per {userName}",
     "@generateLoginLink": {

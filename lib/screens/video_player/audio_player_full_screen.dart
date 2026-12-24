@@ -292,7 +292,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
               spacing: 16,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(8),
                   child: SizedBox(
                     width: 56,
                     height: 56,
@@ -525,7 +525,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface.withAlpha(175),
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
                 children: [
@@ -634,7 +634,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                   ),
                   child: Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
+                      borderRadius: BorderRadius.circular(12),
                       color: Theme.of(context).colorScheme.surfaceContainer,
                       boxShadow: [
                         BoxShadow(
@@ -751,7 +751,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                                           child: Container(
                                             decoration: BoxDecoration(
                                               color: Theme.of(context).colorScheme.surface.withAlpha(255),
-                                              borderRadius: BorderRadius.circular(6),
+                                              borderRadius: BorderRadius.circular(12),
                                             ),
                                             child: buildCollapsedMetadata(context),
                                           ),
@@ -792,7 +792,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                                                       .colorScheme
                                                       .surface
                                                       .withAlpha(((transitionProgress * 255)).round()),
-                                                  borderRadius: BorderRadius.circular(6),
+                                                  borderRadius: BorderRadius.circular(12),
                                                 ),
                                                 padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
                                                 child: Stack(
@@ -1014,7 +1014,7 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
           children: [
             Tooltip(
               message: context.localized.audioPlayerShuffle,
-              child: IconButton.outlined(
+              child: IconButton(
                 icon: const Icon(IconsaxPlusBold.shuffle),
                 isSelected: playback.shuffleEnabled,
                 iconSize: 26,
@@ -1025,7 +1025,7 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary.withAlpha(8),
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(64),
               ),
               child: Row(
                 spacing: 16,
@@ -1052,7 +1052,7 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
                     : playback.repeatMode == AudioRepeatMode.one
                         ? context.localized.audioPlayerRepeatOne
                         : context.localized.audioPlayerRepeatAll,
-                child: IconButton.outlined(
+                child: IconButton(
                   icon: Icon(playback.repeatMode == AudioRepeatMode.one
                       ? IconsaxPlusBold.repeate_one
                       : IconsaxPlusBold.repeate_music),
@@ -1200,7 +1200,7 @@ class _PlaybackTypeChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(999),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1226,7 +1226,7 @@ class _AudioPropertyChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha(150),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Text(
         value,

@@ -58,15 +58,14 @@ class FavouriteOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.primary;
     return Row(
       children: [
         StatusCard(
-          color: color,
+          color: Theme.of(context).colorScheme.primary,
           child: AppIcon(
             AppGlyph.heart,
             size: 21,
-            color: color,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
       ],
@@ -102,7 +101,7 @@ class ProgressOverlay extends StatelessWidget {
               minHeight: height,
               backgroundColor: Colors.black.withValues(alpha: 0.6),
               value: progress / 100,
-              borderRadius: BorderRadius.circular(1),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
         ),

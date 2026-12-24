@@ -586,10 +586,8 @@ Future<void> showPlaybackSpeed(BuildContext context) {
 }
 
 Future<void> showOrientationOptions(BuildContext context, WidgetRef ref) async {
-  Set<DeviceOrientation> orientations = ref
-      .read(videoPlayerSettingsProvider
-          .select((value) => value.playerOrientations))
-      .toSet();
+  Set<DeviceOrientation> orientations =
+      ref.read(videoPlayerSettingsProvider.select((value) => value.playerOrientations)).toSet();
 
   void toggleOrientation(DeviceOrientation orientation) {
     if (orientations.contains(orientation) && orientations.length > 1) {

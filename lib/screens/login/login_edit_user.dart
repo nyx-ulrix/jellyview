@@ -80,9 +80,9 @@ class LoginEditUser extends ConsumerWidget {
               height: 50,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                  iconColor: Theme.of(context).colorScheme.onError,
-                  foregroundColor: Theme.of(context).colorScheme.onError,
+                  backgroundColor: Colors.red,
+                  iconColor: Colors.white,
+                  foregroundColor: Colors.white,
                 ),
                 onPressed: () async {
                   await ref.read(sharedUtilityProvider).removeAccount(user);

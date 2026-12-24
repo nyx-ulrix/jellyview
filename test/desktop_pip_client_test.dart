@@ -38,7 +38,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump();
     expect(client.stops, 1);
-    await tester.tap(find.byIcon(Icons.close_sharp));
+    await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pump(const Duration(seconds: 4));
     expect([client.stops, closed], [2, 1]);
   });

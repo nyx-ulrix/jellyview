@@ -101,7 +101,6 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                       animation: Duration.zero,
                       thumbWidth: 10.0,
                       showThumb: false,
-                      inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
                       value: (position.inMilliseconds).toDouble().clamp(
                             0,
                             widget.duration.inMilliseconds.toDouble(),
@@ -147,7 +146,9 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                         height: 6,
                         decoration: BoxDecoration(
                           color: segment.type.color,
-                          borderRadius: BorderRadius.circular(1),
+                          borderRadius: BorderRadius.circular(
+                            100,
+                          ),
                         ),
                       ),
                     ),
@@ -161,8 +162,8 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                             .clamp(1, constraints.maxWidth),
                         height: sliderHeight,
                         child: GappedContainerShape(
-                          // Buffered part: quiet grey after the pink, which stays pure pink.
-                          activeColor: Colors.transparent,
+                          // Buffered part: quiet grey, so the only pink is how far you've watched.
+                          activeColor: Colors.white.withValues(alpha: 0.3),
                           inActiveColor: Colors.white.withValues(alpha: 0.3),
                           thumbPosition: bufferFraction,
                         ),
@@ -172,7 +173,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                     Align(
                       alignment: Alignment.center,
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(100),
                         child: LinearProgressIndicator(
                           backgroundColor: Colors.transparent,
                           minHeight: sliderHeight,
@@ -229,7 +230,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                             color: isVisible
                                 ? Theme.of(context).colorScheme.onSurface
                                 : Theme.of(context).colorScheme.primary,
-                            borderRadius: BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                         ),
                       ),
@@ -295,7 +296,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxHeight: 250),
                             child: ClipRRect(
-                              borderRadius: const BorderRadius.all(Radius.circular(4)),
+                              borderRadius: const BorderRadius.all(Radius.circular(8)),
                               child: trickPlay == null || trickPlay.images.isEmpty
                                   ? chapter != null
                                       ? Image(
@@ -325,7 +326,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                                   width: 30,
                                   decoration: BoxDecoration(
                                     color: Theme.of(context).colorScheme.surface,
-                                    borderRadius: BorderRadius.circular(4),
+                                    borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
                               ),
@@ -333,7 +334,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                             Container(
                               decoration: BoxDecoration(
                                 color: Theme.of(context).colorScheme.surface,
-                                borderRadius: BorderRadius.circular(4),
+                                borderRadius: BorderRadius.circular(8),
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),

@@ -189,7 +189,7 @@ class FladderSliderState extends State<FladderSlider> with SingleTickerProviderS
                               color: (hovering || dragging)
                                   ? Theme.of(context).colorScheme.onSurface
                                   : Theme.of(context).colorScheme.primary,
-                              borderRadius: BorderRadius.circular(4),
+                              borderRadius: BorderRadius.circular(8),
                             ),
                           ),
                         ),

@@ -39,7 +39,6 @@ import 'package:fladder/screens/video_player/components/video_player_subtitle_of
 import 'package:fladder/screens/video_player/components/video_player_volume_indicator.dart';
 import 'package:fladder/screens/video_player/components/video_progress_bar.dart';
 import 'package:fladder/screens/video_player/components/video_volume_slider.dart';
-import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/auto_skip_countdown.dart';
 import 'package:fladder/util/duration_extensions.dart';
@@ -209,7 +208,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                             decoration: ShapeDecoration(
                               color: Colors.black.withValues(alpha: 0.75),
-                              shape: FladderTheme.smallShape,
+                              shape: const StadiumBorder(),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -395,12 +394,10 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                 ? 0
                 : 1,
         duration: const Duration(milliseconds: 250),
-        child: IconButton.outlined(
+        child: IconButton(
           onPressed: () => ref.read(videoPlayerProvider).play(),
-          isSelected: true,
-          iconSize: 65,
           tooltip: "Resume video",
-          icon: const AppIcon(AppGlyph.play),
+          icon: const HollowPlayIcon(size: 72),
         ),
       ),
     );
@@ -414,8 +411,11 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
+        // Dark enough behind the text that it stays readable over a white picture.
+        stops: const [0, 0.7, 1],
         colors: [
-          Colors.black.withValues(alpha: 0.8),
+          Colors.black.withValues(alpha: 0.85),
+          Colors.black.withValues(alpha: 0.65),
           Colors.black.withValues(alpha: 0),
         ],
       )),
@@ -482,19 +482,22 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
+          // Dark enough behind the text that it stays readable over a white picture.
+          stops: const [0, 0.7, 1],
           colors: [
-            Colors.black.withValues(alpha: 0.8),
+            Colors.black.withValues(alpha: 0.85),
+            Colors.black.withValues(alpha: 0.65),
             Colors.black.withValues(alpha: 0),
           ],
         )),
         child: Padding(
           padding: MediaQuery.paddingOf(context).copyWith(top: 0).add(
-                EdgeInsets.symmetric(horizontal: isPhone ? 8 : 16).copyWith(bottom: 12),
+                EdgeInsets.symmetric(horizontal: isPhone ? 4 : 16).copyWith(top: 24, bottom: 12),
               ),
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: isPhone ? 8 : 12),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Consumer(
                   builder: (context, ref, child) {
                     final mediaPlayback = ref.watch(mediaPlaybackProvider);
@@ -514,7 +517,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                             onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
                             icon: const AppIcon(AppGlyph.more)),
                         if (pipPlatformSupported &&
-                            (pipIsDesktopWindow || MediaQuery.orientationOf(context) == Orientation.landscape))
+                            ((pipIsDesktopWindow && !isPhone) ||
+                                MediaQuery.orientationOf(context) == Orientation.landscape))
                           IconButton(
                             tooltip: context.localized.pictureInPictureTitle,
                             onPressed: () async {
@@ -612,7 +616,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                       ].addInBetween(const SizedBox(width: 8)),
                     ),
                   ),
-                ].addInBetween(SizedBox(width: isPhone ? 2 : 6)),
+                ].addInBetween(SizedBox(width: isPhone ? 0 : 6)),
               ),
             ],
           ),
@@ -715,7 +719,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           message: previousVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(8),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,
@@ -745,7 +749,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           message: nextVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(8),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,

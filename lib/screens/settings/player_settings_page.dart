@@ -701,8 +701,8 @@ class _StatusIndicator extends StatelessWidget {
           Container(
             width: 8,
             height: 8,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.secondary,
+            decoration: const BoxDecoration(
+              color: Colors.greenAccent,
               shape: BoxShape.circle,
             ),
           ),

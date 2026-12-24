@@ -60,7 +60,7 @@ class ControlLibraryLocationEditor extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 children: [
@@ -144,7 +144,7 @@ class DirectorySelectionDialog extends ConsumerWidget {
                     Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.surfaceContainer,
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       padding: const EdgeInsets.all(8),
                       child: Text(
@@ -218,7 +218,7 @@ class DirectorySelectionDialog extends ConsumerWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.surfaceContainerLowest.withAlpha(175),
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Center(
                       child: CircularProgressIndicator(),

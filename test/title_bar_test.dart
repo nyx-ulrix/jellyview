@@ -58,8 +58,8 @@ void main() {
       await tester.pump();
       await tester.pump();
       final small = state == 'window';
-      expect(find.byIcon(Icons.filter_none_sharp), small ? findsNothing : findsOneWidget);
-      await tester.tap(find.byIcon(small ? Icons.crop_square_sharp : Icons.filter_none_sharp));
+      expect(find.byIcon(Icons.filter_none_rounded), small ? findsNothing : findsOneWidget);
+      await tester.tap(find.byIcon(small ? Icons.crop_square_rounded : Icons.filter_none_rounded));
       await tester.pump(const Duration(milliseconds: 500));
       expect(fullScreen, isFalse);
       expect(maximized, small);

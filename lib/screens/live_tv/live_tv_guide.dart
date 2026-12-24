@@ -153,7 +153,7 @@ class _LiveTvGuideState extends ConsumerState<LiveTvGuide> {
 
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(8.0),
       ),
       width: double.infinity,
       child: Stack(
@@ -208,7 +208,7 @@ class _LiveTvGuideState extends ConsumerState<LiveTvGuide> {
                                     color: selected
                                         ? Theme.of(context).colorScheme.primaryContainer
                                         : Theme.of(context).colorScheme.surfaceContainer,
-                                    borderRadius: BorderRadius.circular(4),
+                                    borderRadius: BorderRadius.circular(8.0),
                                   ),
                                   alignment: Alignment.center,
                                   child: Padding(

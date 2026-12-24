@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:iconsax_plus/iconsax_plus.dart';
+
 /// The app's plain icon set: standard Material rounded icons (no slashes or decorations), used for playback,
 /// downloads and other common actions so they look the same everywhere.
 enum AppGlyph {
@@ -42,4 +44,19 @@ class AppIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Icon(glyph.data, size: size, color: color, semanticLabel: semanticLabel, shadows: shadows);
+}
+
+/// Hollow play or pause drawn straight on a picture: no filled circle, just a dark edge so the line shows on anything.
+class HollowPlayIcon extends StatelessWidget {
+  final double size;
+  final bool pause;
+  const HollowPlayIcon({required this.size, this.pause = false, super.key});
+
+  @override
+  Widget build(BuildContext context) => Icon(
+        pause ? IconsaxPlusLinear.pause : IconsaxPlusLinear.play,
+        size: size,
+        color: Colors.white,
+        shadows: List.filled(3, const Shadow(blurRadius: 5)),
+      );
 }

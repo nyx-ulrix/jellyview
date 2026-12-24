@@ -11,7 +11,6 @@ import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/shared/fladder_logo.dart';
 import 'package:fladder/screens/shared/route_wrapper.dart';
 import 'package:fladder/services/local_network_permission.dart';
-import 'package:fladder/widgets/shared/halftone.dart';
 
 @RoutePage()
 class SplashScreen extends ConsumerStatefulWidget {
@@ -72,7 +71,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   Widget build(BuildContext context) {
     return const RouteWrapper(
       child: Scaffold(
-        bottomNavigationBar: Halftone(height: 120),
         body: Center(
           child: FractionallySizedBox(
             heightFactor: 0.4,

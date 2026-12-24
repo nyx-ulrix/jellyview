@@ -179,25 +179,21 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               ...widget.destinations.map(
-                                (destination) => Expanded(
-                                  child: destination.toNavigationButton(
-                                    widget.currentRouteName == destination.route?.routeName,
-                                    false,
-                                    false,
-                                  ),
+                                (destination) => destination.toNavigationButton(
+                                  widget.currentRouteName == destination.route?.routeName,
+                                  false,
+                                  false,
                                 ),
                               ),
                               // Settings lives here now that the side menu is gone.
-                              Expanded(
-                                child: NavigationButton(
-                                  label: context.localized.settings,
-                                  selected: currentLocation.contains(const SettingsRoute().routeName),
-                                  horizontal: false,
-                                  expanded: false,
-                                  icon: const AppIcon(AppGlyph.gear),
-                                  selectedIcon: const AppIcon(AppGlyph.gear),
-                                  onPressed: () => context.router.push(const SettingsRoute()),
-                                ),
+                              NavigationButton(
+                                label: context.localized.settings,
+                                selected: currentLocation.contains(const SettingsRoute().routeName),
+                                horizontal: false,
+                                expanded: false,
+                                icon: const AppIcon(AppGlyph.gear),
+                                selectedIcon: const AppIcon(AppGlyph.gear),
+                                onPressed: () => context.router.push(const SettingsRoute()),
                               ),
                             ],
                           ),

@@ -48,8 +48,8 @@ class PositionRoundedClip extends StatelessWidget {
   const PositionRoundedClip({
     super.key,
     required this.child,
-    this.borderRadius = const BorderRadius.all(Radius.circular(6)),
-    this.defaultRadius = const BorderRadius.all(Radius.circular(4)),
+    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+    this.defaultRadius = const BorderRadius.all(Radius.circular(8)),
   });
 
   @override

@@ -9,7 +9,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:fladder/providers/pip_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/wrappers/desktop_pip_client.dart';
 
 /// Controls of the mini viewer on a computer. They show while the mouse moves over it or a key is pressed;
@@ -101,21 +101,27 @@ class _MiniViewerControlsState extends ConsumerState<MiniViewerControls> {
                             IconButton(
                               tooltip: context.localized.miniViewerReturn,
                               onPressed: _back,
-                              icon: const Icon(Icons.open_in_full_sharp, size: 20),
+                              icon: const Icon(Icons.open_in_full_rounded, size: 20),
                             ),
                             IconButton(
                               tooltip: context.localized.close,
                               onPressed: _close,
-                              icon: const Icon(Icons.close_sharp, size: 20),
+                              icon: const Icon(Icons.close_rounded, size: 20),
                             ),
                           ],
                         ),
                       ),
                       Center(
-                          child: PlayPauseButton(
-                        playing: ref.watch(mediaPlaybackProvider.select((value) => value.playing)),
-                        onPressed: _playPause,
-                      )),
+                        child: IconButton(
+                          iconSize: 38,
+                          onPressed: _playPause,
+                          icon: AppIcon(
+                            ref.watch(mediaPlaybackProvider.select((value) => value.playing))
+                                ? AppGlyph.pause
+                                : AppGlyph.play,
+                          ),
+                        ),
+                      ),
                       Align(
                         alignment: Alignment.bottomCenter,
                         // A slider fills any height it is given, which would cover the buttons above.
@@ -126,7 +132,7 @@ class _MiniViewerControlsState extends ConsumerState<MiniViewerControls> {
                               const SizedBox(width: 12),
                               Tooltip(
                                 message: context.localized.miniViewerTransparency,
-                                child: const Icon(Icons.opacity_sharp, size: 18),
+                                child: const Icon(Icons.opacity_rounded, size: 18),
                               ),
                               Expanded(
                                 child: ValueListenableBuilder(

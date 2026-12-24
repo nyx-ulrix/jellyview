@@ -146,12 +146,10 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                 ? 0
                 : 1,
         duration: const Duration(milliseconds: 250),
-        child: IconButton.outlined(
+        child: IconButton(
           onPressed: () => ref.read(videoPlayerProvider).play(),
-          isSelected: true,
-          iconSize: 65,
           tooltip: "Resume video",
-          icon: const AppIcon(AppGlyph.play),
+          icon: const HollowPlayIcon(size: 72),
         ),
       ),
     );
@@ -165,8 +163,11 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
+        // Dark enough behind the text that it stays readable over a white picture.
+        stops: const [0, 0.7, 1],
         colors: [
-          Colors.black.withValues(alpha: 0.8),
+          Colors.black.withValues(alpha: 0.85),
+          Colors.black.withValues(alpha: 0.65),
           Colors.black.withValues(alpha: 0),
         ],
       )),
@@ -234,8 +235,11 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
             gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
+          // Dark enough behind the text that it stays readable over a white picture.
+          stops: const [0, 0.7, 1],
           colors: [
-            Colors.black.withValues(alpha: 0.8),
+            Colors.black.withValues(alpha: 0.85),
+            Colors.black.withValues(alpha: 0.65),
             Colors.black.withValues(alpha: 0),
           ],
         )),
@@ -467,7 +471,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           message: previousVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(8),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,
@@ -497,7 +501,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           message: nextVideo?.detailedName(context.localized) ?? "",
           textAlign: TextAlign.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(8),
             color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
           ),
           textStyle: Theme.of(context).textTheme.labelLarge,

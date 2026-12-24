@@ -70,7 +70,7 @@ class ChannelRowState extends ConsumerState<ChannelRow> {
               left: GuideConstants.padding, right: GuideConstants.padding, top: GuideConstants.padding / 2),
           child: FocusButton(
             onTap: () {},
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(8.0),
             child: Container(
               height: GuideConstants.channelRowHeight - GuideConstants.padding / 2,
               width: MediaQuery.sizeOf(context).width / 2,
@@ -78,7 +78,7 @@ class ChannelRowState extends ConsumerState<ChannelRow> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(8.0),
                 border: Border.all(
                   color: Colors.white.withAlpha(45),
                   width: 1,
@@ -145,7 +145,7 @@ class ChannelRowState extends ConsumerState<ChannelRow> {
                         }
                       },
                       autoFocus: isSelected && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad,
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(8.0),
                       onFocusChanged: (focus) {
                         if (focus) {
                           widget.scrollToPosition(clampedStart - (GuideConstants.widthPerMinute * 10));
@@ -159,10 +159,10 @@ class ChannelRowState extends ConsumerState<ChannelRow> {
                             inPast: endDateIsAfterNow,
                             selectedProgram: isSelected,
                           ),
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(8.0),
                         ),
                         foregroundDecoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(8.0),
                           border: Border.all(
                             color: Colors.white.withAlpha(endDateIsAfterNow ? 45 : 15),
                             width: 1,

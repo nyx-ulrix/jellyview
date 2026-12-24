@@ -128,7 +128,7 @@ class _EditImageContentState extends ConsumerState<EditImageContent> {
                 aspectRatio: image.ratio,
                 child: Container(
                   foregroundDecoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                         color: isServerImage
                             ? Theme.of(context).colorScheme.primary

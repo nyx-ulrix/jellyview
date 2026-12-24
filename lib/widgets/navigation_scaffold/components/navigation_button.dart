@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:fladder/theme.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/side_navigation_bar.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -53,16 +52,21 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
   bool hasFocus = false;
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    // Selected = filled icon plus pink (a full pink block when expanded); focus = green outline.
-    final filled = widget.expanded && widget.selected;
     final foreGroundColor = widget.selected
-        ? filled
-            ? scheme.onPrimary
-            : scheme.primary
-        : scheme.onSurfaceVariant;
-    final backgroundColor =
-        filled ? scheme.primary : scheme.onSurface.withValues(alpha: onHover || hasFocus ? 0.12 : 0);
+        ? widget.expanded
+            ? Theme.of(context).colorScheme.onPrimary
+            // Bottom tab bar: plain white when selected, like a streaming app's tabs; side rail keeps its accent.
+            : widget.horizontal
+                ? Theme.of(context).colorScheme.primary
+                : Theme.of(context).colorScheme.onSurface
+        : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45);
+    final isFocused = onHover || hasFocus;
+
+    final backgroundColor = Theme.of(context).colorScheme.primary.withAlpha(widget.expanded && widget.selected
+        ? 255
+        : isFocused
+            ? 25
+            : 0);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: widget.horizontal ? 6 : 0),
@@ -79,12 +83,11 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
           padding: EdgeInsets.zero,
           decoration: BoxDecoration(
             color: backgroundColor,
-            borderRadius: FladderTheme.smallShape.borderRadius,
-            boxShadow: filled ? FladderTheme.printOffset(scheme) : null,
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               width: 3.0,
               strokeAlign: BorderSide.strokeAlignInside,
-              color: scheme.secondary.withValues(alpha: hasFocus ? 1 : 0),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: isFocused ? 6 : 0),
             ),
           ),
           child: DefaultTextStyle(
@@ -114,7 +117,7 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
                                 margin: const EdgeInsets.only(top: 1.5),
                                 width: 6,
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(1),
+                                  borderRadius: BorderRadius.circular(8),
                                   color: Theme.of(context)
                                       .colorScheme
                                       .primary
@@ -174,14 +177,11 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
                         ),
                       )
                     : Padding(
-                        padding: widget.customIcon != null
-                            ? EdgeInsetsGeometry.zero
-                            : const EdgeInsets.symmetric(vertical: 4),
+                        padding: widget.customIcon != null ? EdgeInsetsGeometry.zero : const EdgeInsets.all(8),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Row(
-                              mainAxisSize: MainAxisSize.min,
                               spacing: 8,
                               children: [
                                 widget.customIcon ??

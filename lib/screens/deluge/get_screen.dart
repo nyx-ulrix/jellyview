@@ -393,7 +393,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
         if (pause != null && (pause!['paused'] == true || (pause!['unfinished'] ?? 0) > 0))
           // On a phone the words would leave no room for the search field.
           if (MediaQuery.sizeOf(context).width < 600)
-            IconButton.filledTonal(tooltip: pauseLabel, onPressed: togglePause, icon: pauseIcon)
+            IconButton(tooltip: pauseLabel, onPressed: togglePause, icon: pauseIcon)
           else
             FilledButton.tonalIcon(onPressed: togglePause, icon: pauseIcon, label: Text(pauseLabel)),
         PopupMenuButton<String>(

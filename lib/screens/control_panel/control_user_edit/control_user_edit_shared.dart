@@ -167,7 +167,7 @@ class AccessSchedulesEditor extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.onSurfaceVariant.withAlpha(25),
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       padding: const EdgeInsets.all(8.0),
                       child: Row(

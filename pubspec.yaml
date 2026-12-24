@@ -229,7 +229,7 @@ flutter:
     - assets/
 
   fonts:
-    # Geist (SIL OFL 1.1, assets/fonts/geist/OFL.txt): body text and small labels.
+    # Geist (SIL OFL 1.1, assets/fonts/geist/OFL.txt): the UI font, matching the Nothing-style design.
     - family: Geist
       fonts:
         - asset: assets/fonts/geist/Geist-VariableFont_wght.ttf
@@ -237,11 +237,6 @@ flutter:
         - asset: assets/fonts/geist/Geist-Italic-VariableFont_wght.ttf
           style: italic
 
-    # Space Mono Bold (SIL OFL 1.1, assets/fonts/spacemono/OFL.txt): titles and button labels.
-    - family: Space Mono
-      fonts:
-        - asset: assets/fonts/spacemono/SpaceMono-Bold.ttf
-          weight: 700
 
     - family: OpenSans
       fonts:

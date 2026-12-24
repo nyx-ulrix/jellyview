@@ -24,8 +24,8 @@ class SettingsListGroupTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(6);
-    final radiusSmall = const Radius.circular(2);
+    final radius = BorderRadius.circular(24);
+    final radiusSmall = const Radius.circular(6);
     final color = Theme.of(context).colorScheme.surfaceContainerLow;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
@@ -52,8 +52,8 @@ class SettingsListChild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(6);
-    final radiusSmall = const Radius.circular(2);
+    final radius = BorderRadius.circular(24);
+    final radiusSmall = const Radius.circular(6);
     final color = Theme.of(context).colorScheme.surfaceContainerLow;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),

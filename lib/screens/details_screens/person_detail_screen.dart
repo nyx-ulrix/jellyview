@@ -52,7 +52,7 @@ class _PersonDetailScreenState extends ConsumerState<PersonDetailScreen> {
               Container(
                 clipBehavior: Clip.hardEdge,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(15),
                 ),
                 width: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone
                     ? MediaQuery.of(context).size.width

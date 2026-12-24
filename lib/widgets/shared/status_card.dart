@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:fladder/theme.dart';
-
 class StatusCard extends ConsumerWidget {
   final Color? color;
   final Widget child;
@@ -12,30 +10,17 @@ class StatusCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // No box: a soft edge in the page colour keeps the badge readable on any picture.
+    final halo = List.filled(4, Shadow(color: Theme.of(context).colorScheme.surface, blurRadius: 4));
     return Padding(
       padding: const EdgeInsets.all(2.5),
-      child: Container(
+      child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-        decoration: BoxDecoration(
-          color: blendColors(
-            Theme.of(context).colorScheme.surfaceContainer,
-            blend: color,
-          ),
-          borderRadius: FladderTheme.smallShape.borderRadius,
-        ),
         child: IconTheme(
-          data: IconThemeData(
-            color: color,
-          ),
-          child: child,
+          data: IconThemeData(color: color, shadows: halo),
+          child: DefaultTextStyle.merge(style: TextStyle(shadows: halo), child: child),
         ),
       ),
     );
   }
-}
-
-Color blendColors(Color base, {Color? blend, double amount = 0.25}) {
-  if (blend == null) return base;
-
-  return Color.lerp(base, blend, amount) ?? base;
 }

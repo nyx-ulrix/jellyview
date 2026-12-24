@@ -12,7 +12,7 @@ enum ColorThemes {
     color: Color(0xFFF53E9C),
   ),
   fladder(
-    name: 'Fladder',
+    name: 'Orange',
     color: Colors.orange,
   ),
   deepOrange(

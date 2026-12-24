@@ -45,7 +45,7 @@ class TopNavigationBar extends ConsumerWidget {
     final barHeight = 55.0;
 
     final height = barHeight + (MediaQuery.paddingOf(context).top + 12);
-    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
+    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
 
     final useBlurredBackground = ref.watch(clientSettingsProvider.select(
           (value) => value.backgroundImage == BackgroundType.blurred && value.enableBlurEffects,

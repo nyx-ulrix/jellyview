@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:fladder/theme/fonts.dart';
-
 class SettingsLabelDivider extends ConsumerWidget {
   final String label;
   const SettingsLabelDivider({required this.label, super.key});
@@ -13,12 +11,11 @@ class SettingsLabelDivider extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Text(
-        label.toUpperCase(),
-        semanticsLabel: label,
-        style: monoLabel.copyWith(
-          letterSpacing: 1.5,
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        label,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.primary,
+            ),
       ),
     );
   }

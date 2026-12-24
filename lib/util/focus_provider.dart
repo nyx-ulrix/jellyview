@@ -210,12 +210,12 @@ class FocusButtonState extends State<FocusButton> {
                 foregroundDecoration: BoxDecoration(
                   borderRadius: widget.borderRadius ?? FladderTheme.smallShape.borderRadius,
                   color: widget.darkOverlay && widget.visualizeFocus
-                      ? Theme.of(context).colorScheme.onSurface.withValues(alpha: hasFocus ? 0.10 : 0.0)
+                      ? Theme.of(context).colorScheme.primaryFixedDim.withValues(alpha: hasFocus ? 0.10 : 0.0)
                       : null,
                   border: widget.visualizeFocus
                       ? Border.all(
                           width: hasFocus ? 3.5 : 2,
-                          color: Theme.of(context).colorScheme.secondary.withValues(alpha: hasFocus ? 1 : 0.0),
+                          color: Theme.of(context).colorScheme.primary.withValues(alpha: hasFocus ? 1 : 0.0),
                         )
                       : null,
                 ),

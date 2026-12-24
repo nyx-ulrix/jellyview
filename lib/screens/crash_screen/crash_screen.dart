@@ -88,7 +88,8 @@ class CrashScreen extends ConsumerWidget {
                                                 padding: const EdgeInsets.all(4.0),
                                                 child: Text(
                                                   e.label,
-                                                  style: Theme.of(context).textTheme.titleMedium,
+                                                  style:
+                                                      Theme.of(context).textTheme.titleLarge?.copyWith(color: e.color),
                                                 ),
                                               ),
                                             ),

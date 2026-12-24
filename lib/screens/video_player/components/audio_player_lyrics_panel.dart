@@ -125,7 +125,7 @@ class _AudioPlayerLyricsPanelState extends ConsumerState<AudioPlayerLyricsPanel>
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     margin: const EdgeInsets.symmetric(vertical: 2),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(8),
                       color: Theme.of(context).colorScheme.primaryContainer.withAlpha(isActive ? 190 : 0),
                     ),
                     alignment: Alignment.centerLeft,
@@ -271,7 +271,7 @@ class AudioPlayerLyricsPreviewCard extends ConsumerWidget {
     return Material(
       color: Colors.transparent,
       child: FocusButton(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(10),
         onTap: () {
           ref.read(audioLyricsProvider.notifier).returnToSync();
           onTap();
@@ -280,7 +280,7 @@ class AudioPlayerLyricsPreviewCard extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface.withAlpha(160),
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: Theme.of(context).colorScheme.outlineVariant.withAlpha(120),
             ),

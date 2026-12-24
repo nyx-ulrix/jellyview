@@ -9,7 +9,7 @@ import 'package:fladder/theme/rounded_predictive_back.dart';
 
 ColorScheme? generateDynamicColourSchemes(ColorScheme? theme, DynamicSchemeVariant dynamicSchemeVariant) {
   if (theme == null) return null;
-  // The neon scheme is hand-picked for contrast; re-seeding would wash out both inks.
+  // The neon scheme is hand-picked for contrast; re-seeding would wash out both colours.
   if (theme.primary == FladderTheme.neonScheme(theme.brightness).primary) return theme;
   var base = ColorScheme.fromSeed(
     seedColor: theme.primary,
@@ -34,9 +34,9 @@ ColorScheme _insertAdditionalColours(ColorScheme scheme) => scheme.copyWith(
     );
 
 class FladderTheme {
-  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(4));
-  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
-  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
+  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
+  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(32));
 
   static BoxDecoration get defaultPosterDecoration => BoxDecoration(
         borderRadius: FladderTheme.smallShape.borderRadius,
@@ -46,16 +46,19 @@ class FladderTheme {
   static ThemeData theme(ColorScheme? colorScheme, DynamicSchemeVariant dynamicSchemeVariant) {
     final ColorScheme? scheme = generateDynamicColourSchemes(colorScheme, dynamicSchemeVariant);
 
-    // Keyboard and TV focus: a green outline just outside the button, so it shows as a shape on any fill.
     final buttonSides = WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.focused) && scheme != null
-          ? BorderSide(width: 3, color: scheme.secondary, strokeAlign: BorderSide.strokeAlignOutside)
-          : BorderSide.none,
+      (states) {
+        return BorderSide(
+          width: 3,
+          color: scheme?.onPrimaryContainer.withValues(alpha: states.contains(WidgetState.focused) ? 1.0 : 0.0) ??
+              Colors.transparent,
+        );
+      },
     );
 
-    final textTheme = fladderTextTheme();
-    final outlinedShape = defaultShape.copyWith(side: BorderSide(color: scheme?.outlineVariant ?? Colors.transparent));
-
+    final textTheme = FladderFonts.rubikTextTheme(
+      const TextTheme(),
+    );
     return ThemeData(
       useMaterial3: true,
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -68,7 +71,6 @@ class FladderTheme {
         },
       ),
       colorScheme: scheme,
-      focusColor: scheme?.secondary.withValues(alpha: 0.24),
       sliderTheme: SliderThemeData(
         trackHeight: 8,
         inactiveTrackColor: scheme?.outline.withValues(alpha: 0.5),
@@ -91,7 +93,7 @@ class FladderTheme {
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        shape: defaultShape,
+        shape: const CircleBorder(),
         backgroundColor: scheme?.primary,
         foregroundColor: scheme?.onPrimary,
       ),
@@ -113,8 +115,7 @@ class FladderTheme {
         ),
         decoration: BoxDecoration(
           borderRadius: defaultShape.borderRadius,
-          color: scheme?.surfaceContainerHigh,
-          border: Border.all(color: scheme?.outlineVariant ?? Colors.transparent),
+          color: scheme?.surface,
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -127,9 +128,9 @@ class FladderTheme {
         trackOutlineWidth: const WidgetStatePropertyAll(1),
       ),
       navigationBarTheme: const NavigationBarThemeData(),
-      dialogTheme: DialogThemeData(shape: outlinedShape),
+      dialogTheme: DialogThemeData(shape: defaultShape),
       scrollbarTheme: ScrollbarThemeData(
-          radius: const Radius.circular(2),
+          radius: const Radius.circular(16),
           thumbColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.hovered)) {
               return colorScheme?.primary;
@@ -138,7 +139,7 @@ class FladderTheme {
           })),
       checkboxTheme: CheckboxThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(2),
+          borderRadius: BorderRadius.circular(6),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -146,11 +147,11 @@ class FladderTheme {
       ),
       buttonTheme: ButtonThemeData(shape: defaultShape),
       chipTheme: ChipThemeData(
-        side: BorderSide(width: 1, color: scheme?.outlineVariant ?? Colors.white),
-        shape: smallShape,
+        side: BorderSide(width: 1, color: scheme?.onSurface.withValues(alpha: 0.05) ?? Colors.white),
+        shape: defaultShape,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        shape: outlinedShape,
+        shape: defaultShape,
         color: scheme?.surfaceContainerHigh,
         iconColor: scheme?.onSurface,
       ),
@@ -160,74 +161,65 @@ class FladderTheme {
       dividerTheme: DividerThemeData(
         indent: 6,
         endIndent: 6,
-        color: scheme?.outlineVariant,
+        color: scheme?.onSurface.withAlpha(30),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (state) => state.contains(WidgetState.selected) ? scheme?.primary : scheme?.surfaceContainer,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (state) => state.contains(WidgetState.selected) ? scheme?.onPrimary : scheme?.onSurface,
-          ),
+          backgroundColor: WidgetStateProperty.resolveWith((state) {
+            if (state.contains(WidgetState.selected)) {
+              return scheme?.primaryContainer;
+            }
+            return scheme?.surfaceContainer;
+          }),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 8, horizontal: 12)),
-          elevation: const WidgetStatePropertyAll(0),
-          side: WidgetStatePropertyAll(BorderSide(color: scheme?.outlineVariant ?? Colors.transparent)),
-          shape: WidgetStatePropertyAll(smallShape),
+          elevation: const WidgetStatePropertyAll(5),
+          side: const WidgetStatePropertyAll(BorderSide.none),
         ),
       ),
-      // One tight corner for every button.
+      // Round everywhere: icon buttons are circles, labelled buttons are pills.
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
-          shape: WidgetStatePropertyAll(smallShape),
+          shape: const WidgetStatePropertyAll(CircleBorder()),
           side: buttonSides,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
-          textStyle: const WidgetStatePropertyAll(monoLabel),
           // Neutral icons/text on secondary buttons; the accent stays reserved for the main action.
           foregroundColor: scheme != null ? WidgetStatePropertyAll(scheme.onSurface) : null,
-          shape: WidgetStatePropertyAll(smallShape),
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
           side: buttonSides,
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
-          textStyle: const WidgetStatePropertyAll(monoLabel),
-          shape: WidgetStatePropertyAll(smallShape),
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
           side: buttonSides,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: ButtonStyle(
-          textStyle: const WidgetStatePropertyAll(monoLabel),
-          shape: WidgetStatePropertyAll(smallShape),
-          side: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.focused)
-                ? buttonSides.resolve(states)
-                : BorderSide(color: scheme?.outline ?? Colors.transparent),
-          ),
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          side: buttonSides,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-          textStyle: const WidgetStatePropertyAll(monoLabel),
-          shape: WidgetStatePropertyAll(smallShape),
+          shape: const WidgetStatePropertyAll(StadiumBorder()),
           side: buttonSides,
         ),
       ),
-      textTheme: textTheme,
+      textTheme: textTheme.copyWith(
+        titleMedium: textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
   }
 
-  /// The second ink printed a little off register: a hard green edge under the few main actions.
-  static List<BoxShadow> printOffset(ColorScheme scheme) =>
-      [BoxShadow(color: scheme.secondary, offset: const Offset(3, 3))];
-
   static ColorScheme defaultScheme(Brightness brightness) => neonScheme(brightness);
 
-  /// Neon risograph: the app icon's pink and green ink on near-black plum (or its paper), everything else neutral.
+  /// The app icon's pink and green on near-black (or paper), everything else neutral.
   /// Errors are orange so they never read as the pink accent. Contrast is checked in test/theme_contrast_test.dart.
   static ColorScheme neonScheme(Brightness brightness) => brightness == Brightness.dark
       ? const ColorScheme(

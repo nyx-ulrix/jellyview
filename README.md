@@ -3,9 +3,9 @@
 > **Heads up: this app is fully vibe coded.** It was built by prompting [Claude](https://claude.com/claude-code), not hand-written.
 > It works on my devices, but expect rough edges. Use at your own risk.
 
-JellyView is an Android and Windows player for [Jellyfin](https://jellyfin.org), forked from [Fladder](https://github.com/DonutWare/Fladder).
+JellyView is an Android and Windows player for [Jellyfin](https://jellyfin.org).
 
-## What's different from Fladder
+## Features
 
 - **Neon risograph look:** pink and green ink on near-black (a light theme too), hero banner (Liked, Next up or Continue watching), 16:9 thumbnails.
 - **Player gestures:** each one can be turned on or off.
@@ -64,10 +64,10 @@ The Windows build needs Visual Studio with the "Desktop development with C++" wo
 - [media-kit](https://github.com/media-kit/media-kit) ([DonutWare's fork](https://github.com/DonutWare/media-kit)) and [mpv](https://github.com/mpv-player/mpv): video playback.
 - [fvp](https://github.com/wang-bin/fvp) and [AndroidX Media3](https://github.com/androidx/media): the other playback engines.
 - [pip](https://github.com/DonutWare/pip) (DonutWare's fork): picture-in-picture.
-- [Geist](https://github.com/vercel/geist-font), [Space Mono](https://github.com/googlefonts/spacemono), [Rubik](https://github.com/googlefonts/rubik) (Android TV player) and [Open Sans](https://github.com/googlefonts/opensans): fonts.
+- [Geist](https://github.com/vercel/geist-font), [Rubik](https://github.com/googlefonts/rubik) (Android TV player) and [Open Sans](https://github.com/googlefonts/opensans): fonts.
 
 Every other package is listed in [pubspec.yaml](pubspec.yaml) and in the app under Settings > About > Licenses.
 
 ## License
 
-GPL-3.0, same as Fladder. See [LICENSE](LICENSE).
+GPL-3.0. See [LICENSE](LICENSE).

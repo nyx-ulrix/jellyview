@@ -118,12 +118,12 @@ class GetPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: positive ? theme.colorScheme.secondary : theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(6),
+        color: positive ? theme.colorScheme.onSurface : theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Text(text,
           style: theme.textTheme.labelSmall
-              ?.copyWith(color: positive ? theme.colorScheme.onSecondary : theme.colorScheme.onSurface)),
+              ?.copyWith(color: positive ? theme.colorScheme.surface : theme.colorScheme.onSurface)),
     );
   }
 }
@@ -176,7 +176,7 @@ class _RingTapState extends State<RingTap> {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(4);
+    final radius = BorderRadius.circular(8);
     return InkWell(
       onTap: widget.onTap,
       borderRadius: radius,
@@ -185,7 +185,7 @@ class _RingTapState extends State<RingTap> {
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           borderRadius: radius,
-          border: focused ? Border.all(width: 3, color: Theme.of(context).colorScheme.secondary) : null,
+          border: focused ? Border.all(width: 3, color: Theme.of(context).colorScheme.onPrimaryContainer) : null,
         ),
         child: widget.child,
       ),

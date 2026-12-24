@@ -93,7 +93,7 @@ class _ControlDashboardPageState extends ConsumerState<ControlDashboardPage> {
                                       ? (e.currentProgressPercentage! / 100)
                                       : null,
                                   minHeight: 8,
-                                  borderRadius: BorderRadius.circular(6),
+                                  borderRadius: BorderRadius.circular(16),
                                   backgroundColor: Theme.of(context).colorScheme.primary,
                                   color: Theme.of(context).colorScheme.primaryContainer,
                                 ),
@@ -180,7 +180,7 @@ class _StoragePaths extends StatelessWidget {
                   LinearProgressIndicator(
                     value: totalSpace == 0 ? 0 : usedSpace / totalSpace,
                     minHeight: 8,
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(16),
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     color: Theme.of(context).colorScheme.primaryContainer,
                   ),

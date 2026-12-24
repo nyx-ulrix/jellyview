@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/routes/auto_router.gr.dart';
-import 'package:fladder/theme.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
 
 class NestedSliverAppBar extends ConsumerWidget {
@@ -93,7 +92,7 @@ class HomeTopBar extends StatelessWidget {
   }
 }
 
-/// Search bar at the top of the main pages; tapping it opens search.
+/// Pill-shaped search bar at the top of the main pages; tapping it opens search.
 class SearchPill extends StatelessWidget {
   final PageRouteInfo? route;
   const SearchPill({this.route, super.key});
@@ -102,8 +101,8 @@ class SearchPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Material(
-      color: scheme.surfaceContainerHigh,
-      shape: FladderTheme.smallShape.copyWith(side: BorderSide(color: scheme.outline)),
+      color: scheme.surfaceContainerHighest.withValues(alpha: 0.75),
+      shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.router.push(route ?? LibrarySearchRoute()),

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class AnimatedVisibilityIcon extends StatefulWidget {
   final bool isFilled;
   final IconData filledIcon;
-  final Color? filledColor;
+  final Color filledColor;
   final IconData outlinedIcon;
   final Color? outlinedColor;
   final Duration displayDuration;
@@ -14,7 +14,7 @@ class AnimatedVisibilityIcon extends StatefulWidget {
     super.key,
     required this.isFilled,
     required this.filledIcon,
-    this.filledColor,
+    this.filledColor = Colors.redAccent,
     required this.outlinedIcon,
     this.outlinedColor,
     this.displayDuration = const Duration(seconds: 2),

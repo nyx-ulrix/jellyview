@@ -60,8 +60,8 @@ class _GappedContainerPainter extends CustomPainter {
     final double thumbCenterDx =
         thumbCenterDxFraction.isFinite ? thumbCenterDxFraction * size.width : 0.0; // Default to 0 if invalid fraction
 
-    final Radius trackCornerRadius = const Radius.circular(1);
-    final Radius trackInsideCornerRadius = Radius.zero;
+    final Radius trackCornerRadius = Radius.circular(trackRect.shortestSide / 2);
+    final Radius trackInsideCornerRadius = const Radius.circular(2.0);
 
     final RRect trackRRect = RRect.fromRectAndCorners(
       trackRect,

@@ -20,7 +20,6 @@ import 'package:fladder/widgets/keyboard/slide_in_keyboard.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/adaptive_fab.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/fladder_app_bar.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
-import 'package:fladder/widgets/shared/halftone.dart';
 
 @RoutePage()
 class LoginScreen extends ConsumerStatefulWidget {
@@ -87,7 +86,6 @@ class _LoginPageState extends ConsumerState<LoginScreen> {
           ),
           extendBody: true,
           extendBodyBehindAppBar: true,
-          bottomNavigationBar: const Halftone(),
           floatingActionButton: switch (screen) {
             LoginScreenType.users => Row(
                 mainAxisAlignment: MainAxisAlignment.end,
