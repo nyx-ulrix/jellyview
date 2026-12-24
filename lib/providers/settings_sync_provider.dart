@@ -45,6 +45,7 @@ const _syncedKeys = [
   'subtitleSettings',
   'hiddenNextUp',
   'downloadSubtitles',
+  'showTracks',
 ];
 
 /// Fields inside a synced JSON setting that only make sense on the device they were set on.

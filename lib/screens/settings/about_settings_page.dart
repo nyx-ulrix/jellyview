@@ -26,7 +26,12 @@ class _Socials {
 
 final socials = [
   _Socials(
-    'Github',
+    'JellyView',
+    'https://github.com/nyx-ulrix/jellyview',
+    FontAwesomeIcons.githubAlt.data,
+  ),
+  _Socials(
+    'Fladder',
     'https://github.com/DonutWare/Fladder',
     FontAwesomeIcons.githubAlt.data,
   ),
@@ -55,7 +60,7 @@ class AboutSettingsPage extends ConsumerWidget {
             Text(context.localized.aboutVersion(applicationInfo.versionAndPlatform)),
             Text(context.localized.aboutBuild(applicationInfo.buildNumber)),
             const SizedBox(height: 16),
-            Text(context.localized.aboutCreatedBy),
+            const Text('Based on Fladder by DonutWare. Changes made with Claude.', textAlign: TextAlign.center),
           ],
         ),
         const SettingsUpdateInformation(),
@@ -76,7 +81,7 @@ class AboutSettingsPage extends ConsumerWidget {
                 context: context,
                 applicationIcon: const FladderIcon(size: 55),
                 applicationVersion: applicationInfo.versionPlatformBuild,
-                applicationLegalese: "DonutWare",
+                applicationLegalese: "GPL-3.0. Based on Fladder by DonutWare.",
                 useRootNavigator: true,
               ),
               child: Text(context.localized.aboutLicenses),

@@ -7,6 +7,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/series_model.dart';
 import 'package:fladder/providers/items/series_details_provider.dart';
+import 'package:fladder/providers/show_tracks_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/details_screens/components/media_stream_information.dart';
@@ -188,6 +189,9 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                     ? MediaStreamHelper(
                         mediaStream: currentEpisode!.mediaStreams,
                         onItemChanged: (changed) {
+                          ref
+                              .read(showTracksProvider)
+                              .saveChanged(currentEpisode, currentEpisode.mediaStreams, changed);
                           final updateEpisode = currentEpisode.copyWith(
                             mediaStreams: changed,
                           );

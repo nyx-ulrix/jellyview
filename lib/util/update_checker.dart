@@ -9,6 +9,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:fladder/util/app_log.dart';
+
 class ReleaseInfo {
   final String version;
   final String changelog;
@@ -24,7 +26,14 @@ class ReleaseInfo {
     required this.downloads,
   });
 
-  String? downloadUrlFor(String platform) => downloads[platform];
+  /// What this device can download and install itself; null means "open the release page".
+  String? get installableDownload => kIsWeb
+      ? null
+      : switch (defaultTargetPlatform) {
+          TargetPlatform.android => downloads['android'],
+          TargetPlatform.windows => downloads['windows_installer'],
+          _ => null,
+        };
 
   Map<String, String> get preferredDownloads {
     final group = _platformGroup();
@@ -81,10 +90,16 @@ class UpdateChecker {
     final currentVersion = info.version;
 
     final url = Uri.parse('https://api.github.com/repos/$owner/$repo/releases?per_page=$count');
-    final response = await http.get(url);
+    final http.Response response;
+    try {
+      response = await http.get(url).timeout(const Duration(seconds: 15));
+    } catch (e) {
+      log('Failed to fetch releases: $e');
+      return [];
+    }
 
     if (response.statusCode != 200) {
-      print('Failed to fetch releases: ${response.statusCode}');
+      log('Failed to fetch releases: ${response.statusCode}');
       return [];
     }
 
@@ -157,15 +172,16 @@ class UpdateChecker {
   }
 }
 
-/// Downloads a release APK from GitHub, reporting bytes received (total may be null).
-Future<File> downloadAndroidUpdate(String apkUrl, void Function(int received, int? total) onProgress) async {
-  final uri = Uri.parse(apkUrl);
+/// Downloads a release APK or Windows installer from GitHub, reporting bytes received (total may be null).
+Future<File> downloadUpdate(String url, void Function(int received, int? total) onProgress) async {
+  final uri = Uri.parse(url);
   if (uri.scheme != 'https' || uri.host != 'github.com') throw const FormatException('Unexpected update source');
   final client = http.Client();
   try {
     final res = await client.send(http.Request('GET', uri)).timeout(const Duration(seconds: 30));
     if (res.statusCode != 200) throw Exception('Download failed (${res.statusCode})');
-    final file = File('${(await getTemporaryDirectory()).path}/jellyview-update.apk');
+    final name = Platform.isWindows ? 'jellyview-update.exe' : 'jellyview-update.apk';
+    final file = File('${(await getTemporaryDirectory()).path}/$name');
     final sink = file.openWrite();
     var received = 0;
     try {
@@ -183,10 +199,14 @@ Future<File> downloadAndroidUpdate(String apkUrl, void Function(int received, in
   }
 }
 
-/// Hands a downloaded APK to Android's installer. Android asks once to allow installs from JellyView;
-/// updating keeps all app data.
-Future<void> openAndroidInstaller(File apk) async {
+/// Opens the downloaded installer; updating keeps all app data. Android asks once to allow installs from
+/// JellyView. On Windows the app closes so its files can be replaced, and the installer starts it again.
+Future<void> openInstaller(File installer) async {
+  if (Platform.isWindows) {
+    await Process.start(installer.path, ['/SILENT'], mode: ProcessStartMode.detached);
+    exit(0);
+  }
   final opened =
-      await FileDownloader().openFile(filePath: apk.path, mimeType: 'application/vnd.android.package-archive');
+      await FileDownloader().openFile(filePath: installer.path, mimeType: 'application/vnd.android.package-archive');
   if (!opened) throw Exception('Could not open the installer');
 }

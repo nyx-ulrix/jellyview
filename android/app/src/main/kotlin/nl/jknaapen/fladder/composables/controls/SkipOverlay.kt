@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import nl.jknaapen.fladder.objects.Localized
 import nl.jknaapen.fladder.objects.PlayerSettingsObject
 import nl.jknaapen.fladder.objects.Translate
@@ -42,10 +43,12 @@ import nl.jknaapen.fladder.objects.VideoPlayerObject
 import nl.jknaapen.fladder.utility.defaultSelected
 import nl.jknaapen.fladder.utility.leanBackEnabled
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 internal fun BoxScope.SegmentSkipOverlay(
     modifier: Modifier = Modifier,
+    lastInteraction: Long = 0L,
 ) {
     val isAndroidTV = leanBackEnabled(LocalContext.current)
     val focusRequester = remember { FocusRequester() }
@@ -56,7 +59,8 @@ internal fun BoxScope.SegmentSkipOverlay(
     val segments = state?.segments ?: emptyList()
     val player = VideoPlayerObject.implementation.player
     val skipMap by PlayerSettingsObject.skipMap.collectAsState(mapOf())
-    val skippedSegments = remember { mutableStateListOf<String>() }
+    val playing by VideoPlayerObject.playing.collectAsState(false)
+    val skippedSegments = remember(state?.currentItem?.id) { mutableStateListOf<String>() }
 
     LaunchedEffect(segments, skipMap) { }
 
@@ -83,6 +87,19 @@ internal fun BoxScope.SegmentSkipOverlay(
                 skipSegment(activeSegment, currentSegmentId)
             }
         }
+    }
+
+    // Press the skip button after 5 seconds without input; any input keeps the segment.
+    val segmentEntered = remember(currentSegmentId) { System.currentTimeMillis() }
+    LaunchedEffect(currentSegmentId, skip, playing, lastInteraction) {
+        if (activeSegment == null || currentSegmentId == null) return@LaunchedEffect
+        if (skip != SegmentSkip.ASK || !playing || skippedSegments.contains(currentSegmentId)) return@LaunchedEffect
+        if (lastInteraction > segmentEntered) {
+            skippedSegments.add(currentSegmentId)
+            return@LaunchedEffect
+        }
+        delay(5.seconds)
+        skipSegment(activeSegment, currentSegmentId)
     }
 
     LaunchedEffect(activeSegment) {

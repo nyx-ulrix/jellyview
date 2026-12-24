@@ -33,4 +33,34 @@ void main() {
     // Two-letter codes only match the language tag: "English (HI)" is not Hindi.
     expect(subtitleIndexByKeyword([sub(1, 'eng', 'English (HI)')], 'hin'), isNull);
   });
+
+  group('a track picked in one episode carries over to the next', () {
+    final picked = TrackChoice.of(sub(2, 'eng', 'English - AAC - Stereo'));
+
+    test('by language, whatever the index, tag style or codec title', () {
+      expect(trackIndexForChoice(picked, [sub(1, 'jpn', 'Japanese'), sub(5, 'en', 'English - AC3 - 5.1')]), 5);
+    });
+
+    test('prefers the same title, and a full track over a forced one', () {
+      final subs = [sub(1, 'eng', 'English (Forced)'), sub(2, 'eng', 'English'), sub(3, 'eng', 'English SDH')];
+      expect(trackIndexForChoice(TrackChoice.of(subs[2]), subs), 3);
+      expect(trackIndexForChoice(TrackChoice.of(sub(9, 'eng', 'Eng full')), subs), 2);
+    });
+
+    test('off stays off; a missing language or no choice falls back to the default', () {
+      expect(trackIndexForChoice(TrackChoice.of(SubStreamModel.no()), [sub(1, 'eng', 'English')]), -1);
+      expect(trackIndexForChoice(picked, [sub(1, 'jpn', 'Japanese')]), isNull);
+      expect(trackIndexForChoice(null, [sub(1, 'eng', 'English')]), isNull);
+    });
+
+    test('untagged tracks only match on title', () {
+      final untagged = TrackChoice.of(sub(1, 'und', 'Track A'));
+      expect(trackIndexForChoice(untagged, [sub(3, 'und', 'Track B'), sub(4, 'und', 'Track A')]), 4);
+    });
+
+    test('survives being saved', () {
+      final restored = TrackChoice.fromJson(picked.toJson());
+      expect((restored.language, restored.title, restored.off), (picked.language, picked.title, false));
+    });
+  });
 }

@@ -348,7 +348,9 @@ fun CustomVideoControls(
                 }
             }
         }
-        SegmentSkipOverlay()
+        SegmentSkipOverlay(
+            lastInteraction = maxOf(lastInteraction.longValue, lastSeekInteraction.longValue),
+        )
         SeekOverlay(value = currentSkipTime)
         if (buffering && !playing) {
             CircularProgressIndicator(

@@ -17,7 +17,7 @@ Future<void> ensureWindowsProtocolRegistered() async {
 
     final executable = Platform.resolvedExecutable;
     final entries = [
-      [key, '/ve', '/d', 'URL:Fladder'],
+      [key, '/ve', '/d', 'URL:JellyView'],
       [key, '/v', 'URL Protocol', '/d', ''],
       ['$key\\DefaultIcon', '/ve', '/d', '"$executable",0'],
       ['$key\\shell\\open\\command', '/ve', '/d', '"$executable" "%1"'],

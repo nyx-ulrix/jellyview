@@ -233,7 +233,7 @@ class EpisodeModel extends ItemStreamModel with EpisodeModelMappable {
       parentImages: ImagesData.fromBaseItemParent(item, ref),
       canDelete: item.canDelete,
       canDownload: item.canDownload,
-      mediaStreams: MediaStreamsModel.fromMediaStreamsList(item.mediaSources, ref),
+      mediaStreams: MediaStreamsModel.fromMediaStreamsList(item.mediaSources, ref, seriesId: item.seriesId),
       jellyType: item.type,
     );
   }

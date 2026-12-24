@@ -15,6 +15,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/audio_model.dart';
 import 'package:fladder/models/items/channel_model.dart';
+import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/item_stream_model.dart';
 import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
@@ -31,6 +32,7 @@ import 'package:fladder/providers/sync/auto_sync_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/settings/subtitle_settings_provider.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
+import 'package:fladder/providers/show_tracks_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/providers/window_title_provider.dart';
 import 'package:fladder/src/video_player_helper.g.dart' hide PlaybackState;
@@ -81,6 +83,7 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
   bool _audioQueueTransitioning = false;
   bool _audioQueueCompletionPending = false;
   bool _wakelockEnabled = false;
+  bool _wasCompleted = false;
 
   AudioPrefetchBuffer? _prefetchBuffer;
   List<ItemBaseModel> _mpvPlaylistItems = [];
@@ -286,6 +289,9 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
       unawaited(_onAudioTrackCompleted().whenComplete(() => _audioQueueCompletionPending = false));
     }
 
+    if (value.completed && !_wasCompleted) _playNextEpisodeAtEnd(value);
+    _wasCompleted = value.completed;
+
     final keepForegroundAlive =
         value.playing || value.buffering || _audioQueueTransitioning || _audioQueueCompletionPending;
 
@@ -300,6 +306,19 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     smtc?.setPlaybackStatus(keepForegroundAlive ? PlaybackStatus.playing : PlaybackStatus.paused);
 
     return unawaited(_applyWakelock(_shouldKeepScreenOn(keepForegroundAlive)));
+  }
+
+  /// Always continues with the next episode, even with the next-up screen off or dismissed.
+  void _playNextEpisodeAtEnd(PlayerState value) {
+    final model = ref.read(playBackModel);
+    final nextVideo = model?.nextVideo;
+    if (model?.item is! EpisodeModel || nextVideo == null) return;
+    // A dropped stream also reports "completed": only continue when the episode really reached its end.
+    final duration = value.duration > Duration.zero ? value.duration : model!.item.overview.runTime ?? Duration.zero;
+    final shown = ref.read(mediaPlaybackProvider).position;
+    final position = value.position > shown ? value.position : shown;
+    if (position < duration * 0.95) return;
+    unawaited(ref.read(playbackModelHelper).loadNewVideo(nextVideo));
   }
 
   @override
@@ -547,7 +566,8 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     await Future.delayed(const Duration(seconds: 1));
 
     await playbackModel.playbackStopped(position ?? Duration.zero, totalDuration, ref);
-    unawaited(ref.read(autoSyncProvider).onPlaybackStopped(playbackModel.item, position ?? Duration.zero, totalDuration));
+    unawaited(
+        ref.read(autoSyncProvider).onPlaybackStopped(playbackModel.item, position ?? Duration.zero, totalDuration));
 
     ref.read(playBackModel.notifier).update((_) => null);
 
@@ -611,11 +631,16 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     return _mpvPlaylistItems[_mpvPlaylistCurrentIndex].id == playbackModel.item.id;
   }
 
-  Future<int> setAudioTrack(AudioStreamModel? model, PlaybackModel playbackModel) async =>
-      await _player?.setAudioTrack(model, playbackModel) ?? -1;
+  // A null model means "load the default"; anything else is the user's pick, which the show remembers.
+  Future<int> setAudioTrack(AudioStreamModel? model, PlaybackModel playbackModel) async {
+    ref.read(showTracksProvider).save(playbackModel.item, audio: model);
+    return await _player?.setAudioTrack(model, playbackModel) ?? -1;
+  }
 
-  Future<int> setSubtitleTrack(SubStreamModel? model, PlaybackModel playbackModel) async =>
-      await _player?.setSubtitleTrack(model, playbackModel) ?? -1;
+  Future<int> setSubtitleTrack(SubStreamModel? model, PlaybackModel playbackModel) async {
+    ref.read(showTracksProvider).save(playbackModel.item, subtitle: model);
+    return await _player?.setSubtitleTrack(model, playbackModel) ?? -1;
+  }
 
   Future<void> shiftSubtitleOffset(Duration offset) async => _player?.shiftSubtitleOffset(offset);
 

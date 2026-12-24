@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,7 +17,9 @@ enum _Phase { idle, checking, downloading, ready }
 
 /// One card, three steps: Check for updates -> Download (with progress) -> Install.
 class SettingsUpdateInformation extends ConsumerStatefulWidget {
-  const SettingsUpdateInformation({super.key});
+  final bool showAutoCheck;
+
+  const SettingsUpdateInformation({this.showAutoCheck = true, super.key});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _SettingsUpdateInformationState();
@@ -28,7 +29,7 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
   _Phase phase = _Phase.idle;
   int received = 0;
   int? total;
-  File? apk;
+  File? installer;
   String? note;
 
   @override
@@ -65,8 +66,8 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
   }
 
   Future<void> _download(ReleaseInfo release) async {
-    final url = release.downloadUrlFor('android');
-    if (kIsWeb || !Platform.isAndroid || url == null) return launchUrl(context, release.url);
+    final url = release.installableDownload;
+    if (url == null) return launchUrl(context, release.url);
     setState(() {
       phase = _Phase.downloading;
       received = 0;
@@ -74,19 +75,17 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
       note = null;
     });
     try {
-      final file = await downloadAndroidUpdate(url, (got, size) {
+      final file = await downloadUpdate(url, (got, size) {
         if (mounted)
           setState(() {
             received = got;
             total = size;
           });
       });
-      if (!mounted) return;
-      setState(() {
-        phase = _Phase.ready;
-        apk = file;
-      });
-      await _install();
+      installer = file;
+      if (mounted) setState(() => phase = _Phase.ready);
+      // Installing closes the Windows app, so there it waits for the Install button.
+      if (Platform.isAndroid) await _install();
     } catch (e) {
       if (mounted)
         setState(() {
@@ -98,7 +97,7 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
 
   Future<void> _install() async {
     try {
-      await openAndroidInstaller(apk!);
+      await openInstaller(installer!);
     } catch (e) {
       if (mounted) setState(() => note = 'Could not start the installer: $e');
     }
@@ -127,7 +126,7 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
       _ when latest != null => FilledButton.icon(
           onPressed: () => _download(latest),
           icon: const Icon(Icons.download_rounded),
-          label: const Text('Download and install'),
+          label: Text(latest.installableDownload == null ? 'Open the release page' : 'Download and install'),
         ),
       _ => FilledButton.tonalIcon(
           onPressed: _check, icon: const Icon(Icons.refresh_rounded), label: const Text('Check for updates')),
@@ -179,17 +178,19 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             children: [MarkdownWidget(data: latest.changelog, shrinkWrap: true)],
           ),
-        SettingsListTile(
-          label: const Text('Check automatically'),
-          subLabel: Text(context.localized.autoCheckForUpdates),
-          onTap: () =>
-              ref.read(clientSettingsProvider.notifier).update((value) => value.copyWith(checkForUpdates: !autoCheck)),
-          trailing: Switch(
-            value: autoCheck,
-            onChanged: (value) =>
-                ref.read(clientSettingsProvider.notifier).update((v) => v.copyWith(checkForUpdates: value)),
+        if (widget.showAutoCheck)
+          SettingsListTile(
+            label: const Text('Check automatically'),
+            subLabel: Text(context.localized.autoCheckForUpdates),
+            onTap: () => ref
+                .read(clientSettingsProvider.notifier)
+                .update((value) => value.copyWith(checkForUpdates: !autoCheck)),
+            trailing: Switch(
+              value: autoCheck,
+              onChanged: (value) =>
+                  ref.read(clientSettingsProvider.notifier).update((v) => v.copyWith(checkForUpdates: value)),
+            ),
           ),
-        ),
       ],
     );
   }

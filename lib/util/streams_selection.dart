@@ -115,3 +115,56 @@ int? subtitleIndexByKeyword(List<AudioAndSubStreamModel> subs, String? preferenc
   }
   return best;
 }
+
+/// An audio or subtitle track the user picked, saved so the rest of the show can follow it.
+class TrackChoice {
+  final String language;
+  final String title;
+  final bool off;
+
+  const TrackChoice({this.language = '', this.title = '', this.off = false});
+
+  TrackChoice.of(AudioAndSubStreamModel stream)
+      : language = stream.language,
+        title = stream.displayTitle,
+        off = stream.index == -1;
+
+  factory TrackChoice.fromJson(Map<String, dynamic> json) => TrackChoice(
+        language: json['language'] as String? ?? '',
+        title: json['title'] as String? ?? '',
+        off: json['off'] as bool? ?? false,
+      );
+
+  Map<String, dynamic> toJson() => {'language': language, 'title': title, 'off': off};
+}
+
+const _unknownLanguages = {'', 'und', 'unknown'};
+
+bool _isPartial(String title) =>
+    title.toLowerCase().split(RegExp(r'[^a-z]+')).any(const {'forced', 'signs', 'songs'}.contains);
+
+/// The track in [streams] that best matches what the user picked earlier in the show: -1 for "off",
+/// null when there is no choice or this episode has no such track (the normal default then applies).
+int? trackIndexForChoice(TrackChoice? choice, List<AudioAndSubStreamModel>? streams) {
+  if (choice == null || streams == null) return null;
+  if (choice.off) return -1;
+  final keys = languageKeywords(choice.language);
+  final known = !_unknownLanguages.contains(choice.language.trim().toLowerCase());
+  int? best;
+  var bestScore = -1;
+  for (final stream in streams) {
+    if (stream.index == -1) continue;
+    final language = stream.language.trim().toLowerCase();
+    final sameTitle = choice.title.isNotEmpty && stream.displayTitle == choice.title;
+    final sameLanguage = known && keys.contains(language);
+    final untagged = !known || _unknownLanguages.contains(language);
+    if (!sameLanguage && !(untagged && sameTitle)) continue;
+    // Same title wins (e.g. "Commentary"), then full-vs-forced; ties go to the first track.
+    final score = (sameTitle ? 2 : 0) + (_isPartial(stream.displayTitle) == _isPartial(choice.title) ? 1 : 0);
+    if (score > bestScore) {
+      best = stream.index;
+      bestScore = score;
+    }
+  }
+  return best;
+}

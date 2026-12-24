@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart' as dto;
 import 'package:fladder/providers/api_provider.dart';
+import 'package:fladder/providers/show_tracks_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -101,45 +102,51 @@ class MediaStreamsModel {
 
   static MediaStreamsModel fromMediaStreamsList(
     List<dto.MediaSourceInfo>? mediaSource,
-    Ref ref,
-  ) {
+    Ref ref, {
+    String? seriesId,
+  }) {
+    final showTracks = ref.read(showTracksProvider).forShow(seriesId);
     final config = ref.read(userProvider)?.userConfiguration;
     // Keyword match the preferred subtitle language (eng/ENG/English all match); default English.
-    final subPreference = {dto.SubtitlePlaybackMode.none, dto.SubtitlePlaybackMode.onlyforced}.contains(config?.subtitleMode)
-        ? null
-        : ((config?.subtitleLanguagePreference?.isNotEmpty ?? false) ? config!.subtitleLanguagePreference : 'eng');
+    final subPreference =
+        {dto.SubtitlePlaybackMode.none, dto.SubtitlePlaybackMode.onlyforced}.contains(config?.subtitleMode)
+            ? null
+            : ((config?.subtitleLanguagePreference?.isNotEmpty ?? false) ? config!.subtitleLanguagePreference : 'eng');
     final versions = mediaSource?.mapIndexed(
-              (index, element) {
-                final streams = element.mediaStreams ?? [];
-                final subStreams = streams
-                    .where((element) => element.type == dto.MediaStreamType.subtitle)
-                    .map((sub) => SubStreamModel.fromMediaStream(sub, ref))
-                    .sortByExternal();
-                return VersionStreamModel(
-                    name: element.name ?? "",
-                    index: index,
-                    id: element.id,
-                    defaultAudioStreamIndex: element.defaultAudioStreamIndex,
-                    defaultSubStreamIndex: subtitleIndexByKeyword(subStreams, subPreference) ?? element.defaultSubtitleStreamIndex,
-                    videoStreams: streams
-                        .where((element) => element.type == dto.MediaStreamType.video)
-                        .map(
-                          (e) => VideoStreamModel.fromMediaStream(e),
-                        )
-                        .sortByExternal(),
-                    audioStreams: streams
-                        .where((element) => element.type == dto.MediaStreamType.audio)
-                        .map(
-                          (e) => AudioStreamModel.fromMediaStream(e),
-                        )
-                        .sortByExternal(),
-                    subStreams: subStreams);
-              },
-            ).toList() ??
-            <VersionStreamModel>[];
+          (index, element) {
+            final streams = element.mediaStreams ?? [];
+            final subStreams = streams
+                .where((element) => element.type == dto.MediaStreamType.subtitle)
+                .map((sub) => SubStreamModel.fromMediaStream(sub, ref))
+                .sortByExternal();
+            final audioStreams = streams
+                .where((element) => element.type == dto.MediaStreamType.audio)
+                .map((e) => AudioStreamModel.fromMediaStream(e))
+                .sortByExternal();
+            return VersionStreamModel(
+                name: element.name ?? "",
+                index: index,
+                id: element.id,
+                defaultAudioStreamIndex:
+                    trackIndexForChoice(showTracks.audio, audioStreams) ?? element.defaultAudioStreamIndex,
+                defaultSubStreamIndex: trackIndexForChoice(showTracks.subtitle, subStreams) ??
+                    subtitleIndexByKeyword(subStreams, subPreference) ??
+                    element.defaultSubtitleStreamIndex,
+                videoStreams: streams
+                    .where((element) => element.type == dto.MediaStreamType.video)
+                    .map(
+                      (e) => VideoStreamModel.fromMediaStream(e),
+                    )
+                    .sortByExternal(),
+                audioStreams: audioStreams,
+                subStreams: subStreams);
+          },
+        ).toList() ??
+        <VersionStreamModel>[];
     return MediaStreamsModel(
-      defaultAudioStreamIndex: mediaSource?.firstOrNull?.defaultAudioStreamIndex,
-      defaultSubStreamIndex: versions.firstOrNull?.defaultSubStreamIndex ?? mediaSource?.firstOrNull?.defaultSubtitleStreamIndex,
+      defaultAudioStreamIndex: versions.firstOrNull?.defaultAudioStreamIndex,
+      defaultSubStreamIndex:
+          versions.firstOrNull?.defaultSubStreamIndex ?? mediaSource?.firstOrNull?.defaultSubtitleStreamIndex,
       versionStreams: versions,
     );
   }

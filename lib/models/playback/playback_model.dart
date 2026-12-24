@@ -32,6 +32,7 @@ import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
+import 'package:fladder/providers/show_tracks_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
@@ -161,7 +162,20 @@ class PlaybackModelHelper {
 
   JellyService get api => ref.read(jellyApiProvider);
 
+  static String? _loadingItemId;
+
   Future<PlaybackModel?> loadNewVideo(ItemBaseModel newItem) async {
+    // The next-up countdown and the end of the video can both ask for the same episode.
+    if (_loadingItemId == newItem.id) return null;
+    _loadingItemId = newItem.id;
+    try {
+      return await _loadNewVideo(newItem);
+    } finally {
+      if (_loadingItemId == newItem.id) _loadingItemId = null;
+    }
+  }
+
+  Future<PlaybackModel?> _loadNewVideo(ItemBaseModel newItem) async {
     ref.read(videoPlayerProvider).pause();
     ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: true));
     final currentModel = ref.read(playBackModel);
@@ -179,7 +193,7 @@ class PlaybackModelHelper {
     if (newModel == null) return null;
     final advancedQueue = currentModel?.playbackQueue.advanceFromCurrentTo(currentModel.item.id, newItem.id);
     final modelToLoad = advancedQueue != null ? newModel.updatePlaybackQueue(advancedQueue) : newModel;
-    ref.read(videoPlayerProvider.notifier).loadPlaybackItem(modelToLoad, Duration.zero);
+    await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(modelToLoad, Duration.zero);
     return modelToLoad;
   }
 
@@ -229,6 +243,8 @@ class PlaybackModelHelper {
 
     final syncedItems = children.where((element) => element.videoFile.existsSync()).toList();
     final itemQueue = syncedItems.map((e) => e.itemModel).nonNulls;
+    final streams = item.streamModel ?? syncedItemModel.streamModel;
+    final showTracks = ref.read(showTracksProvider).forItem(syncedItemModel);
 
     return OfflinePlaybackModel(
       // The full item the app just loaded has the show name, logo and artwork; the download's saved copy
@@ -242,7 +258,10 @@ class PlaybackModelHelper {
       playbackQueue: oldModel?.playbackQueue,
       queueSource: queueSource ?? oldModel?.queueSource,
       syncedQueue: children,
-      mediaStreams: item.streamModel ?? syncedItemModel.streamModel,
+      mediaStreams: streams?.copyWith(
+        defaultAudioStreamIndex: trackIndexForChoice(showTracks.audio, streams.audioStreams),
+        defaultSubStreamIndex: trackIndexForChoice(showTracks.subtitle, syncedItem.subtitles),
+      ),
     );
   }
 
@@ -392,17 +411,22 @@ class PlaybackModelHelper {
         ),
       );
 
-      final audioStreamIndex = selectAudioStream(
-          ref.read(userProvider.select((value) => value?.userConfiguration?.rememberAudioSelections ?? true)),
-          oldModel?.mediaStreams?.currentAudioStream,
-          newStreamModel?.audioStreams,
-          newStreamModel?.defaultAudioStreamIndex);
+      // What was picked earlier in this show comes first, then the usual server / previous-episode rules.
+      final showTracks = ref.read(showTracksProvider).forItem(item);
 
-      final subStreamIndex = selectSubStream(
-          ref.read(userProvider.select((value) => value?.userConfiguration?.rememberSubtitleSelections ?? true)),
-          oldModel?.mediaStreams?.currentSubStream,
-          newStreamModel?.subStreams,
-          newStreamModel?.defaultSubStreamIndex);
+      final audioStreamIndex = trackIndexForChoice(showTracks.audio, newStreamModel?.audioStreams) ??
+          selectAudioStream(
+              ref.read(userProvider.select((value) => value?.userConfiguration?.rememberAudioSelections ?? true)),
+              oldModel?.mediaStreams?.currentAudioStream,
+              newStreamModel?.audioStreams,
+              newStreamModel?.defaultAudioStreamIndex);
+
+      final subStreamIndex = trackIndexForChoice(showTracks.subtitle, newStreamModel?.subStreams) ??
+          selectSubStream(
+              ref.read(userProvider.select((value) => value?.userConfiguration?.rememberSubtitleSelections ?? true)),
+              oldModel?.mediaStreams?.currentSubStream,
+              newStreamModel?.subStreams,
+              newStreamModel?.defaultSubStreamIndex);
 
 //Native player does not allow for loading external subtitles with transcoding
       final isNativePlayer =

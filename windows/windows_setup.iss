@@ -1,35 +1,34 @@
 #define SourcePath ".."
 
-#ifndef FLADDER_VERSION
-  #define FLADDER_VERSION "latest"
+#ifndef APP_VERSION
+  #define APP_VERSION "latest"
 #endif
 
 [Setup]
-AppId={{D573EDD5-117A-47AD-88AC-62C8EBD11DC7}
-AppName="Fladder"
-AppVersion={#FLADDER_VERSION}
-AppPublisher="DonutWare"
-AppPublisherURL="https://github.com/DonutWare/Fladder"
-AppSupportURL="https://github.com/DonutWare/Fladder"
-AppUpdatesURL="https://github.com/DonutWare/Fladder"
-DefaultDirName={localappdata}\Programs\Fladder
+AppId={{4B1E0C7A-93D2-4C5F-8E57-6A7D2F0B9C31}
+AppName="JellyView"
+AppVersion={#APP_VERSION}
+AppPublisher="nyx-ulrix"
+AppPublisherURL="https://github.com/nyx-ulrix/jellyview"
+AppSupportURL="https://github.com/nyx-ulrix/jellyview"
+AppUpdatesURL="https://github.com/nyx-ulrix/jellyview"
+DefaultDirName={localappdata}\Programs\JellyView
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-OutputBaseFilename=fladder_setup
+OutputBaseFilename=jellyview_setup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 
 SetupLogging=yes
 UninstallLogging=yes
-UninstallDisplayName="Fladder"
-UninstallDisplayIcon={app}\fladder.exe
-SetupIconFile="{#SourcePath}\icons\production\fladder_icon.ico"
+UninstallDisplayName="JellyView"
+UninstallDisplayIcon={app}\jellyview.exe
+SetupIconFile="{#SourcePath}\windows\runner\resources\app_icon.ico"
 LicenseFile="{#SourcePath}\LICENSE"
-WizardImageFile={#SourcePath}\assets\windows-installer\fladder-installer-100.bmp,{#SourcePath}\assets\windows-installer\fladder-installer-125.bmp,{#SourcePath}\assets\windows-installer\fladder-installer-150.bmp
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -41,17 +40,18 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#SourcePath}\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Fladder"; Filename: "{app}\fladder.exe"
-Name: "{autodesktop}\Fladder"; Filename: "{app}\fladder.exe"; Tasks: desktopicon
+Name: "{autoprograms}\JellyView"; Filename: "{app}\jellyview.exe"
+Name: "{autodesktop}\JellyView"; Filename: "{app}\jellyview.exe"; Tasks: desktopicon
 
 [Registry]
-Root: HKA; Subkey: "Software\Classes\fladder"; ValueType: string; ValueName: ""; ValueData: "URL:Fladder"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\fladder"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
-Root: HKA; Subkey: "Software\Classes\fladder\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\fladder.exe"",0"
-Root: HKA; Subkey: "Software\Classes\fladder\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\fladder.exe"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\jellyview"; ValueType: string; ValueName: ""; ValueData: "URL:JellyView"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\jellyview"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\jellyview\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\jellyview.exe"",0"
+Root: HKA; Subkey: "Software\Classes\jellyview\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\jellyview.exe"" ""%1"""
 
 [Run]
-Filename: "{app}\fladder.exe"; Description: "{cm:LaunchProgram,Fladder}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\jellyview.exe"; Description: "{cm:LaunchProgram,JellyView}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\jellyview.exe"; Flags: nowait skipifnotsilent
 
 [Code]
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -61,9 +61,9 @@ begin
       begin
         if MsgBox('Would you like to delete the application''s data? This action cannot be undone. Synced files will remain unaffected.', mbConfirmation, MB_YESNO) = IDYES then
         begin
-            if DelTree(ExpandConstant('{localappdata}\DonutWare'), True, True, True) = False then
+            if DelTree(ExpandConstant('{userappdata}\nyx-ulrix'), True, True, True) = False then
             begin
-                Log(ExpandConstant('{localappdata}\DonutWare could not be deleted. Skipping...'));
+                Log(ExpandConstant('{userappdata}\nyx-ulrix could not be deleted. Skipping...'));
             end;
         end;
       end;

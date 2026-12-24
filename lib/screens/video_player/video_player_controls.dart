@@ -96,6 +96,34 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   double _hDragRemainder = 0;
 
+  static const _autoSkipDelay = Duration(seconds: 5);
+  Timer? _autoSkipTimer;
+  String? _autoSkipSegment;
+  String? _autoSkipDeclined;
+
+  /// Presses the skip button by itself after [_autoSkipDelay] of playback without any input.
+  void _updateAutoSkip(MediaSegment? segment, String? segmentId, bool eligible) {
+    if (!eligible || segmentId == null || segmentId == _autoSkipDeclined) {
+      _autoSkipTimer?.cancel();
+      _autoSkipTimer = null;
+      return;
+    }
+    if (_autoSkipTimer != null && _autoSkipSegment == segmentId) return;
+    _autoSkipTimer?.cancel();
+    _autoSkipSegment = segmentId;
+    _autoSkipTimer = Timer(_autoSkipDelay, () {
+      if (mounted) skipToSegmentEnd(segment, segmentId);
+    });
+  }
+
+  /// Touching the screen or a key while the countdown runs keeps the segment; the button stays.
+  void _declineAutoSkip() {
+    if (_autoSkipTimer?.isActive != true) return;
+    _autoSkipTimer?.cancel();
+    _autoSkipTimer = null;
+    _autoSkipDeclined = _autoSkipSegment;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -121,6 +149,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   @override
   void dispose() {
+    _autoSkipTimer?.cancel();
     _deactivateSpeedBoost();
     super.dispose();
   }
@@ -147,6 +176,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     return MediaQuery(
       data: _stableMediaQuery(context),
       child: Listener(
+        onPointerDown: (_) => _declineAutoSkip(),
         onPointerSignal: setVolume,
         child: InputHandler(
           autoFocus: true,
@@ -297,6 +327,15 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                                 if (autoSkip) {
                                   skipToSegmentEnd(segment, segmentId);
                                 }
+                                final playing = ref.watch(mediaPlaybackProvider.select((value) => value.playing));
+                                _updateAutoSkip(
+                                  segment,
+                                  segmentId,
+                                  playing &&
+                                      !wasSkipped &&
+                                      forceShow != SegmentVisibility.hidden &&
+                                      segmentSkipType == SegmentSkip.askToSkip,
+                                );
                                 return Stack(
                                   children: [
                                     Align(
@@ -425,7 +464,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                           ],
                         ),
                       ),
-
                   ],
                 ),
               ),
@@ -556,7 +594,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-
                         const Spacer(),
                         if (AdaptiveLayout.viewSizeOf(context) >= ViewSize.tablet &&
                             ref.read(videoPlayerProvider).hasPlayer) ...{
@@ -1166,6 +1203,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
   }
 
   bool _onKey(VideoHotKeys value) {
+    _declineAutoSkip();
     final mediaSegments = ref.read(playBackModel.select((value) => value?.mediaSegments));
     final position = ref.read(mediaPlaybackProvider).position;
     final playing = ref.read(mediaPlaybackProvider.select((value) => value.playing));

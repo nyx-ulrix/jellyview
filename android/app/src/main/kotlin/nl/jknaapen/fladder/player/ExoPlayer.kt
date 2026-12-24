@@ -141,7 +141,7 @@ internal fun ExoPlayer(
                 duration = exoPlayer.duration,
                 playing = exoPlayer.isPlaying,
                 buffering = exoPlayer.playbackState == Player.STATE_BUFFERING,
-                completed = exoPlayer.playbackState == Player.STATE_ENDED,
+                completed = exoPlayer.reachedEnd(),
                 failed = exoPlayer.playbackState == Player.STATE_IDLE
             )
         )
@@ -177,7 +177,7 @@ internal fun ExoPlayer(
                         duration = exoPlayer.duration,
                         playing = exoPlayer.isPlaying,
                         buffering = playbackState == Player.STATE_BUFFERING,
-                        completed = playbackState == Player.STATE_ENDED,
+                        completed = exoPlayer.reachedEnd(),
                         failed = playbackState == Player.STATE_IDLE
                     )
                 )
@@ -329,3 +329,8 @@ internal fun ExoPlayer(
         }
     }
 }
+
+// setPauseAtEndOfMediaItems leaves the player paused on the last frame instead of in STATE_ENDED.
+private fun ExoPlayer.reachedEnd(): Boolean =
+    playbackState == Player.STATE_ENDED ||
+            (!playWhenReady && duration != C.TIME_UNSET && duration > 0 && currentPosition >= duration - 250)

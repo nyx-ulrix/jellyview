@@ -11,7 +11,6 @@ import 'package:fladder/providers/dashboard_mode_provider.dart';
 import 'package:fladder/providers/deluge_provider.dart';
 import 'package:fladder/providers/sync/auto_sync_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
-import 'package:fladder/providers/update_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/window_title_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
@@ -27,6 +26,7 @@ import 'package:fladder/widgets/navigation_scaffold/components/destination_model
 import 'package:fladder/widgets/navigation_scaffold/navigation_scaffold.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
+import 'package:fladder/widgets/shared/update_prompt.dart';
 
 enum HomeTabs {
   dashboard,
@@ -151,14 +151,6 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Server unreachable (e.g. Tailscale off) -> jump straight to downloads so they're always playable.
-    ref.listen(updateProvider.select((value) => value.latestRelease?.version), (previous, version) {
-      if (version == null || version == previous || !ref.read(hasNewUpdateProvider)) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('JellyView $version is available'),
-        duration: const Duration(seconds: 8),
-        action: SnackBarAction(label: 'Update', onPressed: () => context.router.push(const AboutSettingsRoute())),
-      ));
-    });
     ref.listen(offlineStateProvider, (previous, offline) {
       if (offline && previous != true) _goToDownloadsIfStillOffline(context, ref);
     });
@@ -288,20 +280,22 @@ class HomeScreen extends ConsumerWidget {
         .nonNulls
         .toList();
     return NotificationManagerInitializer(
-      child: GlobalHotkeys(
-        enabledHotkeys: GlobalHotKeys.values.toSet(),
-        child: HeroControllerScope(
-          controller: HeroController(),
-          child: AutoRouter(
-            builder: (context, child) {
-              return CustomKeyboardWrapper(
-                child: NavigationScaffold(
-                  destinations: destinations.nonNulls.toList(),
-                  currentRouteName: context.router.current.name,
-                  nestedChild: child,
-                ),
-              );
-            },
+      child: UpdatePrompt(
+        child: GlobalHotkeys(
+          enabledHotkeys: GlobalHotKeys.values.toSet(),
+          child: HeroControllerScope(
+            controller: HeroController(),
+            child: AutoRouter(
+              builder: (context, child) {
+                return CustomKeyboardWrapper(
+                  child: NavigationScaffold(
+                    destinations: destinations.nonNulls.toList(),
+                    currentRouteName: context.router.current.name,
+                    nestedChild: child,
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),

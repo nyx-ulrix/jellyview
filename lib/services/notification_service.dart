@@ -31,9 +31,9 @@ class NotificationService {
     final darwin = const DarwinInitializationSettings();
     final linux = const LinuxInitializationSettings(defaultActionName: 'Open notification');
     final windows = const WindowsInitializationSettings(
-      appName: 'Fladder',
-      appUserModelId: 'nl.jknaapen.fladder',
-      guid: 'd49b0314-ee7a-4626-bf79-97cdb8a991bb',
+      appName: 'JellyView',
+      appUserModelId: 'nyx-ulrix.JellyView',
+      guid: '7c0f1b52-6a0e-4a55-9d0c-2f6a3f1be8d4',
     );
 
     await _plugin.initialize(
