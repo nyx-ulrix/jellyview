@@ -128,8 +128,10 @@ void main() {
           await sub.cancel();
           const body = '{"error": "Not really .mkv."}';
           socket.write('HTTP/1.0 400 Bad Request\r\nContent-Length: ${body.length}\r\n\r\n$body');
-          await socket.flush();
-          await socket.close();
+          try {
+            await socket.flush();
+            await socket.close();
+          } on SocketException catch (_) {} // the app may have hung up first
           socket.destroy();
         }, onError: (_) {});
         socket.done.ignore();
