@@ -136,6 +136,7 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
   }
 
   Future<bool> loadPlaybackItem(PlaybackModel model, Duration startPosition) async {
+    final before = ref.read(mediaPlaybackProvider);
     final stopRequests = state.stopRequests;
     ref.read(playBackModel)?.dispose();
     await state.stop(keepMediaSession: true);
@@ -162,7 +163,14 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
 
     if (media != null) {
       ref.read(playBackModel.notifier).update((state) => newPlaybackModel);
-      await state.loadVideo(model, effectiveStartPosition, true);
+      try {
+        await state.loadVideo(model, effectiveStartPosition, true);
+      } catch (_) {
+        // No player opens now: pages holding back their updates while one is open would wait forever.
+        mediaState
+            .update((state) => state.copyWith(state: before.state, fullScreen: before.fullScreen, errorPlaying: true));
+        rethrow;
+      }
       if (state.stopRequests != stopRequests) {
         await state.stop();
         return false;

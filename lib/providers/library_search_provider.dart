@@ -281,6 +281,8 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
       ),
     );
 
+    // A choice made (or a saved filter applied) while the lists load wins over what the page opened with.
+    final before = state.filters;
     final mappedListFuture = Future.wait(itemIds.map((id) => _loadFilters(id)));
     final studiosFuture = Future.wait(itemIds.map((id) => _loadStudios(id)));
     final genresFuture = Future.wait(itemIds.map((id) => _loadGenres(id)));
@@ -300,12 +302,16 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
         .expand((element) => element?.tags ?? <String>[])
         .sorted((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
+    final now = state.filters;
     state = state.copyWith(
-      filters: state.filters.copyWith(
-        genres: {for (var element in genres) element.name: false}.replaceMap(filters.genres),
-        studios: {for (var element in studios) element: false}.replaceMap(filters.studios),
-        years: {for (var element in years) element: false}.replaceMap(filters.years),
-        tags: {for (var element in tags) element: false}.replaceMap(filters.tags),
+      filters: now.copyWith(
+        genres: {for (var element in genres) element.name: false}
+            .replaceMap(now.genres == before.genres ? filters.genres : now.genres),
+        studios: {for (var element in studios) element: false}
+            .replaceMap(now.studios == before.studios ? filters.studios : now.studios),
+        years: {for (var element in years) element: false}
+            .replaceMap(now.years == before.years ? filters.years : now.years),
+        tags: {for (var element in tags) element: false}.replaceMap(now.tags == before.tags ? filters.tags : now.tags),
       ),
     );
   }

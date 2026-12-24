@@ -46,6 +46,7 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
   @override
   final Ref ref;
   bool _refreshRequested = false;
+  Future<bool>? _refreshing;
 
   /// Progress reported while the player covers Home: rebuilding Home every 10 s behind the video made it stutter.
   final _changedWhileWatching = <String, UserData>{};
@@ -179,11 +180,15 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
   }
 
   /// False when part of it couldn't be loaded; the rest still shows.
-  Future<bool> refreshDashboard() async {
-    if (state.loading) {
+  Future<bool> refreshDashboard() {
+    if (_refreshing case final running?) {
       _refreshRequested = true;
-      return true;
+      return running;
     }
+    return _refreshing = _refresh().whenComplete(() => _refreshing = null);
+  }
+
+  Future<bool> _refresh() async {
     state = state.copyWith(loading: true);
 
     var complete = true;
@@ -211,7 +216,7 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
 
     if (_refreshRequested) {
       _refreshRequested = false;
-      return refreshDashboard();
+      return _refresh();
     }
     return complete;
   }

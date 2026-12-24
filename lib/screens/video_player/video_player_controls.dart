@@ -83,6 +83,9 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
   Offset? _doubleTapPosition;
   (DateTime, Offset)? _lastTap;
 
+  /// A tap just showed the bars: until a second one can no longer follow, they let it through to seek.
+  Timer? _barsSettling;
+
   final SeekIndicatorController _seekController = SeekIndicatorController();
 
   late final double topPadding = MediaQuery.of(context).viewPadding.top;
@@ -141,6 +144,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_onAnyPointer);
     HardwareKeyboard.instance.removeHandler(_onAnyKey);
     _autoSkip.cancel();
+    _barsSettling?.cancel();
     _deactivateSpeedBoost();
     super.dispose();
   }
@@ -308,7 +312,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   Widget _fadeWithOverlay(Widget child) {
     return IgnorePointer(
-      ignoring: !showOverlay,
+      ignoring: !showOverlay || (_barsSettling?.isActive ?? false),
       child: AnimatedOpacity(
         duration: fadeDuration,
         opacity: showOverlay ? 1 : 0,
@@ -1021,6 +1025,10 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         (details.globalPosition - last.$2).distance < kDoubleTapSlop;
     _lastTap = second ? null : (now, details.globalPosition);
     toggleOverlay();
+    _barsSettling?.cancel();
+    if (showOverlay && !second && doubleTapSeekEnabled) {
+      setState(() => _barsSettling = Timer(kDoubleTapTimeout, () => setState(() {})));
+    }
     if (!second) return;
     if (initInputDevice != InputDevice.dPad) _doubleTapPosition = details.globalPosition;
     _handleDoubleTapSeek();

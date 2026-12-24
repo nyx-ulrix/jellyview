@@ -325,8 +325,10 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
 }
 
 /// Whether the episode's file is on this device: looked up again only when its download changes, not on every build.
-final _downloadedProvider = Provider.autoDispose.family<bool, EpisodeModel>(
-    (ref, episode) => ref.watch(syncedItemProvider(episode)).value?.videoFile.existsSync() ?? false);
+final _downloadedProvider = Provider.autoDispose.family<bool, EpisodeModel>((ref, episode) {
+  ref.watch(downloadTasksProvider(episode.id).select((s) => s.status)); // finishing doesn't touch its saved record
+  return ref.watch(syncedItemProvider(episode)).value?.videoFile.existsSync() ?? false;
+});
 
 class _DownloadUnwatched extends ConsumerWidget {
   final List<EpisodeModel> episodes;
@@ -444,7 +446,9 @@ class _EpisodeRow extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w600,
-                            color: isCurrent ? theme.colorScheme.primary : null,
+                            color: isCurrent
+                                ? theme.colorScheme.primary
+                                : (episode.userData.played && !selected ? muted : null),
                           ),
                         ),
                         if (runTime != null && runTime.inMinutes > 0)

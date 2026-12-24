@@ -93,8 +93,8 @@ class DelugeApi {
     final until = _routeUntil;
     if (until != null && until.isAfter(DateTime.now())) return;
     final choosing = _choosing ??= _probeHome().whenComplete(() => _choosing = null);
-    // The route worked a minute ago: carry on with it while it is checked again.
-    if (until == null) await choosing;
+    // The away route works anywhere: carry on with it while it is checked again. Home may just have been left.
+    if (until == null || !_useAway) await choosing;
   }
 
   Future<void> _probeHome() async {
