@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/models/settings/video_player_settings.dart';
@@ -101,7 +100,7 @@ class VideoPlayerSeekIndicatorState extends ConsumerState<VideoPlayerSeekIndicat
                   spacing: 12,
                   children: [
                     Icon(
-                      isForward ? IconsaxPlusLinear.forward : IconsaxPlusLinear.backward,
+                      isForward ? Icons.fast_forward_outlined : Icons.fast_rewind_outlined,
                       color: Colors.white,
                     ),
                     Text(

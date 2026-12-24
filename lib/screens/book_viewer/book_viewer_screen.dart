@@ -146,7 +146,7 @@ class _BookViewerScreenState extends ConsumerState<BookViewerScreen> {
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.keyboard_arrow_left_rounded),
+                                          const Icon(Icons.keyboard_arrow_left_sharp),
                                           Text(
                                             details.nextChapter(bookViewerDetails.book)!.name,
                                             style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -165,7 +165,7 @@ class _BookViewerScreenState extends ConsumerState<BookViewerScreen> {
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Icon(Icons.info_rounded),
+                                          Icon(Icons.info_sharp),
                                           SizedBox(width: 16),
                                           Text("No next chapter"),
                                         ],
@@ -204,7 +204,7 @@ class _BookViewerScreenState extends ConsumerState<BookViewerScreen> {
                                                 fontWeight: FontWeight.bold,
                                                 color: Theme.of(context).colorScheme.onPrimary),
                                           ),
-                                          const Icon(Icons.keyboard_arrow_right_rounded),
+                                          const Icon(Icons.keyboard_arrow_right_sharp),
                                         ],
                                       ),
                                     ),
@@ -217,7 +217,7 @@ class _BookViewerScreenState extends ConsumerState<BookViewerScreen> {
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Icon(Icons.info_rounded),
+                                          Icon(Icons.info_sharp),
                                           SizedBox(width: 16),
                                           Text("First chapter"),
                                         ],

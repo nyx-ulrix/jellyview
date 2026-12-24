@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/providers/user_provider.dart';
@@ -114,7 +113,7 @@ class _LockScreenState extends ConsumerState<LockScreen> with WidgetsBindingObse
               ref.read(lockScreenActiveProvider.notifier).update((state) => false);
               context.router.replaceAll([LoginRoute()]);
             },
-            child: const Icon(IconsaxPlusLinear.arrow_swap_horizontal),
+            child: const Icon(Icons.swap_horiz_outlined),
           ),
           body: Center(
             child: Wrap(
@@ -124,7 +123,7 @@ class _LockScreenState extends ConsumerState<LockScreen> with WidgetsBindingObse
               direction: Axis.vertical,
               children: [
                 const Icon(
-                  IconsaxPlusLinear.lock_1,
+                  Icons.lock_outlined,
                   size: 38,
                 ),
                 if (user != null)

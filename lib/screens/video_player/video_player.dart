@@ -178,7 +178,7 @@ class _VideoErrorWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            Icons.error_rounded,
+            Icons.error_sharp,
             size: 46,
             color: Theme.of(context).colorScheme.error,
           ),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -62,7 +61,7 @@ class _VideoPlayerBrightnessIndicatorState extends ConsumerState<VideoPlayerBrig
                 spacing: 12,
                 children: [
                   const Icon(
-                    IconsaxPlusLinear.sun_1,
+                    Icons.light_mode_outlined,
                   ),
                   Text(
                     context.localized.brightnessIndicator((currentBrightness * 100).round()),

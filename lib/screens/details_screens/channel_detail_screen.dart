@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fladder/models/items/channel_model.dart';
@@ -91,8 +90,8 @@ class _ChannelDetailScreenState extends ConsumerState<ChannelDetailScreen> {
                                     .setAsFavorite(!channel.userData.isFavourite, channel.id);
                               },
                               selected: channel.userData.isFavourite,
-                              selectedIcon: IconsaxPlusBold.heart,
-                              icon: IconsaxPlusLinear.heart,
+                              selectedIcon: Icons.favorite_sharp,
+                              icon: Icons.favorite_border_outlined,
                             ),
                             SelectableIconButton(
                               onPressed: () async {
@@ -107,7 +106,7 @@ class _ChannelDetailScreenState extends ConsumerState<ChannelDetailScreen> {
                                 );
                               },
                               selected: false,
-                              icon: Icons.more_horiz,
+                              icon: Icons.more_horiz_sharp,
                             ),
                           ],
                         ),

@@ -189,7 +189,7 @@ class AutoscrollMarker extends StatelessWidget {
             color: colors.surface.withValues(alpha: 0.85),
             border: Border.all(color: colors.onSurface.withValues(alpha: 0.6)),
           ),
-          child: Icon(Icons.open_with, size: 16, color: colors.onSurface),
+          child: Icon(Icons.open_with_sharp, size: 16, color: colors.onSurface),
         ),
       ),
     );

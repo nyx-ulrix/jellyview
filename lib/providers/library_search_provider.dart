@@ -945,7 +945,7 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
                       cancelAble.cancel();
                       context.pop();
                     },
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(Icons.close_sharp),
                   )
                 ],
               ),

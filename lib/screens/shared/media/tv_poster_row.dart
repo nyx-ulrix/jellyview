@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/channel_model.dart';
@@ -474,7 +473,7 @@ class _TVPosterPlaceholder extends StatelessWidget {
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Center(
         child: Icon(
-          IconsaxPlusLinear.image,
+          Icons.image_outlined,
           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
           size: 36,
         ),

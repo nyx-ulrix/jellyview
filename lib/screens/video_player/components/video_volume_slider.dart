@@ -3,7 +3,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/util/list_padding.dart';
@@ -112,10 +111,10 @@ class _VideoVolumeSliderState extends ConsumerState<VideoVolumeSlider> {
 
 IconData volumeIcon(double value) {
   if (value <= 0) {
-    return IconsaxPlusLinear.volume_mute;
+    return Icons.volume_mute_outlined;
   }
   if (value < 50) {
-    return IconsaxPlusLinear.volume_low_1;
+    return Icons.volume_down_outlined;
   }
-  return IconsaxPlusLinear.volume_high;
+  return Icons.volume_up_outlined;
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/screens/shared/outlined_text_field.dart';
 import 'package:fladder/util/deep_link_helper.dart';
@@ -25,7 +24,7 @@ Future<void> showConnectLinkDialog(
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(Icons.close_sharp),
               )
             ],
           ),

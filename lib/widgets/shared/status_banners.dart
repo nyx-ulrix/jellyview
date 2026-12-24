@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart' hide ConnectionState;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/incognito_mode_provider.dart';
@@ -84,7 +83,7 @@ class IncognitoMode extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            IconsaxPlusBold.eye_slash,
+            Icons.visibility_off_sharp,
             color: foregroundColor,
             size: 20,
           ),
@@ -119,7 +118,7 @@ class OfflineBanner extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            IconsaxPlusBold.cloud_cross,
+            Icons.cloud_off_sharp,
             color: foregroundColor,
             size: 20,
           ),

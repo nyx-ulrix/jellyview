@@ -120,7 +120,7 @@ class FladderTheme {
       switchTheme: SwitchThemeData(
         thumbIcon: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const Icon(Icons.check_rounded);
+            return const Icon(Icons.check_sharp);
           }
           return null;
         }),

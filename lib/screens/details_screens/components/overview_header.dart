@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/images_models.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
@@ -103,7 +102,7 @@ class OverviewHeader extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Icon(IconsaxPlusLinear.video_circle),
+              const Icon(Icons.play_circle_outlined),
               Text(
                 mediaStreamHelper?.mediaStream.currentVersionStream?.detailedResolutionLabel ?? "",
               ),
@@ -135,7 +134,7 @@ class OverviewHeader extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Icon(IconsaxPlusLinear.volume_high),
+              const Icon(Icons.volume_up_outlined),
               Text(
                 mediaStreamHelper?.mediaStream.currentAudioStream?.shortTitle ?? "",
               ),
@@ -167,7 +166,7 @@ class OverviewHeader extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Icon(IconsaxPlusLinear.subtitle),
+              const Icon(Icons.subtitles_outlined),
               Text(
                 (mediaStreamHelper?.mediaStream.currentSubStream?.shortTitle ?? context.localized.off).toUpperCase(),
               ),
@@ -399,7 +398,7 @@ class MetadataLabels extends StatelessWidget {
           ),
         if (productionYear != null)
           SimpleLabel(
-            icon: IconsaxPlusBold.calendar,
+            icon: Icons.calendar_month_sharp,
             color: Theme.of(context).colorScheme.surfaceBright,
             label: SelectableText(
               productionYear.toString(),
@@ -408,7 +407,7 @@ class MetadataLabels extends StatelessWidget {
           ),
         if (runTime != null && (runTime?.inSeconds ?? 0) > 1)
           SimpleLabel(
-            icon: IconsaxPlusBold.timer,
+            icon: Icons.hourglass_bottom_sharp,
             color: Theme.of(context).colorScheme.surfaceBright,
             iconColor: Theme.of(context).colorScheme.onSurface,
             label: SelectableText(
@@ -418,7 +417,7 @@ class MetadataLabels extends StatelessWidget {
           ),
         if (communityRating != null && communityRating != 0.0)
           SimpleLabel(
-            icon: IconsaxPlusBold.star_1,
+            icon: Icons.star_sharp,
             color: Theme.of(context).colorScheme.tertiaryContainer,
             iconColor: Theme.of(context).colorScheme.onTertiaryContainer,
             label: Text(
@@ -427,7 +426,7 @@ class MetadataLabels extends StatelessWidget {
           ),
         if (favourite != null)
           SimpleLabel(
-            icon: favourite == true ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
+            icon: favourite == true ? Icons.favorite_sharp : Icons.favorite_border_outlined,
             color: Theme.of(context).colorScheme.primary,
             iconColor: Theme.of(context).colorScheme.onPrimary,
           ),
@@ -439,7 +438,7 @@ class MetadataLabels extends StatelessWidget {
           )
         else if (playState case Played())
           SimpleLabel(
-            icon: Icons.check_rounded,
+            icon: Icons.check_sharp,
             color: Theme.of(context).colorScheme.secondaryContainer,
             iconColor: Theme.of(context).colorScheme.onSecondaryContainer,
           ),

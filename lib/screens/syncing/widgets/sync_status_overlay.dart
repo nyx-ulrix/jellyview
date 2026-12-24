@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/util/list_padding.dart';
@@ -56,7 +55,7 @@ class SyncStatusOverlay extends ConsumerWidget {
                       valueColor: AlwaysStoppedAnimation(Theme.of(context).colorScheme.error),
                     ),
                     Text(context.localized.syncOverlaySyncing),
-                    const Icon(IconsaxPlusLinear.cloud_notif)
+                    const Icon(Icons.cloud_queue_outlined)
                   ].addPadding(const EdgeInsets.symmetric(horizontal: 16)),
                 ),
               ),

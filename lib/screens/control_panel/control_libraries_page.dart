@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/collection_types.dart';
 import 'package:fladder/providers/control_panel/control_libraries_provider.dart';
@@ -97,7 +96,7 @@ class ControlLibrariesPage extends ConsumerWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(IconsaxPlusLinear.book_saved),
+                    const Icon(Icons.menu_book_outlined),
                     const SizedBox(width: 8),
                     Text(context.localized.save),
                   ],
@@ -117,7 +116,7 @@ class ControlLibrariesPage extends ConsumerWidget {
               viewActions: (view) => [
                 ItemActionButton(
                   label: Text(context.localized.editMetadata),
-                  icon: const Icon(IconsaxPlusLinear.gallery_edit),
+                  icon: const Icon(Icons.add_photo_alternate_outlined),
                   action: () async {
                     await showEditItemPopup(
                       context,

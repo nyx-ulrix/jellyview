@@ -95,7 +95,7 @@ class CrashScreen extends ConsumerWidget {
                                           ),
                                           IconButton(
                                             onPressed: () => context.copyToClipboard(e.clipBoard),
-                                            icon: const Icon(Icons.copy_all_rounded),
+                                            icon: const Icon(Icons.copy_all_sharp),
                                           ),
                                         ],
                                       ),

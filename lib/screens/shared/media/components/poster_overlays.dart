@@ -147,7 +147,7 @@ class UnplayedWatchedOverlay extends StatelessWidget {
                   ),
                 ),
               Played() => Icon(
-                  Icons.check_rounded,
+                  Icons.check_sharp,
                   size: 20,
                   color: Theme.of(context).colorScheme.secondary,
                 ),
@@ -201,7 +201,7 @@ class VideoDurationOverlay extends StatelessWidget {
                 ),
                 const SizedBox(width: 2),
                 Icon(
-                  Icons.play_arrow_rounded,
+                  Icons.play_arrow_sharp,
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
               ],

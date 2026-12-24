@@ -96,7 +96,7 @@ class _ControlUserEditPageState extends ConsumerState<ControlUserEditPage> {
                     ),
                     IconButton(
                       onPressed: () => context.tabsRouter.navigate(const ControlUsersRoute()),
-                      icon: const Icon(Icons.close_rounded),
+                      icon: const Icon(Icons.close_sharp),
                     )
                   ],
                 ),

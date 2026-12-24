@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -36,6 +35,7 @@ import 'package:fladder/util/input_handler.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
+import 'package:fladder/widgets/shared/play_pause_button.dart';
 
 class TvPlayerControls extends ConsumerStatefulWidget {
   final Function(bool value) showGuide;
@@ -146,12 +146,9 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                 ? 0
                 : 1,
         duration: const Duration(milliseconds: 250),
-        child: IconButton.outlined(
+        child: PlayPauseButton(
           onPressed: () => ref.read(videoPlayerProvider).play(),
-          isSelected: true,
-          iconSize: 65,
-          tooltip: "Resume video",
-          icon: const AppIcon(AppGlyph.play),
+          size: 88,
         ),
       ),
     );
@@ -165,8 +162,11 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
+        // Dark enough behind the text that it stays readable over a white picture.
+        stops: const [0, 0.7, 1],
         colors: [
-          Colors.black.withValues(alpha: 0.8),
+          Colors.black.withValues(alpha: 0.85),
+          Colors.black.withValues(alpha: 0.65),
           Colors.black.withValues(alpha: 0),
         ],
       )),
@@ -211,7 +211,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                         alignment: Alignment.centerRight,
                         child: Tooltip(
                             message: context.localized.stop,
-                            child: IconButton(onPressed: () => closePlayer(), icon: const Icon(Icons.close_rounded))),
+                            child: IconButton(onPressed: () => closePlayer(), icon: const Icon(Icons.close_sharp))),
                       ),
                   ],
                 ),
@@ -234,14 +234,17 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
             gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
+          // Dark enough behind the text that it stays readable over a white picture.
+          stops: const [0, 0.7, 1],
           colors: [
-            Colors.black.withValues(alpha: 0.8),
+            Colors.black.withValues(alpha: 0.85),
+            Colors.black.withValues(alpha: 0.65),
             Colors.black.withValues(alpha: 0),
           ],
         )),
         child: Padding(
           padding: MediaQuery.paddingOf(context).add(
-            const EdgeInsets.symmetric(horizontal: 16).copyWith(bottom: 12),
+            const EdgeInsets.symmetric(horizontal: 16).copyWith(top: 24, bottom: 12),
           ),
           child: Column(
             children: [
@@ -265,7 +268,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                         ),
                         IconButton(
                           onPressed: () => widget.showGuide(true),
-                          icon: const Icon(IconsaxPlusBold.slider_vertical),
+                          icon: const Icon(Icons.tune_sharp),
                         ),
                       ],
                     ),
@@ -274,14 +277,10 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                     previousButton,
                     seekBackwardButton(ref),
                   ],
-                  IconButton(
-                    iconSize: 38,
-                    onPressed: () {
-                      ref.read(videoPlayerProvider).playOrPause();
-                    },
-                    icon: AppIcon(
-                      mediaPlayback.playing ? AppGlyph.pause : AppGlyph.play,
-                    ),
+                  PlayPauseButton(
+                    playing: mediaPlayback.playing,
+                    size: 56,
+                    onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
                   ),
                   if (!isTvModel) ...[
                     seekForwardButton(ref),
@@ -298,7 +297,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                             message: context.localized.stop,
                             child: IconButton(
                               onPressed: () => closePlayer(),
-                              icon: const Icon(Icons.close_rounded),
+                              icon: const Icon(Icons.close_sharp),
                             ),
                           ),
                         const Spacer(),
@@ -309,7 +308,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                               message: context.localized.qualityOptionsTitle,
                               child: IconButton(
                                 onPressed: () => openQualityOptions(context),
-                                icon: const Icon(IconsaxPlusLinear.speedometer),
+                                icon: const Icon(Icons.speed_outlined),
                               ),
                             ),
                         },
@@ -475,7 +474,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
             onPressed: loadPreviousVideo(ref, video: previousVideo),
             iconSize: 30,
             icon: const Icon(
-              IconsaxPlusLinear.backward,
+              Icons.skip_previous_sharp,
             ),
           ),
         );
@@ -505,7 +504,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
             onPressed: loadNextVideo(ref, video: nextVideo),
             iconSize: 30,
             icon: const Icon(
-              IconsaxPlusLinear.forward,
+              Icons.skip_next_sharp,
             ),
           ),
         );
@@ -530,14 +529,14 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
         alignment: Alignment.center,
         children: [
           const Icon(
-            IconsaxPlusBroken.refresh,
+            Icons.replay_sharp,
             size: 45,
           ),
           Transform.translate(
-            offset: const Offset(0, 1),
+            offset: const Offset(0, 2),
             child: Text(
-              "-$backwardSpeed",
-              style: Theme.of(context).textTheme.bodySmall,
+              "$backwardSpeed",
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 10, letterSpacing: 0),
             ),
           ),
         ],
@@ -558,15 +557,15 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           Transform.flip(
             flipX: true,
             child: const Icon(
-              IconsaxPlusBroken.refresh,
+              Icons.replay_sharp,
               size: 45,
             ),
           ),
           Transform.translate(
-            offset: const Offset(0, 1),
+            offset: const Offset(0, 2),
             child: Text(
               forwardSpeed.toString(),
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 10, letterSpacing: 0),
             ),
           ),
         ],

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fladder/models/items/channel_program.dart';
@@ -53,7 +52,7 @@ class _ChannelProgramItemState extends State<ChannelProgramItem> with SingleTick
           controller: scrollController,
           children: [
             ItemActionButton(
-              icon: const Icon(IconsaxPlusBold.record_circle),
+              icon: const Icon(Icons.fiber_manual_record_sharp),
               label: const Text("Record"),
               action: () {},
             ),

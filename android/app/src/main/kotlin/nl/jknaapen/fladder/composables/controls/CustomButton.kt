@@ -9,7 +9,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -44,7 +44,7 @@ internal fun CustomButton(
     foreGroundColor: Color = Color.White,
     backgroundFocusedColor: Color = Color.White,
     foreGroundFocusedColor: Color = Color.Black,
-    shape: Shape = CircleShape,
+    shape: Shape = RoundedCornerShape(6.dp),
     onFocused: ((Boolean) -> Unit)? = null,
     padding: Dp = 12.dp,
     icon: @Composable () -> Unit,

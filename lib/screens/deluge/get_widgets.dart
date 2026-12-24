@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/deluge_provider.dart';
 import 'package:fladder/screens/deluge/get_text.dart';
@@ -135,7 +134,7 @@ class GetPoster extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const missing = Icon(IconsaxPlusLinear.video_circle);
+    const missing = Icon(Icons.play_circle_outlined);
     return ClipRRect(
       borderRadius: FladderTheme.smallShape.borderRadius,
       child: SizedBox(

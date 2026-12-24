@@ -319,7 +319,7 @@ class _TagInput extends StatelessWidget {
                           children: [
                             Text(t),
                             const Icon(
-                              Icons.close_rounded,
+                              Icons.close_sharp,
                               size: 18,
                             )
                           ],

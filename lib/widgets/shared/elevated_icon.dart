@@ -5,18 +5,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 IconData getBackIcon(BuildContext context) {
   if (kIsWeb) {
-    // Always use 'Icons.arrow_back' as a back_button icon in web.
-    return Icons.arrow_back;
+    // Always use 'Icons.arrow_back_sharp' as a back_button icon in web.
+    return Icons.arrow_back_sharp;
   }
   switch (Theme.of(context).platform) {
     case TargetPlatform.android:
     case TargetPlatform.fuchsia:
     case TargetPlatform.linux:
     case TargetPlatform.windows:
-      return Icons.arrow_back;
+      return Icons.arrow_back_sharp;
     case TargetPlatform.iOS:
     case TargetPlatform.macOS:
-      return Icons.arrow_back_ios;
+      return Icons.arrow_back_ios_sharp;
   }
 }
 

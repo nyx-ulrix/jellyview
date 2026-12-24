@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/update_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
@@ -54,7 +53,7 @@ class SettingsUserIcon extends ConsumerWidget {
                     padding: const EdgeInsets.all(2),
                     child: FittedBox(
                       child: Icon(
-                        IconsaxPlusBold.information,
+                        Icons.info_sharp,
                         color: context.colors.primary,
                       ),
                     ),

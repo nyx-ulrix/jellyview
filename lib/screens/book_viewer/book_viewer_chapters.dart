@@ -85,7 +85,7 @@ class BookViewerChapters extends ConsumerWidget {
                                 ? Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                                     child: Icon(
-                                      Icons.visibility_rounded,
+                                      Icons.visibility_sharp,
                                       color: Theme.of(context).colorScheme.primary,
                                     ),
                                   )
@@ -97,7 +97,7 @@ class BookViewerChapters extends ConsumerWidget {
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                     ),
-                                    child: const Icon(Icons.read_more_rounded),
+                                    child: const Icon(Icons.read_more_sharp),
                                   ),
                           ),
                         ),

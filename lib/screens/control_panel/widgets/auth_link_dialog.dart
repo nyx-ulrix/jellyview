@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:share_plus/share_plus.dart';
@@ -183,7 +182,7 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
                           mainAxisSize: MainAxisSize.min,
                           spacing: 8,
                           children: [
-                            const Icon(IconsaxPlusLinear.share),
+                            const Icon(Icons.share_outlined),
                             Text(context.localized.shareLoginLink),
                           ],
                         ),
@@ -194,7 +193,7 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
                           mainAxisSize: MainAxisSize.min,
                           spacing: 8,
                           children: [
-                            const Icon(IconsaxPlusLinear.command),
+                            const Icon(Icons.keyboard_command_key_outlined),
                             Text(context.localized.shareQRCode),
                           ],
                         ),

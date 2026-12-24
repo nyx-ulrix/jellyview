@@ -162,14 +162,14 @@ class SpecialFeaturePoster extends ConsumerWidget {
                         StatusCard(
                           color: Theme.of(context).colorScheme.primary,
                           child: const Icon(
-                            Icons.favorite_rounded,
+                            Icons.favorite_sharp,
                           ),
                         ),
                       if (specialFeature.userData.played)
                         StatusCard(
                           color: Theme.of(context).colorScheme.secondary,
                           child: const Icon(
-                            Icons.check_rounded,
+                            Icons.check_sharp,
                           ),
                         ),
                     ],

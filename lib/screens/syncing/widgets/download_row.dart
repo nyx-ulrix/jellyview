@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/images_models.dart';
@@ -11,6 +10,7 @@ import 'package:fladder/models/syncing/download_stream.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/screens/shared/default_alert_dialog.dart';
+import 'package:fladder/theme.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
@@ -98,13 +98,13 @@ class DownloadRow extends ConsumerWidget {
                           Center(
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.45),
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white70),
+                                color: scheme.primary,
+                                borderRadius: FladderTheme.smallShape.borderRadius,
+                                border: Border.all(width: 1.5, color: Colors.black87),
                               ),
-                              child: const Padding(
-                                padding: EdgeInsets.all(6),
-                                child: AppIcon(AppGlyph.play, color: Colors.white, size: 18),
+                              child: Padding(
+                                padding: const EdgeInsets.all(5),
+                                child: AppIcon(AppGlyph.play, color: scheme.onPrimary, size: 18),
                               ),
                             ),
                           ),
@@ -136,7 +136,7 @@ class DownloadRow extends ConsumerWidget {
                 ),
               ),
               if (isContainer)
-                Icon(IconsaxPlusLinear.arrow_right_3, color: scheme.onSurfaceVariant)
+                Icon(Icons.chevron_right_outlined, color: scheme.onSurfaceVariant)
               else if (failed)
                 IconButton(
                   tooltip: 'Retry download',
@@ -188,7 +188,7 @@ class _StatusIcon extends StatelessWidget {
     if (hasFile) return AppIcon(AppGlyph.check, color: scheme.secondary);
     if (stream.task == null || stream.status.isFinalState) {
       return stream.status == TaskStatus.failed
-          ? Icon(IconsaxPlusLinear.danger, color: scheme.error)
+          ? Icon(Icons.warning_outlined, color: scheme.error)
           : AppIcon(AppGlyph.download, color: scheme.onSurfaceVariant);
     }
     final running = stream.status == TaskStatus.running;
@@ -278,7 +278,7 @@ Future<void> showDownloadOptions(BuildContext context, WidgetRef ref, SyncedItem
               },
             ),
           ListTile(
-            leading: const Icon(IconsaxPlusLinear.info_circle),
+            leading: const Icon(Icons.info_outlined),
             title: const Text('Details'),
             onTap: () {
               Navigator.pop(sheetContext);

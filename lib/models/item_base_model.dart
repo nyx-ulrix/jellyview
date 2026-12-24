@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart' as dto;
@@ -85,7 +84,7 @@ class ItemBaseModel with ItemBaseModelMappable {
         SortingOptions.parentalRating => Row(
             children: [
               const Icon(
-                IconsaxPlusBold.star_1,
+                Icons.star_sharp,
                 size: 14,
                 color: Colors.yellowAccent,
               ),
@@ -96,7 +95,7 @@ class ItemBaseModel with ItemBaseModelMappable {
         SortingOptions.communityRating => Row(
             children: [
               const Icon(
-                IconsaxPlusBold.star_1,
+                Icons.star_sharp,
                 size: 14,
                 color: Colors.yellowAccent,
               ),
@@ -332,80 +331,80 @@ class ItemBaseModel with ItemBaseModelMappable {
 // Currently supported types
 enum FladderItemType {
   baseType(
-    icon: IconsaxPlusLinear.folder_2,
-    selectedicon: IconsaxPlusBold.folder_2,
+    icon: Icons.folder_outlined,
+    selectedicon: Icons.folder_sharp,
   ),
   audio(
-    icon: IconsaxPlusLinear.music,
-    selectedicon: IconsaxPlusBold.music,
+    icon: Icons.music_note_outlined,
+    selectedicon: Icons.music_note_sharp,
   ),
   musicAlbum(
-    icon: IconsaxPlusLinear.music_dashboard,
-    selectedicon: IconsaxPlusBold.music_dashboard,
+    icon: Icons.library_music_outlined,
+    selectedicon: Icons.library_music_sharp,
   ),
   musicArtist(
-    icon: IconsaxPlusLinear.music,
-    selectedicon: IconsaxPlusBold.music,
+    icon: Icons.music_note_outlined,
+    selectedicon: Icons.music_note_sharp,
   ),
   musicVideo(
-    icon: IconsaxPlusLinear.music,
-    selectedicon: IconsaxPlusBold.music,
+    icon: Icons.music_note_outlined,
+    selectedicon: Icons.music_note_sharp,
   ),
   collectionFolder(
-    icon: IconsaxPlusLinear.music,
-    selectedicon: IconsaxPlusBold.music,
+    icon: Icons.music_note_outlined,
+    selectedicon: Icons.music_note_sharp,
   ),
   video(
-    icon: IconsaxPlusLinear.video,
-    selectedicon: IconsaxPlusBold.video,
+    icon: Icons.videocam_outlined,
+    selectedicon: Icons.videocam_sharp,
   ),
   movie(
-    icon: IconsaxPlusLinear.video_horizontal,
-    selectedicon: IconsaxPlusBold.video_horizontal,
+    icon: Icons.tv_outlined,
+    selectedicon: Icons.tv_sharp,
   ),
   series(
-    icon: IconsaxPlusLinear.video_vertical,
-    selectedicon: IconsaxPlusBold.video_vertical,
+    icon: Icons.movie_outlined,
+    selectedicon: Icons.movie_sharp,
   ),
   season(
-    icon: IconsaxPlusLinear.video_vertical,
-    selectedicon: IconsaxPlusBold.video_vertical,
+    icon: Icons.movie_outlined,
+    selectedicon: Icons.movie_sharp,
   ),
   episode(
-    icon: IconsaxPlusLinear.video_vertical,
-    selectedicon: IconsaxPlusBold.video_vertical,
+    icon: Icons.movie_outlined,
+    selectedicon: Icons.movie_sharp,
   ),
   photo(
-    icon: IconsaxPlusLinear.picture_frame,
-    selectedicon: IconsaxPlusBold.picture_frame,
+    icon: Icons.photo_library_outlined,
+    selectedicon: Icons.photo_library_sharp,
   ),
   person(
-    icon: IconsaxPlusLinear.user,
-    selectedicon: IconsaxPlusBold.user,
+    icon: Icons.person_outlined,
+    selectedicon: Icons.person_sharp,
   ),
   photoAlbum(
-    icon: IconsaxPlusLinear.gallery,
-    selectedicon: IconsaxPlusBold.gallery,
+    icon: Icons.image_outlined,
+    selectedicon: Icons.image_sharp,
   ),
   folder(
-    icon: IconsaxPlusLinear.folder,
-    selectedicon: IconsaxPlusBold.folder,
+    icon: Icons.folder_outlined,
+    selectedicon: Icons.folder_sharp,
   ),
   boxset(
-    icon: IconsaxPlusLinear.bookmark,
-    selectedicon: IconsaxPlusBold.bookmark,
+    icon: Icons.bookmark_outlined,
+    selectedicon: Icons.bookmark_sharp,
   ),
   playlist(
-    icon: IconsaxPlusLinear.archive_book,
-    selectedicon: IconsaxPlusBold.archive_book,
+    icon: Icons.menu_book_outlined,
+    selectedicon: Icons.menu_book_sharp,
   ),
   book(
-    icon: IconsaxPlusLinear.book,
-    selectedicon: IconsaxPlusBold.book,
+    icon: Icons.book_outlined,
+    selectedicon: Icons.book_sharp,
   ),
   tvchannel(
-    icon: IconsaxPlusLinear.slider_horizontal,
-    selectedicon: IconsaxPlusBold.slider_horizontal,
+    icon: Icons.view_carousel_outlined,
+    selectedicon: Icons.view_carousel_sharp,
   );
 
   const FladderItemType({required this.icon, required this.selectedicon});

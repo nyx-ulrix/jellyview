@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/playlist_model.dart';
 import 'package:fladder/models/library_filters_model.dart';
@@ -61,7 +60,7 @@ class SideNavigationButtons extends ConsumerWidget {
           action: AdaptiveLayout.inputDeviceOf(context) != InputDevice.dPad
               ? IconButton(
                   onPressed: () => showFiltersDialogue(context),
-                  icon: const Icon(IconsaxPlusLinear.arrow_right_3, size: 16),
+                  icon: const Icon(Icons.chevron_right_outlined, size: 16),
                   tooltip: context.localized.applyFilter,
                   visualDensity: VisualDensity.compact,
                 )
@@ -170,8 +169,8 @@ class SideNavigationButtons extends ConsumerWidget {
                     icon: ExcludeFocus(
                       child: NavigationButton(
                         label: context.localized.other,
-                        selectedIcon: const Icon(IconsaxPlusLinear.arrow_circle_down),
-                        icon: const Icon(IconsaxPlusLinear.arrow_circle_down),
+                        selectedIcon: const Icon(Icons.expand_circle_down_outlined),
+                        icon: const Icon(Icons.expand_circle_down_outlined),
                         expanded: shouldExpand,
                         customIcon: usePostersForLibrary
                             ? ClipRRect(
@@ -179,7 +178,7 @@ class SideNavigationButtons extends ConsumerWidget {
                                 child: const SizedBox.square(
                                   dimension: 50,
                                   child: Card(
-                                    child: Icon(IconsaxPlusLinear.arrow_circle_down),
+                                    child: Icon(Icons.expand_circle_down_outlined),
                                   ),
                                 ),
                               )
@@ -213,7 +212,7 @@ class SideNavigationButtons extends ConsumerWidget {
                                       selected: false,
                                       views: views,
                                     ) ??
-                                    const Icon(IconsaxPlusLinear.document_filter),
+                                    const Icon(Icons.filter_list_outlined),
                                 Text(e.name),
                               ],
                             ),

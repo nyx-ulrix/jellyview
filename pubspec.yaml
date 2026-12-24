@@ -36,7 +36,6 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   # Icons
-  iconsax_plus: ^1.0.0
 
   # Network and HTTP
   chopper: ^8.3.0

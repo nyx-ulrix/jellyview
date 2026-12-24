@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:fladder/models/book_model.dart';
@@ -227,7 +226,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
               ArtistModel artist => artist.addToQueue(context, ref),
               _ => Future.value(),
             },
-            icon: const Icon(IconsaxPlusLinear.music_playlist),
+            icon: const Icon(Icons.queue_music_outlined),
             label: Text(context.localized.addToQueue),
           ),
       if (!exclude.contains(ItemActions.instantMix))
@@ -253,14 +252,14 @@ extension ItemBaseModelExtensions on ItemBaseModel {
                 return Future.value();
               }
             },
-            icon: const Icon(IconsaxPlusLinear.blend_2),
+            icon: const Icon(Icons.join_full_outlined),
             label: Text(context.localized.instantMix),
           ),
       if (parentAction != null) parentAction,
       if (!galleryItem && !exclude.contains(ItemActions.details))
         ItemActionButton(
           action: () async => await navigateTo(context),
-          icon: const Icon(IconsaxPlusLinear.main_component),
+          icon: const Icon(Icons.playlist_add_check_outlined),
           label: Text(context.localized.showDetails),
         )
       else if (!exclude.contains(ItemActions.showAlbum) && galleryItem)
@@ -273,20 +272,20 @@ extension ItemBaseModelExtensions on ItemBaseModel {
         if (!kIsWeb && !exclude.contains(ItemActions.setAsWallpaper) && defaultTargetPlatform == TargetPlatform.android)
           ItemActionButton(
             action: () => setAsWallpaper(photo, ref),
-            icon: const Icon(IconsaxPlusLinear.document_upload),
+            icon: const Icon(Icons.upload_file_outlined),
             label: Text(context.localized.setAs),
           ),
         if (!exclude.contains(ItemActions.share))
           ItemActionButton(
             action: () => sharePhoto(photo, ref),
-            icon: const Icon(IconsaxPlusLinear.share),
+            icon: const Icon(Icons.share_outlined),
             label: Text(context.localized.share),
           ),
       ],
       if (!exclude.contains(ItemActions.playFromStart))
         if ((userData.progress) > 0)
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.refresh),
+            icon: const Icon(Icons.refresh_outlined),
             action: (this is BookModel)
                 ? () => ((this as BookModel).play(context, ref, currentPage: 0))
                 : () => play(context, ref, startPosition: Duration.zero),
@@ -298,7 +297,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       if (!exclude.contains(ItemActions.addCollection) && isAdmin)
         if (type != FladderItemType.boxset)
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.archive_add),
+            icon: const Icon(Icons.playlist_add_outlined),
             action: () async {
               await addItemToCollection(context, [this]);
               if (context.mounted) {
@@ -310,7 +309,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       if (!exclude.contains(ItemActions.addPlaylist))
         if (type != FladderItemType.playlist)
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.archive_add),
+            icon: const Icon(Icons.playlist_add_outlined),
             action: () async {
               await addItemToPlaylist(context, [this]);
               if (context.mounted) {
@@ -351,7 +350,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       ],
       if (!exclude.contains(ItemActions.setFavorite))
         ItemActionButton(
-          icon: Icon(userData.isFavourite ? IconsaxPlusLinear.heart_remove : IconsaxPlusLinear.heart_add),
+          icon: Icon(userData.isFavourite ? Icons.heart_broken_outlined : Icons.favorite_border_outlined),
           action: () async {
             try {
               final newData = await _trackPending(
@@ -370,7 +369,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       ItemActionDivider(),
       if (!exclude.contains(ItemActions.editMetaData) && isAdmin)
         ItemActionButton(
-          icon: const Icon(IconsaxPlusLinear.edit),
+          icon: const Icon(Icons.edit_note_outlined),
           action: () async {
             final newItem = await showEditItemPopup(context, id);
             if (newItem != null) {
@@ -382,7 +381,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
         ),
       if (!exclude.contains(ItemActions.refreshMetaData) && isAdmin)
         ItemActionButton(
-          icon: const Icon(IconsaxPlusLinear.global_refresh),
+          icon: const Icon(Icons.travel_explore_outlined),
           action: () async {
             showRefreshPopup(context, id, detailedName(context.localized) ?? name);
           },
@@ -398,7 +397,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
                 if (syncedItem != null) {
                   return IgnorePointer(child: SyncButton(item: this, syncedItem: syncedItem));
                 }
-                return const Icon(IconsaxPlusLinear.arrow_down_2);
+                return const Icon(Icons.download_for_offline_outlined);
               },
             ),
             label: FutureBuilder(
@@ -421,12 +420,12 @@ extension ItemBaseModelExtensions on ItemBaseModel {
           )
         else if (downloadUrl != null) ...[
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.document_download),
+            icon: const Icon(Icons.file_download_outlined),
             action: () => downloadFile(downloadUrl),
             label: Text(context.localized.downloadFile(type.label(context.localized).toLowerCase())),
           ),
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.link_21),
+            icon: const Icon(Icons.link_outlined),
             action: () => context.copyToClipboard(downloadUrl),
             label: Text(context.localized.copyStreamUrl),
           )
@@ -464,12 +463,12 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       if (!exclude.contains(ItemActions.showLyrics) && this is AudioModel)
         ItemActionButton(
           action: () => _showTrackLyricsPopup(context, ref, this as AudioModel),
-          icon: const Icon(IconsaxPlusLinear.musicnote),
+          icon: const Icon(Icons.lyrics_outlined),
           label: Text(context.localized.lyrics),
         ),
       if (!exclude.contains(ItemActions.mediaInfo))
         ItemActionButton(
-          icon: const Icon(IconsaxPlusLinear.info_circle),
+          icon: const Icon(Icons.info_outlined),
           action: () async {
             showInfoScreen(context, this);
           },
@@ -591,7 +590,7 @@ Widget _buildLyricsTimelineList(BuildContext context, List<SyncedLyricLine> time
             children: List.generate(
               4,
               (index) => Icon(
-                Icons.music_note_rounded,
+                Icons.music_note_sharp,
                 size: 18,
                 color: Theme.of(context).colorScheme.primary,
               ),

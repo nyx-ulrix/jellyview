@@ -144,7 +144,7 @@ class _ControlPanelActivityCardState extends State<ControlPanelActivityCard> {
                         alignment: Alignment.topRight,
                         child: IconButton(
                           icon: Icon(
-                            expanded ? Icons.expand_less : Icons.expand_more,
+                            expanded ? Icons.expand_less_sharp : Icons.expand_more_sharp,
                             color: Theme.of(context).colorScheme.onTertiaryContainer,
                           ),
                           onPressed: () {

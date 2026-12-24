@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/providers/items/identify_provider.dart';
@@ -138,7 +137,7 @@ class _IdentifyScreenState extends ConsumerState<IdentifyScreen> {
               ),
               IconButton(
                 onPressed: () async => await ref.read(provider.notifier).fetchInformation(),
-                icon: const Icon(IconsaxPlusLinear.refresh),
+                icon: const Icon(Icons.refresh_outlined),
               ),
             ],
           ),
@@ -288,7 +287,7 @@ class _IdentifyScreenState extends ConsumerState<IdentifyScreen> {
                                       }
                                     }
                                   : null,
-                              icon: const Icon(IconsaxPlusBold.tag_2),
+                              icon: const Icon(Icons.label_sharp),
                             ),
                           )
                         ],

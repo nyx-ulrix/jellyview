@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 enum MessageType {
   info,
@@ -43,9 +42,9 @@ class SettingsMessageBox extends ConsumerWidget {
                 children: [
                   Icon(
                     switch (messageType) {
-                      MessageType.info => IconsaxPlusLinear.information,
-                      MessageType.warning => IconsaxPlusLinear.warning_2,
-                      MessageType.error => IconsaxPlusLinear.danger,
+                      MessageType.info => Icons.info_outlined,
+                      MessageType.warning => Icons.error_outlined,
+                      MessageType.error => Icons.warning_outlined,
                     },
                   ),
                   Flexible(

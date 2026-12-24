@@ -184,7 +184,7 @@ class _OutlinedTextFieldState extends ConsumerState<OutlinedTextField> {
                     onTap: _toggle,
                     borderRadius: BorderRadius.circular(5),
                     child: Icon(
-                      _obscureText ? Icons.visibility : Icons.visibility_off,
+                      _obscureText ? Icons.visibility_sharp : Icons.visibility_off_sharp,
                       size: 16.0,
                     ),
                   )

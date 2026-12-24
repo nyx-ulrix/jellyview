@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:iconsax_plus/iconsax_plus.dart';
-
 import 'package:fladder/providers/deluge_provider.dart';
 import 'package:fladder/screens/deluge/get_reorder.dart';
 import 'package:fladder/screens/deluge/get_text.dart';
@@ -126,7 +124,7 @@ class _DownloadsListState extends State<DownloadsList> {
                   ],
                 ),
               ),
-              Icon(open ? IconsaxPlusLinear.arrow_up_1 : IconsaxPlusLinear.arrow_down_1, size: 18),
+              Icon(open ? Icons.expand_less_outlined : Icons.expand_more_sharp, size: 18),
             ],
           ),
         ),
@@ -215,7 +213,7 @@ class _DownloadsListState extends State<DownloadsList> {
                 TextButton(onPressed: () => chooseSource(x), child: const Text('Choose source')),
                 if (isUnfinished(x)) ...[
                   icon(
-                      Icon(locked ? IconsaxPlusLinear.lock : IconsaxPlusLinear.unlock),
+                      Icon(locked ? Icons.lock_outlined : Icons.lock_open_outlined),
                       locked
                           ? 'Unlock source: hand this download back to the automatic slow rule'
                           : 'Lock source: the automatic slow rule will not switch, move or cancel it',

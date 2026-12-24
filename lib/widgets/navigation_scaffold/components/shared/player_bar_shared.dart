@@ -10,6 +10,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
+import 'package:fladder/widgets/shared/play_pause_button.dart';
 
 const videoPlayerHeroTag = "HeroPlayer";
 
@@ -57,7 +58,7 @@ class FloatingPlayerBarPreview extends StatelessWidget {
                       color: Colors.black.withValues(alpha: 0.6),
                       child: FlatButton(
                         onTap: openFullScreenPlayer,
-                        child: const Icon(Icons.keyboard_arrow_up_rounded),
+                        child: const Icon(Icons.keyboard_arrow_up_sharp),
                       ),
                     ),
                   ),
@@ -143,10 +144,7 @@ class FloatingPlayerBarActionsRow extends StatelessWidget {
         Flexible(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: IconButton(
-              onPressed: onPlayPause,
-              icon: playbackInfo.playing ? const Icon(Icons.pause_rounded) : const Icon(Icons.play_arrow_rounded),
-            ),
+            child: PlayPauseButton(playing: playbackInfo.playing, onPressed: onPlayPause),
           ),
         ),
         Flexible(

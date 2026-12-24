@@ -65,7 +65,7 @@ class BookViewerSettingsScreen extends ConsumerWidget {
                   icon: Opacity(
                     opacity: settings.screenBrightness != null ? 0.5 : 1,
                     child: Icon(
-                      Icons.brightness_auto_rounded,
+                      Icons.brightness_auto_sharp,
                       color: Theme.of(context).colorScheme.primary,
                     ),
                   ),

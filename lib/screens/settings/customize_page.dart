@@ -144,8 +144,7 @@ class _Preview extends ConsumerWidget {
           Row(
             spacing: 8,
             children: [
-              FilledButton.icon(
-                  onPressed: () {}, icon: const Icon(Icons.play_arrow_rounded), label: const Text('Play')),
+              FilledButton.icon(onPressed: () {}, icon: const Icon(Icons.play_arrow_sharp), label: const Text('Play')),
               OutlinedButton(onPressed: () {}, child: const Text('My List')),
             ],
           ),

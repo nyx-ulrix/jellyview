@@ -171,7 +171,7 @@ class SeasonPoster extends ConsumerWidget {
                             child: StatusCard(
                               color: Theme.of(context).colorScheme.primary,
                               child: const Icon(
-                                Icons.check_rounded,
+                                Icons.check_sharp,
                               ),
                             ),
                           ),

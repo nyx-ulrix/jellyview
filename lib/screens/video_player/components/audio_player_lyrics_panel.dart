@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/audio_model.dart';
 import 'package:fladder/providers/audio_lyrics_provider.dart';
@@ -135,7 +134,7 @@ class _AudioPlayerLyricsPanelState extends ConsumerState<AudioPlayerLyricsPanel>
                             children: List.generate(
                               4,
                               (index) => Icon(
-                                Icons.music_note_rounded,
+                                Icons.music_note_sharp,
                                 size: 20,
                                 color: isActive
                                     ? Theme.of(context).colorScheme.onPrimaryContainer
@@ -178,7 +177,7 @@ class _AudioPlayerLyricsPanelState extends ConsumerState<AudioPlayerLyricsPanel>
                   ref.read(audioLyricsProvider.notifier).returnToSync();
                   await _scrollToActive(animated: true);
                 },
-                icon: const Icon(IconsaxPlusLinear.arrow_up_3),
+                icon: const Icon(Icons.arrow_drop_up_outlined),
                 label: Text(context.localized.returnToSyncedLyrics),
               ),
             ),
@@ -230,7 +229,7 @@ class AudioPlayerLyricsPreviewCard extends ConsumerWidget {
           spacing: 4,
           children: List.generate(
             3,
-            (index) => Icon(Icons.music_note_rounded, size: 18, color: primary),
+            (index) => Icon(Icons.music_note_sharp, size: 18, color: primary),
           ),
         );
       }
@@ -293,7 +292,7 @@ class AudioPlayerLyricsPreviewCard extends ConsumerWidget {
                 spacing: 8,
                 children: [
                   Expanded(child: currentPreviewLine()),
-                  const Icon(Icons.expand_more_rounded),
+                  const Icon(Icons.expand_more_sharp),
                 ],
               ),
               if (nextPreviewLine() case final preview?)

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
@@ -89,7 +88,7 @@ class VideoPlayerQueue extends ConsumerWidget {
       items: [
         ItemActionButton(
           label: Text(context.localized.removeFromQueue),
-          icon: const Icon(IconsaxPlusLinear.minus_cirlce),
+          icon: const Icon(Icons.remove_circle_outline_sharp),
           action: removeAction,
         ),
         ...itemActions,
@@ -169,7 +168,7 @@ class VideoPlayerQueue extends ConsumerWidget {
                 children: [
                   if (nowPlaying != null) ...[
                     _QueueSectionHeader(
-                      icon: Icons.play_arrow_rounded,
+                      icon: Icons.play_arrow_sharp,
                       title: context.localized.nowPlaying,
                     ),
                     _QueueTile(
@@ -189,14 +188,14 @@ class VideoPlayerQueue extends ConsumerWidget {
                   ],
                   if (nextUpItems.isNotEmpty) ...[
                     _QueueSectionHeader(
-                      icon: Icons.playlist_add_rounded,
+                      icon: Icons.playlist_add_sharp,
                       title: context.localized.upNext,
                       trailing: IconButton(
                         tooltip: context.localized.clear,
                         onPressed: () async {
                           await ref.read(videoPlayerProvider.notifier).clearTemporaryQueue();
                         },
-                        icon: const Icon(Icons.clear_all_rounded),
+                        icon: const Icon(Icons.clear_all_sharp),
                       ),
                     ),
                     _QueueSortList(
@@ -221,7 +220,7 @@ class VideoPlayerQueue extends ConsumerWidget {
                     const SizedBox(height: 8),
                   ],
                   _QueueSectionHeader(
-                    icon: Icons.queue_music_rounded,
+                    icon: Icons.queue_music_sharp,
                     title: context.localized.queue,
                   ),
                   if (existingItems.isEmpty)
@@ -365,9 +364,8 @@ class _QueueTile extends StatelessWidget {
             child: FladderImage(
               image: item.images?.primary,
               fit: BoxFit.cover,
-              placeHolder: const Center(child: Icon(Icons.music_note_rounded, size: 20)),
-              imageErrorBuilder: (context, error, stack) =>
-                  const Center(child: Icon(Icons.music_note_rounded, size: 20)),
+              placeHolder: const Center(child: Icon(Icons.music_note_sharp, size: 20)),
+              imageErrorBuilder: (context, error, stack) => const Center(child: Icon(Icons.music_note_sharp, size: 20)),
             ),
           ),
         ),
@@ -385,10 +383,10 @@ class _QueueTile extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         trailing: dragIndex == null
-            ? Icon(Icons.play_arrow_rounded, color: Theme.of(context).colorScheme.primary)
+            ? Icon(Icons.play_arrow_sharp, color: Theme.of(context).colorScheme.primary)
             : ReorderableDragStartListener(
                 index: dragIndex!,
-                child: const Icon(Icons.drag_indicator_rounded),
+                child: const Icon(Icons.drag_indicator_sharp),
               ),
         onTap: onTap,
       ),

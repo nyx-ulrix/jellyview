@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/advanced_settings_provider.dart';
 import 'package:fladder/providers/arguments_provider.dart';
@@ -95,17 +94,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   IconData get deviceIcon {
     if (AdaptiveLayout.of(context).isDesktop) {
-      return IconsaxPlusLinear.monitor;
+      return Icons.desktop_windows_outlined;
     }
     switch (AdaptiveLayout.viewSizeOf(context)) {
       case ViewSize.phone:
-        return IconsaxPlusLinear.mobile;
+        return Icons.smartphone_outlined;
       case ViewSize.tablet:
-        return IconsaxPlusLinear.monitor;
+        return Icons.desktop_windows_outlined;
       case ViewSize.desktop:
-        return IconsaxPlusLinear.monitor;
+        return Icons.desktop_windows_outlined;
       case ViewSize.television:
-        return IconsaxPlusLinear.mirroring_screen;
+        return Icons.cast_outlined;
     }
   }
 
@@ -140,7 +139,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 child: SettingsListTile(
                   label: Text(context.localized.newReleaseFoundTitle(newRelease.version)),
                   subLabel: Text(context.localized.newUpdateFoundOnGithub),
-                  icon: IconsaxPlusLinear.information,
+                  icon: Icons.info_outlined,
                   onTap: () => navigateTo(const AboutSettingsRoute()),
                 ),
               ),
@@ -149,7 +148,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             SettingsListTile(
               label: const Text('Customize'),
               subLabel: const Text('Colours, posters and subtitles, with a live preview'),
-              icon: IconsaxPlusLinear.brush_2,
+              icon: Icons.brush_outlined,
               onTap: () => CustomizePage.open(context),
             ),
             SettingsListTile(
@@ -165,21 +164,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 label: Text(context.localized.controlPanel),
                 subLabel: Text(context.localized.controlPanelDesc),
                 selected: containsRoute(const ControlPanelSelectionRoute()),
-                icon: IconsaxPlusLinear.chart_3,
+                icon: Icons.data_usage_outlined,
                 onTap: () => const ControlPanelSelectionRoute().navigate(context),
               ),
             SettingsListTile(
               label: Text(context.localized.settingsProfileTitle),
               subLabel: Text(context.localized.settingsProfileDesc),
               selected: containsRoute(const ProfileSettingsRoute()),
-              icon: IconsaxPlusLinear.security_user,
+              icon: Icons.admin_panel_settings_outlined,
               onTap: () => navigateTo(const ProfileSettingsRoute()),
             ),
             SettingsListTile(
               label: Text(context.localized.settingsPlayerTitle),
               subLabel: Text(context.localized.settingsPlayerDesc),
               selected: containsRoute(const PlayerSettingsRoute()),
-              icon: IconsaxPlusLinear.video_play,
+              icon: Icons.smart_display_outlined,
               onTap: () => navigateTo(const PlayerSettingsRoute()),
             ),
             SettingsListTile(
@@ -202,13 +201,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             if (quickConnectAvailable)
               SettingsListTile(
                 label: Text(context.localized.settingsQuickConnectTitle),
-                icon: IconsaxPlusLinear.password_check,
+                icon: Icons.password_outlined,
                 onTap: () => openQuickConnectDialog(context),
               ),
             if (ref.watch(argumentsStateProvider.select((value) => value.htpcMode)))
               SettingsListTile(
                 label: Text(context.localized.exitFladderTitle),
-                icon: Icons.close_rounded,
+                icon: Icons.close_sharp,
                 onTap: () async {
                   showDefaultAlertDialog(
                     context,
@@ -230,7 +229,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             SettingsListTile(
               label: const Text('Show advanced settings'),
               subLabel: const Text('Extra options for power users. Most people can leave this off.'),
-              icon: IconsaxPlusLinear.setting_4,
+              icon: Icons.tune_outlined,
               onTap: () => setShowAdvancedSettings(ref, !ref.read(showAdvancedSettingsProvider)),
               trailing: Switch(
                 value: ref.watch(showAdvancedSettingsProvider),
@@ -239,7 +238,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             SettingsListTile(
               label: Text(context.localized.switchUser),
-              icon: IconsaxPlusLinear.arrow_swap_horizontal,
+              icon: Icons.swap_horiz_outlined,
               onTap: () async {
                 await ref.read(userProvider.notifier).logoutUser();
                 context.router.replaceAll([LoginRoute()]);
@@ -247,7 +246,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             SettingsListTile(
               label: Text(context.localized.logout),
-              icon: IconsaxPlusLinear.logout,
+              icon: Icons.logout_outlined,
               contentColor: Theme.of(context).colorScheme.error,
               onTap: () {
                 final user = ref.read(userProvider);

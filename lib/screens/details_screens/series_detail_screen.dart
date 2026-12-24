@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/series_model.dart';
@@ -109,16 +108,16 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                         await ref.read(userProvider.notifier).setAsFavorite(!details.userData.isFavourite, details.id);
                       },
                       selected: details.userData.isFavourite,
-                      selectedIcon: IconsaxPlusBold.heart,
-                      icon: IconsaxPlusLinear.heart,
+                      selectedIcon: Icons.favorite_sharp,
+                      icon: Icons.favorite_border_outlined,
                     ),
                     SelectableIconButton(
                       onPressed: () async {
                         await ref.read(userProvider.notifier).markAsPlayed(!details.userData.played, details.id);
                       },
                       selected: details.userData.played,
-                      selectedIcon: IconsaxPlusBold.tick_circle,
-                      icon: IconsaxPlusLinear.tick_circle,
+                      selectedIcon: Icons.check_circle_sharp,
+                      icon: Icons.check_circle_outlined,
                     ),
                     SelectableIconButton(
                       onPressed: () => showBottomSheetPill(
@@ -147,7 +146,7 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                       ),
                       selected: false,
                       refreshOnEnd: false,
-                      icon: IconsaxPlusLinear.info_circle,
+                      icon: Icons.info_outlined,
                     ),
                     SelectableIconButton(
                       onPressed: () {
@@ -166,7 +165,7 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                       },
                       selected: false,
                       refreshOnEnd: false,
-                      icon: Icons.more_horiz,
+                      icon: Icons.more_horiz_sharp,
                     ),
                   ],
                 ),

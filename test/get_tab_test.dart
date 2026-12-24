@@ -227,7 +227,7 @@ void main() {
 
   testWidgets('dragging a grip moves the title; Esc puts it back; Up and Down do the same', (tester) async {
     final api = await openTab(tester, const Size(1280, 900));
-    final grips = find.byIcon(Icons.drag_indicator_rounded);
+    final grips = find.byIcon(Icons.drag_indicator_sharp);
     List<String> order() {
       final titles = ['s1', 'm2', 's3'];
       titles.sort(
@@ -295,11 +295,11 @@ void main() {
         ),
       ),
     ));
-    final drag = await tester.startGesture(tester.getCenter(find.byIcon(Icons.drag_indicator_rounded).first));
+    final drag = await tester.startGesture(tester.getCenter(find.byIcon(Icons.drag_indicator_sharp).first));
     await drag.moveBy(const Offset(0, 30));
     await drag.moveBy(const Offset(0, 10));
     await tester.pump();
-    expect(tester.getTopLeft(find.byIcon(Icons.drag_indicator_rounded).first).dy, lessThan(48));
+    expect(tester.getTopLeft(find.byIcon(Icons.drag_indicator_sharp).first).dy, lessThan(48));
     await drag.up();
     await tester.pumpAndSettle();
   });

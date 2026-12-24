@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/view_model.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
@@ -52,7 +51,7 @@ class NestedNavigationDrawer extends ConsumerWidget {
         NavigationButton(
           label: context.localized.settings,
           selected: currentLocation.contains(const SettingsRoute().routeName),
-          selectedIcon: const Icon(IconsaxPlusBold.setting_3),
+          selectedIcon: const Icon(Icons.settings_sharp),
           horizontal: true,
           expanded: true,
           icon: const SizedBox.shrink(),

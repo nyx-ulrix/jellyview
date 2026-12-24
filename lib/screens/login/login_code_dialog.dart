@@ -10,7 +10,6 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 Future<void> openLoginCodeDialog(
   BuildContext context, {
@@ -136,7 +135,7 @@ class _LoginCodeDialogState extends ConsumerState<LoginCodeDialog> {
                         timer?.reset();
                       }
                     },
-                    icon: const Icon(IconsaxPlusLinear.export_1),
+                    icon: const Icon(Icons.ios_share_outlined),
                     label: Text(context.localized.openJellyfinQuickConnect),
                   ),
                 ],

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'package:chopper/chopper.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
@@ -37,15 +36,15 @@ enum LibraryViewType {
       };
 
   IconData get icon => switch (this) {
-        LibraryViewType.recommended => IconsaxPlusLinear.star,
-        LibraryViewType.favourites => IconsaxPlusLinear.heart,
-        LibraryViewType.genres => IconsaxPlusLinear.hierarchy_3,
+        LibraryViewType.recommended => Icons.recommend_outlined,
+        LibraryViewType.favourites => Icons.favorite_border_outlined,
+        LibraryViewType.genres => Icons.account_tree_outlined,
       };
 
   IconData get iconSelected => switch (this) {
-        LibraryViewType.recommended => IconsaxPlusBold.star,
-        LibraryViewType.favourites => IconsaxPlusBold.heart,
-        LibraryViewType.genres => IconsaxPlusBold.hierarchy_3,
+        LibraryViewType.recommended => Icons.recommend_sharp,
+        LibraryViewType.favourites => Icons.favorite_sharp,
+        LibraryViewType.genres => Icons.account_tree_sharp,
       };
 }
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -133,7 +132,7 @@ class _EditDialogSwitcherState extends ConsumerState<EditDialogSwitcher> with Ti
                   autofocus: AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad,
                   onPressed: () => refreshEditor(),
                   icon: const Icon(
-                    IconsaxPlusLinear.refresh,
+                    Icons.refresh_outlined,
                   ))
             ],
           ),

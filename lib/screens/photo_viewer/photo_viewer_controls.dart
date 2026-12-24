@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:square_progress_indicator/square_progress_indicator.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:window_manager/window_manager.dart';
@@ -231,14 +230,15 @@ class _PhotoViewerControllsState extends ConsumerState<PhotoViewerControls> with
                             children: [
                               ElevatedIconButton(
                                 onPressed: widget.openOptions,
-                                icon: Icons.more_horiz,
+                                icon: Icons.more_horiz_sharp,
                               ),
                               const Spacer(),
                               SelectableIconButton(
                                 onPressed: markAsFavourite,
                                 selected: false,
-                                icon:
-                                    widget.photo.userData.isFavourite ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
+                                icon: widget.photo.userData.isFavourite
+                                    ? Icons.favorite_sharp
+                                    : Icons.favorite_border_outlined,
                                 backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.25),
                                 iconColor:
                                     widget.photo.userData.isFavourite ? Theme.of(context).colorScheme.primary : null,

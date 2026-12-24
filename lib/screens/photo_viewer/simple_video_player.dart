@@ -18,11 +18,11 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
+import 'package:fladder/widgets/shared/play_pause_button.dart';
 import 'package:fladder/wrappers/players/base_player.dart';
 import 'package:fladder/wrappers/players/lib_mdk.dart'
     if (dart.library.html) 'package:fladder/stubs/web/lib_mdk_web.dart';
 import 'package:fladder/wrappers/players/lib_mpv.dart';
-import 'package:fladder/widgets/shared/app_icon.dart';
 
 class SimpleVideoPlayer extends ConsumerStatefulWidget {
   final PhotoModel video;
@@ -227,8 +227,8 @@ class _SimpleVideoPlayerState extends ConsumerState<SimpleVideoPlayer> with Wind
                               ),
                             ),
                             const SizedBox(width: 16),
-                            IconButton(
-                              color: Theme.of(context).colorScheme.onSurface,
+                            PlayPauseButton(
+                              playing: player.lastState.playing,
                               onPressed: () async {
                                 await player.playOrPause();
                                 if (AdaptiveLayout.isDesktop(context)) return;
@@ -238,9 +238,6 @@ class _SimpleVideoPlayerState extends ConsumerState<SimpleVideoPlayer> with Wind
                                   WakelockPlus.disable();
                                 }
                               },
-                              icon: AppIcon(
-                                player.lastState.playing ? AppGlyph.pause : AppGlyph.play,
-                              ),
                             )
                           ],
                         ),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/screens/shared/flat_button.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
@@ -76,7 +75,7 @@ class _ExpandingTextState extends ConsumerState<ExpandingText> {
                 offset: const Offset(-10, 0),
                 child: TextButton.icon(
                   onPressed: toggleState,
-                  icon: Icon(expanded ? IconsaxPlusLinear.arrow_up_1 : IconsaxPlusLinear.arrow_down),
+                  icon: Icon(expanded ? Icons.expand_less_outlined : Icons.expand_more_outlined),
                   label: Text(expanded ? context.localized.showLess : context.localized.showMore),
                   iconAlignment: IconAlignment.end,
                 ),

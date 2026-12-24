@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/audio_model.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
@@ -156,7 +155,7 @@ class _TrackListState extends ConsumerState<TrackList> {
       ),
       ItemActionButton(
         action: () => widget.onAddToQueueSelected?.call(selectedTracks),
-        icon: const Icon(IconsaxPlusLinear.music_playlist),
+        icon: const Icon(Icons.queue_music_outlined),
         label: Text(context.localized.addToQueue),
       ),
       ...baseActions,
@@ -257,7 +256,7 @@ class _TrackListState extends ConsumerState<TrackList> {
           ),
           if (active && widget.enableSorting) ...[
             Icon(
-              _ascending ? IconsaxPlusLinear.arrow_up : IconsaxPlusLinear.arrow_down,
+              _ascending ? Icons.arrow_upward_outlined : Icons.expand_more_outlined,
               size: 14,
               color: Theme.of(context).colorScheme.primary,
             ),

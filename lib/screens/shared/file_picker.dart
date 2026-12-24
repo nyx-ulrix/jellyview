@@ -1,5 +1,4 @@
 import 'package:desktop_drop/desktop_drop.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/screens/shared/outlined_text_field.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
@@ -132,7 +131,7 @@ class _FilePickerBarState extends ConsumerState<FilePickerBar> {
                           ),
                           const SizedBox(width: 12),
                           Icon(
-                            IconsaxPlusBold.folder_add,
+                            Icons.create_new_folder_sharp,
                             color: contentColor,
                           )
                         ],

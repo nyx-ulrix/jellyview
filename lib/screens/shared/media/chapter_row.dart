@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/chapters_model.dart';
 import 'package:fladder/theme.dart';
@@ -76,7 +75,7 @@ class ChapterRow extends ConsumerWidget {
                   memCacheHeight: constraints.maxHeight.isFinite
                       ? (constraints.maxHeight * MediaQuery.devicePixelRatioOf(context)).ceil()
                       : null,
-                  placeholder: (context, url) => const Icon(IconsaxPlusBold.image),
+                  placeholder: (context, url) => const Icon(Icons.image_sharp),
                 ),
               ),
             ),

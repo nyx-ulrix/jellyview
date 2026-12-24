@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:iconsax_plus/iconsax_plus.dart';
-
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -96,25 +94,25 @@ extension CollectionTypeExtension on CollectionType? {
   IconData getIconType(bool outlined) {
     switch (this) {
       case CollectionType.music:
-        return outlined ? IconsaxPlusLinear.music_circle : IconsaxPlusBold.music_circle;
+        return outlined ? Icons.album_outlined : Icons.album_sharp;
       case CollectionType.movies:
-        return outlined ? IconsaxPlusLinear.video_horizontal : IconsaxPlusBold.video_horizontal;
+        return outlined ? Icons.tv_outlined : Icons.tv_sharp;
       case CollectionType.tvshows:
-        return outlined ? IconsaxPlusLinear.video_vertical : IconsaxPlusBold.video_vertical;
+        return outlined ? Icons.movie_outlined : Icons.movie_sharp;
       case CollectionType.boxsets:
-        return outlined ? IconsaxPlusLinear.box : IconsaxPlusBold.box;
+        return outlined ? Icons.inventory_2_outlined : Icons.inventory_2_sharp;
       case CollectionType.folders:
-        return outlined ? IconsaxPlusLinear.folder_2 : IconsaxPlusBold.folder_2;
+        return outlined ? Icons.folder_outlined : Icons.folder_sharp;
       case CollectionType.homevideos:
-        return outlined ? IconsaxPlusLinear.gallery : IconsaxPlusBold.gallery;
+        return outlined ? Icons.image_outlined : Icons.image_sharp;
       case CollectionType.books:
-        return outlined ? IconsaxPlusLinear.book : IconsaxPlusBold.book;
+        return outlined ? Icons.book_outlined : Icons.book_sharp;
       case CollectionType.playlists:
-        return outlined ? IconsaxPlusLinear.archive : IconsaxPlusBold.archive;
+        return outlined ? Icons.library_books_outlined : Icons.library_books_sharp;
       case CollectionType.livetv:
-        return outlined ? IconsaxPlusLinear.video_circle : IconsaxPlusBold.video_circle;
+        return outlined ? Icons.play_circle_outlined : Icons.play_circle_sharp;
       default:
-        return IconsaxPlusLinear.information;
+        return Icons.info_outlined;
     }
   }
 

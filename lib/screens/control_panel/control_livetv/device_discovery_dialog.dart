@@ -40,7 +40,7 @@ class _DeviceDiscoveryDialogState extends ConsumerState<DeviceDiscoveryDialog> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.devices_other, size: 48),
+                        const Icon(Icons.devices_other_sharp, size: 48),
                         const SizedBox(height: 16),
                         Text(context.localized.noDevicesFound),
                       ],

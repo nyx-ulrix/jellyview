@@ -87,7 +87,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
             IconButton(
               isSelected: !hideControls,
               onPressed: () => setState(() => hideControls = !hideControls),
-              icon: Icon(hideControls ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+              icon: Icon(hideControls ? Icons.visibility_sharp : Icons.visibility_off_sharp),
             ),
             Flexible(
               child: IgnorePointer(
@@ -151,7 +151,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                               Row(
                                 spacing: 8,
                                 children: [
-                                  const Icon(Icons.format_size_rounded),
+                                  const Icon(Icons.format_size_sharp),
                                   Flexible(
                                     child: FladderSlider(
                                       min: 8.0,
@@ -180,7 +180,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                               Row(
                                 spacing: 8,
                                 children: [
-                                  const Icon(Icons.height_rounded),
+                                  const Icon(Icons.height_sharp),
                                   Flexible(
                                     child: FladderSlider(
                                       min: 0.0,
@@ -213,7 +213,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                                 spacing: 8,
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  const Icon(Icons.color_lens_rounded),
+                                  const Icon(Icons.color_lens_sharp),
                                   ...[Colors.white, Colors.yellow, Colors.black, Colors.grey].map(
                                     (e) => FocusButton(
                                       onTap: () => provider.setSubColor(e),
@@ -236,7 +236,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                                 spacing: 8,
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  const Icon(Icons.border_color_rounded),
+                                  const Icon(Icons.border_color_sharp),
                                   ...[Colors.white, Colors.yellow, Colors.black, Colors.grey, Colors.transparent].map(
                                     (e) => FocusButton(
                                       onTap: () => provider
@@ -265,7 +265,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                               Row(
                                 spacing: 8,
                                 children: [
-                                  const Icon(Icons.border_style),
+                                  const Icon(Icons.border_style_sharp),
                                   Flexible(
                                     child: FladderSlider(
                                       min: 1,
@@ -297,7 +297,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                               Row(
                                 spacing: 8,
                                 children: [
-                                  const Icon(Icons.square_rounded),
+                                  const Icon(Icons.square_sharp),
                                   Flexible(
                                     child: FladderSlider(
                                       min: 0,
@@ -331,7 +331,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                                 spacing: 8,
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  const Icon(Icons.border_color_rounded),
+                                  const Icon(Icons.border_color_sharp),
                                   ...[Colors.white, Colors.yellow, Colors.black, Colors.grey].map(
                                     (e) => FocusButton(
                                       onTap: () => provider.setBackgroundColor(e),
@@ -353,7 +353,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                               Row(
                                 spacing: 8,
                                 children: [
-                                  const Icon(Icons.blur_circular_rounded),
+                                  const Icon(Icons.blur_circular_sharp),
                                   Flexible(
                                     child: FladderSlider(
                                       min: 0,

@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'package:fladder/models/items/audio_model.dart';
@@ -85,7 +84,7 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
             icon: Consumer(
               builder: (context, ref, child) {
                 final playerVolume = ref.watch(videoPlayerSettingsProvider.select((value) => value.volume));
-                return Icon(playerVolume == 0 ? IconsaxPlusBold.volume_cross : IconsaxPlusBold.volume_high);
+                return Icon(playerVolume == 0 ? Icons.volume_off_sharp : Icons.volume_up_sharp);
               },
             ),
             action: () {
@@ -98,7 +97,7 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
         label: Text(isFavourite ? context.localized.removeAsFavorite : context.localized.addAsFavorite),
         icon: Icon(
           color: isFavourite ? Theme.of(context).colorScheme.primary : null,
-          isFavourite ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
+          isFavourite ? Icons.favorite_sharp : Icons.favorite_border_outlined,
         ),
         action: () async {
           final result = (await ref.read(userProvider.notifier).setAsFavorite(

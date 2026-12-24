@@ -97,7 +97,7 @@ class VideoPlayerScreenshotIndicatorState extends ConsumerState<VideoPlayerScree
                   mainAxisSize: MainAxisSize.min,
                   spacing: 8.0,
                   children: [
-                    const Icon(Icons.image),
+                    const Icon(Icons.image_sharp),
                     Text(
                       screenshotTaken
                           ? isCleanScreenshot
