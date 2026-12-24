@@ -68,7 +68,7 @@ class BookViewerNotifier extends StateNotifier<BookViewerModel> {
       final response = await api.itemsItemIdDownloadGet(itemId: state.book?.id);
 
       // Our own folder and page names: it is deleted afterwards, and the book's id and page names come from outside.
-      savedDirectory = await (await getTemporaryDirectory()).createTemp('book');
+      savedDirectory = await (await getTemporaryDirectory()).createTemp('jellyview-book');
       File bookFile = File('${savedDirectory.path}/archive.book');
       await bookFile.writeAsBytes(response.bodyBytes);
 

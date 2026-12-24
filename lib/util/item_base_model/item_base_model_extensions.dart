@@ -492,7 +492,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
     final response = await http.get(Uri.parse(photo.downloadPath(ref)));
     if (response.statusCode != 200) throw Exception('Could not get the photo (${response.statusCode})');
     final type = RegExp(r'^image/([a-z0-9]{1,5})\b').firstMatch(response.headers['content-type'] ?? '')?.group(1);
-    final folder = await (await getTemporaryDirectory()).createTemp('photo');
+    final folder = await (await getTemporaryDirectory()).createTemp('jellyview-photo');
     try {
       final file = File('${folder.path}/photo.${type ?? 'jpg'}');
       await file.writeAsBytes(response.bodyBytes);

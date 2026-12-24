@@ -54,6 +54,22 @@ Filename: "{app}\jellyview.exe"; Description: "{cm:LaunchProgram,JellyView}"; Fl
 Filename: "{app}\jellyview.exe"; Flags: nowait skipifnotsilent
 
 [Code]
+{ books, photos and installers JellyView left in the temporary folder }
+procedure DeleteTempFolders;
+var
+  Found: TFindRec;
+begin
+  if FindFirst(GetTempDir + 'jellyview-*', Found) then
+  try
+    repeat
+      if Found.Attributes and FILE_ATTRIBUTE_DIRECTORY <> 0 then
+        DelTree(GetTempDir + Found.Name, True, True, True);
+    until not FindNext(Found);
+  finally
+    FindClose(Found);
+  end;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   case CurUninstallStep of
@@ -61,11 +77,14 @@ begin
       begin
         if MsgBox('Would you like to delete the application''s data? This action cannot be undone. Synced files will remain unaffected.', mbConfirmation, MB_YESNO) = IDYES then
         begin
-            { settings and sign-in, then the logs and picture cache }
+            { settings and sign-in, the logs, then the picture caches }
             if not DelTree(ExpandConstant('{userappdata}\nyx-ulrix\JellyView'), True, True, True) then
                 Log('The settings could not be deleted. Skipping...');
             if not DelTree(ExpandConstant('{localappdata}\nyx-ulrix\JellyView'), True, True, True) then
-                Log('The logs and cache could not be deleted. Skipping...');
+                Log('The logs could not be deleted. Skipping...');
+            DelTree(GetTempDir + 'customCacheKey', True, True, True);
+            DelTree(GetTempDir + 'libCachedImageData', True, True, True);
+            DeleteTempFolders;
         end;
       end;
   end;

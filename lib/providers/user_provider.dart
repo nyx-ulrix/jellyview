@@ -224,7 +224,8 @@ class User extends _$User {
   Future<bool> setServerURL(String value) async {
     final user = state;
     if (user == null) return false;
-    final url = normalizeUrl(value);
+    // Without a scheme https is tried first: the sign-in token goes to this address.
+    final (:url, probed: _) = await probeAndNormalizeUrl(value, probeJellyfinUrl);
     final serverInfo = await fetchSystemInfoDynamic(url);
     if (serverInfo?.id != user.credentials.serverId) return false;
     state = user.copyWith(credentials: user.credentials.copyWith(url: url));
