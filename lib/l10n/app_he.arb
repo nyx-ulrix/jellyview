@@ -494,7 +494,6 @@
             }
         }
     },
-    "popularity": "פופולריות",
     "reWatch": "צפה מחדש",
     "read": "קרא {item}",
     "@read": {
@@ -516,7 +515,6 @@
     },
     "refresh": "רענן",
     "releaseDate": "תאריך שחרור",
-    "contentRating": "דירוג תוכן",
     "removeAsFavorite": "הסר מהמועדפים",
     "removeFromPlaylist": "הסר מרשימת השמעה",
     "replaceAllImages": "החלף את כל התמונות",
@@ -524,28 +522,6 @@
     "result": "תוצאה",
     "retry": "נסה שוב",
     "runTime": "זמן ריצה",
-    "runtimeMinutesTitle": "זמן ריצה (דקות)",
-    "runtimeRangeMinutes": "{min} - {max} דקות",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "streamingServices": "ספקים ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "save": "שמור",
     "saved": "נשמר",
     "scanLibrary": "סרוק ספריה",

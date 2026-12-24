@@ -9,14 +9,12 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/auth_provider.dart';
-import 'package:fladder/providers/seerr_api_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/login/lock_screen.dart';
 import 'package:fladder/screens/login/login_code_dialog.dart';
 import 'package:fladder/screens/login/login_user_grid.dart';
-import 'package:fladder/screens/login/widgets/advanced_login_options_dialog.dart';
 import 'package:fladder/screens/login/widgets/connect_link_dialog.dart';
 import 'package:fladder/screens/login/widgets/discover_servers_widget.dart';
 import 'package:fladder/screens/shared/animated_fade_size.dart';
@@ -27,7 +25,6 @@ import 'package:fladder/services/local_network_permission.dart';
 import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/auth_service.dart';
 import 'package:fladder/util/deep_link_helper.dart';
-import 'package:fladder/util/fladder_config.dart';
 import 'package:fladder/util/localization_helper.dart';
 
 class LoginScreenCredentials extends ConsumerStatefulWidget {
@@ -253,44 +250,23 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                     indent: 32,
                     endIndent: 32,
                   ),
-                  Row(
-                    spacing: 8,
-                    children: [
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: enterCredentialsTryLogin,
-                          child: loggingIn
-                              ? SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                      color: Theme.of(context).colorScheme.inversePrimary, strokeCap: StrokeCap.round),
-                                )
-                              : Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(context.localized.login),
-                                    const SizedBox(width: 8),
-                                    const Icon(IconsaxPlusBold.send_1),
-                                  ],
-                                ),
-                        ),
-                      ),
-                      if (FladderConfig.seerrBaseUrl?.isNotEmpty != true)
-                        IconButton(
-                          onPressed: () async {
-                            final tempSeerrUrl = ref.read(authProvider.select((value) => value.tempSeerrUrl));
-                            final result = await showAdvancedLoginOptionsDialog(
-                              context,
-                              initialSeerrUrl: tempSeerrUrl,
-                            );
-                            if (result != null) {
-                              ref.read(authProvider.notifier).setTempSeerrUrl(result);
-                            }
-                          },
-                          icon: const Icon(IconsaxPlusLinear.setting_3),
-                        ),
-                    ],
+                  FilledButton(
+                    onPressed: enterCredentialsTryLogin,
+                    child: loggingIn
+                        ? SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                                color: Theme.of(context).colorScheme.inversePrimary, strokeCap: StrokeCap.round),
+                          )
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(context.localized.login),
+                              const SizedBox(width: 8),
+                              const Icon(IconsaxPlusBold.send_1),
+                            ],
+                          ),
                   ),
                   if (hasQuickConnect)
                     FilledButton(
@@ -366,45 +342,8 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
       return;
     }
 
-    final tempSeerrUrl = ref.read(authProvider.select((value) => value.tempSeerrUrl));
-    if (tempSeerrUrl != null && tempSeerrUrl.isNotEmpty) {
-      await _tryAuthenticateSeerr(tempSeerrUrl);
-    }
-
     if (context.mounted) {
       await loggedInGoToHome(context, ref);
-    }
-  }
-
-  Future<void> _tryAuthenticateSeerr(String seerrUrl) async {
-    try {
-      final username = usernameController.text.trim();
-      final password = passwordController.text;
-
-      final effectiveSeerrUrl = FladderConfig.seerrBaseUrl ?? seerrUrl;
-      ref.read(userProvider.notifier).setSeerrServerUrl(effectiveSeerrUrl);
-
-      final tempCookie = ref.read(authProvider.select((value) => value.tempSeerrSessionCookie));
-      final cookie = tempCookie ??
-          await ref.read(seerrApiProvider).authenticateJellyfin(
-                username: username,
-                password: password,
-              );
-
-      ref.read(userProvider.notifier).setSeerrSessionCookie(cookie);
-      ref.read(userProvider.notifier).setSeerrApiKey('');
-      ref.read(authProvider.notifier).setTempSeerrSessionCookie(null);
-
-      if (context.mounted) {
-        FladderSnack.show(context.localized.seerrLoggedIn, context: context);
-      }
-    } catch (e) {
-      if (context.mounted) {
-        FladderSnack.show(
-          "${context.localized.seerrAuthenticateLocal}: ${e.toString()}",
-          context: context,
-        );
-      }
     }
   }
 

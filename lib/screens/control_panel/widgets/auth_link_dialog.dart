@@ -23,7 +23,6 @@ import 'package:fladder/widgets/shared/filled_button_await.dart';
 Future<void> openAuthLinkDialog(
   BuildContext context, {
   required String serverUrl,
-  String? seerrUrl,
   required AccountModel user,
 }) {
   return showAdaptiveDialog(
@@ -31,7 +30,6 @@ Future<void> openAuthLinkDialog(
     barrierDismissible: true,
     builder: (context) => AuthLinkDialog(
       serverUrl: serverUrl,
-      seerrUrl: seerrUrl,
       user: user,
     ),
   );
@@ -39,12 +37,10 @@ Future<void> openAuthLinkDialog(
 
 class AuthLinkDialog extends StatefulWidget {
   final String serverUrl;
-  final String? seerrUrl;
   final AccountModel user;
 
   const AuthLinkDialog({
     required this.serverUrl,
-    this.seerrUrl,
     required this.user,
     super.key,
   });
@@ -55,7 +51,6 @@ class AuthLinkDialog extends StatefulWidget {
 
 class _AuthLinkDialogState extends State<AuthLinkDialog> {
   late final serverTextController = TextEditingController(text: widget.serverUrl);
-  late final seerrTextController = TextEditingController(text: widget.seerrUrl);
   late final usernameController = TextEditingController(text: widget.user.name);
   late final passwordController = TextEditingController();
 
@@ -166,11 +161,6 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
                         onChanged: (_) => setState(_updateLink),
                       ),
                       OutlinedTextField(
-                        controller: seerrTextController,
-                        label: context.localized.seerr,
-                        onChanged: (_) => setState(_updateLink),
-                      ),
-                      OutlinedTextField(
                         controller: usernameController,
                         label: context.localized.username,
                         onChanged: (_) => setState(_updateLink),
@@ -235,7 +225,6 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
   void _updateLink() {
     linkData = AuthLinkData(
       serverUrl: serverTextController.text,
-      seerrUrl: seerrTextController.text.isEmpty ? null : seerrTextController.text,
       userName: usernameController.text,
       password: passwordController.text.isEmpty ? null : passwordController.text,
     );

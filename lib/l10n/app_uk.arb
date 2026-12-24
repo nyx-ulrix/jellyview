@@ -1114,39 +1114,6 @@
             }
         }
     },
-    "popularity": "Популярність",
-    "contentRating": "Рейтинг вмісту",
-    "runtimeMinutesTitle": "Пробіг (хвилини)",
-    "runtimeRangeMinutes": "{min} - {max} хвилини",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} хв",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Постачальники ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Підзамовлена мова",
     "settingsProfileSubtitleMode": "Режим Субтитри",
     "subtitlePlaybackModeDefault": "Зареєструватися",
@@ -1155,7 +1122,6 @@
     "subtitlePlaybackModeNone": "Ні",
     "subtitlePlaybackModeSmart": "Розумний",
     "backgroundColor": "Колір фону",
-    "deleteRequestConfirmation": "Ви впевнені, що ви хочете видалити цей запит?",
     "playbackTypeTV": "ТЕЛЕВІЗОР",
     "enableSpeedBoostTitle": "Увімкнути швидкість",
     "enableSpeedBoostDesc": "Затриманий екран (мобільний) або пробіл (десктоп) для тимчасової швидкості відтворення",
@@ -1386,38 +1352,8 @@
     "savePassword": "Зберегти пароль",
     "enabledPhotos": "Увімкнути фотографії",
     "enabledLUFSScan": "Увімкнути LUFS Сканування",
-    "requestMore": "Запитати більше",
-    "seerrPermissionDenied": "Ви не маєте дозволу на запит на це медіа тип.",
-    "seerrRequestStatusPending": "Закінчення",
-    "seerrRequestStatusCompleted": "Виконаний",
-    "seerrMediaStatusProcessing": "Переробка",
-    "seerrMediaStatusBlacklisted": "Чорний",
-    "seerrMediaStatusDeleted": "Видалено",
-    "seerrEnterServerUrlFirst": "Введіть URL-адресу сервера Seerr",
-    "seerrCustomHeaders": "Спеціальні заголовки",
-    "seerrHeader": "Заголовок",
     "sponsorMessage": "Якщо ви користуєтеся Fladder, розгляньте спонсорство проекту для підтримки постійного розвитку та вдосконалення. Дякуємо за підтримку!",
     "min": "хв",
-    "manageRequest": "Вимоги до роботи",
-    "requestAll": "Запитати",
-    "openInSeerr": "Відкрити в Seerr",
-    "openInSonarr": "Відкрити в Sonarr",
-    "openInRadarr": "Відкритий в Радр",
-    "markAsAvailable": "Марк як доступний",
-    "deleteData": "Видалити дані",
-    "markAllSeasonsAsAvailableConfirm": "Позначити всі сезони як доступні?",
-    "markedAsAvailable": "Позначені як доступні",
-    "deleteSeerrDataConfirm": "Видалити всі файли з Seerr? Ця дія не може бути неоновою.\nЯкщо дані ще присутні в {service}, він може перевозитися.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "approve": "Затвердження",
     "decline": "Деклін",
     "noPrograms": "Без програм",
     "switchChannel": "Вимикач канал",
@@ -1540,7 +1476,6 @@
     "notifications": "Повідомлення",
     "showNewItemNotificationTitle": "Перевірити нові елементи",
     "notificationChannelDescription": "Повідомлення про додані товари",
-    "seerrRequestNotifications": "Повідомлення про проведення перевірок",
     "notificationNewEpisodes": "Додані нові епізоди",
     "notificationTimerIOSWarning": " iOS вирішить, коли / якщо оновлення дійсно працюють, повідомлення можуть бути затримані або не демонструються.",
     "lastUpdateAt": "Останнє оновлення на {date} в {time}",
@@ -1557,8 +1492,6 @@
             }
         }
     },
-    "markAsAvailableConfirm": "Марк як доступний?",
-    "dataDeleted": "Видалення даних",
     "batteryOptimizationDesc": "Оптимізація акумулятора може затримати фонові повідомлення для Fladder.\nЩоб підвищити надійність повідомлень, натисніть на налаштування системи та відключіть оптимізацію Fladder.",
     "updateCheckInterval": "Термін перевірки оновлень",
     "updateCheckIntervalDesc": "Як часто виконується фонове завдання",
@@ -1576,15 +1509,7 @@
     "perfectSubtitleMatchDescription": "Вимога ідеального збігу дозволить відфільтрувати субтитри, щоб включити тільки ті, які були протестовані та перевірені з вашим конкретним відеофайлом. Зняття цієї позначки збільшить ймовірність завантаження субтитрів, але також збільшить ймовірність неправильного синхронізації або неправильного тексту субтитрів.",
     "selectFolderToAdd": "Виберіть папку, щоб додати",
     "recentlyAdded": "Нещодавно додано",
-    "seerrMediaStatusPartiallyAvailable": "Доступно",
-    "seerrMediaStatusAvailable": "В наявності",
-    "seerrUserFetchFailed": "Переміщений Користувачем з Seerr",
     "max": "макс",
-    "markAllSeasonsAsAvailable": "Позначте всі сезони як доступні",
-    "removeSeriesFromSonarrConfirm": "Видалити цю серію з Sonarr? Це дозволить видалити всі файли, які включають дані.",
-    "removeMovieFromRadarrConfirm": "Зняти цей фільм від Radarr? Це дозволить видалити всі файли, які включають дані.",
-    "removedFromSonarr": "Видалити з Sonarr",
-    "removedFromRadarr": "Вилучено з Ради",
     "processing": "Переробка",
     "watch": "Про нас",
     "watchChannel": "{channel}",
@@ -1600,22 +1525,11 @@
     "enableNewTVLayout": "Увімкнути новий макет телевізора",
     "toggleSidebar": "Виброплоча",
     "subtitleDownloaders": "Завантажувачі субтитрів",
-    "submitRequest": "Подати заявку",
-    "seerrLoggedIn": "Увійти в Seerr",
     "trickplay": "Візуальна навігація",
     "downloadLanguages": "Завантажити мови",
     "skipSubtitlesIfAudioMatches": "Пропустити, якщо аудіо доріжки за замовчуванням відповідає мові завантаження",
     "select": "Обрати",
-    "popularMovies": "Популярні фільми",
-    "rootFolder": "Папка кореня",
-    "selectFolder": "Виберіть папку",
     "tags": "Панчохи",
-    "seerr": "Про нас",
-    "seerrNotConfigured": "Не налаштувати",
-    "seerrLoadingUser": "Завантаження користувача",
-    "seerrAnimeSeriesNote": "Ім'я * Ця серія - аніме.",
-    "seerrAuthApiKey": "API ключ",
-    "seerrApiKeySaved": "API ключ збережений",
     "preferredDownloadLanguage": "Бажана мова завантаження",
     "countryRegion": "Країна/Регіон",
     "saveMetadata": "Зберегти метадані",
@@ -1641,54 +1555,15 @@
     "onlyPerfectSubtitleMatch": "Тільки завантажити субтитри, які ідеально відповідають медіа",
     "saveArtWorkNextToMedia": "Заощаджуйте арт-проекти за допомогою медіа файлів",
     "primary": "Головна",
-    "seerrHeaderValue": "Ціна",
     "sponsor": "Партнерство",
-    "removeFromSonarr": "Видалити з Sonarr",
-    "removeFromRadarr": "Видалити з Ради",
     "skipSubtitlesIfEmbedded": "Перейти до вмісту",
-    "email": "Веб-сайт",
     "username": "Ім'я користувача",
     "ok": "ЗАРЕЄСТРУВАТИСЯ",
     "saveTrickplayImagesNextToMedia": "Зберігай зображення візуальної навігації поряд з медіа файлами",
     "saveSubtitlesNextToMedia": "Зберегти субтитри поруч з медіа",
-    "discover": "Головна",
     "enableAndRankMetadataFetchers": "Увімкніть та впорядкуйте свої улюблені засоби збору метаданих за пріоритетністю.",
-    "recentRequests": "Останні запити",
-    "popularSeries": "Популярні серії",
-    "expectedMovies": "Експлуатовані фільми",
-    "expectedSeries": "Очікувана серія",
-    "requestConfiguration": "Налаштування запитів",
-    "qualityProfile": "Профіль якості",
-    "selectProfile": "Оберіть профіль",
-    "noTags": "Немає тегів",
-    "requestAs": "Запитати",
-    "requestQuotaStatus": "{remaining} {limit} решта (повіді кожен {days} дні)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Обмеження запиту на {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "noOverviewAvailable": "Не доступний огляд.",
     "downloading": "завантаження",
     "request": "Запитати",
-    "viewRequest": "Переглянути запит",
-    "seerrAutoApproveNotice": "Запити, які ви подаєте, автоматично затверджені.",
     "subtitleDownloads": "Завантаження субтитрів",
     "metadataImageLongPressClick": "Клацніть правою кнопкою миші для видалення зображення",
     "selectedPath": "Виберіть шлях: {path}",
@@ -1705,40 +1580,6 @@
     "contentType": "Тип вмісту",
     "metadataImageLongPressTouch": "Довгий прес для видалення зображення",
     "systemRootFolder": "Папка кореневих систем",
-    "trending": "Тенденції",
-    "seerrUnknownUser": "Невідомий користувач",
-    "loggedInAs": "Увійти через {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Статус на сервери",
-    "seerrAuthenticateLocal": "Ознайомитися з автентичністю (локально)",
-    "rootFolderDefaultLabel": "{folder} (Default)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrRequestStatusApproved": "Затвердження",
-    "seerrRequestStatusDeclined": "Декольте",
-    "seerrRequestStatusFailed": "В'язниця",
-    "seerrAuthLocal": "Головна",
-    "seerrAuthJellyfin": "Желліфін",
-    "seerrConnectedToServer": "Підключення до сервера Seerr: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrDetails": "Детальніше",
     "tunerHostAddedSuccessfully": "Тунер успішно додано",
     "failedToAddTunerHost": "Надіслане додавати тюнер хост: {error}",
     "@failedToAddTunerHost": {
@@ -1776,17 +1617,6 @@
             }
         }
     },
-    "emailUsername": "Пошта/Імʼя користувача",
-    "pendingRequests": "{count, plural, other{Немає запитів в очікувані} one{{count} запит в очікувані} two {{count} запити в очікувані}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "specialFeature": "{count, plural, other{Додаткові функції} one{Додаткова функція} }",
     "@specialFeature": {
         "description": "special feature",
@@ -1800,15 +1630,6 @@
     "notificationNewItems": "{count, plural, one{{count} новий елемент} other {{count} нові елементи}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} новий запит} other {{count} нових запити}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"

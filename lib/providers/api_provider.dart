@@ -192,9 +192,6 @@ Future<String?> _probeUrl(String baseUrl, String endpoint) async {
   return null;
 }
 
-/// Probes a Seerr server URL by hitting /api/v1/status.
-Future<String?> probeSeerrUrl(String baseUrl) => _probeUrl(baseUrl, '/api/v1/status');
-
 /// Probes a Jellyfin server URL by hitting /System/Info/Public.
 Future<String?> probeJellyfinUrl(String baseUrl) => _probeUrl(baseUrl, '/System/Info/Public');
 

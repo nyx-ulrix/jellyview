@@ -9,12 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/providers/settings/advanced_settings_provider.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart' as enums;
-import 'package:fladder/models/seerr_credentials_model.dart';
 import 'package:fladder/models/settings/home_settings_model.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/cultures_provider.dart';
 import 'package:fladder/providers/home_preferences_provider.dart';
-import 'package:fladder/providers/seerr_user_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/update_notifications_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
@@ -23,13 +21,11 @@ import 'package:fladder/screens/settings/settings_list_tile.dart';
 import 'package:fladder/screens/settings/settings_scaffold.dart';
 import 'package:fladder/screens/settings/widgets/home_preferences_editors.dart';
 import 'package:fladder/screens/settings/widgets/password_reset_dialog.dart';
-import 'package:fladder/screens/settings/widgets/seerr_connection_dialog.dart';
 import 'package:fladder/screens/settings/widgets/settings_label_divider.dart';
 import 'package:fladder/screens/settings/widgets/settings_list_group.dart';
 import 'package:fladder/screens/settings/widgets/settings_message_box.dart';
 import 'package:fladder/screens/shared/authenticate_button_options.dart';
 import 'package:fladder/screens/shared/input_fields.dart';
-import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/services/battery_optimization.dart';
 import 'package:fladder/services/notification_service.dart';
 import 'package:fladder/util/jellyfin_extension.dart';
@@ -49,25 +45,6 @@ class ProfileSettingsPage extends ConsumerStatefulWidget {
 
 class _UserSettingsPageState extends ConsumerState<ProfileSettingsPage> with WidgetsBindingObserver {
   bool? enabledBatteryOptimization;
-
-  String _seerrStatusLabel(
-    BuildContext context,
-    SeerrCredentialsModel? credentials,
-    SeerrUserModel? seerrUser,
-  ) {
-    if (credentials == null || credentials.serverUrl.isEmpty) return context.localized.seerrNotConfigured;
-
-    if (credentials.sessionCookie.isNotEmpty || credentials.apiKey.isNotEmpty) {
-      if (seerrUser == null) {
-        return context.localized.seerrLoadingUser;
-      }
-      final displayName =
-          seerrUser.displayName ?? seerrUser.username ?? seerrUser.email ?? context.localized.seerrUnknownUser;
-      return context.localized.loggedInAs(displayName);
-    }
-
-    return context.localized.none;
-  }
 
   @override
   void initState() {
@@ -108,7 +85,6 @@ class _UserSettingsPageState extends ConsumerState<ProfileSettingsPage> with Wid
   Widget build(BuildContext context) {
     final adv = ref.watch(showAdvancedSettingsProvider);
     final user = ref.watch(userProvider);
-    final seerrUser = ref.watch(seerrUserProvider);
     final cultures = ref.watch(culturesProvider);
     final clientSettings = ref.watch(clientSettingsProvider);
     final lastUpdateAt = ref.watch(notificationsProvider).updatedAt;
@@ -352,38 +328,6 @@ class _UserSettingsPageState extends ConsumerState<ProfileSettingsPage> with Wid
             ],
           ),
         ],
-        const SizedBox(height: 16),
-        ...settingsListGroup(
-          context,
-          const SettingsLabelDivider(label: "Seerr"),
-          [
-            if (adv)
-              SettingsListTile(
-                label: Text(context.localized.seerr),
-                subLabel: Text(_seerrStatusLabel(context, user?.seerrCredentials, seerrUser)),
-                onTap: () => showSeerrConnectionDialog(context),
-              ),
-            if (seerrUser?.canManageRequests ?? false)
-              if (adv)
-                SettingsListTileCheckbox(
-                  label: Text(context.localized.seerrRequestNotifications),
-                  value: user?.seerrRequestsEnabled ?? false,
-                  onChanged: (val) async {
-                    final current = ref.read(userProvider);
-                    if (current == null || val == null) return;
-
-                    ref.read(userProvider.notifier).userState = current.copyWith(seerrRequestsEnabled: val);
-
-                    if (val) {
-                      await NotificationService.requestPermission();
-                      await ref.read(updateNotificationsProvider).registerBackgroundTask();
-                    } else {
-                      await ref.read(updateNotificationsProvider).conditionallyUnregisterBackgroundTask();
-                    }
-                  },
-                ),
-          ],
-        ),
         const SizedBox(height: 16),
         const LibraryOrderEditor(),
         const SizedBox(height: 16),

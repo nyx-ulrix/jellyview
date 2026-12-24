@@ -5,9 +5,7 @@
     "Jellyfin",
     "LTRB",
     "LTWH",
-    "outro",
-    "seerr",
-    "Seerr"
+    "outro"
   ],
   "dart.flutterSdkPath": ".fvm/versions/3.47.7",
   "search.exclude": {

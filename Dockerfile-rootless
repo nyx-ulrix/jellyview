@@ -3,8 +3,6 @@ FROM ghcr.io/nginxinc/nginx-unprivileged:stable-alpine-slim
 EXPOSE 8080
 
 ENV BASE_URL=""
-ENV SEERR_BASE_URL=""
-ENV SEERR_HEADER="null"
 ENV FLADDER_WEBPATH="/"
 
 USER root

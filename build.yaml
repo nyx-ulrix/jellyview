@@ -2,14 +2,12 @@ targets:
   $default:
     sources:
       - lib/$lib$
-      - "!lib/jellyseer/**"
       - "**/models/**.dart"
       - "**/models/**/**.dart"
       - "**/providers/**.dart"
       - "**/providers/**/**.dart"
       - lib/util/**.dart
       - lib/jellyfin/**.dart
-      - lib/seerr/**.dart
       - "**/**_screen.dart"
       - "**/**_page.dart"
       - swagger/jellyfin-open-api.json

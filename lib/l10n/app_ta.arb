@@ -954,39 +954,6 @@
     "homeBannerDetailed": "Detailed",
     "homeBannerTV": "டி.வி",
     "playMusic": "இசையை இயக்கவும்",
-    "popularity": "புகழ்",
-    "contentRating": "உள்ளடக்க மதிப்பீடு",
-    "runtimeMinutesTitle": "இயக்க நேரம் (நிமிடங்கள்)",
-    "runtimeRangeMinutes": "{min} - {max} நிமிடங்கள்",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} மணித்துளி",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "வழங்குநர்கள் ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "authenticateWithBiometrics": "{user}ஐ அங்கீகரிக்க பயோமெட்ரிக்சைப் பயன்படுத்தவும்",
     "@authenticateWithBiometrics": {
         "description": "Prompt shown to the user when biometric authentication is requested",
@@ -1041,7 +1008,6 @@
     "enableEdgeGesturesDesc": "திரையின் விளிம்புகளில் மேலும் கீழும் சறுக்கி ஒளி மற்றும் ஒலியளவைக் கட்டுப்படுத்தவும்",
     "reverseEdgeGesturesTitle": "விளிம்பு சைகைகளை மாற்றவும்",
     "reverseEdgeGesturesDesc": "ஒளி மற்றும் ஒலி அளவைக் கட்டுப்படுத்த பக்கத்தை மாற்றவும்",
-    "deleteRequestConfirmation": "இந்தக் கோரிக்கையை நிச்சயமாக நீக்க விரும்புகிறீர்களா?",
     "playerSettingsReplayGainTitle": "மீண்டும் விளையாடு",
     "playerSettingsReplayGainDesc": "ReplayGain குறிச்சொற்களைப் பயன்படுத்தி இசை ஒலியை இயல்பாக்கவும்.",
     "playerSettingsReplayGainLevelTitle": "ReplayGain நிலை",
@@ -1538,49 +1504,9 @@
     "recentlyPlayed": "அண்மைக் காலத்தில் விளையாடியது",
     "recentlyFavorited": "அண்மைக் காலத்தில் பிடித்தது",
     "mostPlayed": "அதிகம் விளையாடியது",
-    "recentRequests": "அண்மைக் கால கோரிக்கைகள்",
-    "trending": "டிரெண்டிங்",
-    "popularMovies": "பிரபலமான திரைப்படங்கள்",
-    "popularSeries": "பிரபலமான தொடர்",
-    "expectedMovies": "எதிர்பார்த்த படங்கள்",
-    "expectedSeries": "Expected series",
-    "requestConfiguration": "கோரிக்கை உள்ளமைவு",
-    "qualityProfile": "தரமான சுயவிவரம்",
-    "selectProfile": "சுயவிவரத்தைத் தேர்ந்தெடுக்கவும்",
-    "rootFolder": "ரூட் கோப்புறை",
-    "selectFolder": "கோப்புறையைத் தேர்ந்தெடு",
     "tags": "குறிச்சொற்கள்",
-    "noTags": "குறிச்சொற்கள் இல்லை",
-    "requestAs": "Request அச்",
-    "requestQuotaStatus": "மீதமுள்ள {remaining} இல் {limit} (ஒவ்வொரு {days} நாட்களுக்கும் மீட்டமைக்கப்படும்)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Request limit reached க்கு {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Submit request",
-    "noOverviewAvailable": "மேலோட்டம் இல்லை.",
     "downloading": "பதிவிறக்குகிறது",
     "request": "கோரிக்கை",
-    "requestMore": "மேலும் கோருங்கள்",
-    "viewRequest": "கோரிக்கையைப் பார்க்கவும்",
-    "email": "மின்னஞ்சல்",
     "username": "பயனர் பெயர்",
     "ok": "சரி",
     "transcodeInfoTitle": "டிரான்ச்கோட் செய்தி",
@@ -1592,109 +1518,12 @@
     "bitrateLabel": "பிட்ரேட்",
     "kbps": "கேபிஎச்",
     "resolutionLabel": "பகுத்தல்",
-    "seerr": "உடல்",
-    "seerrNotConfigured": "கட்டமைக்கப்படவில்லை",
-    "seerrLoadingUser": "பயனரை ஏற்றுகிறது",
-    "seerrUnknownUser": "அறியப்படாத பயனர்",
-    "loggedInAs": "{displayName} ஆக உள்நுழைந்துள்ளீர்கள்",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "சீர் சர்வர்",
-    "seerrAuthenticateLocal": "சீர் ஏற்பு (உள்ளூர்)",
-    "rootFolderDefaultLabel": "{folder} (இயல்புநிலை)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* இந்தத் தொடர் ஒரு அனிமேசன்.",
-    "seerrAutoApproveNotice": "நீங்கள் சமர்ப்பிக்கும் கோரிக்கைகள் தானாக அங்கீகரிக்கப்படும்.",
-    "seerrPermissionDenied": "இந்த மீடியா வகையைக் கோர உங்களுக்கு இசைவு இல்லை.",
-    "seerrRequestStatusPending": "நிலுவையில் உள்ளது",
-    "seerrRequestStatusApproved": "அங்கீகரிக்கப்பட்டது",
-    "seerrRequestStatusDeclined": "நிராகரிக்கப்பட்டது",
-    "seerrRequestStatusFailed": "தோல்வியடைந்தது",
-    "seerrRequestStatusCompleted": "முடிந்தது",
-    "seerrMediaStatusProcessing": "செயலாக்கம்",
-    "seerrMediaStatusPartiallyAvailable": "ஓரளவு கிடைக்கும்",
-    "seerrMediaStatusAvailable": "கிடைக்கும்",
-    "seerrMediaStatusBlacklisted": "பிளாக்லிச்ட்",
-    "seerrMediaStatusDeleted": "நீக்கப்பட்டது",
-    "seerrAuthApiKey": "பநிஇ விசை",
-    "seerrAuthLocal": "உள்ளக",
-    "seerrAuthJellyfin": "செல்லிமீன்",
-    "seerrUserFetchFailed": "Seerr இலிருந்து பயனரைப் பெறுவதில் தோல்வி",
-    "seerrEnterServerUrlFirst": "முதலில் சீர் சர்வர் முகவரி ஐ உள்ளிடவும்",
-    "seerrUrlSchemeWarning": "முகவரி திட்டத்தை தானாகக் கண்டறிய முடியவில்லை. இயல்புநிலையாக https://. உங்கள் சர்வர் HTTPS ஐப் பயன்படுத்தவில்லை என்றால் http:// உடன் முன்னொட்டு.",
-    "seerrApiKeySaved": "பநிஇ விசை சேமிக்கப்பட்டது",
-    "seerrLoggedIn": "Seerr இல் உள்நுழைந்துள்ளார்",
-    "seerrConnectedToServer": "Seerr சர்வருடன் இணைக்கப்பட்டது: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "தனிப்பயன் தலைப்புகள்",
-    "seerrHeader": "தலைப்பி",
-    "seerrHeaderValue": "மதிப்பு",
-    "emailUsername": "மின்னஞ்சல்/பயனர் பெயர்",
-    "discover": "கண்டுபிடி",
     "sponsor": "ஒப்புரவாளர்",
     "sponsorMessage": "நீங்கள் ஃபிளாடரைப் பயன்படுத்துவதை விரும்புகிறீர்கள் என்றால், தற்போதைய மேம்பாடு மற்றும் மேம்பாடுகளை ஆதரிக்க திட்டத்திற்கு நிதியளிப்பதைக் கருத்தில் கொள்ளுங்கள். உங்கள் ஆதரவுக்கு நன்றி!",
     "min": "மணித்துளி",
     "max": "அதிகபட்சம்",
-    "manageRequest": "கோரிக்கையை நிர்வகிக்கவும்",
-    "requestAll": "அனைவரையும் கேட்டுக்கொள்",
-    "openInSeerr": "Seerr இல் திறக்கவும்",
-    "openInSonarr": "சோனாரில் திறக்கவும்",
-    "openInRadarr": "ராடாரில் திறக்கவும்",
-    "removeFromSonarr": "Sonarr இலிருந்து அகற்று",
-    "removeFromRadarr": "ராடாரிலிருந்து அகற்று",
-    "markAllSeasonsAsAvailable": "எல்லாப் பருவங்களையும் கிடைக்கக்கூடியதாகக் குறிக்கவும்",
-    "markAsAvailable": "கிடைப்பதாகக் குறிக்கவும்",
-    "deleteData": "தரவை நீக்கு",
-    "removeSeriesFromSonarrConfirm": "இந்த தொடரை Sonarr இலிருந்து அகற்றவா? இது கோப்புகள் உட்பட எல்லா தரவையும் அகற்றும்.",
-    "removeMovieFromRadarrConfirm": "Radarr இலிருந்து இந்தத் திரைப்படத்தை அகற்றவா? இது கோப்புகள் உட்பட எல்லா தரவையும் அகற்றும்.",
-    "removedFromSonarr": "சோனாரிலிருந்து அகற்றப்பட்டது",
-    "removedFromRadarr": "ராடாரிலிருந்து அகற்றப்பட்டது",
-    "markAllSeasonsAsAvailableConfirm": "எல்லா சீசன்களும் கிடைக்கும் என குறிக்கவா?",
-    "markAsAvailableConfirm": "கிடைப்பதாகக் குறிக்கவா?",
-    "markedAsAvailable": "கிடைப்பதாகக் குறிக்கப்பட்டது",
-    "deleteSeerrDataConfirm": "Seerr இலிருந்து எல்லா கோப்புகளையும் நீக்கவா? இந்தச் செயலைச் செயல்தவிர்க்க முடியாது. \n{service} இல் தரவு இன்னும் இருந்தால், அது மீண்டும் இறக்குமதி செய்யப்படலாம்.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "தரவு நீக்கப்பட்டது",
-    "approve": "ஒப்புதல்",
     "decline": "நிராகரி",
-    "pendingRequests": "{count, plural, other{No pending requests} one{{count} pending request} two{{count} pending requests}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "செயலாக்கம்",
-    "seerrDetails": "பார்ப்பவர் விவரங்கள்",
-    "viewTrailer": "டிரெய்லரைப் பார்க்கவும்",
     "watch": "பார்க்கவும்",
     "watchChannel": "{channel} பார்க்கவும்",
     "@watchChannel": {
@@ -1858,7 +1687,6 @@
     "notifications": "அறிவிப்புகள்",
     "showNewItemNotificationTitle": "Notifications க்கு library items",
     "notificationChannelDescription": "புதிதாக சேர்க்கப்பட்ட உருப்படிகளுக்கான அறிவிப்புகள்",
-    "seerrRequestNotifications": "சீர் கோரிக்கைகளுக்கான அறிவிப்புகள்",
     "notificationNewEpisodes": "புதிய அத்தியாயங்கள் சேர்க்கப்பட்டன",
     "notificationNewItems": "{count, plural, one{{count} புதிய item} other{{count} புதிய items}}",
     "@notificationNewItems": {
@@ -1894,15 +1722,6 @@
     "settingsBlurEffectsDesc": "இடைமுகம் இல் மங்கலான விளைவுகளை இயக்கவும். இதை முடக்குவது குறைந்த-இறுதி சாதனங்களில் செயல்திறனை மேம்படுத்தலாம்.",
     "profileSettingsOpenAuthAtLaunch": "பயன்பாட்டு பூட்டில் அங்கீகார முறையைக் காட்டு",
     "toggleSidebar": "பக்கப்பட்டியை மாற்றவும்",
-    "requestedSuccessForItem": "{itemName} வெற்றிகரமாக கோரப்பட்டது",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "இணைப்பு தரவு",
     "passwordNotRequired": "தேவையில்லை, இணைப்பில் கடவுச்சொல்லை சேர்க்காமல் இருக்க காலியாக விடவும்",
     "authLinkButtonToolTip": "அங்கீகார இணைப்பு உரையாடலைத் திறக்கவும்",
@@ -1954,8 +1773,6 @@
             }
         }
     },
-    "seerrMovies": "திரைப்படங்களைக் கண்டறியுங்கள்",
-    "seerrSeries": "தொடர்களைக் கண்டறியுங்கள்",
     "today": "இன்று",
     "musicDashboard": "இசை டாச்போர்டு",
     "quiet": "அமைதியான",

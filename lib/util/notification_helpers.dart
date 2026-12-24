@@ -2,13 +2,8 @@ import 'dart:async';
 
 import 'package:chopper/chopper.dart';
 
-import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart' as dto;
 import 'package:fladder/models/last_seen_notifications_model.dart';
-import 'package:fladder/models/seerr_credentials_model.dart';
-import 'package:fladder/seerr/seerr_chopper_service.dart';
-import 'package:fladder/seerr/seerr_json_converter.dart';
-import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/deep_link_helper.dart';
 
@@ -19,64 +14,10 @@ class NotificationHelpers {
   static String buildDetailsDeepLink(String id, {String? userId, String? serverId}) =>
       buildDeepLink('details', {'id': id, 'userId': userId, 'serverId': serverId});
 
-  static String buildSeerrDeepLink(String mediaType, int tmdbId, {String? userId, String? serverId}) =>
-      buildDeepLink('seerr/$mediaType/$tmdbId', {'userId': userId, 'serverId': serverId});
-
-  static String buildSeerrRootDeepLink({String? userId, String? serverId}) =>
-      buildDeepLink('seerr', {'userId': userId, 'serverId': serverId});
-
   static List<LastSeenModel> replaceOrAppendLastSeen(List<LastSeenModel> servers, LastSeenModel saved) {
     final exists = servers.any((s) => s.userId == saved.userId);
     if (exists) return servers.map((s) => s.userId == saved.userId ? saved : s).toList();
     return [...servers, saved];
-  }
-
-  static SeerrChopperService createSeerrClient(SeerrCredentialsModel credentials) {
-    final chopper = ChopperClient(
-      baseUrl: Uri.parse(credentials.serverUrl),
-      converter: const SeerrJsonConverter(),
-      interceptors: [
-        _WorkerSeerrAuthInterceptor(
-            apiKey: credentials.apiKey.trim(),
-            cookie: credentials.sessionCookie.trim(),
-            customHeaders: credentials.customHeaders),
-        const RequestLog(),
-      ],
-    );
-
-    return SeerrChopperService.create(chopper);
-  }
-
-  static Future<List<SeerrMediaRequest>> fetchSeerrRequests(
-    SeerrChopperService seerrApi,
-    String seerrBase,
-    DateTime lastUpdateCheck,
-    bool debug,
-    int limit,
-    SeerrCredentialsModel seerrCredentials,
-  ) async {
-    try {
-      final meResp = await seerrApi.getMe();
-      if (!meResp.isSuccessful || meResp.body == null) return [];
-
-      final userId = meResp.body!.id;
-      final reqResp = await seerrApi.getRequests(take: limit, skip: 0);
-      final requests =
-          reqResp.isSuccessful && reqResp.body?.results != null ? reqResp.body!.results! : <SeerrMediaRequest>[];
-
-      final since = debug ? lastUpdateCheck.subtract(const Duration(days: 12)) : lastUpdateCheck;
-
-      final newRequests = requests.reversed.where((request) {
-        if (request.requestedBy?.id == userId) return false;
-        final dateStr = request.updatedAt ?? request.createdAt;
-        if (dateStr == null) return false;
-        return dateStr.isAfter(since.toLocal());
-      }).toList();
-      return newRequests;
-    } catch (e) {
-      log('Error fetching Seerr requests: $e');
-      return [];
-    }
   }
 
   static Future<List<dto.BaseItemDto>> fetchLatestItems(
@@ -217,27 +158,6 @@ class _WorkerAuthInterceptor implements Interceptor {
   FutureOr<Response<BodyType>> intercept<BodyType>(Chain<BodyType> chain) {
     final headers = <String, String>{...chain.request.headers};
     headers['Authorization'] = 'MediaBrowser Token="$token"';
-    final request = chain.request.copyWith(headers: headers);
-    return chain.proceed(request);
-  }
-}
-
-class _WorkerSeerrAuthInterceptor implements Interceptor {
-  _WorkerSeerrAuthInterceptor({required this.apiKey, required this.cookie, required this.customHeaders});
-
-  final String apiKey;
-  final String cookie;
-  final Map<String, String> customHeaders;
-
-  @override
-  FutureOr<Response<BodyType>> intercept<BodyType>(Chain<BodyType> chain) {
-    final headers = <String, String>{...chain.request.headers};
-    if (apiKey.isNotEmpty) {
-      headers['X-Api-Key'] = apiKey;
-    } else if (cookie.isNotEmpty) {
-      headers['Cookie'] = cookie;
-    }
-    headers.addAll(customHeaders);
     final request = chain.request.copyWith(headers: headers);
     return chain.proceed(request);
   }

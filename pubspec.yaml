@@ -81,9 +81,6 @@ dependencies:
   # UI Components
   dynamic_color: ^1.8.1
   flutter_svg: ^2.2.0
-  animations: ^2.0.11
-  automatic_animated_list: ^1.1.0
-  sticky_headers: ^0.3.0+2
   flutter_staggered_grid_view: ^0.7.0
   sliver_tools: ^0.2.12
   square_progress_indicator: ^0.0.8
@@ -106,7 +103,6 @@ dependencies:
   # Utility
   path: ^1.9.1
   file_picker: ^13.1.0
-  transparent_image: ^2.0.1
   universal_html: ^2.2.4
   collection: ^1.19.1
 
@@ -129,7 +125,6 @@ dependencies:
   # Data
   drift: ^2.28.1
   drift_flutter: ^0.2.5
-  drift_sync: ^0.14.0
   drift_db_viewer: ^2.1.0
 
   # Other

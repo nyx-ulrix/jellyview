@@ -548,7 +548,7 @@
     "settingsPosterPinch": "Knip-zoom for at skalere plakater",
     "settingsPosterSize": "Plakatstørrelse",
     "settingsPosterSlider": "Vis skaleringsslider",
-    "settingsProfileDesc": "Låseskærm, Lokal URL, Seerr",
+    "settingsProfileDesc": "Låseskærm, Lokal URL",
     "settingsProfileTitle": "Profil",
     "settingsQuickConnectTitle": "Hurtigtilslutning",
     "settingsSecurity": "Sikkerhed",
@@ -1090,44 +1090,10 @@
     "subtitlePlaybackModeOnlyForced": "Kun tvunget",
     "subtitlePlaybackModeNone": "Ingen",
     "subtitlePlaybackModeSmart": "Smart",
-    "popularity": "Popularitet",
-    "contentRating": "Indholdsvurdering",
-    "runtimeMinutesTitle": "Varighed (minutter)",
-    "runtimeRangeMinutes": "{min} - {max} minutter",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Udbydere ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Foretrukket undertekstsprog",
     "settingsProfileSubtitleMode": "Underteksttilstand",
     "subtitlePlaybackModeDefault": "Standard",
     "subtitlePlaybackModeAlways": "Afspil altid",
-    "deleteRequestConfirmation": "Er du sikker på, at du vil slette denne anmodning?",
     "segmentActionSkipOnce": "Spring over én gang",
     "regenerateTrickplayImages": "Genskab trickplay-billeder",
     "controlPanel": "Kontrolpanel",
@@ -1347,17 +1313,7 @@
     "contentType": "Indholdstype",
     "metadataImageLongPressClick": "Højreklik for at slette billedet",
     "recentlyAdded": "Senest tilføjet",
-    "recentRequests": "Seneste anmodninger",
-    "trending": "Trending",
-    "popularMovies": "Populære film",
-    "popularSeries": "Populære serier",
-    "expectedMovies": "Forventede film",
-    "qualityProfile": "Kvalitetsprofil",
-    "selectProfile": "Vælg profil",
-    "selectFolder": "Vælg mappe",
     "tags": "Tags",
-    "noTags": "Ingen tags",
-    "requestAs": "Anmod som",
     "maxParentalRating": "Maks. aldersmærkning",
     "allowItemsTags": "Tillad elementer med tags",
     "blockItemsTags": "Bloker elementer med tags",
@@ -1450,43 +1406,10 @@
             }
         }
     },
-    "expectedSeries": "Forventede serier",
-    "requestConfiguration": "Anmodningsindstillinger",
-    "rootFolder": "Rodmappe",
-    "requestQuotaStatus": "{remaining} ud af {limit} tilbage (nulstilles hver {days} dag)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Grænse for anmodninger nået for {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Send anmodning",
-    "noOverviewAvailable": "Ingen oversigt tilgængelig.",
     "downloading": "downloader",
     "request": "Anmod",
-    "email": "Email",
     "username": "Brugernavn",
-    "viewRequest": "Vis anmodning",
     "ok": "OK",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Ikke konfigureret",
-    "seerrLoadingUser": "Indlæser bruger",
-    "seerrUnknownUser": "Ukendt bruger",
     "addToQueue": "Tilføj til kø",
     "instantMix": "Hurtigt mix",
     "addedToQueue": "{count, plural, one{Tilføjede {count} nummer til køen} other{Tilføjede {count} numre til køen}}",
@@ -1655,7 +1578,6 @@
     "recentlyPlayed": "Nyligt afspillet",
     "recentlyFavorited": "Nyligt favoriseret",
     "mostPlayed": "Mest afspillet",
-    "requestMore": "Forespørg mere",
     "transcodeInfoTitle": "Transcode Information",
     "transcodeInfoNoMetadata": "Ingen transcoding metadata er tilgængeligt.",
     "transcodeDetailsTitle": "Transcode Detaljer",
@@ -1665,91 +1587,10 @@
     "bitrateLabel": "Bitrate",
     "kbps": "kbps",
     "resolutionLabel": "Opløsning",
-    "loggedInAs": "Logget ind som {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr server",
-    "seerrAuthenticateLocal": "Seerr autentificer (lokalt)",
-    "rootFolderDefaultLabel": "{folder} (Standard)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Dette er en anime-serie.",
-    "seerrAutoApproveNotice": "Forespørgsler du laver bliver automatisk godkendt.",
-    "seerrPermissionDenied": "Du har ikke tilladelse til at forespørge denne medietype.",
-    "seerrRequestStatusPending": "Venter",
-    "seerrRequestStatusApproved": "Godkendt",
-    "seerrRequestStatusDeclined": "Afvist",
-    "seerrRequestStatusFailed": "Fejlet",
-    "seerrRequestStatusCompleted": "Gennemført",
-    "seerrMediaStatusProcessing": "Behandles",
-    "seerrMediaStatusPartiallyAvailable": "Delvist tilgængelig",
-    "seerrMediaStatusAvailable": "Tilgængelig",
-    "seerrMediaStatusBlacklisted": "Blokeret",
-    "seerrMediaStatusDeleted": "Slettet",
-    "seerrAuthApiKey": "API-nøgle",
-    "seerrAuthLocal": "Lokal",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Kunne ikke hente bruger fra Seerr",
-    "seerrEnterServerUrlFirst": "Indtast en Seerr server URL først",
-    "seerrUrlSchemeWarning": "Kunne ikke detektere URL-skema automatisk. Bruger derfor https://. Begynd med http:// hvis din server ikke bruger HTTPS.",
-    "seerrApiKeySaved": "API-nøgle gemt",
-    "seerrLoggedIn": "Logget ind på Seerr",
-    "seerrConnectedToServer": "Forbundet til Seerr server: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "Tilpassede overskrifter",
-    "seerrHeader": "Overskrift",
-    "seerrHeaderValue": "Værdi",
-    "emailUsername": "Email/Brugernavn",
-    "discover": "Opdag",
     "sponsor": "Sponsor",
     "sponsorMessage": "Hvis du nyder at bruge Fladder bør du overveje at sponsorere projektet. Dette hjælper til løbende udvikling og forbedringer. Tak for din støtte!",
     "min": "minimum",
     "max": "maksimum",
-    "manageRequest": "Håndter forespørgsel",
-    "requestAll": "Forespørg alle",
-    "openInSeerr": "Åbn i Seerr",
-    "openInSonarr": "Åbn i Sonarr",
-    "openInRadarr": "Åben i Radarr",
-    "removeFromSonarr": "Fjern fra Sonarr",
-    "removeFromRadarr": "Fjern fra Radarr",
-    "markAllSeasonsAsAvailable": "Marker alle sæsoner tilgængelige",
-    "markAsAvailable": "Marker tilgængelig",
-    "deleteData": "Slet data",
-    "removeSeriesFromSonarrConfirm": "Du er ved at fjerne denne serie fra Sonarr. Dette fjerner alt data INKLUSIV filer.",
-    "removeMovieFromRadarrConfirm": "Du er ved at fjerne denne film fra Radarr. Dette fjerner alt data INKLUSIV filer.",
-    "removedFromSonarr": "Fjernet fra Sonarr",
-    "removedFromRadarr": "Fjernet fra Radarr",
-    "markAllSeasonsAsAvailableConfirm": "Vil du markere alle sæsoner tilgængelige?",
-    "markAsAvailableConfirm": "Vil du markere tilgægelig?",
-    "markedAsAvailable": "Markeret tilgængelig",
-    "deleteSeerrDataConfirm": "Du er ved at slette alle filer fra Seerr. Dette kan ikke fortrydes.\nHvis data fortsat er tilgængeligt i {service} kan det importeres igen.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Data slettet",
-    "approve": "Godkend",
     "decline": "Afvis",
     "allowStreamSharing": "Tillad deling",
     "enableStreamLooping": "Tillad looping",
@@ -1780,20 +1621,10 @@
     "notifications": "Notifikationer",
     "showNewItemNotificationTitle": "Notifikation for biblioteksgenstande",
     "notificationChannelDescription": "Notifikation for nyligt tilføjede genstande",
-    "seerrRequestNotifications": "Notifikation for Seerr forespørgsler",
     "notificationNewEpisodes": "Nye episoder tilføjet",
     "notificationNewItems": "{count, plural, one{{count} ny genstand} other{{count} nye genstande}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} ny forespørgsel} other{{count} nye forespørgsler}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -1825,15 +1656,6 @@
     "settingsBlurEffectsDesc": "Aktiver sløringseffekter i brugerfladen. Det kan forbedre oplevelsen på langsommere enheder at deaktivere sløringseffekter.",
     "profileSettingsOpenAuthAtLaunch": "Vis autentifikationsmetode på app låseskærm",
     "toggleSidebar": "Tænd/sluk sidemenu",
-    "requestedSuccessForItem": "Forespørgsel af {itemName} gennemført",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Linkdata",
     "passwordNotRequired": "Ikke påkrævet. Udfyld ikke for at udelade kodeordet fra linket",
     "authLinkButtonToolTip": "Åbn autentifikationslink",
@@ -1885,26 +1707,12 @@
             }
         }
     },
-    "seerrMovies": "Opdag Film",
-    "seerrSeries": "Opdag Serier",
     "today": "Idag",
     "musicDashboard": "Musik Dashboard",
     "quiet": "Stille",
     "loud": "Højt",
     "share": "Del",
-    "pendingRequests": "{count, plural, other{Ingen afventende forespørgsler} one{{count} afventende forespørgsel} two{{count} afventende forespørgsler}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Bearbejder",
-    "seerrDetails": "Seerr detaljer",
-    "viewTrailer": "Se trailer",
     "watch": "Se",
     "watchChannel": "Se {channel}",
     "@watchChannel": {

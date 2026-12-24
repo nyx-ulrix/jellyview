@@ -638,8 +638,6 @@
             }
         }
     },
-    "popularity": "Δημοτικότητα",
-    "@popularity": {},
     "reWatch": "Επαναπροβολή",
     "@reWatch": {},
     "read": "Ανάγνωση {item}",
@@ -680,8 +678,6 @@
     "@related": {},
     "releaseDate": "Ημερομηνία κυκλοφορίας",
     "@releaseDate": {},
-    "contentRating": "Βαθμολογία περιεχομένου",
-    "@contentRating": {},
     "removeAsFavorite": "Αφαίρεση από τα αγαπημένα",
     "@removeAsFavorite": {},
     "removeFromCollection": "Αφαίρεση από τη συλλογή",
@@ -713,38 +709,6 @@
     "@retry": {},
     "runTime": "Διάρκεια",
     "@runTime": {},
-    "runtimeMinutesTitle": "Διάρκεια (minutes)",
-    "@runtimeMinutesTitle": {},
-    "runtimeRangeMinutes": "{min} - {max} λεπτά",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} λεπτά",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Πάροχοι ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "save": "Αποθήκευση",
     "@save": {},
     "saved": "Αποθηκευμένο",

@@ -12,7 +12,6 @@ import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/details_screens/components/media_stream_information.dart';
 import 'package:fladder/screens/details_screens/components/overview_header.dart';
-import 'package:fladder/screens/seerr/widgets/seerr_poster_row.dart';
 import 'package:fladder/screens/shared/detail_scaffold.dart';
 import 'package:fladder/screens/shared/media/components/media_play_button.dart';
 import 'package:fladder/screens/shared/media/episode_posters.dart';
@@ -258,18 +257,6 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                   posters: details.related,
                   contentPadding: padding,
                   label: detailsContext.localized.related,
-                ),
-              if (details.seerrRecommended.isNotEmpty)
-                SeerrPosterRow(
-                  posters: details.seerrRecommended,
-                  label: "${detailsContext.localized.discover} ${detailsContext.localized.recommended.toLowerCase()}",
-                  contentPadding: padding,
-                ),
-              if (details.seerrRelated.isNotEmpty)
-                SeerrPosterRow(
-                  posters: details.seerrRelated,
-                  label: "${detailsContext.localized.discover} ${detailsContext.localized.related.toLowerCase()}",
-                  contentPadding: padding,
                 ),
               if (details.overview.externalUrls?.isNotEmpty == true)
                 Padding(

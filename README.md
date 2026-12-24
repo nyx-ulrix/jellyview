@@ -64,7 +64,6 @@ The Windows build needs Visual Studio with the "Desktop development with C++" wo
 - [media-kit](https://github.com/media-kit/media-kit) ([DonutWare's fork](https://github.com/DonutWare/media-kit)) and [mpv](https://github.com/mpv-player/mpv): video playback.
 - [fvp](https://github.com/wang-bin/fvp) and [AndroidX Media3](https://github.com/androidx/media): the other playback engines.
 - [pip](https://github.com/DonutWare/pip) (DonutWare's fork): picture-in-picture.
-- [Seerr](https://github.com/seerr-team/seerr): media requests.
 - [Geist](https://github.com/vercel/geist-font), [Rubik](https://github.com/googlefonts/rubik) and [Open Sans](https://github.com/googlefonts/opensans): fonts.
 
 Every other package is listed in [pubspec.yaml](pubspec.yaml) and in the app under Settings > About > Licenses.

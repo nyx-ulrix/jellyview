@@ -356,7 +356,7 @@
     "settingsPlayerVideoHWAccelTitle": "Donanım hızlandırma",
     "settingsPosterPinch": "Afişleri ölçeklendirmek için kıstırıp-yakınlaştırın",
     "settingsPosterSize": "Afiş boyutu",
-    "settingsProfileDesc": "Kilit ekranı, Yerel URL, Seerr",
+    "settingsProfileDesc": "Kilit ekranı, Yerel URL",
     "settingsProfileTitle": "Profil",
     "settingsQuickConnectTitle": "Hızlı bağlantı",
     "settingsSecurity": "Güvenlik",
@@ -1118,39 +1118,6 @@
         }
     },
     "playMusic": "Müzik çal",
-    "popularity": "Popülerlik",
-    "contentRating": "İçerik derecelendirmesi",
-    "runtimeMinutesTitle": "Oynatma süresi (dakikalar)",
-    "runtimeRangeMinutes": "{min} - {max} dakika",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} dk",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Sağlayıcılar ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "authenticateWithBiometrics": "{user} kimliğini doğrulamak için biyometrik verileri kullanın",
     "@authenticateWithBiometrics": {
         "description": "Prompt shown to the user when biometric authentication is requested",
@@ -1200,7 +1167,6 @@
     "@pictureInPictureSubtitle": {
         "description": "Subtitle of the auto-enter Picture-in-Picture setting toggle"
     },
-    "deleteRequestConfirmation": "Bu isteği silmek istediğinize emin misiniz?",
     "enableEdgeGesturesTitle": "Kenar hareketlerini etkinleştir",
     "enableEdgeGesturesDesc": "Parlaklık ve sesi ekranın kenarlarını yukarı ve aşağı kaydırarak kontrol et",
     "reverseEdgeGesturesTitle": "Kenar hareketlerini tersine çevir",
@@ -1616,49 +1582,9 @@
     "recentlyPlayed": "Son oynatılanlar",
     "recentlyFavorited": "Son favorilenenler",
     "mostPlayed": "En çok oynatılanlar",
-    "recentRequests": "Son istekler",
-    "trending": "Trendler",
-    "popularMovies": "Popüler filmler",
-    "popularSeries": "Popüler diziler",
-    "expectedMovies": "Beklenen filmler",
-    "expectedSeries": "Beklenen diziler",
-    "requestConfiguration": "İstek yapılandırması",
-    "qualityProfile": "Kalite profili",
-    "selectProfile": "Profil seçin",
-    "rootFolder": "Kök klasör",
-    "selectFolder": "Klasör seçin",
     "tags": "Etiketler",
-    "noTags": "Etiket yok",
-    "requestAs": "Olarak iste",
-    "requestQuotaStatus": "{limit} istekten {remaining} kaldı (her {days} günde bir sıfırlanır)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "{mediaType} için istek sınırına ulaşıldı.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "İstek gönder",
-    "noOverviewAvailable": "Özet bulunmuyor.",
     "downloading": "indiriliyor",
     "request": "İstek",
-    "requestMore": "Daha fazla iste",
-    "viewRequest": "İsteği görüntüle",
-    "email": "E-posta",
     "username": "Kullanıcı adı",
     "ok": "Tamam",
     "transcodeInfoTitle": "Kod dönüştürme bilgisi",
@@ -1670,76 +1596,10 @@
     "bitrateLabel": "Bit hızı",
     "kbps": "kbps",
     "resolutionLabel": "Çözünürlük",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Ayarlanmadı",
-    "seerrLoadingUser": "Kullanıcı yükleniyor",
-    "seerrUnknownUser": "Bilinmeyen kullanıcı",
-    "loggedInAs": "{displayName} olarak giriş yapıldı",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr sunucusu",
-    "seerrAuthenticateLocal": "Seerr kimlik doğrulaması (yerel)",
-    "rootFolderDefaultLabel": "{folder} (Varsayılan)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Bu dizi bir animedir.",
-    "seerrAutoApproveNotice": "Gönderdiğiniz istekler otomatik olarak onaylanır.",
-    "seerrPermissionDenied": "Bu medya türü için istekte bulunma izniniz yok.",
-    "seerrRequestStatusPending": "Bekliyor",
-    "seerrRequestStatusApproved": "Onaylandı",
-    "seerrRequestStatusDeclined": "Reddedildi",
-    "seerrRequestStatusFailed": "Başarısız",
-    "seerrRequestStatusCompleted": "Tamamlandı",
-    "seerrMediaStatusProcessing": "İşleniyor",
-    "seerrMediaStatusPartiallyAvailable": "Kısmen mevcut",
-    "seerrMediaStatusAvailable": "Mevcut",
-    "seerrMediaStatusBlacklisted": "Kara listede",
-    "seerrMediaStatusDeleted": "Silindi",
-    "seerrAuthApiKey": "API anahtarı",
-    "seerrAuthLocal": "Yerel",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Seerr'den kullanıcı alınamadı",
-    "seerrEnterServerUrlFirst": "Önce bir Seerr sunucu URL'si girin",
-    "seerrUrlSchemeWarning": "URL şeması otomatik olarak algılanamadı. Varsayılan olarak https:// kullanılıyor. Sunucunuz HTTPS kullanmıyorsa http:// önekini ekleyin.",
-    "seerrApiKeySaved": "API anahtarı kaydedildi",
-    "seerrLoggedIn": "Seerr'e giriş yapıldı",
-    "seerrConnectedToServer": "Seerr sunucusuna bağlanıldı: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "Özel başlıklar",
-    "seerrHeader": "Başlık",
-    "seerrHeaderValue": "Değer",
-    "emailUsername": "E-posta/Kullanıcı Adı",
-    "discover": "Keşfet",
     "sponsor": "Sponsor",
     "sponsorMessage": "Fladder'ı kullanmaktan keyif alıyorsanız, devam eden geliştirmeleri ve iyileştirmeleri desteklemek için projeye sponsor olmayı düşünebilirsiniz. Desteğiniz için teşekkürler!",
     "min": "min",
     "max": "maks",
-    "manageRequest": "İsteği yönet",
-    "requestAll": "Tümünü iste",
-    "openInSeerr": "Seerr'de aç",
-    "openInSonarr": "Sonarr'da aç",
-    "openInRadarr": "Radarr'da aç",
-    "removeFromSonarr": "Sonarr'dan kaldır",
-    "removeFromRadarr": "Radarr'dan kaldır",
-    "markAllSeasonsAsAvailable": "Tüm sezonları mevcut olarak işaretle",
-    "markAsAvailable": "Mevcut olarak işaretle",
-    "deleteData": "Verileri sil",
     "mediaTypeCollection": "{count, plural, one{Koleksiyon} other{Koleksiyonlar}}",
     "@mediaTypeCollection": {
         "description": "Collection (plural)",
@@ -1752,39 +1612,8 @@
     },
     "posterColorsTitle": "Oluşturulan afiş renkleri",
     "posterColorsDesc": "Afişlerde varsayılan renk yerine oluşturulan renkleri kullan",
-    "removeSeriesFromSonarrConfirm": "Bu diziyi Sonarr'dan kaldırmak istiyor musunuz? Bu işlem, dosyalar DAHİL tüm verileri silecektir.",
-    "removeMovieFromRadarrConfirm": "Bu filmi Radarr'dan kaldırmak istiyor musunuz? Bu işlem, dosyalar DAHİL tüm verileri silecektir.",
-    "removedFromSonarr": "Sonarr'dan kaldırıldı",
-    "removedFromRadarr": "Radarr'dan kaldırıldı",
-    "markAllSeasonsAsAvailableConfirm": "Tüm sezonlar mevcut olarak işaretlensin mi?",
-    "markAsAvailableConfirm": "Mevcut olarak işaretlensin mi?",
-    "markedAsAvailable": "Mevcut olarak işaretlendi",
-    "deleteSeerrDataConfirm": "Seerr'deki tüm dosyaları silmek istiyor musunuz? Bu işlem geri alınamaz.\nEğer veriler {service} üzerinde hâlâ mevcutsa, yeniden içe aktarılabilir.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Veriler silindi",
-    "approve": "Onayla",
     "decline": "Reddet",
-    "pendingRequests": "{count, plural, one{{count} bekleyen istek} other{{count} bekleyen istek}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "İşleniyor",
-    "seerrDetails": "Seerr detayları",
-    "viewTrailer": "Fragmanı izle",
     "watch": "İzle",
     "watchChannel": "{channel} izle",
     "@watchChannel": {

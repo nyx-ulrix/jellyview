@@ -49,16 +49,6 @@ class MovieModelMapper extends SubClassMapperBase<MovieModel> {
   static List<ItemBaseModel> _$related(MovieModel v) => v.related;
   static const Field<MovieModel, List<ItemBaseModel>> _f$related =
       Field('related', _$related, opt: true, def: const []);
-  static List<SeerrDashboardPosterModel> _$seerrRelated(MovieModel v) =>
-      v.seerrRelated;
-  static const Field<MovieModel, List<SeerrDashboardPosterModel>>
-      _f$seerrRelated =
-      Field('seerrRelated', _$seerrRelated, opt: true, def: const []);
-  static List<SeerrDashboardPosterModel> _$seerrRecommended(MovieModel v) =>
-      v.seerrRecommended;
-  static const Field<MovieModel, List<SeerrDashboardPosterModel>>
-      _f$seerrRecommended =
-      Field('seerrRecommended', _$seerrRecommended, opt: true, def: const []);
   static Map<String, dynamic>? _$providerIds(MovieModel v) => v.providerIds;
   static const Field<MovieModel, Map<String, dynamic>> _f$providerIds =
       Field('providerIds', _$providerIds, opt: true);
@@ -113,8 +103,6 @@ class MovieModelMapper extends SubClassMapperBase<MovieModel> {
     #sortName: _f$sortName,
     #status: _f$status,
     #related: _f$related,
-    #seerrRelated: _f$seerrRelated,
-    #seerrRecommended: _f$seerrRecommended,
     #providerIds: _f$providerIds,
     #name: _f$name,
     #id: _f$id,
@@ -152,8 +140,6 @@ class MovieModelMapper extends SubClassMapperBase<MovieModel> {
         sortName: data.dec(_f$sortName),
         status: data.dec(_f$status),
         related: data.dec(_f$related),
-        seerrRelated: data.dec(_f$seerrRelated),
-        seerrRecommended: data.dec(_f$seerrRecommended),
         providerIds: data.dec(_f$providerIds),
         name: data.dec(_f$name),
         id: data.dec(_f$id),
@@ -197,16 +183,6 @@ abstract class MovieModelCopyWith<$R, $In extends MovieModel, $Out>
           SpecialFeatureModel>> get specialFeatures;
   ListCopyWith<$R, ItemBaseModel,
       ItemBaseModelCopyWith<$R, ItemBaseModel, ItemBaseModel>> get related;
-  ListCopyWith<
-      $R,
-      SeerrDashboardPosterModel,
-      ObjectCopyWith<$R, SeerrDashboardPosterModel,
-          SeerrDashboardPosterModel>> get seerrRelated;
-  ListCopyWith<
-      $R,
-      SeerrDashboardPosterModel,
-      ObjectCopyWith<$R, SeerrDashboardPosterModel,
-          SeerrDashboardPosterModel>> get seerrRecommended;
   MapCopyWith<$R, String, dynamic, ObjectCopyWith<$R, dynamic, dynamic>>?
       get providerIds;
   @override
@@ -223,8 +199,6 @@ abstract class MovieModelCopyWith<$R, $In extends MovieModel, $Out>
       String? sortName,
       String? status,
       List<ItemBaseModel>? related,
-      List<SeerrDashboardPosterModel>? seerrRelated,
-      List<SeerrDashboardPosterModel>? seerrRecommended,
       Map<String, dynamic>? providerIds,
       String? name,
       String? id,
@@ -270,24 +244,6 @@ class _MovieModelCopyWithImpl<$R, $Out>
       get related => ListCopyWith($value.related,
           (v, t) => v.copyWith.$chain(t), (v) => call(related: v));
   @override
-  ListCopyWith<
-      $R,
-      SeerrDashboardPosterModel,
-      ObjectCopyWith<$R, SeerrDashboardPosterModel,
-          SeerrDashboardPosterModel>> get seerrRelated => ListCopyWith(
-      $value.seerrRelated,
-      (v, t) => ObjectCopyWith(v, $identity, t),
-      (v) => call(seerrRelated: v));
-  @override
-  ListCopyWith<
-      $R,
-      SeerrDashboardPosterModel,
-      ObjectCopyWith<$R, SeerrDashboardPosterModel,
-          SeerrDashboardPosterModel>> get seerrRecommended => ListCopyWith(
-      $value.seerrRecommended,
-      (v, t) => ObjectCopyWith(v, $identity, t),
-      (v) => call(seerrRecommended: v));
-  @override
   MapCopyWith<$R, String, dynamic, ObjectCopyWith<$R, dynamic, dynamic>>?
       get providerIds => $value.providerIds != null
           ? MapCopyWith(
@@ -311,8 +267,6 @@ class _MovieModelCopyWithImpl<$R, $Out>
           String? sortName,
           String? status,
           List<ItemBaseModel>? related,
-          List<SeerrDashboardPosterModel>? seerrRelated,
-          List<SeerrDashboardPosterModel>? seerrRecommended,
           Object? providerIds = $none,
           String? name,
           String? id,
@@ -337,8 +291,6 @@ class _MovieModelCopyWithImpl<$R, $Out>
         if (sortName != null) #sortName: sortName,
         if (status != null) #status: status,
         if (related != null) #related: related,
-        if (seerrRelated != null) #seerrRelated: seerrRelated,
-        if (seerrRecommended != null) #seerrRecommended: seerrRecommended,
         if (providerIds != $none) #providerIds: providerIds,
         if (name != null) #name: name,
         if (id != null) #id: id,
@@ -365,9 +317,6 @@ class _MovieModelCopyWithImpl<$R, $Out>
       sortName: data.get(#sortName, or: $value.sortName),
       status: data.get(#status, or: $value.status),
       related: data.get(#related, or: $value.related),
-      seerrRelated: data.get(#seerrRelated, or: $value.seerrRelated),
-      seerrRecommended:
-          data.get(#seerrRecommended, or: $value.seerrRecommended),
       providerIds: data.get(#providerIds, or: $value.providerIds),
       name: data.get(#name, or: $value.name),
       id: data.get(#id, or: $value.id),

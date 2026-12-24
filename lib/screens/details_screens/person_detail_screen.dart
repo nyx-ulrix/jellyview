@@ -7,7 +7,6 @@ import 'package:intl/intl.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
 import 'package:fladder/providers/items/person_details_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
-import 'package:fladder/screens/seerr/widgets/seerr_poster_row.dart';
 import 'package:fladder/screens/shared/detail_scaffold.dart';
 import 'package:fladder/screens/shared/media/external_urls.dart';
 import 'package:fladder/screens/shared/media/poster_row.dart';
@@ -110,18 +109,6 @@ class _PersonDetailScreenState extends ConsumerState<PersonDetailScreen> {
             contentPadding: padding,
             posters: details?.series ?? [],
             label: context.localized.mediaTypeSeries(details?.series.length ?? 2),
-          ),
-        if (details?.seerrMovies.isNotEmpty ?? false)
-          SeerrPosterRow(
-            contentPadding: padding,
-            posters: details?.seerrMovies ?? [],
-            label: context.localized.seerrMovies,
-          ),
-        if (details?.seerrSeries.isNotEmpty ?? false)
-          SeerrPosterRow(
-            contentPadding: padding,
-            posters: details?.seerrSeries ?? [],
-            label: context.localized.seerrSeries,
           ),
         if (details?.overview.externalUrls?.isNotEmpty ?? false)
           ExternalUrlsRow(
