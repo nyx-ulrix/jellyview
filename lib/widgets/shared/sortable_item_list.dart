@@ -7,6 +7,9 @@ class SortableItemList<T> extends StatelessWidget {
   final List<T> items;
   final List<T>? included;
   final Function(T item) itemBuilder;
+
+  /// What a screen reader calls a row's handle.
+  final String Function(T item)? labelOf;
   final Function(List<T> items)? onReorder;
   final Function(List<T> items)? onIncludeChange;
   final double? maxHeight;
@@ -15,6 +18,7 @@ class SortableItemList<T> extends StatelessWidget {
     required this.items,
     this.included,
     required this.itemBuilder,
+    this.labelOf,
     this.onReorder,
     this.onIncludeChange,
     this.maxHeight,
@@ -43,7 +47,7 @@ class SortableItemList<T> extends StatelessWidget {
         ? ReorderColumn<T>(
             items: items,
             keyOf: (item) => '${item.hashCode}',
-            labelOf: (item) => item is Enum ? item.name : 'row ${items.indexOf(item) + 1}',
+            labelOf: labelOf ?? (item) => '$item',
             itemBuilder: (context, item, grip) => row(item, grip),
             onReorder: (reordered) => onReorder?.call(reordered),
           )

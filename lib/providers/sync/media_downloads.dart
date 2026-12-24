@@ -140,11 +140,12 @@ class MediaDownloads {
         job.client?.close();
       }
       // Wait until the files are closed: whoever cancels usually deletes the folder next.
-      await Future.wait([for (final job in jobs) job.running ?? Future.value()]).timeout(const Duration(seconds: 5));
+      await Future.wait([for (final job in jobs) job.running ?? Future.value()])
+          .timeout(const Duration(seconds: 5), onTimeout: () => const []);
       for (final file in [
         for (final job in jobs) ...[job.part, job.tag]
       ]) {
-        if (file.existsSync()) await file.delete();
+        unawaited(_deleteWhenFree(file));
       }
     } catch (e, st) {
       log('Could not cancel downloads $ids', name: 'download', error: e, stackTrace: st);
@@ -153,6 +154,19 @@ class MediaDownloads {
       _set(id, DownloadStream.empty());
     }
     if (!_android) _fillDesktop();
+  }
+
+  /// Another program can still have the file open: tried for a while, unless it is being downloaded again.
+  Future<void> _deleteWhenFree(File file) async {
+    for (var attempt = 1; attempt <= 10 && file.existsSync(); attempt++) {
+      if (attempt > 1 && _desktop.values.any((job) => job.part.path == file.path || job.tag.path == file.path)) return;
+      try {
+        file.deleteSync();
+      } on FileSystemException catch (e) {
+        if (attempt == 10) log('Could not delete ${file.path}', name: 'download', error: e);
+        await Future.delayed(Duration(seconds: attempt));
+      }
+    }
   }
 
   /// Stops everything, also what is still being prepared.
@@ -395,7 +409,10 @@ class MediaDownloads {
           shortEnd = end;
           throw HttpException('ended early at $end bytes');
         }
-        await moveIntoPlace(job.part, job.path);
+        await moveIntoPlace(job.part, job.path, cancelled: job.cancelled.future);
+        // Cancelled just as it was put in place.
+        if (job.cancelled.isCompleted) return unawaited(_deleteWhenFree(File(job.path)));
+        if (stopped()) return;
         if (job.tag.existsSync()) await job.tag.delete();
         log('${job.itemId}: download finished (${_mb(end)})', name: 'download');
         _set(job.itemId, DownloadStream.empty().copyWith(id: job.itemId, status: TaskStatus.complete));
@@ -426,14 +443,17 @@ class MediaDownloads {
   /// Windows refuses to rename a file another program has open, and a virus scanner or the search index often opens a
   /// new video right as it finishes: so it is tried for about a minute.
   @visibleForTesting
-  static Future<void> moveIntoPlace(File part, String target, {Duration wait = const Duration(seconds: 1)}) async {
-    for (var attempt = 1;; attempt++) {
+  static Future<void> moveIntoPlace(File part, String target,
+      {Duration wait = const Duration(seconds: 1), Future<void>? cancelled}) async {
+    var given = false;
+    cancelled?.whenComplete(() => given = true);
+    for (var attempt = 1; !given; attempt++) {
       try {
         await part.rename(target);
         return;
       } on FileSystemException {
         if (attempt == 10 || !part.existsSync()) rethrow;
-        await Future.delayed(wait * attempt);
+        await Future.any([Future.delayed(wait * attempt), if (cancelled != null) cancelled]);
       }
     }
   }

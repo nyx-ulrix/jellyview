@@ -419,15 +419,16 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         // Dark enough behind the text that it stays readable over a white picture.
-        stops: const [0, 0.7, 1],
+        stops: const [0, 0.8, 1],
         colors: [
           Colors.black.withValues(alpha: 0.85),
-          Colors.black.withValues(alpha: 0.65),
+          Colors.black.withValues(alpha: 0.8),
           Colors.black.withValues(alpha: 0),
         ],
       )),
       child: Padding(
-        padding: MediaQuery.paddingOf(context).copyWith(bottom: 0, top: 0),
+        // The fade ends below the text, not behind it.
+        padding: MediaQuery.paddingOf(context).copyWith(bottom: 28, top: 0),
         child: Container(
           alignment: Alignment.topCenter,
           child: Column(
@@ -490,16 +491,16 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
           // Dark enough behind the text that it stays readable over a white picture.
-          stops: const [0, 0.7, 1],
+          stops: const [0, 0.8, 1],
           colors: [
             Colors.black.withValues(alpha: 0.85),
-            Colors.black.withValues(alpha: 0.65),
+            Colors.black.withValues(alpha: 0.8),
             Colors.black.withValues(alpha: 0),
           ],
         )),
         child: Padding(
           padding: MediaQuery.paddingOf(context).copyWith(top: 0).add(
-                EdgeInsets.symmetric(horizontal: isPhone ? 4 : 16).copyWith(top: 24, bottom: 12),
+                EdgeInsets.symmetric(horizontal: isPhone ? 4 : 16).copyWith(top: 36, bottom: 12),
               ),
           child: Column(
             children: [

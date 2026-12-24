@@ -4,12 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fladder/l10n/generated/app_localizations.dart';
+import 'package:fladder/screens/shared/media/components/poster_placeholder.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout_model.dart';
 import 'package:fladder/util/poster_defaults.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/navigation_body.dart';
 import 'package:fladder/widgets/shared/back_intent_dpad.dart';
+import 'package:fladder/widgets/shared/custom_tooltip.dart';
 import 'package:fladder/widgets/shared/sortable_item_list.dart';
+
+import 'next_episode_at_end_test.dart' show episode;
 
 void main() {
   testWidgets('Esc goes back, except while typing', (tester) async {
@@ -99,5 +104,46 @@ void main() {
     await tester.drag(find.byIcon(Icons.drag_indicator_rounded).first, const Offset(0, 100));
     await tester.pumpAndSettle();
     expect(order, ['b', 'c', 'a']);
+  });
+
+  testWidgets('a poster without a picture fits its words, also at twice the text size', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+        child: Center(
+          child: SizedBox(
+            width: 120,
+            height: 180,
+            child: PosterPlaceholder(item: episode(1).copyWith(name: 'A long name for an episode ' * 4)),
+          ),
+        ),
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an icon reached with the keyboard shows its name', (tester) async {
+    FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    addTearDown(() => FocusManager.instance.highlightStrategy = FocusHighlightStrategy.automatic);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Row(children: [
+          CustomTooltip(
+            tooltipContent: const Text('Home'),
+            child: IconButton(onPressed: () {}, icon: const Icon(Icons.home)),
+          ),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.abc)),
+        ]),
+      ),
+    ));
+    final hidden = find.text('Home').evaluate().length;
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('Home'), findsNWidgets(hidden + 1));
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('Home'), findsNWidgets(hidden));
   });
 }

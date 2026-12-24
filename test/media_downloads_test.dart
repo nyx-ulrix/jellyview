@@ -172,6 +172,19 @@ void main() {
     expect(downloads.cancelledSince(before, ['anything']), isTrue);
   });
 
+  test('a file that cannot be put in place yet is left alone once cancelled', () async {
+    final part = File('${folder.path}/x.mkv.part')..writeAsStringSync('video');
+    final target = '${folder.path}/later/x.mkv'; // its folder is missing, so every rename fails
+    final cancelled = Completer<void>();
+    final moving = MediaDownloads.moveIntoPlace(part, target, cancelled: cancelled.future);
+    await Future.delayed(const Duration(milliseconds: 100));
+    cancelled.complete();
+    await moving.timeout(const Duration(milliseconds: 500));
+    Directory('${folder.path}/later').createSync();
+    await Future.delayed(const Duration(milliseconds: 1500));
+    expect(File(target).existsSync(), isFalse);
+  });
+
   test('signing out stops only that account\'s downloads', () async {
     server.hold = Completer();
     await start('a'); // nobody is signed in here, so it belongs to no account

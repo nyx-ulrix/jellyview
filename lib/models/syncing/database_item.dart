@@ -125,7 +125,9 @@ class AppDatabase extends _$AppDatabase {
             ..orderBy([(t) => OrderingTerm(expression: t.sortName)]))
           .map(databaseConverter);
 
+  /// Work begun under another account is dropped: saved under this one, removing it here would delete their files.
   Future<int> insertItem(SyncedItem item) async {
+    if (item.userId != userId) return 0;
     final itemExists = await getItem(item.id).getSingleOrNull();
     if (itemExists != null) {
       return (update(databaseItems)..where((tbl) => tbl.id.equals(item.id) & tbl.userId.equals(userId)))
@@ -144,7 +146,7 @@ class AppDatabase extends _$AppDatabase {
     await batch((batch) {
       batch.insertAll(
         databaseItems,
-        items.map(toDataBaseItem),
+        items.where((item) => item.userId == userId).map(toDataBaseItem),
         mode: InsertMode.insertOrReplace,
       );
     });

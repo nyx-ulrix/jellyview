@@ -314,7 +314,7 @@ class DownloadEngine private constructor(private val context: Context) {
     private fun expected(e: Entry) = if (e.total > 0 || e.estimate <= 0) e.total else maxOf(e.estimate, e.done)
 
     /** A network came back: downloads waiting for one try again now. */
-    fun wake() = synchronized(lock) { workers.values.filter { it.entry.status == PAUSED }.forEach { it.interrupt() } }
+    fun wake() = synchronized(lock) { workers.values.filter { it.entry.status == PAUSED }.forEach { it.reconnect() } }
 
     fun resume() {
         stopped = false
@@ -624,14 +624,13 @@ class DownloadService : Service() {
     private var ticker: Thread? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
-    @Volatile private var idle = 0
+    private var idle = 0
 
     /** The timers stand still while the phone sleeps; a network coming back reaches the service even then. */
     private val networkBack = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
             if (!running) return
-            idle = 0
-            keepAwake(true)
+            receiving(true)
             DownloadEngine.get(this@DownloadService).wake()
         }
     }
@@ -653,7 +652,10 @@ class DownloadService : Service() {
         @Suppress("DEPRECATION")
         wifiLock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager)
             .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "jellyview:downloads").apply { setReferenceCounted(false); acquire() }
-        (getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager).registerDefaultNetworkCallback(networkBack)
+        try {
+            (getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager).registerDefaultNetworkCallback(networkBack)
+        } catch (_: RuntimeException) { // some Android 11 phones refuse; the retry timers still run
+        }
         ticker = Thread { tick() }.also { it.start() }
         return START_NOT_STICKY
     }
@@ -668,8 +670,7 @@ class DownloadService : Service() {
                 val p = engine.progress()
                 val (left, active, done, total) = p.toList()
                 // Waiting for a network or Wi-Fi can take all day: after a minute without data the phone may sleep.
-                idle = if (active > 0) 0 else idle + 1
-                if (idle == 60) keepAwake(false) else if (idle == 0) keepAwake(true)
+                receiving(active > 0)
                 val speed = if (lastBytes in 0..done) done - lastBytes else 0
                 lastBytes = done
                 val percent = if (total > 0) (done * 100 / total).toInt() else 0
@@ -684,7 +685,14 @@ class DownloadService : Service() {
     }
 
     @Synchronized
+    private fun receiving(now: Boolean) {
+        idle = if (now) 0 else idle + 1
+        if (idle >= 60) keepAwake(false) else if (idle == 0) keepAwake(true)
+    }
+
+    @Synchronized
     private fun keepAwake(on: Boolean) {
+        if (on && !running) return // a late network callback, after onDestroy
         if (on) {
             if (wakeLock?.isHeld == false) wakeLock?.acquire()
             if (wifiLock?.isHeld == false) wifiLock?.acquire()

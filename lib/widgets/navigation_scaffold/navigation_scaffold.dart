@@ -170,31 +170,38 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
                           removeBottom: true,
                           child: const Padding(padding: EdgeInsets.only(bottom: 8), child: FloatingPlayerBar()),
                         ),
-                      NestedBottomAppBar(
-                        child: SizedBox(
-                          height: 62,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              ...widget.destinations.map(
-                                (destination) => destination.toNavigationButton(
-                                  widget.currentRouteName == destination.route?.routeName,
-                                  false,
-                                  false,
+                      // The mini player above it is not part of what lies under the tabs.
+                      MediaQuery(
+                        data: MediaQuery.of(scaffoldContext)
+                            .copyWith(padding: MediaQuery.paddingOf(scaffoldContext).copyWith(bottom: bottomPadding)),
+                        child: NestedBottomAppBar(
+                          child: SizedBox(
+                            height: 62,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                ...widget.destinations.map(
+                                  (destination) => Expanded(
+                                      child: destination.toNavigationButton(
+                                    widget.currentRouteName == destination.route?.routeName,
+                                    false,
+                                    false,
+                                  )),
                                 ),
-                              ),
-                              // Settings lives here now that the side menu is gone.
-                              NavigationButton(
-                                label: context.localized.settings,
-                                selected: currentLocation.contains(const SettingsRoute().routeName),
-                                horizontal: false,
-                                expanded: false,
-                                icon: const AppIcon(AppGlyph.gear),
-                                selectedIcon: const AppIcon(AppGlyph.gear),
-                                onPressed: () => context.router.push(const SettingsRoute()),
-                              ),
-                            ],
+                                // Settings lives here now that the side menu is gone.
+                                Expanded(
+                                    child: NavigationButton(
+                                  label: context.localized.settings,
+                                  selected: currentLocation.contains(const SettingsRoute().routeName),
+                                  horizontal: false,
+                                  expanded: false,
+                                  icon: const AppIcon(AppGlyph.gear),
+                                  selectedIcon: const AppIcon(AppGlyph.gear),
+                                  onPressed: () => context.router.push(const SettingsRoute()),
+                                )),
+                              ],
+                            ),
                           ),
                         ),
                       ),

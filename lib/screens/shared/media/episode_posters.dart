@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/overview_model.dart';
@@ -685,31 +686,41 @@ mixin EpisodePicker<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   }
 
   /// [all] is every episode currently listed, for the one select-all / deselect-all toggle.
-  Widget selectionBar(EdgeInsets padding, List<EpisodeModel> all) => Padding(
-        padding: padding.copyWith(top: 0, bottom: 0),
-        child: Row(
-          spacing: 4,
-          children: [
-            IconButton(
-              tooltip: context.localized.cancel,
-              onPressed: () => setState(picked.clear),
-              icon: const AppIcon(AppGlyph.close),
-            ),
-            Text('${picked.length} selected', style: Theme.of(context).textTheme.titleMedium),
-            const Spacer(),
-            Builder(builder: (context) {
-              final allPicked = all.every(picked.contains);
-              return IconButton(
-                tooltip: allPicked ? 'Deselect all' : 'Select all',
-                onPressed: () => setState(() => allPicked ? picked.removeAll(all) : picked.addAll(all)),
-                icon: AppIcon(allPicked ? AppGlyph.check : AppGlyph.check),
-              );
-            }),
-            IconButton(tooltip: 'Download', onPressed: downloadPicked, icon: const AppIcon(AppGlyph.download)),
-            IconButton(tooltip: 'Mark watched', onPressed: () => markPicked(true), icon: const AppIcon(AppGlyph.check)),
-            IconButton(
-                tooltip: 'Mark unwatched', onPressed: () => markPicked(false), icon: const AppIcon(AppGlyph.check)),
-          ],
+  Widget selectionBar(EdgeInsets padding, List<EpisodeModel> all) => PopScope(
+        // Back and Esc end the selection first, not the page.
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && picked.isNotEmpty) setState(picked.clear);
+        },
+        child: Padding(
+          padding: padding.copyWith(top: 0, bottom: 0),
+          child: Row(
+            spacing: 4,
+            children: [
+              IconButton(
+                tooltip: context.localized.cancel,
+                onPressed: () => setState(picked.clear),
+                icon: const AppIcon(AppGlyph.close),
+              ),
+              Text('${picked.length} selected', style: Theme.of(context).textTheme.titleMedium),
+              const Spacer(),
+              Builder(builder: (context) {
+                final allPicked = all.every(picked.contains);
+                return IconButton(
+                  tooltip: allPicked ? 'Deselect all' : 'Select all',
+                  onPressed: () => setState(() => allPicked ? picked.removeAll(all) : picked.addAll(all)),
+                  icon: Icon(allPicked ? IconsaxPlusLinear.minus_square : IconsaxPlusLinear.task_square),
+                );
+              }),
+              IconButton(tooltip: 'Download', onPressed: downloadPicked, icon: const AppIcon(AppGlyph.download)),
+              IconButton(
+                  tooltip: 'Mark watched', onPressed: () => markPicked(true), icon: const AppIcon(AppGlyph.check)),
+              IconButton(
+                  tooltip: 'Mark unwatched',
+                  onPressed: () => markPicked(false),
+                  icon: const Icon(IconsaxPlusLinear.eye_slash)),
+            ],
+          ),
         ),
       );
 }

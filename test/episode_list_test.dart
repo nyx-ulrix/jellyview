@@ -96,6 +96,14 @@ void main() {
       expect(find.textContaining('100. Episode 100'), findsOneWidget);
       final top = tester.getTopLeft(find.textContaining('100. Episode 100')).dy;
       expect(top, inInclusiveRange(0, 300));
+
+      await tester.longPress(find.textContaining('100. Episode 100'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 selected', skipOffstage: false), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('1 selected', skipOffstage: false), findsNothing, reason: 'back ends the selection first');
+      expect(find.byType(EpisodePosters, skipOffstage: false), findsOneWidget);
     });
   }
 }

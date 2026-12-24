@@ -341,9 +341,9 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
               child: AnimatedOpacity(
                 duration: animSpeed,
                 opacity: show ? 1 : 0,
-                child: const Align(
+                child: Align(
                   alignment: Alignment.topRight,
-                  child: DefaultTitleBar(),
+                  child: ExcludeFocus(excluding: !show, child: const DefaultTitleBar()),
                 ),
               ),
             ),

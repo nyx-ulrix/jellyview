@@ -113,7 +113,7 @@ class _OutlinedTextFieldState extends ConsumerState<OutlinedTextField> {
 
   Color getColor() {
     if (widget.errorText != null) return Theme.of(context).colorScheme.errorContainer;
-    return Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.35);
+    return Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.14); // the container colours are black on black
   }
 
   @override

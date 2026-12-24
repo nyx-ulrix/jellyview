@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart' show DateUtils;
 
 import 'package:collection/collection.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:intl/intl.dart';
 
 /// The dashboard's wording and grouping (media-stack app/static/app.js), kept free of widgets so it can be tested.
@@ -18,7 +20,12 @@ num _num(dynamic v) => v is num ? v : 0;
 
 String plural(num n, String one, [String? many]) => '$n ${n == 1 ? one : many ?? '${one}s'}';
 
-String errorText(Object e) => e.toString().replaceFirst('Exception: ', '');
+String errorText(Object e) => switch (e) {
+      TimeoutException() => 'The server took too long to answer.',
+      SocketException() || TlsException() || ClientException() => "Can't reach the server.",
+      FormatException() => e.message,
+      _ => '$e'.replaceFirst('Exception: ', ''),
+    };
 
 /// Decimal sizes, as the dashboard shows them.
 String gb(num b) => b >= 1e12 ? '${(b / 1e12).toStringAsFixed(2)} TB' : '${(b / 1e9).toStringAsFixed(1)} GB';

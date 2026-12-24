@@ -1,5 +1,6 @@
-import 'dart:async';
 import 'dart:math';
+
+export 'package:fladder/screens/deluge/get_text.dart' show errorText;
 
 /// The dashboard's Library page rules without any UI (media-stack, app/static/app.js), so they can be tested.
 typedef Json = Map<String, dynamic>;
@@ -46,12 +47,6 @@ String missingText(Json show) => seasonsOf(show).where((r) => r['on'] == true).e
       final season = 'S${_pad2(r['n'] as int)}', aired = intOf(r['aired']);
       return [missing.length == aired && aired > 2 ? '$season all $aired' : '$season ${ranges('E', missing)}'];
     }).join(' · ');
-
-String errorText(Object e) => switch (e) {
-      TimeoutException() => 'The server took too long to answer.',
-      FormatException() => e.message,
-      _ => '$e'.replaceFirst('Exception: ', ''),
-    };
 
 // ---- Size check ----
 class SizeEstimate {

@@ -173,6 +173,7 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
                           children: [
                             Row(
                               spacing: 8,
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 widget.customIcon ??
                                     Stack(

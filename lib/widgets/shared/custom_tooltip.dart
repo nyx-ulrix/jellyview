@@ -107,7 +107,15 @@ class CustomTooltipState extends State<CustomTooltip> {
       onExit: (_) => _hideTooltip(),
       child: Stack(
         children: [
-          widget.child,
+          // Reached with the keyboard or a remote, it names itself too.
+          Focus(
+            canRequestFocus: false,
+            skipTraversal: true,
+            onFocusChange: (focused) => focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional
+                ? _showTooltip()
+                : _hideTooltip(),
+            child: widget.child,
+          ),
           Positioned(
             left: -1000,
             top: -1000,

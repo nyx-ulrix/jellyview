@@ -29,25 +29,29 @@ class PosterPlaceholder extends StatelessWidget {
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
+              Flexible(
+                  child: Text(
                 item.title,
                 maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontSize: 18,
                     ),
                 softWrap: true,
-              ),
+              )),
               if (item.label(context.localized) != null) ...[
-                Text(
+                Flexible(
+                    child: Text(
                   item.label(context.localized)!,
                   maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: color.withValues(alpha: 0.75),
                       ),
                   softWrap: true,
-                ),
+                )),
               ],
             ],
           ),

@@ -171,16 +171,13 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     // Leftover temp files from the old download engine; downloads now write straight to their final file.
     if (ref.read(activeDownloadTasksProvider).isNotEmpty) return;
 
-    // List of directories to check
     final directories = [
-      //Desktop directory
-      await getTemporaryDirectory(),
-      //Mobile directory
+      // On a computer every program shares this one, also others using the same download tool.
+      if (Platform.isAndroid || Platform.isIOS) await getTemporaryDirectory(),
       await getApplicationSupportDirectory(),
     ];
 
     for (final dir in directories) {
-      // The desktop one is shared with every other program: only our own files are touched.
       await for (final file in dir.list().handleError((_) {})) {
         final fileName = file.path.split(Platform.pathSeparator).last;
         if (file is! File || !fileName.startsWith('com.bbflight.background_downloader')) continue;
@@ -192,34 +189,6 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
         }
       }
     }
-  }
-
-  Future<List<String>> getTempFiles() async {
-    final tempFiles = <String>[];
-
-    // List of directories to check
-    final directories = [
-      //Desktop directory
-      await getTemporaryDirectory(),
-      //Mobile directory
-      await getApplicationSupportDirectory(),
-    ];
-
-    for (final dir in directories) {
-      final List<FileSystemEntity> files = dir.listSync();
-
-      for (var file in files) {
-        if (file is File) {
-          final fileName = file.path.split(Platform.pathSeparator).last;
-          final fileSize = await file.length();
-          if (fileName.startsWith('com.bbflight.background_downloader') && fileSize != 0) {
-            tempFiles.add(file.path);
-          }
-        }
-      }
-    }
-
-    return tempFiles;
   }
 
   late final JellyService api = ref.read(jellyApiProvider);
@@ -657,7 +626,10 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     // Cancelled or removed since: going on would bring back files and records that were just removed.
     // The show counts too: 'Stop all' on it names only the show and the episodes already queued.
     final showId = syncItem.parentId == null ? null : (await getSyncedItem(syncItem.parentId))?.parentId;
-    bool cancelled() => downloads.cancelledSince(begun, [syncItem.id, syncItem.parentId, showId]);
+    bool cancelled() =>
+        syncItem.userId != ref.read(userProvider)?.id ||
+        downloads.cancelledSince(begun, [syncItem.id, syncItem.parentId, showId]);
+    if (cancelled()) return false;
 
     if (!skipDownload && syncItem.videoFile.existsSync()) {
       log('${syncItem.id}: already on device (${syncItem.videoFile.path}), not downloading', name: 'sync');
@@ -1027,6 +999,8 @@ extension SyncNotifierHelpers on SyncNotifier {
 
   Future<SyncedItem> _syncItemData(SyncedItem? parent, ItemBaseModel item, BaseItemDto response) async {
     final Directory? parentDirectory = parent?.directory;
+    // Whoever's folder it goes into, even if someone else signs in meanwhile.
+    final userId = parent?.userId ?? ref.read(userProvider)?.id ?? '';
 
     final directory = syncItemDirectory(parentDirectory ?? saveDirectory, item.id);
 
@@ -1046,7 +1020,7 @@ extension SyncNotifierHelpers on SyncNotifier {
       parentId: parent?.id,
       sortName: response.sortName,
       fImages: imageData,
-      userId: ref.read(userProvider)?.id ?? "",
+      userId: userId,
       path: directory.path,
       userData: item.userData,
     );
@@ -1361,11 +1335,16 @@ extension SyncNotifierHelpers on SyncNotifier {
   }) async {
     final downloads = ref.read(mediaDownloadsProvider);
     final begun = downloads.moment;
-    bool cancelled(Iterable<String?> ids) => downloads.cancelledSince(begun, ids);
+    // Another account signed in meanwhile: nothing of this one's may end up under it.
+    final owner = ref.read(userProvider)?.id;
+    bool cancelled(Iterable<String?> ids) =>
+        ref.read(userProvider)?.id != owner || downloads.cancelledSince(begun, ids);
 
     final response = await api.usersUserIdItemsItemIdGetBaseItem(
       itemId: item.id,
     );
+
+    if (cancelled([item.id])) return null;
 
     List<SyncedItem> newItems = [];
 
@@ -1568,7 +1547,7 @@ extension SyncNotifierHelpers on SyncNotifier {
     if (photoItem.videoFile.existsSync()) return true;
 
     final user = ref.read(userProvider);
-    if (user == null) return null;
+    if (user == null || user.id != photoItem.userId) return null;
 
     final fileName = photoItem.videoFileName;
     if (fileName == null || fileName.isEmpty) return null;

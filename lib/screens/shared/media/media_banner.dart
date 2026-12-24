@@ -187,7 +187,7 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                                          color: Colors.white,
+                                          color: Theme.of(context).colorScheme.onSurface,
                                         ),
                                   ),
                                 ),
@@ -198,7 +198,7 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                            color: Colors.white.withValues(alpha: 0.75),
+                                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                                           ),
                                     ),
                                   ),

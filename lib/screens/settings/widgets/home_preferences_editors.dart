@@ -48,6 +48,7 @@ class LibraryOrderEditor extends ConsumerWidget {
               SortableItemList<String>(
                 items: orderedIds,
                 included: includedIds,
+                labelOf: (id) => views.firstWhereOrNull((v) => v.id == id)?.name ?? id,
                 itemBuilder: (id) {
                   final view = views.firstWhereOrNull((v) => v.id == id);
                   return Text(view?.name ?? id);

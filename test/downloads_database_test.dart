@@ -49,6 +49,12 @@ void main() {
     await db.clearDatabase();
     await db.insertItem(item('c'));
     expect((await db.getAllItems.get()).map((e) => e.id), ['c']);
+
+    // Prepared under another account, which was switched away from meanwhile.
+    final theirs = item('d').copyWith(userId: 'them');
+    await db.insertItem(theirs);
+    await db.insertMultipleEntries([theirs, item('e')]);
+    expect((await db.getAllItems.get()).map((e) => e.id), ['c', 'e']);
   });
 
   test('a stream that stops halfway is a drop; the end of the video and a downloaded file are not', () {

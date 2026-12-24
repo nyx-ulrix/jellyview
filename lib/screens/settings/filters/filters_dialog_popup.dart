@@ -62,6 +62,7 @@ class FiltersDialog extends ConsumerWidget {
                             children: [
                               SortableItemList(
                                 items: filtersForKey.where((filter) => filter.sortKeys[key] == true).toList(),
+                                labelOf: (filter) => filter.name,
                                 itemBuilder: (filter) {
                                   return FilterListItem(
                                     filter: filter,

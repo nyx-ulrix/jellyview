@@ -106,6 +106,7 @@ class _UserSettingsPageState extends ConsumerState<ProfileSettingsPage> with Wid
             SortableItemList(
               items: user?.userSettings?.dashboardSorting.keys.toList() ?? DashboardSorting.values,
               included: user?.userSettings?.dashboardSorting.included ?? <DashboardSorting>[],
+              labelOf: (filter) => filter.label(context),
               itemBuilder: (filter) => Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
