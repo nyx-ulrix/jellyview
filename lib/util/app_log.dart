@@ -11,3 +11,14 @@ void log(String message, {String name = '', int level = 0, Object? error, StackT
           : Level.INFO;
   Logger(name.isEmpty ? 'app' : name).log(severity, message, error, stackTrace);
 }
+
+final _query = RegExp(r'''(\w+://[^\s?"'<>]*)\?[^\s"'<>]*''');
+final _userInfo = RegExp(r'://[^/\s@]+@');
+final _secret =
+    RegExp(r'''(api_?key|token|authLink|password|\bpw|secret)("?\s*[=:]\s*"?)[^\s"&,}]+''', caseSensitive: false);
+
+/// [text] without what follows the `?` of an address and without tokens and passwords. Every log line goes through it.
+String withoutSecrets(String text) => text
+    .replaceAllMapped(_query, (m) => '${m[1]}?...')
+    .replaceAll(_userInfo, '://')
+    .replaceAllMapped(_secret, (m) => '${m[1]}${m[2]}...');

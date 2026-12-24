@@ -30,6 +30,7 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
   int received = 0;
   int? total;
   File? installer;
+  String? checksum;
   String? note;
 
   @override
@@ -83,6 +84,7 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
           });
       });
       installer = file;
+      checksum = release.checksums[url];
       if (mounted) setState(() => phase = _Phase.ready);
       // Installing closes the Windows app, so there it waits for the Install button.
       if (Platform.isAndroid) await _install();
@@ -97,7 +99,7 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
 
   Future<void> _install() async {
     try {
-      await openInstaller(installer!);
+      await openInstaller(installer!, checksum);
     } catch (e) {
       if (mounted) setState(() => note = 'Could not start the installer: $e');
     }

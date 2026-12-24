@@ -245,9 +245,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
   Directory? get saveDirectory {
     try {
       if (kIsWeb) return null;
-      final directory = _savePath != null
-          ? Directory(path.joinAll([_savePath ?? "", subPath, ref.read(userProvider)?.id ?? "UnknownUser"]))
-          : null;
+      final userId = ref.read(userProvider)?.id ?? 'UnknownUser';
+      if (!RegExp(r'^[0-9a-zA-Z-]{1,64}$').hasMatch(userId)) throw ArgumentError('Unexpected user id');
+      final directory = _savePath != null ? Directory(path.joinAll([_savePath ?? "", subPath, userId])) : null;
       directory?.createSync(recursive: true);
       if (directory?.existsSync() == true) {
         final noMedia = File(path.joinAll([directory?.path ?? "", ".nomedia"]));
@@ -997,7 +997,7 @@ extension SyncNotifierHelpers on SyncNotifier {
     return syncItem.copyWith(
       fileSize: response.mediaSources?.firstOrNull?.size ?? 0,
       syncing: false,
-      videoFileName: response.path?.universalBasename ?? "",
+      videoFileName: response.path?.universalBasename.sanitizedFileName ?? "",
     );
   }
 
@@ -1518,7 +1518,9 @@ extension SyncNotifierHelpers on SyncNotifier {
   SyncedItem _withPhotoFileName(SyncedItem item, BaseItemDto dto) {
     if (item.videoFileName?.isNotEmpty == true) return item;
     final container = dto.container?.split(',').firstOrNull?.trim();
-    final extension = container?.isNotEmpty == true ? container! : (dto.type == BaseItemKind.video ? 'mp4' : 'jpg');
+    final extension = RegExp(r'^[a-zA-Z0-9]{1,5}$').hasMatch(container ?? '')
+        ? container!
+        : (dto.type == BaseItemKind.video ? 'mp4' : 'jpg');
     return item.copyWith(videoFileName: '${item.id}.$extension');
   }
 

@@ -270,9 +270,12 @@ class User extends _$User {
   }
 
   Future<void> forceLogoutUser(AccountModel account) async {
-    userState = account;
-    await api.sessionsLogoutPost();
-    userState = null;
+    final api = createJellyfinApiForAccount(ref, account.credentials.url, account.credentials.header(ref));
+    try {
+      await api.sessionsLogoutPost().timeout(const Duration(seconds: 8));
+    } finally {
+      api.client.dispose();
+    }
   }
 
   @override

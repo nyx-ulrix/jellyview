@@ -58,11 +58,33 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
 
   Future<void> loginUsingAuthLink(AuthLinkData link) async {
     final pendingLink = link;
+    // Any web page or app can open such a link, so say where it leads first.
+    final server = Uri.tryParse(pendingLink.serverUrl);
+    final agreed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Sign in with this link?'),
+        content: Text('Server: ${server?.host.isNotEmpty == true ? server!.host : pendingLink.serverUrl}\n'
+            'User: ${pendingLink.userName}'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.localized.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Sign in')),
+        ],
+      ),
+    );
+    if (agreed != true || !mounted) return;
     serverTextController.text = pendingLink.serverUrl;
     usernameController.text = pendingLink.userName;
     passwordController.text = pendingLink.password ?? "";
-    ref.read(authProvider.notifier).setServer(pendingLink.serverUrl);
     try {
+      // Wait for it: the password must not go to the server that was selected before.
+      await ref.read(authProvider.notifier).setServer(pendingLink.serverUrl);
+      final selected = Uri.tryParse(ref.read(authProvider).serverLoginModel?.tempCredentials.url ?? '');
+      final wanted = Uri.tryParse(normalizeUrl(pendingLink.serverUrl));
+      if (selected == null || selected.host.isEmpty || selected.host != wanted?.host) {
+        FladderSnack.show("Couldn't reach that server.");
+        return;
+      }
       if (passwordController.text.isNotEmpty) {
         setState(() {
           loggingIn = true;
@@ -75,9 +97,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
       log("Error during auto-login with auth link: $e");
       FladderSnack.show(context.localized.error);
     } finally {
-      setState(() {
-        loggingIn = false;
-      });
+      if (mounted) setState(() => loggingIn = false);
     }
   }
 

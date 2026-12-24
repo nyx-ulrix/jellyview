@@ -94,7 +94,8 @@ extension SyncMediaHelpers on SyncNotifier {
     final primary = await urlDataToFileData(data.primary, saveDirectory, "primary.jpg");
     final logo = await urlDataToFileData(data.logo, saveDirectory, "logo.jpg");
     final backdrops = await Stream.fromIterable(data.backDrop ?? <ImageData>[])
-        .asyncMap((element) async => await urlDataToFileData(element, saveDirectory, "backdrop-${element.key}.jpg"))
+        .asyncMap((element) async =>
+            await urlDataToFileData(element, saveDirectory, "backdrop-${element.key}.jpg".sanitizedFileName))
         .toList();
 
     return data.copyWith(

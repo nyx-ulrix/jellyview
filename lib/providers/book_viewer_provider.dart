@@ -67,11 +67,8 @@ class BookViewerNotifier extends StateNotifier<BookViewerModel> {
     try {
       final response = await api.itemsItemIdDownloadGet(itemId: state.book?.id);
 
-      final bookDirectory = state.book?.id;
-
-      String tempDir = (await getTemporaryDirectory()).path;
-      savedDirectory = Directory('$tempDir/$bookDirectory');
-      await savedDirectory.create();
+      // Our own folder and page names: it is deleted afterwards, and the book's id and page names come from outside.
+      savedDirectory = await (await getTemporaryDirectory()).createTemp('book');
       File bookFile = File('${savedDirectory.path}/archive.book');
       await bookFile.writeAsBytes(response.bodyBytes);
 
@@ -82,8 +79,8 @@ class BookViewerNotifier extends StateNotifier<BookViewerModel> {
       for (var file in archive.files) {
         //filter out files with image extension
         if (file.isFile && _isImageFile(file.name)) {
-          final path = '${savedDirectory.path}/Pages/${file.name}';
-          final outputStream = OutputFileStream('${savedDirectory.path}/Pages/${file.name}');
+          final path = '${savedDirectory.path}/Pages/${imagesPath.length}.${file.name.toLowerCase().split('.').last}';
+          final outputStream = OutputFileStream(path);
           file.writeContent(outputStream);
           imagesPath.add(path);
           outputStream.close();

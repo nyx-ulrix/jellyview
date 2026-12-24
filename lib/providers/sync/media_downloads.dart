@@ -8,6 +8,7 @@ import 'package:background_downloader/background_downloader.dart' show FileDownl
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
+import 'package:fladder/models/credentials_model.dart';
 import 'package:fladder/models/syncing/download_stream.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
@@ -110,6 +111,16 @@ class MediaDownloads {
     for (final id in ids) {
       _set(id, DownloadStream.empty());
     }
+  }
+
+  /// Signing out: unfinished downloads from that server stop, and the saved queue forgets its sign-in.
+  Future<void> cancelFrom(CredentialsModel credentials) async {
+    if (!_android) return cancel(_desktop.keys.toList());
+    final bases = [credentials.url, credentials.localUrl ?? ''].where((b) => b.isNotEmpty);
+    await cancel([
+      for (final r in await _rows())
+        if (bases.any((b) => isOn(r['url'] as String? ?? '', b))) r['itemId'] as String,
+    ]);
   }
 
   void dispose() {

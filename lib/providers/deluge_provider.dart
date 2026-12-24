@@ -8,10 +8,12 @@ import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 
 /// Client for the "We have Deluge at home" dashboard (nyx-ulrix/media-stack, app/server.py).
-/// At home or on Tailscale the server has no login, so no credentials are sent there. Away from both, requests go
+/// At home or on Tailscale the server has no login, so requests there carry no credentials. Away from both, they go
 /// to its locked gate, which answers only the owner's Jellyfin account: that one gets the Jellyfin token.
+/// The token only ever goes over https, to an address saved while signed in to the same Jellyfin server.
 const _urlKey = 'delugeUrl';
 const _awayUrlKey = 'delugeAwayUrl';
+const _savedForKey = 'delugeSavedForServer';
 
 /// Dashboard address. Defaults to the same tailnet as the Jellyfin server
 /// (`jellyfin.<tailnet>.ts.net` -> `wehavedelugeathome.<tailnet>.ts.net`); can be overridden in the Get tab.
@@ -26,7 +28,9 @@ final delugeUrlProvider = StateProvider<String>((ref) {
 
 void saveDelugeUrl(WidgetRef ref, String url) {
   final clean = url.trim().replaceAll(RegExp(r'/+$'), '');
-  ref.read(sharedPreferencesProvider).setString(_urlKey, clean);
+  ref.read(sharedPreferencesProvider)
+    ..setString(_urlKey, clean)
+    ..setString(_savedForKey, ref.read(userProvider)?.credentials.serverId ?? '');
   ref.read(delugeUrlProvider.notifier).state = clean;
 }
 
@@ -53,8 +57,15 @@ bool isSafeAwayUrl(String url) {
 final delugeApiProvider = Provider<DelugeApi>((ref) => DelugeApi(
       ref.watch(delugeUrlProvider),
       away: ref.watch(delugeAwayUrlProvider),
-      token: () => ref.read(userProvider)?.credentials.token ?? '',
+      token: () => _tokenFor(ref),
     ));
+
+/// The sign-in token, or nothing when the dashboard address was guessed or saved for another Jellyfin server.
+String _tokenFor(Ref ref) {
+  final credentials = ref.read(userProvider)?.credentials;
+  final savedFor = ref.read(sharedPreferencesProvider).getString(_savedForKey) ?? '';
+  return credentials != null && savedFor.isNotEmpty && savedFor == credentials.serverId ? credentials.token : '';
+}
 
 class DelugeApi {
   DelugeApi(this.base, {this.away = '', this.token});
@@ -298,6 +309,14 @@ class DelugeApi {
     });
   }
 
+  /// Hands over the sign-in for liked shows; does nothing unless the address is https and was saved for this server.
+  Future<List<String>> linkJellyfin(String userId) async {
+    final t = token?.call() ?? '';
+    if (t.isEmpty || !isSafeAwayUrl(base)) return [];
+    final result = await post('/api/jellyfin-link', {'token': t, 'userId': userId});
+    return List<String>.from((result as Map?)?['tracked'] as List? ?? const []);
+  }
+
   /// Files the upload into the library: {done} for a subtitle, {command} to follow for a video.
   Future<Map<String, dynamic>> importUpload(String uploadId, String kind, int itemId, {int? episode}) async =>
       Map<String, dynamic>.from(await post(
@@ -318,9 +337,8 @@ final trackLikedShowsProvider = FutureProvider.autoDispose<List<String>>((ref) =
 Future<List<String>> trackLikedShows(Ref ref) async {
   final api = ref.read(delugeApiProvider);
   final user = ref.read(userProvider);
-  if (api.base.isEmpty || user == null || user.credentials.token.isEmpty) return [];
-  final result = await api.post('/api/jellyfin-link', {'token': user.credentials.token, 'userId': user.id});
-  return List<String>.from((result as Map?)?['tracked'] as List? ?? const []);
+  if (user == null) return [];
+  return api.linkJellyfin(user.id);
 }
 
 /// "2.03:04:05" (qBittorrent) or "03:04:05" (Sonarr/Radarr) -> "2d 3h" / "3h 4m" / "4m".

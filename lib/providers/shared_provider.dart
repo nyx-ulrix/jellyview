@@ -19,6 +19,7 @@ import 'package:fladder/providers/settings/photo_view_settings_provider.dart';
 import 'package:fladder/providers/settings/pigeon_player_settings_provider.dart';
 import 'package:fladder/providers/settings/subtitle_settings_provider.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
+import 'package:fladder/providers/sync/media_downloads.dart';
 import 'package:fladder/providers/update_notifications_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/util/app_log.dart';
@@ -41,7 +42,8 @@ class SharedUtility extends SharedHelper {
   SharedUtility({
     required Ref ref,
     required super.sharedPreferences,
-  }) : _ref = ref;
+  })  : _ref = ref,
+        super(ref: ref);
 
   final Ref _ref;
 
@@ -131,7 +133,8 @@ class SharedHelper {
     if (account == null) return null;
 
     try {
-      //Try to logout user
+      // End the session on the server too, so a copy of the token stops working, and drop its queued downloads.
+      await ref?.read(mediaDownloadsProvider).cancelFrom(account.credentials);
       await ref?.read(userProvider.notifier).forceLogoutUser(account);
     } catch (e) {
       log('Unable to log-out user forcing anyway $e');

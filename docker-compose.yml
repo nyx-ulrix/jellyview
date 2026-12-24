@@ -1,9 +1,0 @@
-services:
-  fladder:
-    #Use "fladder-rootless" for rootless docker setups, otherwise use "fladder"
-    image: ghcr.io/donutware/fladder:latest
-    ports:
-      - 80:80
-    environment:
-      - BASE_URL=https://server-url #OPTIONAL: Locks the JellyView front-end to a certain jellyfin server
-      - FLADDER_WEBPATH=/ #OPTIONAL: Configures a subpath to run JellyView at

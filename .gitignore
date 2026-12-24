@@ -81,3 +81,6 @@ lib/l10n/generated
 android/build/reports/problems/
 android/.kotlin/sessions/*
 graphify-out/
+
+.env*
+!.env.example

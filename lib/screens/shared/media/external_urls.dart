@@ -50,7 +50,9 @@ class ExternalUrlsRow extends ConsumerWidget {
 }
 
 Future<void> launchUrl(BuildContext context, String link) async {
-  final Uri url = Uri.parse(link);
+  // Links also come from the server: only web pages, never local files or other programs.
+  final url = Uri.tryParse(link.trim());
+  if (url == null || !(url.isScheme('https') || url.isScheme('http'))) return;
 
   if (AdaptiveLayout.of(context).isDesktop) {
     if (!await urilauncher.launchUrl(url, mode: LaunchMode.externalApplication)) {
@@ -61,7 +63,7 @@ Future<void> launchUrl(BuildContext context, String link) async {
       final mediaQuery = MediaQuery.of(context);
       final theme = Theme.of(context);
       await customtab.launchUrl(
-        Uri.parse(link),
+        url,
         customTabsOptions: customtab.CustomTabsOptions.partial(
           configuration: customtab.PartialCustomTabsConfiguration.adaptiveSheet(
             initialHeight: mediaQuery.size.height * 0.7,

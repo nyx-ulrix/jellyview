@@ -5,9 +5,19 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/screens/shared/flat_button.dart';
+import 'package:fladder/screens/shared/media/external_urls.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
+
+/// The overview comes from the server: no embedded web pages, and no pictures fetched from other sites.
+class _TextOnlyFactory extends WidgetFactory {
+  @override
+  bool get webView => false;
+
+  @override
+  Widget? buildImage(BuildTree tree, ImageMetadata data) => null;
+}
 
 class ExpandingText extends ConsumerStatefulWidget {
   final String text;
@@ -70,6 +80,11 @@ class _ExpandingTextState extends ConsumerState<ExpandingText> {
               widget.text.substring(0, !expanded ? maxLength.clamp(0, widget.text.length) : widget.text.length - 1) +
                   (!expanded && canExpand ? ' ....' : ''),
               textStyle: Theme.of(context).textTheme.bodyLarge,
+              factoryBuilder: _TextOnlyFactory.new,
+              onTapUrl: (url) async {
+                await launchUrl(context, url);
+                return true;
+              },
             ),
             if (canExpand && !useFlatButton)
               Transform.translate(

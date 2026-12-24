@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'package:background_downloader/background_downloader.dart';
+import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:http/http.dart' as http;
@@ -18,12 +19,16 @@ class ReleaseInfo {
   final bool isNewerThanCurrent;
   final Map<String, String> downloads;
 
+  /// SHA-256 of each file, by download address, as GitHub lists it.
+  final Map<String, String> checksums;
+
   ReleaseInfo({
     required this.version,
     required this.changelog,
     required this.url,
     required this.isNewerThanCurrent,
     required this.downloads,
+    this.checksums = const {},
   });
 
   /// What this device can download and install itself; null means "open the release page".
@@ -111,9 +116,12 @@ class UpdateChecker {
       final assets = json['assets'] as List<dynamic>? ?? [];
 
       final Map<String, String> downloads = {};
+      final checksums = <String, String>{};
       for (final asset in assets) {
         final name = asset['name'] as String? ?? '';
         final downloadUrl = asset['browser_download_url'] as String? ?? '';
+        final digest = asset['digest'] as String? ?? '';
+        if (digest.startsWith('sha256:')) checksums[downloadUrl] = digest.substring(7);
 
         if (name.endsWith('.apk')) {
           downloads['android'] = downloadUrl;
@@ -146,6 +154,7 @@ class UpdateChecker {
         url: htmlUrl,
         isNewerThanCurrent: isNewer,
         downloads: downloads,
+        checksums: checksums,
       );
     }).toList();
   }
@@ -175,13 +184,17 @@ class UpdateChecker {
 /// Downloads a release APK or Windows installer from GitHub, reporting bytes received (total may be null).
 Future<File> downloadUpdate(String url, void Function(int received, int? total) onProgress) async {
   final uri = Uri.parse(url);
-  if (uri.scheme != 'https' || uri.host != 'github.com') throw const FormatException('Unexpected update source');
+  if (uri.scheme != 'https' ||
+      uri.host != 'github.com' ||
+      !uri.path.toLowerCase().startsWith('/nyx-ulrix/jellyview/releases/download/')) {
+    throw const FormatException('Unexpected update source');
+  }
   final client = http.Client();
   try {
     final res = await client.send(http.Request('GET', uri)).timeout(const Duration(seconds: 30));
     if (res.statusCode != 200) throw Exception('Download failed (${res.statusCode})');
     final name = Platform.isWindows ? 'jellyview-update.exe' : 'jellyview-update.apk';
-    final file = File('${(await getTemporaryDirectory()).path}/$name');
+    final file = File('${(await (await getTemporaryDirectory()).createTemp('update')).path}/$name');
     final sink = file.openWrite();
     var received = 0;
     try {
@@ -201,7 +214,11 @@ Future<File> downloadUpdate(String url, void Function(int received, int? total) 
 
 /// Opens the downloaded installer; updating keeps all app data. Android asks once to allow installs from
 /// JellyView. On Windows the app closes so its files can be replaced, and the installer starts it again.
-Future<void> openInstaller(File installer) async {
+/// Only runs a file that is exactly the one listed in the release ([checksum]).
+Future<void> openInstaller(File installer, String? checksum) async {
+  if (checksum == null || '${await sha256.bind(installer.openRead()).first}' != checksum.toLowerCase()) {
+    throw Exception('The downloaded file is not the one in the release');
+  }
   if (Platform.isWindows) {
     await Process.start(installer.path, ['/SILENT'], mode: ProcessStartMode.detached);
     exit(0);

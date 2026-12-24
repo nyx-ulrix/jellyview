@@ -9,6 +9,7 @@ import 'package:logging/logging.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:fladder/models/error_log_model.dart';
+import 'package:fladder/util/app_log.dart';
 
 final crashLogProvider = StateNotifierProvider<CrashLogNotifier, List<ErrorLogModel>>((ref) => CrashLogNotifier());
 
@@ -48,8 +49,14 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
   Future<void> _initializeLogFile() async {
     final directory = await getApplicationCacheDirectory();
     logFilePath = '${directory.path}/crash_logs.json';
-    final external = Platform.isAndroid ? await getExternalStorageDirectory() : null;
-    _textLog = File('${(external ?? directory).path}/jellyview.log');
+    _textLog = File('${directory.path}/app.log');
+    // Older versions logged addresses with sign-in tokens in them, on Android where a computer could read them.
+    for (final old in [directory, if (Platform.isAndroid) await getExternalStorageDirectory()].nonNulls) {
+      try {
+        final file = File('${old.path}/jellyview.log');
+        if (file.existsSync()) file.deleteSync();
+      } catch (_) {}
+    }
   }
 
   final _pendingLines = StringBuffer();
@@ -88,7 +95,12 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
       if (content.isEmpty) return;
 
       final List<dynamic> jsonData = jsonDecode(content);
-      state = jsonData.map((json) => ErrorLogModel.fromJson(json)).toList();
+      state = jsonData
+          .map((json) => ErrorLogModel.fromJson(json))
+          .map((e) =>
+              ErrorLogModel(type: e.type, message: withoutSecrets(e.message), time: e.time, stackTrace: e.stackTrace))
+          .toList();
+      _scheduleSave();
     } catch (e) {
       print('Failed to load crash logs: $e');
     }
@@ -121,12 +133,13 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
     });
   }
 
-  /// Plain-text log of every record, in external app storage so it can be read without root, even on a
-  /// release build: `adb shell cat /sdcard/Android/data/com.jellyview.app/files/jellyview.log`.
+  /// Plain-text log of every record, in the app's own storage.
   File? _textLog;
 
-  void logPrint(LogRecord rec) {
-    if (rec.level < Level.INFO || rec.message.trim().isEmpty) return; // renderer chatter, blank HTTP separator lines
+  void logPrint(LogRecord record) {
+    if (record.level < Level.INFO || record.message.trim().isEmpty) return; // renderer chatter, blank HTTP lines
+    final rec = LogRecord(record.level, withoutSecrets(record.message), record.loggerName,
+        record.error == null ? null : withoutSecrets('${record.error}'), record.stackTrace);
     final line = '${rec.time.toIso8601String()} ${rec.level.name} [${rec.loggerName}] ${rec.message}'
         '${rec.error != null ? ' | ${rec.error}' : ''}${rec.stackTrace != null ? '\n${rec.stackTrace}' : ''}';
     debugPrint(line); // logcat (tag "flutter"), release builds too

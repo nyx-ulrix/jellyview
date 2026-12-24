@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
+import 'package:fladder/models/settings/client_settings_model.dart';
+import 'package:fladder/models/settings/video_player_settings.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/settings/home_settings_provider.dart';
@@ -61,6 +63,12 @@ const _deviceOnly = {
     'useTVExpandedLayout',
     'lastViewedUpdate',
     'maxConcurrentDownloads',
+    'timeOut',
+    'requireWifi',
+    'checkForUpdates',
+    'autoDeleteWatched',
+    'autoDownloadNextEpisodes',
+    'autoDownloadEpisodeCount',
   ],
   'videoPlayerSettings': [
     'internalVolume',
@@ -133,7 +141,15 @@ class SettingsSync {
           _prefs.setBool(key, value == 'true');
           ref.read(downloadSubtitlesProvider.notifier).state = value == 'true';
         } else if (_deviceOnly.containsKey(key)) {
-          _prefs.setString(key, _keepDeviceOnly(key, value));
+          try {
+            final merged = _keepDeviceOnly(key, value);
+            // Unreadable settings would reset everything on this device, the downloads folder included.
+            if (key == SharedKeys.clientSettingsKey) ClientSettingsModel.fromJson(jsonDecode(merged));
+            if (key == 'videoPlayerSettings') VideoPlayerSettingsModel.fromJson(jsonDecode(merged));
+            _prefs.setString(key, merged);
+          } catch (e) {
+            log('Settings sync: ignored unreadable $key: $e');
+          }
         } else {
           _prefs.setString(key, value);
         }

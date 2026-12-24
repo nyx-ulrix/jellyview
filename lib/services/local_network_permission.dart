@@ -104,7 +104,7 @@ bool isLocalNetworkUrl(String url) {
   final host = Uri.tryParse(normalizedUrl)?.host.toLowerCase();
   if (host == null || host.isEmpty) return false;
 
-  if (host == 'localhost' || host.endsWith('.local')) return true;
+  if (host == 'localhost' || host.endsWith('.local') || !host.contains(RegExp('[.:]'))) return true;
 
   final ipv4Parts = host.split('.').map(int.tryParse).toList();
   if (ipv4Parts.length == 4 && ipv4Parts.every((part) => part != null && part >= 0 && part <= 255)) {
@@ -112,10 +112,11 @@ bool isLocalNetworkUrl(String url) {
     final second = ipv4Parts[1]!;
     return first == 10 ||
         first == 127 ||
+        (first == 100 && second >= 64 && second <= 127) || // Tailscale
         (first == 169 && second == 254) ||
         (first == 172 && second >= 16 && second <= 31) ||
         (first == 192 && second == 168);
   }
 
-  return host == '::1' || host.startsWith('fe80:') || host.startsWith('fc') || host.startsWith('fd');
+  return host == '::1' || RegExp(r'^(fe80|f[cd][0-9a-f]{2}):').hasMatch(host);
 }

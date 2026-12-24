@@ -83,6 +83,11 @@ class DeepLinkNotifier extends Notifier<DeepLinkTarget?> {
 
   void _openPending() {
     final target = state;
+    // A login link opened while signed in is dropped, not kept for after the next sign-out.
+    if (target != null && !target.requiresUser && ref.read(userProvider) != null) {
+      state = null;
+      return;
+    }
     if (target == null || _opening || !_canOpen(target)) return;
     state = null;
     _opening = true;

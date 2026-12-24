@@ -1,6 +1,7 @@
+import 'dart:io';
+
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as path;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
@@ -142,7 +143,7 @@ Future<List<SyncedItem>> _mergeArtistChildren({
 
 SyncedItem _createUnsyncedRemoteItem({required SyncedItem parent, required ItemBaseModel model}) {
   final isAudio = model is AudioModel;
-  final syncPath = parent.path != null ? path.join(parent.path!, model.id) : null;
+  final syncPath = parent.path != null ? syncItemDirectory(Directory(parent.path!), model.id).path : null;
   return SyncedItem(
     id: model.id,
     parentId: parent.id,

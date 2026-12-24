@@ -90,7 +90,14 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            signingConfig file("keystore.jks").exists() ? signingConfigs.release : signingConfigs.debug
+            // Without the keystore: only a test build that says so (flutter build apk --android-project-arg=debugKey=true).
+            if (file("keystore.jks").exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                if (project.hasProperty("debugKey")) signingConfig signingConfigs.debug
+                else if (gradle.startParameter.taskNames.any { it.toLowerCase().contains("release") })
+                    throw new GradleException("android/app/keystore.jks is missing: this release would be signed with a throwaway key")
+            }
 
             packagingOptions {
                 resources {

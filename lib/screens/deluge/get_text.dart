@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart' show DateUtils;
 
 import 'package:collection/collection.dart';
@@ -238,7 +240,7 @@ String routeText(String kind, bool anime, String verb) {
 /// there is nothing to link to; at home they are on the dashboard's own address.
 Map<String, String> appLinks(String base, String? tailscaleIp) {
   final own = Uri.tryParse(base)?.host ?? '';
-  final host = own.endsWith('.ts.net') ? tailscaleIp ?? '' : own;
+  final host = own.endsWith('.ts.net') ? InternetAddress.tryParse(tailscaleIp ?? '')?.address ?? '' : own;
   if (host.isEmpty) return const {};
   return {'Sonarr': 'http://$host:8989', 'Radarr': 'http://$host:7878', 'qBittorrent': 'http://$host:8090'};
 }

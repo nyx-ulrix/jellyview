@@ -12,6 +12,7 @@ import 'package:fladder/providers/auth_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/services/local_network_permission.dart';
 import 'package:fladder/util/app_log.dart';
 
 part 'api_provider.g.dart';
@@ -205,7 +206,9 @@ Future<ProbeResult> probeAndNormalizeUrl(String url, Future<String?> Function(St
   if (!hasHttpScheme(url)) {
     final httpsUrl = normalizeUrl('https://$url');
     final httpUrl = normalizeUrl('http://$url');
-    final httpFuture = probeFn(httpUrl);
+    // Unencrypted only at home or on Tailscale; elsewhere it has to be typed as http://, not fallen back to.
+    final mayUseHttp = isLocalNetworkUrl(httpUrl) || Uri.parse(httpUrl).host.endsWith('.ts.net');
+    final httpFuture = mayUseHttp ? probeFn(httpUrl) : Future<String?>.value();
     final httpsResult = await probeFn(httpsUrl);
     if (httpsResult != null) return (url: httpsResult, probed: true);
     final httpResult = await httpFuture;

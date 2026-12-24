@@ -323,6 +323,8 @@ class _GetScreenState extends ConsumerState<GetScreen> {
                   decoration: const InputDecoration(
                     labelText: 'At home or on Tailscale',
                     hintText: 'https://wehavedelugeathome.<tailnet>.ts.net',
+                    helperText: 'With https, your Jellyfin sign-in is shared with it to track the shows you like.',
+                    helperMaxLines: 2,
                   ),
                 ),
                 TextField(

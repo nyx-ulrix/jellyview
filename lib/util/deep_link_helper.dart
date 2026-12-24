@@ -54,7 +54,7 @@ class DeepLinkTarget {
         return DeepLinkTarget(route: LoginRoute(authLink: optional('authLink')));
       case 'details':
         final id = optional('id');
-        if (id == null) return null;
+        if (id == null || !RegExp(r'^[0-9a-fA-F-]{32,36}$').hasMatch(id)) return null;
         return DeepLinkTarget(route: DetailsRoute(id: id), itemId: id, userId: userId, serverId: serverId);
     }
     return null;
