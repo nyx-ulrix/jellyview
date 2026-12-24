@@ -17,6 +17,7 @@ import 'package:fladder/screens/syncing/sync_list_item.dart';
 import 'package:fladder/screens/syncing/sync_widgets.dart';
 import 'package:fladder/screens/syncing/widgets/download_row.dart';
 import 'package:fladder/screens/syncing/widgets/sync_options_button.dart';
+import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
@@ -90,74 +91,77 @@ class ShowDownloadsScreen extends ConsumerWidget {
             await ref.read(syncProvider.notifier).refreshSyncItem(show);
             ref.invalidate(syncedNestedChildrenProvider(show));
           },
-          child: (context) => Scaffold(
-            appBar: AppBar(
-              title: Text(model?.name ?? '', overflow: TextOverflow.ellipsis),
-              actions: [
-                IconButton(
-                  tooltip: 'Delete everything from ${model?.name ?? 'this title'}',
-                  onPressed: () async {
-                    final deleted = await confirmDeleteDownload(context, ref, show);
-                    if (deleted && context.mounted) Navigator.of(context).pop();
-                  },
-                  icon: const AppIcon(AppGlyph.trash),
-                ),
-                SyncOptionsButton(syncedItem: show, children: nested),
-              ],
-            ),
-            body: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
-              children: [
-                if (files.length > 1 || size > 0)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-                    child: Text(
-                      [
-                        '${files.length} ${files.length == 1 ? 'download' : 'downloads'}',
-                        if (size > 0) size.byteFormat,
-                      ].nonNulls.join(' · '),
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                    ),
+          child: (context) => Padding(
+            padding: EdgeInsetsDirectional.only(start: AdaptiveLayout.of(context).sideBarWidth),
+            child: Scaffold(
+              appBar: AppBar(
+                title: Text(model?.name ?? '', overflow: TextOverflow.ellipsis),
+                actions: [
+                  IconButton(
+                    tooltip: 'Delete everything from ${model?.name ?? 'this title'}',
+                    onPressed: () async {
+                      final deleted = await confirmDeleteDownload(context, ref, show);
+                      if (deleted && context.mounted) Navigator.of(context).pop();
+                    },
+                    icon: const AppIcon(AppGlyph.trash),
                   ),
-                ...files.where((e) => !grouped.contains(e.parentId)).map(row),
-                for (final group in groups) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 8, 0, 0),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(group.itemModel?.name ?? '', style: Theme.of(context).textTheme.titleMedium),
-                        ),
-                        SyncOptionsButton(
-                          syncedItem: group,
-                          children: nested.where((e) => e.parentId == group.id).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                  ...files.where((e) => e.parentId == group.id).map(row),
+                  SyncOptionsButton(syncedItem: show, children: nested),
                 ],
-                if (files.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(32),
-                    child: Text('Nothing downloaded from this title', textAlign: TextAlign.center),
-                  ),
-                if (model is SeriesModel)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: Center(
-                      child: OutlinedButton.icon(
-                        onPressed: () => model.navigateTo(context),
-                        icon: const AppIcon(AppGlyph.download, size: 18),
-                        label: Text('Download more ${context.localized.episode(2).toLowerCase()}'),
+              ),
+              body: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+                children: [
+                  if (files.length > 1 || size > 0)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                      child: Text(
+                        [
+                          '${files.length} ${files.length == 1 ? 'download' : 'downloads'}',
+                          if (size > 0) size.byteFormat,
+                        ].nonNulls.join(' · '),
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ),
-                  ),
-              ],
+                  ...files.where((e) => !grouped.contains(e.parentId)).map(row),
+                  for (final group in groups) ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 8, 0, 0),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(group.itemModel?.name ?? '', style: Theme.of(context).textTheme.titleMedium),
+                          ),
+                          SyncOptionsButton(
+                            syncedItem: group,
+                            children: nested.where((e) => e.parentId == group.id).toList(),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ...files.where((e) => e.parentId == group.id).map(row),
+                  ],
+                  if (files.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.all(32),
+                      child: Text('Nothing downloaded from this title', textAlign: TextAlign.center),
+                    ),
+                  if (model is SeriesModel)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: Center(
+                        child: OutlinedButton.icon(
+                          onPressed: () => model.navigateTo(context),
+                          icon: const AppIcon(AppGlyph.download, size: 18),
+                          label: Text('Download more ${context.localized.episode(2).toLowerCase()}'),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

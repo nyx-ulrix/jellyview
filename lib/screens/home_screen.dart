@@ -66,6 +66,8 @@ enum HomeTabs {
     // Home first and then opening the tab made Home flash for a frame on every switch.
     final tabs = context.router.innerRouterOf<StackRouter>(HomeRoute.name);
     if (tabs == null) return context.router.navigate(route);
+    // Pages opened on top of a tab (Manage library, a show's downloads) would stay in front of the same tab.
+    tabs.navigatorKey.currentState?.popUntil((r) => r.settings is Page || r.isFirst);
     return tabs.replaceAll([
       const DashboardRoute(),
       if (route.routeName != DashboardRoute.name) route,

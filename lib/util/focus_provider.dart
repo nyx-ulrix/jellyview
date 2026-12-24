@@ -175,6 +175,8 @@ class FocusButtonState extends State<FocusButton> {
     });
   }
 
+  bool _overlaysMade = false;
+
   @override
   Widget build(BuildContext context) {
     if (widget.onTap == null && widget.onLongPress == null && widget.onSecondaryTapDown == null) {
@@ -249,16 +251,19 @@ class FocusButtonState extends State<FocusButton> {
                       if (widget.overlays.isNotEmpty) ...widget.overlays,
                       if (widget.focusedOverlays.isNotEmpty)
                         Positioned.fill(
-                        // Only made when needed: most cards on a page are never hovered.
-                        child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 250),
-                          child: active
-                              ? Stack(
-                                  fit: StackFit.expand,
-                              children: [...widget.focusedOverlays],
+                          // Only made when needed: most cards on a page are never hovered. Then kept, because a menu
+                          // opened from it takes the hover away and still needs its button.
+                          child: (_overlaysMade |= active)
+                              ? TweenAnimationBuilder<double>(
+                                  tween: Tween(begin: 0, end: active ? 1 : 0),
+                                  duration: const Duration(milliseconds: 250),
+                                  builder: (context, opacity, child) => Opacity(opacity: opacity, child: child),
+                                  child: IgnorePointer(
+                                    ignoring: !active,
+                                    child: Stack(fit: StackFit.expand, children: [...widget.focusedOverlays]),
+                                  ),
                                 )
                               : const SizedBox.shrink(),
-                          ),
                         ),
                     ],
                   ),

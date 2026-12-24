@@ -11,6 +11,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -312,6 +313,9 @@ class DownloadEngine private constructor(private val context: Context) {
 
     private fun expected(e: Entry) = if (e.total > 0 || e.estimate <= 0) e.total else maxOf(e.estimate, e.done)
 
+    /** A network came back: downloads waiting for one try again now. */
+    fun wake() = synchronized(lock) { workers.values.filter { it.entry.status == PAUSED }.forEach { it.interrupt() } }
+
     fun resume() {
         stopped = false
         schedule()
@@ -400,6 +404,8 @@ class DownloadEngine private constructor(private val context: Context) {
                     append = true
                 } else {
                     have = 0 // a full response: write the file from the start
+                    // Emptied first: old bytes must never sit next to the new file's date.
+                    if (part.exists() && !part.delete()) throw IOException("could not empty the unfinished file")
                     e.total = c.contentLengthLong
                     e.modified = c.getHeaderField("Last-Modified") ?: ""
                     save()
@@ -618,6 +624,17 @@ class DownloadService : Service() {
     private var ticker: Thread? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
+    @Volatile private var idle = 0
+
+    /** The timers stand still while the phone sleeps; a network coming back reaches the service even then. */
+    private val networkBack = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            if (!running) return
+            idle = 0
+            keepAwake(true)
+            DownloadEngine.get(this@DownloadService).wake()
+        }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -636,6 +653,7 @@ class DownloadService : Service() {
         @Suppress("DEPRECATION")
         wifiLock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager)
             .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "jellyview:downloads").apply { setReferenceCounted(false); acquire() }
+        (getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager).registerDefaultNetworkCallback(networkBack)
         ticker = Thread { tick() }.also { it.start() }
         return START_NOT_STICKY
     }
@@ -645,7 +663,6 @@ class DownloadService : Service() {
         val engine = DownloadEngine.get(this)
         var lastBytes = -1L
         var seconds = 0
-        var idle = 0
         try {
             while (engine.hasWork()) {
                 val p = engine.progress()
@@ -666,6 +683,7 @@ class DownloadService : Service() {
         stopSelf()
     }
 
+    @Synchronized
     private fun keepAwake(on: Boolean) {
         if (on) {
             if (wakeLock?.isHeld == false) wakeLock?.acquire()
@@ -689,6 +707,10 @@ class DownloadService : Service() {
 
     override fun onDestroy() {
         running = false
+        try {
+            (getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager).unregisterNetworkCallback(networkBack)
+        } catch (_: IllegalArgumentException) { // never registered
+        }
         ticker?.interrupt()
         ticker?.join(500) // so it can't take the locks again
         keepAwake(false)

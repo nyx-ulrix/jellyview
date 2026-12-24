@@ -395,7 +395,7 @@ class MediaDownloads {
           shortEnd = end;
           throw HttpException('ended early at $end bytes');
         }
-        await job.part.rename(job.path);
+        await moveIntoPlace(job.part, job.path);
         if (job.tag.existsSync()) await job.tag.delete();
         log('${job.itemId}: download finished (${_mb(end)})', name: 'download');
         _set(job.itemId, DownloadStream.empty().copyWith(id: job.itemId, status: TaskStatus.complete));
@@ -419,6 +419,21 @@ class MediaDownloads {
         wait = wait >= 30 ? 60 : wait * 2;
       } finally {
         client.close();
+      }
+    }
+  }
+
+  /// Windows refuses to rename a file another program has open, and a virus scanner or the search index often opens a
+  /// new video right as it finishes: so it is tried for about a minute.
+  @visibleForTesting
+  static Future<void> moveIntoPlace(File part, String target, {Duration wait = const Duration(seconds: 1)}) async {
+    for (var attempt = 1;; attempt++) {
+      try {
+        await part.rename(target);
+        return;
+      } on FileSystemException {
+        if (attempt == 10 || !part.existsSync()) rethrow;
+        await Future.delayed(wait * attempt);
       }
     }
   }
@@ -467,6 +482,7 @@ class MediaDownloads {
     var lastUpdate = DateTime.now();
     try {
       await for (final chunk in response.stream.timeout(silence)) {
+        job.receiving = true;
         await file.writeFrom(chunk); // waiting for the disk keeps a fast network from piling up in memory
         job.done += chunk.length;
         if (DateTime.now().difference(lastUpdate) > const Duration(milliseconds: 500)) {
@@ -475,6 +491,7 @@ class MediaDownloads {
         }
       }
     } finally {
+      job.receiving = false;
       await file.close(); // Windows can't rename or delete a file that is still open
     }
     if (job.total > 0 && job.done < job.total) throw HttpException('ended at ${job.done} of ${job.total} bytes');
@@ -529,7 +546,8 @@ class _DesktopJob {
   /// Last-Modified of the file [part] comes from; without it the download starts over.
   File get tag => File('$path.part.tag');
 
-  bool get receiving => running != null && done > 0;
+  /// Data is coming in right now, so its server works.
+  bool receiving = false;
 
   double get progress => switch (total > 0 ? total : estimate) {
         final size when size > 0 => (done / size).clamp(0.0, 1.0),

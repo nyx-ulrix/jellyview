@@ -357,12 +357,15 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
 
   String? _reloadedItem;
   int _reloads = 0;
+  DateTime _lastReload = DateTime(0);
 
-  /// Goes on where the picture stopped, on whichever server address still answers; at most twice per video.
+  /// Goes on where the picture stopped, on whichever server address still answers; at most twice in 5 minutes.
   Future<void> _resumeDroppedStream() async {
     final model = ref.read(playBackModel);
     if (model == null) return;
-    if (_reloadedItem != model.item.id) _reloads = 0;
+    final now = DateTime.now();
+    if (_reloadedItem != model.item.id || now.difference(_lastReload) > const Duration(minutes: 5)) _reloads = 0;
+    _lastReload = now;
     _reloadedItem = model.item.id;
     while (_reloads < 2) {
       _reloads++;

@@ -12,6 +12,7 @@ import 'package:fladder/screens/deluge/library_tools.dart';
 import 'package:fladder/screens/deluge/library_upload.dart';
 import 'package:fladder/screens/deluge/library_widgets.dart';
 import 'package:fladder/theme.dart';
+import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
 
 /// The dashboard's Library page, native: every show and movie on the drive, with what is missing season by season,
@@ -273,47 +274,53 @@ class _GetLibraryScreenState extends ConsumerState<GetLibraryScreen> {
         node: pageFocus,
         autofocus: true,
         child: ChipFocusRing(
-          child: Scaffold(
-            appBar: AppBar(title: const Text('Manage library')),
-            body: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: load,
-                    child: CustomScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      slivers: [
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                          sliver: SliverToBoxAdapter(child: header(all, items, wide)),
-                        ),
-                        SliverList.builder(
-                          itemCount: items.length,
-                          itemBuilder: (context, i) => _LibraryRow(
-                              key: ValueKey('$kind:${items[i]['id']}'), item: items[i], isShow: showsTab, state: this),
-                        ),
-                        const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
-                      ],
-                    ),
-                  ),
-                ),
-                if (wide)
-                  SizedBox(
-                    width: 320,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 24, 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text('On the drive', style: Theme.of(context).textTheme.titleLarge),
-                          Text(driveTotal, style: mutedStyle(context)),
-                          ...driveRows(),
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(start: AdaptiveLayout.maybeOf(context)?.data.sideBarWidth ?? 0),
+            child: Scaffold(
+              appBar: AppBar(title: const Text('Manage library')),
+              body: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: RefreshIndicator(
+                      onRefresh: load,
+                      child: CustomScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                            sliver: SliverToBoxAdapter(child: header(all, items, wide)),
+                          ),
+                          SliverList.builder(
+                            itemCount: items.length,
+                            itemBuilder: (context, i) => _LibraryRow(
+                                key: ValueKey('$kind:${items[i]['id']}'),
+                                item: items[i],
+                                isShow: showsTab,
+                                state: this),
+                          ),
+                          const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
                         ],
                       ),
                     ),
                   ),
-              ],
+                  if (wide)
+                    SizedBox(
+                      width: 320,
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(8, 8, 24, 24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text('On the drive', style: Theme.of(context).textTheme.titleLarge),
+                            Text(driveTotal, style: mutedStyle(context)),
+                            ...driveRows(),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

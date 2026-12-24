@@ -75,6 +75,14 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
   double? _firstItemWidth;
   bool hasFocus = false;
 
+  /// Whether there is more to the start and to the end: the arrows show only then.
+  final _more = ValueNotifier((false, false));
+
+  bool _updateMore(ScrollMetrics metrics) {
+    _more.value = (metrics.extentBefore > 1, metrics.extentAfter > 1);
+    return false;
+  }
+
   static DateTime? _lastVerticalEntry;
   static _HorizontalListState? _lastRevealed;
 
@@ -98,6 +106,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
   void dispose() {
     if (_lastRevealed == this) _lastRevealed = null;
     parentNode.dispose();
+    _more.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -274,6 +283,15 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
     return math.max(0, revealBox.size.height - railBox.size.height);
   }
 
+  /// Keeps its place while hidden, so the other arrow doesn't move under the pointer.
+  Widget _arrow({required bool shown, required VoidCallback onLongPress, required Widget child}) => Visibility(
+        visible: shown,
+        maintainSize: true,
+        maintainAnimation: true,
+        maintainState: true,
+        child: GestureDetector(onLongPress: onLongPress, child: child),
+      );
+
   @override
   Widget build(BuildContext context) {
     final isDpad = AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad;
@@ -313,40 +331,45 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
           ),
           if (hasPointer && widget.items.length > 1)
             ExcludeFocus(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  GestureDetector(
-                    onLongPress: () => _scrollToStart(),
-                    child: IconButton(
-                        tooltip: MaterialLocalizations.of(context).previousPageTooltip,
-                        onPressed: () {
-                          _scrollController.animateTo(
-                              _scrollController.offset + -(MediaQuery.of(context).size.width / 1.75),
-                              duration: const Duration(milliseconds: 250),
-                              curve: Curves.easeInOut);
-                        },
-                        icon: const Icon(
-                          IconsaxPlusLinear.arrow_left_1,
-                          size: 20,
-                        )),
-                  ),
-                  GestureDetector(
-                    onLongPress: () => _scrollToEnd(),
-                    child: IconButton(
-                        tooltip: MaterialLocalizations.of(context).nextPageTooltip,
-                        onPressed: () {
-                          _scrollController.animateTo(
-                              _scrollController.offset + (MediaQuery.of(context).size.width / 1.75),
-                              duration: const Duration(milliseconds: 250),
-                              curve: Curves.easeInOut);
-                        },
-                        icon: const Icon(
-                          IconsaxPlusLinear.arrow_right_3,
-                          size: 20,
-                        )),
-                  ),
-                ],
+              child: ValueListenableBuilder(
+                valueListenable: _more,
+                builder: (context, more, _) => Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    _arrow(
+                      shown: more.$1,
+                      onLongPress: () => _scrollToStart(),
+                      child: IconButton(
+                          tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+                          onPressed: () {
+                            _scrollController.animateTo(
+                                _scrollController.offset + -(MediaQuery.of(context).size.width / 1.75),
+                                duration: const Duration(milliseconds: 250),
+                                curve: Curves.easeInOut);
+                          },
+                          icon: const Icon(
+                            IconsaxPlusLinear.arrow_left_1,
+                            size: 20,
+                          )),
+                    ),
+                    _arrow(
+                      shown: more.$2,
+                      onLongPress: () => _scrollToEnd(),
+                      child: IconButton(
+                          tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                          onPressed: () {
+                            _scrollController.animateTo(
+                                _scrollController.offset + (MediaQuery.of(context).size.width / 1.75),
+                                duration: const Duration(milliseconds: 250),
+                                curve: Curves.easeInOut);
+                          },
+                          icon: const Icon(
+                            IconsaxPlusLinear.arrow_right_3,
+                            size: 20,
+                          )),
+                    ),
+                  ],
+                ),
               ),
             ),
         ].addPadding(const EdgeInsets.symmetric(horizontal: 6)),
@@ -385,27 +408,34 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
                                 ref.watch(clientSettingsProvider.select((value) => value.posterSize))) /
                             math.pow((widget.dominantRatio ?? 1.0), 0.55)) *
                         0.72,
-                child: ListView.separated(
-                  key: _listViewKey,
-                  controller: _scrollController,
-                  clipBehavior: Clip.none,
-                  scrollDirection: Axis.horizontal,
-                  padding: widget.contentPadding.add(EdgeInsetsDirectional.only(end: widget.trailingSpace)),
-                  scrollCacheExtent: ScrollCacheExtent.pixels(_firstItemWidth ?? 250),
-                  itemBuilder: (context, index) => _RailItem(
-                    key: index == 0 ? _firstItemKey : null,
-                    index: index,
-                    child: index == widget.items.length
-                        ? PosterPlaceHolder(
-                            onTap: widget.onLabelClick ?? () {},
-                            aspectRatio: widget.dominantRatio ?? AdaptiveLayout.poster(context).ratio,
-                          )
-                        : widget.itemBuilder(context, index),
+                child: NotificationListener<ScrollMetricsNotification>(
+                  onNotification: (n) => n.depth == 0 && _updateMore(n.metrics),
+                  child: NotificationListener<ScrollUpdateNotification>(
+                    onNotification: (n) => n.depth == 0 && _updateMore(n.metrics),
+                    child: ListView.separated(
+                      key: _listViewKey,
+                      controller: _scrollController,
+                      clipBehavior: Clip.none,
+                      scrollDirection: Axis.horizontal,
+                      padding: widget.contentPadding.add(EdgeInsetsDirectional.only(end: widget.trailingSpace)),
+                      scrollCacheExtent: ScrollCacheExtent.pixels(_firstItemWidth ?? 250),
+                      itemBuilder: (context, index) => _RailItem(
+                        key: index == 0 ? _firstItemKey : null,
+                        index: index,
+                        child: index == widget.items.length
+                            ? PosterPlaceHolder(
+                                onTap: widget.onLabelClick ?? () {},
+                                aspectRatio: widget.dominantRatio ?? AdaptiveLayout.poster(context).ratio,
+                              )
+                            : widget.itemBuilder(context, index),
+                      ),
+                      separatorBuilder: (context, index) => SizedBox(width: contentPadding),
+                      itemCount:
+                          widget.onLabelClick != null && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad
+                              ? widget.items.length + 1
+                              : widget.items.length,
+                    ),
                   ),
-                  separatorBuilder: (context, index) => SizedBox(width: contentPadding),
-                  itemCount: widget.onLabelClick != null && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad
-                      ? widget.items.length + 1
-                      : widget.items.length,
                 ),
               ),
             ),

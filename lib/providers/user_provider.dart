@@ -276,6 +276,8 @@ class User extends _$User {
     final local = credentials.localUrl ?? '';
     Object error = Exception('The server refused');
     for (final url in [credentials.url, if (local.isNotEmpty) local]) {
+      // On another network the home address can be someone else's device: it gets the token only as this server.
+      if (url != credentials.url && (await fetchSystemInfoDynamic(url))?.id != credentials.serverId) continue;
       final api = createJellyfinApiForAccount(ref, url, credentials.header(ref));
       try {
         final response = await api.sessionsLogoutPost().timeout(const Duration(seconds: 8));

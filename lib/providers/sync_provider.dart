@@ -180,25 +180,15 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     ];
 
     for (final dir in directories) {
-      final List<FileSystemEntity> files = dir.listSync();
-
-      for (var file in files) {
-        if (file is File) {
-          final fileName = file.path.split(Platform.pathSeparator).last;
-          try {
-            final fileSize = await file.length();
-            if (fileName.startsWith('com.bbflight.background_downloader') && fileSize != 0) {
-              try {
-                await file.delete();
-                log('Deleted temporary file: $fileName from ${dir.path}');
-              } catch (e) {
-                log('Failed to delete file $fileName: $e');
-              }
-            }
-          } on PathAccessException {
-            // Skip files that are inaccessible
-            continue;
-          }
+      // The desktop one is shared with every other program: only our own files are touched.
+      await for (final file in dir.list().handleError((_) {})) {
+        final fileName = file.path.split(Platform.pathSeparator).last;
+        if (file is! File || !fileName.startsWith('com.bbflight.background_downloader')) continue;
+        try {
+          await file.delete();
+          log('Deleted temporary file: $fileName from ${dir.path}');
+        } catch (e) {
+          log('Failed to delete file $fileName: $e');
         }
       }
     }
@@ -665,7 +655,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     final downloads = ref.read(mediaDownloadsProvider);
     final begun = downloads.moment;
     // Cancelled or removed since: going on would bring back files and records that were just removed.
-    bool cancelled() => downloads.cancelledSince(begun, [syncItem.id, syncItem.parentId]);
+    // The show counts too: 'Stop all' on it names only the show and the episodes already queued.
+    final showId = syncItem.parentId == null ? null : (await getSyncedItem(syncItem.parentId))?.parentId;
+    bool cancelled() => downloads.cancelledSince(begun, [syncItem.id, syncItem.parentId, showId]);
 
     if (!skipDownload && syncItem.videoFile.existsSync()) {
       log('${syncItem.id}: already on device (${syncItem.videoFile.path}), not downloading', name: 'sync');
@@ -688,12 +680,15 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     final isAudioItem = item is AudioModel;
     // The faster route (local or remote) is picked as a download starts, before any request for it.
     if (!skipDownload) await ref.read(connectivityStatusProvider.notifier).pickRoute(syncItem.id, audio: isAudioItem);
+    // Read before anything is rewritten; the size saved with a shrunk file is what it was shrunk to, not the original's.
+    final wasShrunk = syncItem.isTranscoded;
     final streamModel = item.streamModel;
     final source = streamModel?.videoStreams.firstOrNull;
     final transcodeEnabled = isAudioItem
         ? effectiveMusicTranscodeModel.enabled
         // Already as small as asked for: the server's own file is quicker and can be resumed.
-        : effectiveTranscodeModel.enabled && !effectiveTranscodeModel.fits(source?.height, source?.bitRate);
+        : effectiveTranscodeModel.enabled &&
+            (wasShrunk || !effectiveTranscodeModel.fits(source?.height, source?.bitRate));
     final maxBitrate =
         isAudioItem ? effectiveMusicTranscodeModel.maxBitrate.bitRate : effectiveTranscodeModel.maxBitrate.bitRate;
     final deviceProfile = isAudioItem
@@ -873,7 +868,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       await writeMusicOverlayFile(syncItem, effectiveMusicTranscodeModel);
       await _saveSyncedLyrics(syncItem);
     } else {
-      await writeOverlayFile(syncItem, effectiveTranscodeModel, subtitles);
+      // What the file is, not what the setting says: one that already fitted was left as it was.
+      final shrunk = skipDownload ? wasShrunk : transcodeEnabled;
+      await writeOverlayFile(syncItem, effectiveTranscodeModel.copyWith(enabled: shrunk), subtitles);
     }
 
     await _db.insertItem(syncItem);
