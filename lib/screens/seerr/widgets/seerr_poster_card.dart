@@ -16,6 +16,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
@@ -71,7 +72,7 @@ class SeerrPosterCard extends ConsumerWidget {
         ),
       if (!poster.hasDisplayStatus && canRequest)
         ItemActionButton(
-          icon: const Icon(IconsaxPlusBold.add),
+          icon: const AppIcon(AppGlyph.plus),
           label: Text(context.localized.request),
           action: () => openSeerrRequestPopup(context, poster),
         ),
@@ -138,8 +139,8 @@ class SeerrPosterCard extends ConsumerWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(
-                                  IconsaxPlusBold.add_circle,
+                                AppIcon(
+                                  AppGlyph.plus,
                                   color: Theme.of(context).colorScheme.onPrimary,
                                   size: 21,
                                 ),

@@ -25,6 +25,7 @@ import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/filled_button_await.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
@@ -64,7 +65,7 @@ class ControlLibrariesPage extends ConsumerWidget {
                 child: Row(
                   spacing: 8,
                   children: [
-                    const Icon(IconsaxPlusLinear.add),
+                    const AppIcon(AppGlyph.plus),
                     Text(context.localized.create),
                   ],
                 ),
@@ -127,7 +128,7 @@ class ControlLibrariesPage extends ConsumerWidget {
                 ),
                 ItemActionButton(
                   label: Text(context.localized.delete),
-                  icon: const Icon(IconsaxPlusLinear.trash),
+                  icon: const AppIcon(AppGlyph.trash),
                   action: () async {
                     await showDefaultAlertDialog(
                       context,

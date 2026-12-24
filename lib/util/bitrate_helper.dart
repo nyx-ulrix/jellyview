@@ -1,9 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter/widgets.dart';
 
 import 'package:collection/collection.dart';
 
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
 

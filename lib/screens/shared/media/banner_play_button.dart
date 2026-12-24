@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class BannerPlayButton extends ConsumerWidget {
   final ItemBaseModel item;
@@ -33,7 +33,7 @@ class BannerPlayButton extends ConsumerWidget {
                   color: Theme.of(context).colorScheme.surface,
                   child: IconButton(
                     onPressed: () => item.play(context, ref),
-                    icon: const Icon(IconsaxPlusBold.play, size: 30),
+                    icon: const AppIcon(AppGlyph.play, size: 30),
                   ),
                 ),
                 IgnorePointer(

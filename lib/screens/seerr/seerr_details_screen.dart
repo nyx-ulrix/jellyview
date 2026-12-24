@@ -29,6 +29,7 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/util/widget_extensions.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 
 @RoutePage()
@@ -213,8 +214,8 @@ class SeerrDetailsScreen extends ConsumerWidget {
                                   ),
                                 ),
                               ),
-                              Icon(
-                                IconsaxPlusLinear.add,
+                              AppIcon(
+                                AppGlyph.plus,
                                 color: theme.colorScheme.onPrimaryContainer.withAlpha(canRequestMore ? 255 : 100),
                               ),
                             ],

@@ -14,6 +14,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/shared/player_bar_shared.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/theme_overwrite.dart';
@@ -179,8 +180,8 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                                 onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
                                 iconSize: 32,
                                 icon: playbackState.playing
-                                    ? const Icon(IconsaxPlusBold.pause)
-                                    : const Icon(IconsaxPlusBold.play),
+                                    ? const AppIcon(AppGlyph.pause)
+                                    : const AppIcon(AppGlyph.play),
                               ),
                               IconButton(
                                 onPressed: () => ref.read(videoPlayerProvider).skipToNext(),
@@ -204,15 +205,15 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                           iconSize: 32,
                           color: item.userData.isFavourite ? Colors.red : null,
                           icon: item.userData.isFavourite
-                              ? const Icon(IconsaxPlusBold.heart)
-                              : const Icon(IconsaxPlusLinear.heart),
+                              ? const AppIcon(AppGlyph.heart)
+                              : const AppIcon(AppGlyph.heartOutline),
                         ),
                         IconButton(
                           onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
                           iconSize: 32,
                           icon: playbackState.playing
-                              ? const Icon(IconsaxPlusBold.pause)
-                              : const Icon(IconsaxPlusBold.play),
+                              ? const AppIcon(AppGlyph.pause)
+                              : const AppIcon(AppGlyph.play),
                         ),
                       },
                       if (viewSize > ViewSize.phone)

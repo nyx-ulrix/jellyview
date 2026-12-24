@@ -48,6 +48,19 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
   Future<void> _initializeLogFile() async {
     final directory = await getApplicationCacheDirectory();
     logFilePath = '${directory.path}/crash_logs.json';
+    final external = Platform.isAndroid ? await getExternalStorageDirectory() : null;
+    _textLog = File('${(external ?? directory).path}/jellyview.log');
+  }
+
+  // ponytail: synchronous append per record; fine at this log volume, buffer it if logging gets chatty.
+  void _appendText(String line) {
+    final file = _textLog;
+    if (file == null) return;
+    try {
+      // Keep it small: start over past ~1 MB.
+      final tooBig = file.existsSync() && file.lengthSync() > 1024 * 1024;
+      file.writeAsStringSync('$line\n', mode: tooBig ? FileMode.write : FileMode.append);
+    } catch (_) {}
   }
 
   Future<void> _loadLogsFromFile() async {
@@ -94,10 +107,16 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
     });
   }
 
+  /// Plain-text log of every record, in external app storage so it can be read without root, even on a
+  /// release build: `adb shell cat /sdcard/Android/data/com.jellyview.app/files/jellyview.log`.
+  File? _textLog;
+
   void logPrint(LogRecord rec) {
-    if (kDebugMode) {
-      print('${rec.level.name}: ${rec.time}: ${rec.message}');
-    }
+    if (rec.level < Level.INFO || rec.message.trim().isEmpty) return; // renderer chatter, blank HTTP separator lines
+    final line = '${rec.time.toIso8601String()} ${rec.level.name} [${rec.loggerName}] ${rec.message}'
+        '${rec.error != null ? ' | ${rec.error}' : ''}${rec.stackTrace != null ? '\n${rec.stackTrace}' : ''}';
+    debugPrint(line); // logcat (tag "flutter"), release builds too
+    _appendText(line);
     if (rec.level > Level.INFO) {
       state = [ErrorLogModel.fromLogRecord(rec), ...state];
       if (state.length >= maxLength) {

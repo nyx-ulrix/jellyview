@@ -3,7 +3,6 @@ import 'package:flutter/material.dart' hide ConnectionState;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/audio_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
@@ -12,21 +11,22 @@ import 'package:fladder/providers/views_provider.dart';
 import 'package:fladder/providers/window_title_provider.dart';
 import 'package:fladder/routes/auto_router.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
-import 'package:fladder/util/localization_helper.dart';
-import 'package:fladder/widgets/navigation_scaffold/components/navigation_button.dart';
 import 'package:fladder/screens/home_screen.dart';
 import 'package:fladder/screens/shared/animated_fade_size.dart';
 import 'package:fladder/screens/shared/nested_bottom_appbar.dart';
 import 'package:fladder/screens/video_player/audio_player_full_screen.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
+import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/destination_model.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/drawer_back_gesture.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/drawer_peek.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/fladder_app_bar.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/floating_player_bar.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/navigation_body.dart';
+import 'package:fladder/widgets/navigation_scaffold/components/navigation_button.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/navigation_drawer.dart';
 import 'package:fladder/widgets/shared/animated_visibility.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/hide_on_scroll.dart';
 import 'package:fladder/widgets/shared/status_banners.dart';
 import 'package:fladder/widgets/shared/tab_back_gesture.dart';
@@ -118,6 +118,13 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
           )
         : null;
 
+    // Phones/tablets on a tab page: the docked tab bar is showing, and the mini player sits right above it
+    // (inside the bottom area, so pages end above both instead of hiding under them).
+    final tabBarShown = !showAudioFullScreen &&
+        isHomeScreen &&
+        usesBottomNav(context) &&
+        homeRoutes.any((element) => element.name.contains(currentLocation));
+
     Widget buildMainScaffold(BuildContext scaffoldContext) {
       final scaffold = Scaffold(
         key: _key,
@@ -130,7 +137,8 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
               ),
         extendBodyBehindAppBar: true,
         resizeToAvoidBottomInset: false,
-        extendBody: true,
+        // Phones/tablets: pages end above the docked tab bar so nothing (lists, snackbars) hides under it.
+        extendBody: !usesBottomNav(scaffoldContext),
         // Phones and tablets search from the pill at the top; no round button at the bottom.
         floatingActionButton: !showAudioFullScreen &&
                 !usesBottomNav(scaffoldContext) &&
@@ -150,34 +158,46 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
                 duration: const Duration(milliseconds: 250),
                 child: HideOnScroll(
                   controller: AdaptiveLayout.scrollOf(scaffoldContext, currentTab),
+                  canHide: false, // always there, like a streaming app's tab bar
                   forceHide: !homeRoutes.any((element) => element.name.contains(currentLocation)),
-                  child: NestedBottomAppBar(
-                    child: SizedBox(
-                      height: 65,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          ...widget.destinations.map(
-                            (destination) => destination.toNavigationButton(
-                              widget.currentRouteName == destination.route?.routeName,
-                              false,
-                              false,
-                            ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (showPlayerBar && tabBarShown)
+                        MediaQuery.removePadding(
+                          context: scaffoldContext,
+                          removeBottom: true,
+                          child: const Padding(padding: EdgeInsets.only(bottom: 8), child: FloatingPlayerBar()),
+                        ),
+                      NestedBottomAppBar(
+                        child: SizedBox(
+                          height: 62,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ...widget.destinations.map(
+                                (destination) => destination.toNavigationButton(
+                                  widget.currentRouteName == destination.route?.routeName,
+                                  false,
+                                  false,
+                                ),
+                              ),
+                              // Settings lives here now that the side menu is gone.
+                              NavigationButton(
+                                label: context.localized.settings,
+                                selected: currentLocation.contains(const SettingsRoute().routeName),
+                                horizontal: false,
+                                expanded: false,
+                                icon: const AppIcon(AppGlyph.gear),
+                                selectedIcon: const AppIcon(AppGlyph.gear),
+                                onPressed: () => context.router.push(const SettingsRoute()),
+                              ),
+                            ],
                           ),
-                          // Settings lives here now that the side menu is gone.
-                          NavigationButton(
-                            label: context.localized.settings,
-                            selected: currentLocation.contains(const SettingsRoute().routeName),
-                            horizontal: false,
-                            expanded: false,
-                            icon: const Icon(IconsaxPlusLinear.setting_2),
-                            selectedIcon: const Icon(IconsaxPlusBold.setting_2),
-                            onPressed: () => context.router.push(const SettingsRoute()),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ),
@@ -271,7 +291,7 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
             child: AnimatedFadeSize(
               child: SizedBox(
                 width: double.infinity,
-                child: showPlayerBar ? const FloatingPlayerBar() : const SizedBox.shrink(),
+                child: showPlayerBar && !tabBarShown ? const FloatingPlayerBar() : const SizedBox.shrink(),
               ),
             ),
           ),

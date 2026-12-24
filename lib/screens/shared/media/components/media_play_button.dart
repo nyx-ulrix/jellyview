@@ -7,9 +7,10 @@ import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/screens/shared/animated_fade_size.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/focus_provider.dart';
-import 'package:fladder/util/position_provider.dart';
-import 'package:fladder/widgets/shared/ensure_visible.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/util/position_provider.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
+import 'package:fladder/widgets/shared/ensure_visible.dart';
 
 class MediaPlayButton extends ConsumerWidget {
   final ItemBaseModel? item;
@@ -54,8 +55,8 @@ class MediaPlayButton extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 4),
-            Icon(
-              IconsaxPlusBold.play,
+            AppIcon(
+              AppGlyph.play,
               color: contentColor,
             ),
           ],

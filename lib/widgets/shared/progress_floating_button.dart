@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:square_progress_indicator/square_progress_indicator.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:fladder/util/simple_duration_picker.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 bool get _isDesktop {
   if (kIsWeb) return false;
@@ -182,7 +182,7 @@ class _ProgressFloatingButtonState extends ConsumerState<ProgressFloatingButton>
               strokeWidth: 4,
               value: timeLeft.inMilliseconds / timer._duration.inMilliseconds,
             ),
-            Icon(isActive ? IconsaxPlusBold.pause : IconsaxPlusBold.play)
+            AppIcon(isActive ? AppGlyph.pause : AppGlyph.play)
           ],
         ),
       ),

@@ -79,9 +79,9 @@ class DelugeApi {
       await get('/api/estimate', {'kind': kind, 'id': '$id', 'scope': scope, 'uhd': uhd ? '1' : '0'}) as Map);
 
   Future<Map<String, dynamic>> request(String kind, int id,
-          {required bool anime, String? scope, bool uhd = false}) async =>
-      Map<String, dynamic>.from(
-          await post('/api/get', {'kind': kind, 'id': id, 'anime': anime, 'scope': scope, 'uhd': uhd}) as Map);
+          {required bool anime, String? scope, bool uhd = false, bool dub = false}) async =>
+      Map<String, dynamic>.from(await post(
+          '/api/get', {'kind': kind, 'id': id, 'anime': anime, 'scope': scope, 'uhd': uhd, 'dub': dub}) as Map);
 
   /// Search now for a movie, or a show's aired episodes that aren't downloaded (optionally one season).
   Future<Map<String, dynamic>> missing(String kind, int id, {int? season}) async => Map<String, dynamic>.from(

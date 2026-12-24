@@ -13,6 +13,7 @@ import 'package:fladder/screens/home_screen.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/sliver_list_padding.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
 
 /// Hand-written route (build_runner can't run on this toolchain); mirrors the generated ones.
@@ -229,7 +230,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
             children: [
               IconButton(onPressed: n > 1 ? () => setLocal(() => n--) : null, icon: const Icon(Icons.remove)),
               Text('$n', style: Theme.of(context).textTheme.headlineSmall),
-              IconButton(onPressed: n < 10 ? () => setLocal(() => n++) : null, icon: const Icon(Icons.add)),
+              IconButton(onPressed: n < 10 ? () => setLocal(() => n++) : null, icon: const AppIcon(AppGlyph.plus)),
             ],
           ),
           actions: [
@@ -291,7 +292,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
           child: SearchBar(
             controller: searchController,
             hintText: 'Find a movie or show to get',
-            leading: const Icon(IconsaxPlusLinear.search_normal_1),
+            leading: const AppIcon(AppGlyph.search),
             elevation: const WidgetStatePropertyAll(0),
             shape: WidgetStatePropertyAll(FladderTheme.smallShape),
             textInputAction: TextInputAction.search,
@@ -306,7 +307,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
                     searchController.clear();
                     setState(() => results = null);
                   },
-                  icon: const Icon(IconsaxPlusLinear.close_circle),
+                  icon: const AppIcon(AppGlyph.close),
                 ),
             ],
           ),
@@ -315,13 +316,13 @@ class _GetScreenState extends ConsumerState<GetScreen> {
           FilledButton.tonalIcon(
             onPressed: () => act(() async => pause = await api.setPaused(pause!['paused'] != true),
                 pause!['paused'] == true ? 'Downloads resumed' : 'Downloads paused'),
-            icon: Icon(pause!['paused'] == true ? IconsaxPlusLinear.play : IconsaxPlusLinear.pause, size: 18),
+            icon: AppIcon(pause!['paused'] == true ? AppGlyph.play : AppGlyph.pause, size: 18),
             label: Text(pause!['paused'] == true ? 'Resume all' : 'Pause all'),
           ),
         // The dashboard's other pages (upgrade quality, missing subtitles, delete...) open over the app.
         PopupMenuButton<String>(
           tooltip: 'More',
-          icon: const Icon(Icons.more_horiz),
+          icon: const AppIcon(AppGlyph.more),
           onSelected: (choice) => switch (choice) {
             'manage' => GetLibraryScreen.open(context),
             'active' => setActiveDownloads(),
@@ -333,7 +334,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
             PopupMenuItem(value: 'dashboard', child: Text('Open the full dashboard')),
           ],
         ),
-        IconButton(tooltip: 'Media server address', onPressed: editUrl, icon: const Icon(IconsaxPlusLinear.setting_2)),
+        IconButton(tooltip: 'Media server address', onPressed: editUrl, icon: const AppIcon(AppGlyph.gear)),
       ],
     );
 
@@ -547,11 +548,13 @@ class _ResultRow extends StatefulWidget {
 class _ResultRowState extends State<_ResultRow> {
   String scope = 'all';
   bool uhd = false;
+  bool dub = false;
   bool busy = false;
   String? status;
 
   Map<String, dynamic> get x => widget.item;
   bool get isShow => x['kind'] == 'show';
+  bool get isAnime => x['anime'] == true;
   bool get tracked => x['have'] == true && x['monitored'] == true;
 
   Future<void> get() async {
@@ -571,6 +574,7 @@ class _ResultRowState extends State<_ResultRow> {
           content: Text([
             if (isShow) _scopes[scope],
             uhd ? '4K' : '1080p',
+            if (isAnime) dub ? 'Dub and sub' : 'Sub only',
             if (size != null) 'about $size',
           ].join(' · ')),
           actions: [
@@ -581,7 +585,7 @@ class _ResultRowState extends State<_ResultRow> {
       );
       if (ok != true) return;
       final res = await widget.api
-          .request(x['kind'], x['id'], anime: x['anime'] == true, scope: isShow ? scope : null, uhd: uhd);
+          .request(x['kind'], x['id'], anime: isAnime, scope: isShow ? scope : null, uhd: uhd, dub: isAnime && dub);
       setState(() => status =
           res['again'] == true ? 'Searching again' : (scope == 'future' ? 'Tracking new episodes' : 'Requested'));
       widget.onDone();
@@ -629,7 +633,7 @@ class _ResultRowState extends State<_ResultRow> {
                   children: [
                     if (x['have'] == true)
                       Chip(
-                        avatar: const Icon(IconsaxPlusLinear.tick_circle, size: 16),
+                        avatar: const AppIcon(AppGlyph.check, size: 16),
                         label: Text(!isShow
                             ? 'In library'
                             : (x['files'] ?? 0) == 0
@@ -657,11 +661,19 @@ class _ResultRowState extends State<_ResultRow> {
                       selected: uhd,
                       onSelected: (v) => setState(() => uhd = v),
                     ),
+                    // Anime only: dual audio (English dub plus Japanese with English subs) instead of subs only.
+                    if (isAnime)
+                      FilterChip(
+                        label: const Text('Dub'),
+                        tooltip: 'English dub as well as subtitles',
+                        selected: dub,
+                        onSelected: (v) => setState(() => dub = v),
+                      ),
                     FilledButton.tonalIcon(
                       onPressed: busy ? null : get,
                       icon: busy
                           ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(IconsaxPlusLinear.add_circle, size: 18),
+                          : const AppIcon(AppGlyph.plus, size: 18),
                       label: Text(x['have'] == true ? 'Get again' : 'Get'),
                     ),
                     if (status != null) Text(status!, style: muted),
@@ -749,10 +761,10 @@ class _QueueRow extends StatelessWidget {
             IconButton(
               tooltip: paused ? 'Resume' : 'Pause',
               onPressed: paused ? onResume : onPause,
-              icon: Icon(paused ? IconsaxPlusLinear.play : IconsaxPlusLinear.pause),
+              icon: AppIcon(paused ? AppGlyph.play : AppGlyph.pause),
             ),
-            IconButton(tooltip: 'Cancel', onPressed: onCancel, icon: const Icon(IconsaxPlusLinear.trash)),
-            IconButton(tooltip: 'More', onPressed: onMore, icon: const Icon(Icons.more_horiz)),
+            IconButton(tooltip: 'Cancel', onPressed: onCancel, icon: const AppIcon(AppGlyph.trash)),
+            IconButton(tooltip: 'More', onPressed: onMore, icon: const AppIcon(AppGlyph.more)),
           ],
         ],
       ),

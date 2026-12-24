@@ -19,6 +19,7 @@ import 'package:fladder/util/deep_link_helper.dart';
 import 'package:fladder/widgets/keyboard/slide_in_keyboard.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/adaptive_fab.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/fladder_app_bar.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 @RoutePage()
 class LoginScreen extends ConsumerStatefulWidget {
@@ -84,7 +85,7 @@ class _LoginPageState extends ConsumerState<LoginScreen> {
                     context: context,
                     key: const Key("new_user_button"),
                     heroTag: "new_user_button",
-                    child: const Icon(IconsaxPlusLinear.add_circle),
+                    child: const AppIcon(AppGlyph.plus),
                     onPressed: () => ref.read(authProvider.notifier).addNewUser(),
                   ).normal,
                   if (accounts.isNotEmpty)

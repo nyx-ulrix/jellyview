@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/playlist_model.dart';
@@ -11,6 +10,7 @@ import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/sticky_header_text.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
@@ -136,8 +136,8 @@ class MusicPlaylistRow extends ConsumerWidget {
                                   alignment: Alignment.center,
                                   child: IconButton(
                                     onPressed: () => onPlaylistPlayTap(playlist),
-                                    icon: const Icon(
-                                      IconsaxPlusBold.play,
+                                    icon: const AppIcon(
+                                      AppGlyph.play,
                                       size: 28,
                                     ),
                                   ),

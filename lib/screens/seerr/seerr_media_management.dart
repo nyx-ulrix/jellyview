@@ -13,6 +13,7 @@ import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 import 'package:fladder/widgets/shared/modal_side_sheet.dart';
@@ -119,7 +120,7 @@ class _MediaManagementActionsState extends ConsumerState<_MediaManagementActions
             action: _isLoading ? null : _openInExternalService,
           ),
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.close_circle),
+            icon: const AppIcon(AppGlyph.close),
             backgroundColor: theme.colorScheme.errorContainer,
             foregroundColor: theme.colorScheme.onErrorContainer,
             label: Text(isTvSeries ? context.localized.removeFromSonarr : context.localized.removeFromRadarr),
@@ -129,13 +130,13 @@ class _MediaManagementActionsState extends ConsumerState<_MediaManagementActions
         ItemActionDivider(),
         if (widget.poster.mediaStatus != SeerrMediaStatus.available)
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.tick_circle),
+            icon: const AppIcon(AppGlyph.check),
             backgroundColor: Colors.green.shade900,
             label: Text(isTvSeries ? context.localized.markAllSeasonsAsAvailable : context.localized.markAsAvailable),
             action: _isLoading ? null : _markAsAvailable,
           ),
         ItemActionButton(
-          icon: const Icon(IconsaxPlusLinear.trash),
+          icon: const AppIcon(AppGlyph.trash),
           label: Text(context.localized.deleteData),
           backgroundColor: theme.colorScheme.errorContainer,
           foregroundColor: theme.colorScheme.onErrorContainer,

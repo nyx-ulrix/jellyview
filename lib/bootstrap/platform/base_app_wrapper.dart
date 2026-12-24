@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -24,6 +23,7 @@ import 'package:fladder/routes/auto_router.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/login/lock_screen.dart';
 import 'package:fladder/services/notification_service.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/wrappers/players/native_player.dart';
 
 typedef PlatformAppBuilder = Widget Function(

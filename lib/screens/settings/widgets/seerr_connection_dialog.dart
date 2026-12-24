@@ -18,6 +18,7 @@ import 'package:fladder/screens/shared/outlined_text_field.dart';
 import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/util/fladder_config.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 final _stackTracePattern = RegExp(r'\n#\d');
 String _sanitizeErrorMessage(Object error) {
@@ -339,7 +340,7 @@ class _SeerrConnectionDialogState extends ConsumerState<SeerrConnectionDialog> {
         ),
         IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(IconsaxPlusBold.close_circle),
+          icon: const AppIcon(AppGlyph.close),
         ),
       ],
     );
@@ -472,7 +473,7 @@ class _SeerrConnectionDialogState extends ConsumerState<SeerrConnectionDialog> {
                 const SizedBox(width: 8),
                 IconButton(
                   onPressed: _addHeader,
-                  icon: const Icon(IconsaxPlusBold.add_circle),
+                  icon: const AppIcon(AppGlyph.plus),
                 ),
               ],
             ),

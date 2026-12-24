@@ -1,12 +1,11 @@
-import 'package:fladder/models/items/images_models.dart';
-import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart' as jelly;
 import 'package:flutter/material.dart';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
+import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart' as jelly;
 import 'package:fladder/models/item_base_model.dart';
+import 'package:fladder/models/items/images_models.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
 import 'package:fladder/providers/pending_items_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
@@ -23,6 +22,7 @@ import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/util/string_extensions.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 import 'package:fladder/widgets/shared/status_card.dart';
@@ -207,8 +207,8 @@ class PosterImage extends ConsumerWidget {
                 alignment: Alignment.center,
                 child: IconButton(
                   onPressed: () => playVideo?.call(false),
-                  icon: const Icon(
-                    IconsaxPlusBold.play,
+                  icon: const AppIcon(
+                    AppGlyph.play,
                     size: 32,
                   ),
                 ),
@@ -220,8 +220,8 @@ class PosterImage extends ConsumerWidget {
                 children: [
                   PopupMenuButton(
                     tooltip: context.localized.options,
-                    icon: const Icon(
-                      Icons.more_vert,
+                    icon: const AppIcon(
+                      AppGlyph.more,
                       color: Colors.white,
                     ),
                     itemBuilder: (context) => poster

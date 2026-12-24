@@ -33,6 +33,7 @@ import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -260,8 +261,8 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
               }
             },
             iconSize: 32,
-            icon: Icon(
-              isFavourite ? IconsaxPlusBold.heart : IconsaxPlusLinear.heart,
+            icon: AppIcon(
+              isFavourite ? AppGlyph.heart : AppGlyph.heartOutline,
               shadows: [
                 Shadow(
                   color: Theme.of(context).colorScheme.primary.withAlpha(125),
@@ -418,7 +419,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                   label: Text(
                     context.localized.play(item.title),
                   ),
-                  icon: const Icon(IconsaxPlusLinear.play),
+                  icon: const AppIcon(AppGlyph.play),
                   action: () {
                     ref.read(videoPlayerProvider.notifier).playAudioQueueItem(item);
                   },
@@ -719,7 +720,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                               const Spacer(),
                             IconButton(
                               onPressed: () => ref.read(videoPlayerProvider).stop(),
-                              icon: const Icon(IconsaxPlusBold.stop),
+                              icon: const AppIcon(AppGlyph.stop),
                             ),
                           ],
                         ),
@@ -1036,7 +1037,7 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
                   IconButton(
                     onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
                     iconSize: 42,
-                    icon: playback.playing ? const Icon(IconsaxPlusBold.pause) : const Icon(IconsaxPlusBold.play),
+                    icon: playback.playing ? const AppIcon(AppGlyph.pause) : const AppIcon(AppGlyph.play),
                   ),
                   IconButton(
                     onPressed: () => ref.read(videoPlayerProvider).skipToNext(),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/providers/library_search_provider.dart';
@@ -11,6 +10,7 @@ import 'package:fladder/theme.dart';
 import 'package:fladder/util/debouncer.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class SuggestionSearchBar extends ConsumerStatefulWidget {
   final String? title;
@@ -109,7 +109,7 @@ class _SearchBarState extends ConsumerState<SuggestionSearchBar> {
           placeHolder: widget.title ?? "${context.localized.search}...",
           decoration: InputDecoration(
             hintText: widget.title ?? "${context.localized.search}...",
-            prefixIcon: const Icon(IconsaxPlusLinear.search_normal),
+            prefixIcon: const AppIcon(AppGlyph.search),
             contentPadding: const EdgeInsets.only(top: 13),
             suffixIcon: controller.text.isNotEmpty
                 ? IconButton(

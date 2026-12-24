@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:extended_image/extended_image.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -19,6 +19,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/input_handler.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/throttler.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 
 class BookViewController {
@@ -302,7 +303,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                                       onPressed: () {
                                         showBookViewerSettings(context);
                                       },
-                                      icon: const Icon(IconsaxPlusLinear.setting_2),
+                                      icon: const AppIcon(AppGlyph.gear),
                                     ),
                                     IconButton(
                                       onPressed: chapters.length > 1

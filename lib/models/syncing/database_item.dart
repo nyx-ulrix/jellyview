@@ -82,6 +82,11 @@ class AppDatabase extends _$AppDatabase {
     return allChildren;
   }
 
+  /// Whether any profile has a download with this id. Unlike [getItem] this doesn't depend on who is signed in,
+  /// so it is safe at startup before the user has loaded.
+  Future<bool> hasItemForAnyUser(String id) async =>
+      (await (select(databaseItems)..where((tbl) => tbl.id.equals(id))).get()).isNotEmpty;
+
   Selectable<SyncedItem> getItem(String id) =>
       (select(databaseItems)..where((tbl) => tbl.id.equals(id) & tbl.userId.equals(userId))).map(databaseConverter);
 

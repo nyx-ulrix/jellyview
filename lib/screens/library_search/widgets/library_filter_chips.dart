@@ -20,6 +20,7 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/map_bool_helper.dart';
 import 'package:fladder/util/position_provider.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/button_group.dart';
 
 class LibraryFilterChips extends ConsumerStatefulWidget {
@@ -87,7 +88,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       ExpressiveButton(
         isSelected: favourites != null,
         icon: switch (favourites) {
-          true => const Icon(IconsaxPlusBold.heart),
+          true => const AppIcon(AppGlyph.heart),
           false => const Icon(IconsaxPlusBold.heart_slash),
           null => null,
         },
@@ -108,7 +109,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       ),
       ExpressiveButton(
         isSelected: recursive == true,
-        icon: recursive == true ? const Icon(IconsaxPlusBold.tick_circle) : null,
+        icon: recursive == true ? const AppIcon(AppGlyph.check) : null,
         label: Text(context.localized.recursive),
         onPressed: () {
           libraryProvider.toggleRecursive();

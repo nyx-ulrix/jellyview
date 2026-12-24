@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -14,6 +13,7 @@ import 'package:fladder/models/items/trick_play_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/string_extensions.dart';
 
 extension SyncMediaHelpers on SyncNotifier {
@@ -119,7 +119,7 @@ extension SyncMediaHelpers on SyncNotifier {
       final fileName = '$safeName.jpg';
 
       try {
-        final response = await http.get(Uri.parse(event.imageUrl));
+        final response = await http.get(Uri.parse(event.imageUrl)).timeout(_imageTimeout);
         if (response.statusCode != 200 || response.bodyBytes.isEmpty) return event;
 
         final file = File(path.joinAll([saveDirectory.path, fileName]));
@@ -138,13 +138,26 @@ extension SyncMediaHelpers on SyncNotifier {
     return saveChapters.nonNulls.toList();
   }
 
+  /// Artwork is optional: a request that never answers used to hang the whole download before it was queued
+  /// (no error, button just did nothing). Give up on that one image after this long and carry on.
+  static const _imageTimeout = Duration(seconds: 20);
+
   Future<ImageData?> urlDataToFileData(ImageData? data, Directory directory, String fileName) async {
     if (data?.path == null) return null;
-    final response = await http.get(Uri.parse(data?.path ?? ""));
+    try {
+      final response = await http.get(Uri.parse(data?.path ?? "")).timeout(_imageTimeout);
+      if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
+        log('Skipped $fileName: HTTP ${response.statusCode}', name: 'sync', level: 900);
+        return null;
+      }
 
-    final file = File(path.joinAll([directory.path, fileName]));
-    file.writeAsBytesSync(response.bodyBytes);
+      final file = File(path.joinAll([directory.path, fileName]));
+      file.writeAsBytesSync(response.bodyBytes);
 
-    return data?.copyWith(path: fileName);
+      return data?.copyWith(path: fileName);
+    } catch (e) {
+      log('Skipped $fileName', name: 'sync', level: 900, error: e);
+      return null;
+    }
   }
 }

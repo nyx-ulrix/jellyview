@@ -6,6 +6,7 @@ import 'package:square_progress_indicator/square_progress_indicator.dart';
 import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class AutoApproveBanner extends StatelessWidget {
   final SeerrUserModel? user;
@@ -33,7 +34,7 @@ class AutoApproveBanner extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           spacing: 8,
           children: [
-            Icon(IconsaxPlusLinear.tick_circle, color: Theme.of(context).colorScheme.onTertiaryContainer),
+            AppIcon(AppGlyph.check, color: Theme.of(context).colorScheme.onTertiaryContainer),
             Expanded(
               child: Text(
                 context.localized.seerrAutoApproveNotice,

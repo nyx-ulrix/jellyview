@@ -1,11 +1,10 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/screens/shared/outlined_text_field.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/localization_helper.dart';
 
 String timePickerString(BuildContext context, Duration? duration) {

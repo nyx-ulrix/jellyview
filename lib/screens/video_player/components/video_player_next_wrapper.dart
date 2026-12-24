@@ -22,6 +22,7 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/shared/player_bar_shared.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/progress_floating_button.dart';
 
 class VideoPlayerNextWrapper extends ConsumerStatefulWidget {
@@ -443,7 +444,7 @@ class _SimpleControls extends ConsumerWidget {
         children: [
           IconButton(
             onPressed: () => player.playOrPause(),
-            icon: Icon(isPlaying ? IconsaxPlusBold.pause : IconsaxPlusBold.play),
+            icon: AppIcon(isPlaying ? AppGlyph.pause : AppGlyph.play),
           ),
           if (skip != null)
             IconButton(

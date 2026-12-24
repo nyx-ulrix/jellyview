@@ -10,6 +10,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/horizontal_list.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
@@ -109,8 +110,8 @@ class ChapterRow extends ConsumerWidget {
                 child: ExcludeFocus(
                   child: PopupMenuButton(
                     tooltip: context.localized.options,
-                    icon: const Icon(
-                      Icons.more_vert,
+                    icon: const AppIcon(
+                      AppGlyph.more,
                       color: Colors.white,
                     ),
                     itemBuilder: (context) => generateActions().popupMenuItems(),

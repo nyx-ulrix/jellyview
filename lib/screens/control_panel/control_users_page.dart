@@ -20,6 +20,7 @@ import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
@@ -123,7 +124,7 @@ class ControlUsersPage extends ConsumerWidget {
                   await openUserCreateDialog(context);
                   context.refreshData();
                 },
-                icon: const Icon(Icons.add),
+                icon: const AppIcon(AppGlyph.plus),
                 label: Text(context.localized.createNewUser),
               );
             }),

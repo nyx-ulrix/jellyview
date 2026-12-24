@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:iconsax_plus/iconsax_plus.dart';
-
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/photos_model.dart';
 import 'package:fladder/models/items/watched_state.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/status_card.dart';
 
 class SelectedPosterOverlay extends StatelessWidget {
@@ -63,8 +62,8 @@ class FavouriteOverlay extends StatelessWidget {
       children: [
         StatusCard(
           color: Colors.red,
-          child: Icon(
-            IconsaxPlusBold.heart,
+          child: AppIcon(
+            AppGlyph.heart,
             size: 21,
             color: Colors.red,
           ),

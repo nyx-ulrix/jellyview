@@ -17,6 +17,7 @@ import 'package:fladder/theme.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 
@@ -71,7 +72,7 @@ class SeerrRequestBannerCard extends ConsumerWidget {
         ),
       if (canRequest)
         ItemActionButton(
-          icon: const Icon(IconsaxPlusBold.add),
+          icon: const AppIcon(AppGlyph.plus),
           label: Text(context.localized.request),
           action: () => openSeerrRequestPopup(context, poster),
         ),

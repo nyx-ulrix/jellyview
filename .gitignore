@@ -80,3 +80,4 @@ Output
 lib/l10n/generated
 android/build/reports/problems/
 android/.kotlin/sessions/*
+graphify-out/

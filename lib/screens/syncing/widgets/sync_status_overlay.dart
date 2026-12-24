@@ -6,6 +6,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class SyncStatusOverlay extends ConsumerWidget {
   final SyncedItem syncedItem;
@@ -33,7 +34,7 @@ class SyncStatusOverlay extends ConsumerWidget {
                     valueColor: AlwaysStoppedAnimation(Theme.of(context).colorScheme.error),
                   ),
                   Text(context.localized.syncOverlayDeleting),
-                  const Icon(IconsaxPlusLinear.trash)
+                  const AppIcon(AppGlyph.trash)
                 ].addPadding(const EdgeInsets.symmetric(horizontal: 16)),
               ),
             ),

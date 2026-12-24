@@ -8,6 +8,8 @@ import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/album_model.dart';
 import 'package:fladder/models/items/artist_model.dart';
 import 'package:fladder/models/items/audio_model.dart';
+import 'package:fladder/models/items/episode_model.dart';
+import 'package:fladder/models/items/season_model.dart';
 import 'package:fladder/models/syncing/download_stream.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/api_provider.dart';
@@ -16,6 +18,16 @@ import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 
 part 'sync_provider_helpers.g.dart';
+
+/// Seasons and episodes in number order, not the order their rows were written.
+List<SyncedItem> inEpisodeOrder(List<SyncedItem> items) {
+  int order(SyncedItem e) => switch (e.itemModel) {
+        EpisodeModel ep => ep.season * 10000 + ep.episode,
+        SeasonModel s => s.season * 10000,
+        _ => 0,
+      };
+  return items..sort((a, b) => order(a).compareTo(order(b)));
+}
 
 @riverpod
 Stream<SyncedItem?> syncedItem(Ref ref, ItemBaseModel? item) {
@@ -32,7 +44,7 @@ class SyncedChildren extends _$SyncedChildren {
   @override
   FutureOr<List<SyncedItem>> build(SyncedItem item) async {
     final syncNotifier = ref.read(syncProvider.notifier);
-    final localChildren = await syncNotifier.getChildrenForItem(item);
+    final localChildren = inEpisodeOrder(await syncNotifier.getChildrenForItem(item));
     final isOnline = ref.watch(connectivityStatusProvider.select((value) => value != ConnectionState.offline));
     if (!isOnline) {
       return localChildren;
@@ -146,7 +158,8 @@ SyncedItem _createUnsyncedRemoteItem({required SyncedItem parent, required ItemB
 @riverpod
 class SyncedNestedChildren extends _$SyncedNestedChildren {
   @override
-  FutureOr<List<SyncedItem>> build(SyncedItem item) => ref.read(syncProvider.notifier).getNestedChildren(item);
+  FutureOr<List<SyncedItem>> build(SyncedItem item) async =>
+      inEpisodeOrder(await ref.read(syncProvider.notifier).getNestedChildren(item));
 }
 
 @riverpod

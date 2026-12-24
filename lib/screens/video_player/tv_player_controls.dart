@@ -35,6 +35,7 @@ import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/input_handler.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class TvPlayerControls extends ConsumerStatefulWidget {
   final Function(bool value) showGuide;
@@ -150,7 +151,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
           isSelected: true,
           iconSize: 65,
           tooltip: "Resume video",
-          icon: const Icon(IconsaxPlusBold.play),
+          icon: const AppIcon(AppGlyph.play),
         ),
       ),
     );
@@ -261,7 +262,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                       children: <Widget>[
                         IconButton(
                           onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
-                          icon: const Icon(Icons.more_horiz),
+                          icon: const AppIcon(AppGlyph.more),
                         ),
                         IconButton(
                           onPressed: () => widget.showGuide(true),
@@ -279,8 +280,8 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                     onPressed: () {
                       ref.read(videoPlayerProvider).playOrPause();
                     },
-                    icon: Icon(
-                      mediaPlayback.playing ? IconsaxPlusBold.pause : IconsaxPlusBold.play,
+                    icon: AppIcon(
+                      mediaPlayback.playing ? AppGlyph.pause : AppGlyph.play,
                     ),
                   ),
                   if (!isTvModel) ...[

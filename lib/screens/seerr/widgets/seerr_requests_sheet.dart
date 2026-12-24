@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/seerr/seerr_dashboard_model.dart';
 import 'package:fladder/providers/seerr_user_provider.dart';
@@ -10,6 +9,7 @@ import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 import 'package:fladder/widgets/shared/modal_side_sheet.dart';
 
@@ -112,7 +112,7 @@ class _SeerrRequestsSheet extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: ElevatedButton.icon(
-                        icon: const Icon(IconsaxPlusBold.close_circle),
+                        icon: const AppIcon(AppGlyph.close),
                         label: Text(myRequest ? context.localized.delete : context.localized.decline),
                         onPressed: requestId != null && isPending
                             ? () {
@@ -129,7 +129,7 @@ class _SeerrRequestsSheet extends ConsumerWidget {
                     Expanded(
                       child: FilledButton.icon(
                         autofocus: index == 0 && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad,
-                        icon: const Icon(IconsaxPlusBold.tick_circle),
+                        icon: const AppIcon(AppGlyph.check),
                         label: Text(context.localized.approve),
                         onPressed: isPending && requestId != null
                             ? () {

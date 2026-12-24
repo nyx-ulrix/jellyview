@@ -1,7 +1,7 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:fladder/src/battery_optimization_pigeon.g.dart' as pigeon;
+import 'package:fladder/util/app_log.dart';
 
 class BatteryOptimization {
   static final _api = pigeon.BatteryOptimizationPigeon();

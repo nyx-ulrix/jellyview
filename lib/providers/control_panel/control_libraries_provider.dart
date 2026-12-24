@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/foundation.dart';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -10,6 +8,7 @@ import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart' as jelly;
 import 'package:fladder/models/view_model.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
+import 'package:fladder/util/app_log.dart';
 
 part 'control_libraries_provider.freezed.dart';
 part 'control_libraries_provider.g.dart';

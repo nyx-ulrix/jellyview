@@ -17,6 +17,7 @@ import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/sliver_list_padding.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/background_image.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
 
 @RoutePage()
@@ -102,36 +103,33 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                 child: Padding(
                   padding: padding,
                   child: picked.isEmpty
-                      ? Text(
-                          context.localized.syncedItems,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        )
+                      ? Text('Downloads', style: Theme.of(context).textTheme.titleLarge)
                       : Row(
                           spacing: 4,
                           children: [
                             IconButton(
                               tooltip: context.localized.cancel,
                               onPressed: () => setState(picked.clear),
-                              icon: const Icon(IconsaxPlusLinear.close_circle),
+                              icon: const AppIcon(AppGlyph.close),
                             ),
                             Text('${picked.length} selected', style: Theme.of(context).textTheme.titleLarge),
                             const Spacer(),
                             if (picked.length == 1)
                               IconButton(
                                 tooltip: 'Details',
-                                onPressed: () => showSyncItemDetails(
-                                    context, items.firstWhere((e) => e.id == picked.first), ref),
+                                onPressed: () =>
+                                    showSyncItemDetails(context, items.firstWhere((e) => e.id == picked.first), ref),
                                 icon: const Icon(IconsaxPlusLinear.info_circle),
                               ),
                             IconButton(
                               tooltip: 'Select all',
                               onPressed: () => setState(() => picked.addAll(items.map((e) => e.id))),
-                              icon: const Icon(IconsaxPlusLinear.tick_circle),
+                              icon: const AppIcon(AppGlyph.check),
                             ),
                             IconButton(
                               tooltip: context.localized.delete,
                               onPressed: () => deletePicked(items),
-                              icon: Icon(IconsaxPlusLinear.trash, color: Theme.of(context).colorScheme.error),
+                              icon: AppIcon(AppGlyph.trash, color: Theme.of(context).colorScheme.error),
                             ),
                           ],
                         ),
@@ -157,6 +155,17 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                   itemCount: items.length,
                 ),
               ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Center(
+                    child: OutlinedButton(
+                      onPressed: () => context.router.navigate(const LibraryRoute()),
+                      child: const Text('Find more to download'),
+                    ),
+                  ),
+                ),
+              ),
             ] else ...[
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -178,7 +187,7 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                       const SizedBox(height: 4),
                       FilledButton.icon(
                         onPressed: () => context.router.navigate(const LibraryRoute()),
-                        icon: const Icon(IconsaxPlusLinear.search_normal_1),
+                        icon: const AppIcon(AppGlyph.search),
                         label: const Text('Find something to download'),
                       ),
                     ],

@@ -39,6 +39,7 @@ import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/util/router_extension.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/background_image.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/settings_user_icon.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/bottom_menu_bar.dart';
 import 'package:fladder/widgets/shared/fladder_scrollbar.dart';
 import 'package:fladder/widgets/shared/hide_on_scroll.dart';
@@ -301,7 +302,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
       final playButton = ItemActionButton(
         action: () => playLibrary(false),
         label: Text(context.localized.libraryPlayItems),
-        icon: const Icon(IconsaxPlusBold.play),
+        icon: const AppIcon(AppGlyph.play),
       );
       final shuffleButton = ItemActionButton(
         action: () => playLibrary(true),
@@ -352,7 +353,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
           ItemActionButton(
             action: () => libraryProvider.selectAll(true),
             label: Text(context.localized.selectAll),
-            icon: const Icon(IconsaxPlusLinear.tick_circle),
+            icon: const AppIcon(AppGlyph.check),
           ),
           ItemActionButton(
             action: () => libraryProvider.selectAll(false),
@@ -388,7 +389,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                   }
                 : null,
             label: Text(context.localized.markAsWatched),
-            icon: const Icon(IconsaxPlusBold.tick_circle),
+            icon: const AppIcon(AppGlyph.check),
           ),
           ItemActionButton(
             action: hasSelection
@@ -398,7 +399,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                   }
                 : null,
             label: Text(context.localized.markAsUnwatched),
-            icon: const Icon(IconsaxPlusLinear.tick_circle),
+            icon: const AppIcon(AppGlyph.check),
           ),
           if (librarySearchResults.folderOverwrite.included.firstOrNull is BoxSetModel)
             ItemActionButton(
@@ -571,7 +572,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                       fabAction: FloatingActionButton(
                         onPressed: () => playLibrary(false),
                         tooltip: context.localized.libraryPlayItems,
-                        child: const Icon(IconsaxPlusBold.play),
+                        child: const AppIcon(AppGlyph.play),
                       ),
                     ),
                   )

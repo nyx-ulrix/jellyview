@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/foundation.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +11,7 @@ import 'package:fladder/providers/incognito_mode_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/util/app_log.dart';
 
 /// Auto-delete watched episodes + keep the next N episodes of in-progress shows downloaded.
 final autoSyncProvider = Provider<AutoSync>((ref) {

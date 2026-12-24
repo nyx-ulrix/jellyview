@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
+import 'package:fladder/models/items/season_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
@@ -24,6 +24,7 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/util/size_formatting.dart';
 import 'package:fladder/widgets/shared/alert_content.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/icon_button_await.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
 
@@ -92,7 +93,7 @@ class _SyncItemDetailsState extends ConsumerState<SyncItemDetails> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(IconsaxPlusBold.close_circle),
+                      icon: const AppIcon(AppGlyph.close),
                     )
                   ],
                 ),
@@ -189,7 +190,7 @@ class _SyncItemDetailsState extends ConsumerState<SyncItemDetails> {
                                   context.localized.cancel,
                                 );
                               },
-                              icon: const Icon(IconsaxPlusLinear.trash),
+                              icon: const AppIcon(AppGlyph.trash),
                             ),
                           nestedChildren.when(
                             data: (data) => SyncOptionsButton(
@@ -207,9 +208,14 @@ class _SyncItemDetailsState extends ConsumerState<SyncItemDetails> {
                         padding: EdgeInsets.symmetric(vertical: 16),
                         child: Divider(),
                       ),
-                      ...children!.map(
-                        (e) => ChildSyncWidget(syncedChild: e),
-                      ),
+                      ...children!
+                          // Hide seasons nothing was downloaded from (rows left by older builds).
+                          .where((e) =>
+                              e.itemModel is! SeasonModel ||
+                              seasonHasDownloads(ref, e, nestedChildren.valueOrNull ?? []))
+                          .map(
+                            (e) => ChildSyncWidget(syncedChild: e),
+                          ),
                     ],
                   ],
                 ),

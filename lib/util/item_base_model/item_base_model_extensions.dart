@@ -45,6 +45,7 @@ import 'package:fladder/util/item_base_model/play_item_helpers.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/widgets/pop_up/delete_file.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
 Future<T> _trackPending<T>(WidgetRef ref, String id, Future<T> Function() action) async {
@@ -204,20 +205,20 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       if (ref.read(dashboardProvider.notifier).isInContinueWatching(id))
         ItemActionButton(
           action: () => ref.read(dashboardProvider.notifier).removeFromContinueWatching(this),
-          icon: const Icon(IconsaxPlusLinear.close_circle),
+          icon: const AppIcon(AppGlyph.close),
           label: const Text('Remove from Continue Watching'),
         ),
       if (this is EpisodeModel && ref.read(dashboardProvider.notifier).isInNextUp(id))
         ItemActionButton(
           action: () => ref.read(dashboardProvider.notifier).hideFromNextUp(this),
-          icon: const Icon(IconsaxPlusLinear.close_circle),
+          icon: const AppIcon(AppGlyph.close),
           label: const Text('Remove from Next Up'),
         ),
       if (!exclude.contains(ItemActions.play))
         if (playAble)
           ItemActionButton(
             action: () => play(context, ref),
-            icon: const Icon(IconsaxPlusLinear.play),
+            icon: const AppIcon(AppGlyph.play),
             label: Text(playButtonLabel(context.localized)),
           ),
       if (!exclude.contains(ItemActions.addToQueue))
@@ -324,7 +325,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       if (showMarkAs) ...[
         if (!exclude.contains(ItemActions.markPlayed))
           ItemActionButton(
-            icon: const Icon(IconsaxPlusBold.tick_circle),
+            icon: const AppIcon(AppGlyph.check),
             action: () async {
               try {
                 final userData =
@@ -338,7 +339,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
           ),
         if (!exclude.contains(ItemActions.markUnplayed))
           ItemActionButton(
-            icon: const Icon(IconsaxPlusLinear.tick_circle),
+            icon: const AppIcon(AppGlyph.check),
             label: Text(context.localized.markAsUnwatched),
             action: () async {
               try {
@@ -456,8 +457,8 @@ extension ItemBaseModelExtensions on ItemBaseModel {
       if (canDelete == true)
         ItemActionButton(
           icon: Container(
-            child: const Icon(
-              IconsaxPlusLinear.trash,
+            child: const AppIcon(
+              AppGlyph.trash,
             ),
           ),
           action: () async {
@@ -476,7 +477,7 @@ extension ItemBaseModelExtensions on ItemBaseModel {
         ),
       if (!exclude.contains(ItemActions.identify) && identifiable && isAdmin)
         ItemActionButton(
-          icon: const Icon(IconsaxPlusLinear.search_normal),
+          icon: const AppIcon(AppGlyph.search),
           action: () async {
             showIdentifyScreen(context, this);
           },

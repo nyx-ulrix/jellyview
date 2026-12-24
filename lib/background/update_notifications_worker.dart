@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:ui' show Locale, IsolateNameServer;
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,6 +14,7 @@ import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/seerr/seerr_chopper_service.dart';
 import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/services/notification_service.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/notification_helpers.dart';
 
 const String updateTaskName = 'nl.jknaapen.fladder.update_notifications_check';

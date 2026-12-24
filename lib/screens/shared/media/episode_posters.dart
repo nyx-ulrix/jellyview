@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/season_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
+import 'package:fladder/providers/sync/sync_provider_helpers.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
-import 'package:fladder/providers/sync/sync_provider_helpers.dart';
 import 'package:fladder/screens/shared/media/episode_download_button.dart';
 import 'package:fladder/screens/syncing/sync_button.dart';
 import 'package:fladder/theme.dart';
@@ -21,6 +20,7 @@ import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/focus_row.dart';
 import 'package:fladder/widgets/shared/horizontal_list.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -153,18 +153,31 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
           ),
         if (widget.vertical && !isDPad && (ref.watch(userProvider.select((u) => u?.canDownload)) ?? false))
           Builder(builder: (context) {
-            final unwatched =
-                episodes.where((e) => !e.userData.played && e.playAble && e.syncAble).map((e) => e.id).toSet();
-            if (unwatched.isEmpty) return const SizedBox.shrink();
+            final unwatched = episodes.where((e) => !e.userData.played && e.playAble && e.syncAble).toList();
+            // Reacts the moment it's tapped: episodes already downloaded, downloading or queued don't count.
+            final pending = ref.watch(pendingDownloadsProvider);
+            bool downloaded(EpisodeModel e) =>
+                ref.watch(syncedItemProvider(e)).value?.videoFile.existsSync() ?? false;
+            bool busy(EpisodeModel e) =>
+                pending.contains(e.id) || ref.watch(downloadTasksProvider(e.id).select((s) => s.task != null && !s.status.isFinalState));
+            final notDownloaded = unwatched.where((e) => !downloaded(e)).toList();
+            if (notDownloaded.isEmpty) return const SizedBox.shrink();
+            final toQueue = notDownloaded.where((e) => !busy(e)).map((e) => e.id).toSet();
             return Padding(
               padding: widget.contentPadding,
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
-                  icon: const Icon(IconsaxPlusLinear.import_3, size: 18),
-                  label: Text('Download unwatched (${unwatched.length})'),
-                  onPressed: () => queueEpisodeDownloads(ref, episodes.first.parentBaseModel, unwatched,
-                      messenger: ScaffoldMessenger.maybeOf(context)),
+                  icon: toQueue.isEmpty
+                      ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const AppIcon(AppGlyph.download, size: 18),
+                  label: Text(toQueue.isEmpty
+                      ? 'Downloading ${notDownloaded.length}…'
+                      : 'Download unwatched (${toQueue.length})'),
+                  onPressed: toQueue.isEmpty
+                      ? null
+                      : () => queueEpisodeDownloads(ref, episodes.first.parentBaseModel, toQueue,
+                          messenger: ScaffoldMessenger.maybeOf(context)),
                 ),
               ),
             );
@@ -542,8 +555,8 @@ class EpisodePoster extends ConsumerWidget {
                       alignment: Alignment.bottomRight,
                       child: PopupMenuButton(
                         tooltip: context.localized.options,
-                        icon: const Icon(
-                          Icons.more_vert,
+                        icon: const AppIcon(
+                          AppGlyph.more,
                           color: Colors.white,
                         ),
                         itemBuilder: (context) => actions.popupMenuItems(useIcons: true),
@@ -624,7 +637,7 @@ mixin EpisodePicker<T extends ConsumerStatefulWidget> on ConsumerState<T> {
             IconButton(
               tooltip: context.localized.cancel,
               onPressed: () => setState(picked.clear),
-              icon: const Icon(IconsaxPlusLinear.close_circle),
+              icon: const AppIcon(AppGlyph.close),
             ),
             Text('${picked.length} selected', style: Theme.of(context).textTheme.titleMedium),
             const Spacer(),
@@ -633,18 +646,18 @@ mixin EpisodePicker<T extends ConsumerStatefulWidget> on ConsumerState<T> {
               return IconButton(
                 tooltip: allPicked ? 'Deselect all' : 'Select all',
                 onPressed: () => setState(() => allPicked ? picked.removeAll(all) : picked.addAll(all)),
-                icon: Icon(allPicked ? IconsaxPlusBold.tick_circle : IconsaxPlusLinear.tick_circle),
+                icon: AppIcon(allPicked ? AppGlyph.check : AppGlyph.check),
               );
             }),
-            IconButton(tooltip: 'Download', onPressed: downloadPicked, icon: const Icon(IconsaxPlusLinear.import_3)),
+            IconButton(tooltip: 'Download', onPressed: downloadPicked, icon: const AppIcon(AppGlyph.download)),
             IconButton(
                 tooltip: 'Mark watched',
                 onPressed: () => markPicked(true),
-                icon: const Icon(IconsaxPlusBold.tick_circle)),
+                icon: const AppIcon(AppGlyph.check)),
             IconButton(
                 tooltip: 'Mark unwatched',
                 onPressed: () => markPicked(false),
-                icon: const Icon(IconsaxPlusLinear.tick_circle)),
+                icon: const AppIcon(AppGlyph.check)),
           ],
         ),
       );

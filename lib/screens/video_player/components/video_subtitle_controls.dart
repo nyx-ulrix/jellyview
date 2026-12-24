@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/subtitle_settings_provider.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
@@ -10,6 +9,7 @@ import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/widget_extensions.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 
 Future<void> showSubtitleControls({
@@ -80,7 +80,7 @@ class _VideoSubtitleControlsState extends ConsumerState<VideoSubtitleControls> {
                   ),
                   IconButton(
                     onPressed: () => context.maybePop(),
-                    icon: const Icon(IconsaxPlusBold.close_circle),
+                    icon: const AppIcon(AppGlyph.close),
                   )
                 ],
               ).addVisiblity(activeKey == null ? controlsHidden : activeKey == const Key('title')),

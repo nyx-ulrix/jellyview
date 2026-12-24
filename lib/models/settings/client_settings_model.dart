@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -14,6 +13,7 @@ import 'package:fladder/models/syncing/transcode_download_model.dart';
 import 'package:fladder/models/syncing/transcode_music_download_model.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/src/directory_bookmark.g.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/custom_color_themes.dart';
 import 'package:fladder/util/localization_helper.dart';
 

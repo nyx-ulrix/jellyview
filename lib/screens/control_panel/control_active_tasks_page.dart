@@ -19,6 +19,7 @@ import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 import 'package:fladder/widgets/shared/enum_selection.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -204,7 +205,7 @@ class _TimerSettings extends ConsumerWidget {
                   }),
                 );
               },
-              icon: const Icon(IconsaxPlusBold.add),
+              icon: const AppIcon(AppGlyph.plus),
               label: Text(context.localized.newTrigger),
             ),
             if (triggers.isNotEmpty) ...[
@@ -457,8 +458,8 @@ class _TaskTriggerItem extends StatelessWidget {
               backgroundColor: Theme.of(context).colorScheme.errorContainer,
               foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
             ),
-            icon: const Icon(
-              IconsaxPlusBold.trash,
+            icon: const AppIcon(
+              AppGlyph.trash,
             ),
           )
         ],

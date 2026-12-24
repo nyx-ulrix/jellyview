@@ -1,23 +1,22 @@
 import 'package:flutter/material.dart';
 
-import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
+import 'package:fladder/models/items/episode_model.dart';
+import 'package:fladder/models/items/series_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/screens/shared/default_alert_dialog.dart';
+import 'package:fladder/screens/syncing/show_downloads_screen.dart';
 import 'package:fladder/screens/syncing/sync_item_details.dart';
 import 'package:fladder/screens/syncing/sync_widgets.dart';
-import 'package:fladder/screens/syncing/widgets/sync_progress_builder.dart';
-import 'package:fladder/theme.dart';
+import 'package:fladder/screens/syncing/widgets/download_row.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
-import 'package:fladder/util/fladder_image.dart';
-import 'package:fladder/util/focus_provider.dart';
+import 'package:fladder/util/item_base_model/play_item_helpers.dart';
 import 'package:fladder/util/localization_helper.dart';
-import 'package:fladder/util/size_formatting.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class SyncListItem extends ConsumerWidget {
   final SyncedItem syncedItem;
@@ -35,131 +34,60 @@ class SyncListItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final baseItem = syncedItem.itemModel;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Container(
-        clipBehavior: Clip.hardEdge,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceDim,
-          borderRadius: FladderTheme.defaultShape.borderRadius,
-          border: selected ? Border.all(color: Theme.of(context).colorScheme.primary, width: 2) : null,
-        ),
-        child: Dismissible(
-          key: Key(syncedItem.id),
-          background: Container(
-            color: Theme.of(context).colorScheme.errorContainer,
-            child: const Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                children: [Icon(IconsaxPlusBold.trash)],
-              ),
-            ),
-          ),
-          direction: DismissDirection.startToEnd,
-          confirmDismiss: (direction) async {
-            if (baseItem?.type == FladderItemType.playlist) {
-              await _showPlaylistDeleteDialog(context, ref, syncedItem);
-            } else {
-              await showDefaultAlertDialog(
-                  context,
-                  context.localized.deleteItem(baseItem?.detailedName(context.localized) ?? ""),
-                  context.localized.syncDeletePopupPermanent,
-                  (context) async {
-                    ref.read(syncProvider.notifier).removeSync(context, syncedItem);
-                    Navigator.of(context).pop();
-                    return true;
-                  },
-                  context.localized.delete,
-                  (context) async {
-                    Navigator.of(context).pop();
-                  },
-                  context.localized.cancel);
-            }
-            return false;
-          },
-          child: FocusButton(
-            onTap: onTap ?? () => baseItem?.navigateTo(context),
-            onLongPress: onLongPress ?? () => showSyncItemDetails(context, syncedItem, ref),
-            onSecondaryTapDown: (_) => showSyncItemDetails(context, syncedItem, ref),
-            autoFocus: FocusProvider.autoFocusOf(context) && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad,
-            overlays: [
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  spacing: 16,
-                  children: [
-                    Container(
-                      height: 150,
-                      decoration: FladderTheme.defaultPosterDecoration,
-                      clipBehavior: Clip.hardEdge,
-                      child: AspectRatio(
-                          aspectRatio: baseItem?.primaryRatio ?? 0.67,
-                          child: FladderImage(
-                            image: baseItem?.getPosters?.primary,
-                            fit: BoxFit.cover,
-                          )),
-                    ),
-                    Expanded(
-                      child: FutureBuilder(
-                        future: ref.read(syncProvider.notifier).getNestedChildren(syncedItem),
-                        builder: (context, asyncSnapshot) {
-                          final nestedChildren = asyncSnapshot.data ?? [];
-                          return SyncProgressBuilder(
-                            item: syncedItem,
-                            children: nestedChildren,
-                            builder: (context, combinedStream) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                spacing: 6,
-                                children: [
-                                  Flexible(
-                                    child: IgnorePointer(
-                                      child: Text(
-                                        baseItem?.detailedName(context.localized) ?? "",
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context).textTheme.titleMedium,
-                                      ),
-                                    ),
-                                  ),
-                                  IgnorePointer(
-                                    child: SyncSubtitle(
-                                      syncItem: syncedItem,
-                                      children: nestedChildren,
-                                    ),
-                                  ),
-                                  IgnorePointer(
-                                    child: Consumer(
-                                      builder: (context, ref, child) => SyncLabel(
-                                        label: context.localized.totalSize(
-                                            ref.watch(syncSizeProvider(syncedItem, nestedChildren)).byteFormat ?? '--'),
-                                        status: combinedStream?.status ?? TaskStatus.notFound,
-                                      ),
-                                    ),
-                                  ),
-                                  if (combinedStream != null && combinedStream.hasDownload == true)
-                                    SyncProgressBar(item: syncedItem, task: combinedStream)
-                                ],
-                              );
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => showSyncItemDetails(context, syncedItem, ref),
-                      icon: const Icon(Icons.more_horiz),
-                    ),
-                  ],
-                ),
-              )
-            ],
-          ),
-        ),
+    final isShow = baseItem is SeriesModel;
+    final nestedAsync = isShow ? ref.watch(syncedNestedChildrenProvider(syncedItem)) : null;
+    final nested = nestedAsync?.valueOrNull ?? <SyncedItem>[];
+    final episodes = nested.where((e) => e.itemModel is EpisodeModel && isRealDownload(ref, e)).toList();
+    // A show with nothing downloaded or downloading (e.g. its last episode was deleted) isn't listed.
+    if (isShow && nestedAsync?.hasValue == true && episodes.isEmpty) return const SizedBox.shrink();
+
+    void open() {
+      if (isShow) {
+        openShowDownloads(context, syncedItem);
+      } else if (syncedItem.videoFile.existsSync()) {
+        baseItem.play(context, ref);
+      } else {
+        showDownloadOptions(context, ref, syncedItem, ref.read(downloadTasksProvider(syncedItem.id)));
+      }
+    }
+
+    return Dismissible(
+      key: Key(syncedItem.id),
+      background: Container(
+        color: Theme.of(context).colorScheme.errorContainer,
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.all(16),
+        child: const AppIcon(AppGlyph.trash),
+      ),
+      direction: DismissDirection.startToEnd,
+      confirmDismiss: (direction) async {
+        if (baseItem?.type == FladderItemType.playlist) {
+          await _showPlaylistDeleteDialog(context, ref, syncedItem);
+        } else {
+          await showDefaultAlertDialog(
+              context,
+              context.localized.deleteItem(baseItem?.detailedName(context.localized) ?? ""),
+              context.localized.syncDeletePopupPermanent,
+              (context) async {
+                ref.read(syncProvider.notifier).removeSync(context, syncedItem);
+                Navigator.of(context).pop();
+                return true;
+              },
+              context.localized.delete,
+              (context) async {
+                Navigator.of(context).pop();
+              },
+              context.localized.cancel);
+        }
+        return false;
+      },
+      child: DownloadRow(
+        item: syncedItem,
+        episodes: episodes,
+        isContainer: isShow,
+        selected: selected,
+        onTap: onTap ?? open,
+        onLongPress: onLongPress ?? () => showSyncItemDetails(context, syncedItem, ref),
       ),
     );
   }

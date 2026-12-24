@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:chopper/chopper.dart';
 import 'package:logging/logging.dart' as logging;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -16,6 +14,7 @@ import 'package:fladder/providers/seerr_api_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/seerr/seerr_models.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 
 part 'movies_details_provider.g.dart';

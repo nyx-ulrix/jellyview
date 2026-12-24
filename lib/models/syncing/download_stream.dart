@@ -2,7 +2,8 @@ import 'package:background_downloader/background_downloader.dart' as dl;
 
 class DownloadStream {
   final String id;
-  final dl.DownloadTask? task;
+  /// Set while a download exists for this item (queued, running or waiting); null when there is none.
+  final String? task;
   final double progress;
   final String downloadSpeed;
   final bool isTranscoding;
@@ -24,13 +25,15 @@ class DownloadStream {
         isTranscoding = false,
         status = dl.TaskStatus.notFound;
 
-  bool get hasDownload => progress != -1.0 && status != dl.TaskStatus.notFound && status != dl.TaskStatus.complete;
+  bool get hasDownload =>
+      (task != null && !status.isFinalState) ||
+      (progress != -1.0 && status != dl.TaskStatus.notFound && status != dl.TaskStatus.complete);
 
   bool get isEnqueuedOrDownloading => status == dl.TaskStatus.enqueued || status == dl.TaskStatus.running;
 
   DownloadStream copyWith({
     String? id,
-    dl.DownloadTask? task,
+    String? task,
     double? progress,
     String? downloadSpeed,
     dl.TaskStatus? status,

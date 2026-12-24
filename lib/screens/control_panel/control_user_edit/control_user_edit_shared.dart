@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:iconsax_plus/iconsax_plus.dart';
-
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/screens/settings/widgets/settings_list_group.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
@@ -10,6 +8,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/extensions/day_of_week_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/enum_selection.dart';
 import 'package:fladder/widgets/shared/filled_button_await.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -51,7 +50,7 @@ class AccessSchedulesEditor extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: const Icon(IconsaxPlusBold.add_circle),
+                icon: const AppIcon(AppGlyph.plus),
                 onPressed: () {
                   DynamicDayOfWeek selectedDay = DynamicDayOfWeek.values.first;
                   TimeOfDay startTime = const TimeOfDay(hour: 8, minute: 0);
@@ -191,7 +190,7 @@ class AccessSchedulesEditor extends StatelessWidget {
                             style: IconButton.styleFrom(
                               foregroundColor: Theme.of(context).colorScheme.error,
                             ),
-                            icon: const Icon(IconsaxPlusBold.trash),
+                            icon: const AppIcon(AppGlyph.trash),
                           )
                         ],
                       ),
@@ -281,7 +280,7 @@ class TagsEditor extends StatelessWidget {
                     },
                   );
                 },
-                icon: const Icon(IconsaxPlusBold.add_circle),
+                icon: const AppIcon(AppGlyph.plus),
               )
             ],
           ),
@@ -291,7 +290,7 @@ class TagsEditor extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Chip(
                   label: Text(tag),
-                  deleteIcon: const Icon(IconsaxPlusBold.close_circle),
+                  deleteIcon: const AppIcon(AppGlyph.close),
                   onDeleted: onTagRemoved != null
                       ? () {
                           onTagRemoved?.call(tag);

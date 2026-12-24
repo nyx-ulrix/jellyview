@@ -112,6 +112,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
         _scrollToPosition(widget.startIndex ?? 0);
       }
 
+      if (!mounted) return; // the row can be gone by the next frame (scrolled away / page closed)
       if ((FocusProvider.autoFocusOf(context) || widget.autoFocus) &&
           AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad &&
           FocusProvider.canAutoFocus(context)) {

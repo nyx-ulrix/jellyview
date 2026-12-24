@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/book_model.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -12,6 +11,7 @@ import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -188,8 +188,8 @@ class PosterListItem extends ConsumerWidget {
                             ),
                           ),
                       if (poster.userData.isFavourite)
-                        const Icon(
-                          IconsaxPlusBold.heart,
+                        const AppIcon(
+                          AppGlyph.heart,
                           color: Colors.red,
                         ),
                       if (AdaptiveLayout.of(context).isDesktop)
@@ -197,8 +197,8 @@ class PosterListItem extends ConsumerWidget {
                           message: context.localized.options,
                           child: PopupMenuButton(
                             tooltip: context.localized.options,
-                            icon: const Icon(
-                              Icons.more_vert,
+                            icon: const AppIcon(
+                              AppGlyph.more,
                               color: Colors.white,
                             ),
                             itemBuilder: (context) => poster

@@ -1,8 +1,8 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/deep_link_helper.dart';
 
 Future<void> ensureWindowsProtocolRegistered() async {

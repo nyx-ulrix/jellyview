@@ -1,11 +1,10 @@
-import 'dart:developer';
-
 import 'package:chopper/chopper.dart' as chopper;
 import 'package:collection/collection.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart' as enums;
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
+import 'package:fladder/util/app_log.dart';
 
 List<BaseItemDto> _baseItems = [
   BaseItemDto(

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/routes/auto_router.gr.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class NestedSliverAppBar extends ConsumerWidget {
   final BuildContext parent;
@@ -111,7 +111,7 @@ class SearchPill extends StatelessWidget {
           child: Row(
             spacing: 10,
             children: [
-              Icon(IconsaxPlusLinear.search_normal_1, size: 20, color: scheme.onSurfaceVariant),
+              AppIcon(AppGlyph.search, size: 20, color: scheme.onSurfaceVariant),
               Text('Search', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant)),
             ],
           ),

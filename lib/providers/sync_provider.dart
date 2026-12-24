@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -42,11 +41,12 @@ import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
-import 'package:fladder/providers/sync/background_download_provider.dart';
+import 'package:fladder/providers/sync/media_downloads.dart';
 import 'package:fladder/providers/sync/sync_provider_media.dart';
 import 'package:fladder/providers/sync/sync_provider_overlay.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
@@ -64,9 +64,8 @@ void setDownloadSubtitles(WidgetRef ref, bool value) {
 
 final downloadTasksProvider = StateProvider.family<DownloadStream, String?>((ref, id) => DownloadStream.empty());
 
-final activeDownloadTasksProvider = StateProvider<List<DownloadTask>>((ref) {
-  return [];
-});
+/// Item ids with a download that is queued or running (the Downloads tab badge).
+final activeDownloadTasksProvider = StateProvider<Set<String>>((ref) => {});
 
 const syncPathKey = "syncPathKey";
 
@@ -117,6 +116,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
   }
 
   void _init() {
+    // Start the downloader now: it shows downloads that progressed while the app was closed (and retires the old
+    // engine's leftovers) instead of waiting for the first new download.
+    ref.read(mediaDownloadsProvider);
     cleanupTemporaryFiles();
     _db.clearStuckSyncing();
     ref.listen(
@@ -162,8 +164,8 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
   }
 
   Future<void> cleanupTemporaryFiles() async {
-    final activeDownloads = ref.read(activeDownloadTasksProvider);
-    if (activeDownloads.isNotEmpty) return;
+    // Leftover temp files from the old download engine; downloads now write straight to their final file.
+    if (ref.read(activeDownloadTasksProvider).isNotEmpty) return;
 
     // List of directories to check
     final directories = [
@@ -307,6 +309,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     return await _db.getItem(id).getSingleOrNull();
   }
 
+  /// True if any profile on this device has a download with this id (works before sign-in has loaded).
+  Future<bool> isKnownDownload(String id) => _db.hasItemForAnyUser(id);
+
   Stream<SyncedItem?> watchItem(String id) => _db.getItem(id).watchSingleOrNull();
 
   Future<SyncedItem?> getParentItem(String id) async => await _db.getParent(id).getSingleOrNull();
@@ -394,8 +399,8 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       }
 
       return;
-    } catch (e) {
-      log('Error adding sync item: ${e.toString()}');
+    } catch (e, st) {
+      log('Error adding sync item ${item.id}', name: 'sync', error: e, stackTrace: st);
       if (context?.mounted == true) {
         FladderSnack.show(context!.localized.somethingWentWrong, context: context);
       }
@@ -418,13 +423,13 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
               )
               .toList());
 
-      await ref.read(backgroundDownloaderProvider).cancelTaskWithId(item.id);
+      await ref.read(mediaDownloadsProvider).cancel([item.id]);
 
       await _db.deleteAllItems([...nestedChildren, item]);
 
       for (var i = 0; i < nestedChildren.length; i++) {
         final element = nestedChildren[i];
-        await ref.read(backgroundDownloaderProvider).cancelTaskWithId(element.id);
+        await ref.read(mediaDownloadsProvider).cancel([element.id]);
         if (await element.directory.exists()) {
           await element.directory.delete(recursive: true);
         }
@@ -452,7 +457,7 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       state = state.copyWith(
           items: state.items.map((e) => e.copyWith(markedForDelete: e.id == item.id ? true : false)).toList());
 
-      await ref.read(backgroundDownloaderProvider).cancelTaskWithId(item.id);
+      await ref.read(mediaDownloadsProvider).cancel([item.id]);
 
       if (removeLinkedItems) {
         final linkedIds = await item.getPlaylistChildIdsAsync();
@@ -481,7 +486,7 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
   }
 
   Future<void> _deleteSyncedItemAndFiles(SyncedItem item) async {
-    await ref.read(backgroundDownloaderProvider).cancelTaskWithId(item.id);
+    await ref.read(mediaDownloadsProvider).cancel([item.id]);
     await _db.deleteAllItems([item]);
     if (await item.directory.exists()) {
       await item.directory.delete(recursive: true);
@@ -597,7 +602,7 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     }
   }
 
-  Future<SyncedItem> deleteFullSyncFiles(SyncedItem syncedItem, DownloadTask? task) async {
+  Future<SyncedItem> deleteFullSyncFiles(SyncedItem syncedItem, String? task) async {
     final itemType = syncedItem.itemModel?.type;
 
     if (itemType == FladderItemType.audio) {
@@ -615,11 +620,11 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
       for (var i = 0; i < nestedChildren.length; i++) {
         final child = nestedChildren[i];
-        await ref.read(backgroundDownloaderProvider).cancelTaskWithId(child.id);
+        await ref.read(mediaDownloadsProvider).cancel([child.id]);
         ref.read(downloadTasksProvider(child.id).notifier).update((state) => DownloadStream.empty());
       }
 
-      await ref.read(backgroundDownloaderProvider).cancelTaskWithId(syncedItem.id);
+      await ref.read(mediaDownloadsProvider).cancel([syncedItem.id]);
       ref.read(downloadTasksProvider(syncedItem.id).notifier).update((state) => DownloadStream.empty());
 
       await _db.deleteAllItems([...nestedChildren, syncedItem]);
@@ -644,7 +649,7 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
     ref.read(downloadTasksProvider(syncedItem.id).notifier).update((state) => DownloadStream.empty());
 
-    ref.read(backgroundDownloaderProvider).cancelTaskWithId(syncedItem.id);
+    ref.read(mediaDownloadsProvider).cancel([syncedItem.id]);
 
     cleanupTemporaryFiles();
     refresh();
@@ -656,10 +661,13 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     bool skipDownload, {
     TranscodeDownloadModel? transcodeModel,
     TranscodeMusicDownloadModel? musicTranscodeModel,
+    Future<void>? enqueueAfter,
+    void Function()? onQueued,
   }) async {
     cleanupTemporaryFiles();
 
     if (!skipDownload && syncItem.videoFile.existsSync()) {
+      log('${syncItem.id}: already on device (${syncItem.videoFile.path}), not downloading', name: 'sync');
       return true;
     }
 
@@ -672,8 +680,13 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
     final userId = ref.read(userProvider)?.id;
     final item = syncItem.createItemModel(ref);
-    if (item == null) return null;
+    if (item == null) {
+      log('${syncItem.id}: saved item data unreadable', name: 'sync', level: 900);
+      return null;
+    }
     final isAudioItem = item is AudioModel;
+    // The faster route (local or remote) is picked as a download starts, before any request for it.
+    if (!skipDownload) await ref.read(connectivityStatusProvider.notifier).pickRoute(syncItem.id, audio: isAudioItem);
     final streamModel = item.streamModel;
     final transcodeEnabled = isAudioItem ? effectiveMusicTranscodeModel.enabled : effectiveTranscodeModel.enabled;
     final maxBitrate =
@@ -706,23 +719,29 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
     final playbackData = playbackResponse.data;
     if (playbackData == null) {
-      log('No playback info received for item ${syncItem.id}');
+      log('${syncItem.id}: no playback info from server', name: 'sync', level: 900);
       return null;
+    }
+
+    // Android's DownloadManager can only write to the app's external folder; items queued by older builds live in
+    // internal storage. Move such an item (its small data/artwork files) before downloading into it.
+    final base = saveDirectory;
+    if (!kIsWeb && Platform.isAndroid && base != null && !path.isWithin(mainDirectory.path, syncItem.directory.path)) {
+      final moved = Directory(path.join(base.path, syncItem.id));
+      await moved.create(recursive: true);
+      if (syncItem.directory.existsSync()) {
+        for (final f in syncItem.directory.listSync().whereType<File>()) {
+          await f.copy(path.join(moved.path, path.basename(f.path)));
+        }
+      }
+      log('${syncItem.id}: moved to ${moved.path} so the system can download into it', name: 'sync');
+      syncItem = syncItem.copyWith(path: moved.path);
+      await updateItem(syncItem);
     }
 
     final directory = await Directory(syncItem.directory.path).create(recursive: true);
 
-    final newState = VideoStream.fromPlayBackInfo(playbackData, ref)?.copyWith();
-    final subtitles = isAudioItem || !ref.read(downloadSubtitlesProvider)
-        ? <SubStreamModel>[]
-        : await saveExternalSubtitles(newState?.mediaStreamsModel?.subStreams, syncItem);
-
-    final trickPlayFile = isAudioItem ? null : await saveTrickPlayData(item, directory);
-    final mediaSegments = isAudioItem ? null : (await api.mediaSegmentsGet(id: syncItem.id))?.body;
-
     syncItem = syncItem.copyWith(
-      fChapters: await saveChapterImages(item.overview.chapters, directory) ?? [],
-      subtitles: subtitles,
       videoFileName: transcodeEnabled
           ? syncItem.videoFileName?.replaceAll(
               path.extension(syncItem.videoFileName ?? ""),
@@ -731,21 +750,10 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
                   : effectiveTranscodeModel.container.extension,
             )
           : syncItem.videoFileName,
-      fTrickPlayModel: trickPlayFile,
-      mediaSegments: mediaSegments,
       transcodeDownloadModel: isAudioItem ? null : effectiveTranscodeModel,
     );
-
-    if (isAudioItem) {
-      await writeMusicOverlayFile(syncItem, effectiveMusicTranscodeModel);
-      await _saveSyncedLyrics(syncItem);
-    } else {
-      await writeOverlayFile(syncItem, effectiveTranscodeModel, subtitles);
-    }
-
     await updateItem(syncItem);
 
-    final currentTask = ref.read(downloadTasksProvider(syncItem.id));
     final user = ref.read(userProvider);
 
     if (user == null) return null;
@@ -778,14 +786,15 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       }
       log('Using transcode URL: $downloadUrl');
     } else {
-      log('No supported playback method found');
+      log('${syncItem.id}: server offers no direct or transcode download', name: 'sync', level: 900);
       return null;
     }
 
+    // The media file is queued first; subtitles, previews and chapter images are fetched while it downloads, so a
+    // season's extras never hold back its first episode.
+    bool? started;
     try {
-      if (currentTask.task != null) {
-        await ref.read(backgroundDownloaderProvider).cancelTaskWithId(currentTask.id);
-      }
+      // No cancel first: an item already downloading is kept as is (its progress isn't thrown away).
       if (!skipDownload) {
         final curlHeaders = {
           ...user.credentials.header(ref),
@@ -795,50 +804,57 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
                 : effectiveTranscodeModel.curlHeaders(item.overview.runTime ?? Duration.zero, item: item)),
         };
 
-        final downloadTask = DownloadTask(
-          taskId: syncItem.id,
-          url: downloadUrl,
-          directory: syncItem.directory.path,
-          filename: syncItem.videoFileName,
-          updates: Updates.statusAndProgress,
-          baseDirectory: BaseDirectory.root,
-          headers: curlHeaders,
-          requiresWiFi: ref.read(clientSettingsProvider.select((value) => value.requireWifi)),
-          retries: 3,
-          allowPause: true,
-        );
-
-        ref.read(activeDownloadTasksProvider.notifier).update((state) {
-          final existingTasks = state.where((element) => element.taskId != downloadTask.taskId).toList();
-          return [...existingTasks, downloadTask];
-        });
-
-        final defaultDownloadStream = DownloadStream(id: syncItem.id, task: downloadTask, status: TaskStatus.enqueued);
-        ref.read(downloadTasksProvider(syncItem.id).notifier).update((state) => defaultDownloadStream);
-        return await _enqueue(downloadTask, syncItem.id);
+        // Mark it queued straight away (the button reacts instantly), then hand it over in episode order.
+        ref.read(downloadTasksProvider(syncItem.id).notifier).state =
+            DownloadStream(id: syncItem.id, task: syncItem.id, status: TaskStatus.enqueued);
+        await enqueueAfter;
+        started = await ref.read(mediaDownloadsProvider).start(
+              itemId: syncItem.id,
+              url: downloadUrl,
+              headers: Map<String, String>.from(curlHeaders),
+              path: path.join(syncItem.directory.path, syncItem.videoFileName ?? syncItem.id),
+              title: item.name,
+              wifiOnly: ref.read(clientSettingsProvider.select((value) => value.requireWifi)),
+            );
+        onQueued?.call(); // the next episode may queue now, without waiting for this one's extras
       }
-    } catch (e) {
-      log(e.toString());
+    } catch (e, st) {
+      log('${syncItem.id}: could not queue download', name: 'sync', error: e, stackTrace: st);
       return null;
     }
 
-    return null;
+    final newState = VideoStream.fromPlayBackInfo(playbackData, ref)?.copyWith();
+    final subtitles = isAudioItem || !ref.read(downloadSubtitlesProvider)
+        ? <SubStreamModel>[]
+        : await saveExternalSubtitles(newState?.mediaStreamsModel?.subStreams, syncItem);
+
+    final trickPlayFile = isAudioItem ? null : await saveTrickPlayData(item, directory);
+    final mediaSegments = isAudioItem ? null : (await api.mediaSegmentsGet(id: syncItem.id))?.body;
+
+    syncItem = syncItem.copyWith(
+      fChapters: await saveChapterImages(item.overview.chapters, directory) ?? [],
+      subtitles: subtitles,
+      fTrickPlayModel: trickPlayFile,
+      mediaSegments: mediaSegments,
+    );
+
+    if (isAudioItem) {
+      await writeMusicOverlayFile(syncItem, effectiveMusicTranscodeModel);
+      await _saveSyncedLyrics(syncItem);
+    } else {
+      await writeOverlayFile(syncItem, effectiveTranscodeModel, subtitles);
+    }
+
+    await updateItem(syncItem);
+
+    return started;
   }
 
-  /// Queues a download; if it can't be queued, undo the bookkeeping so nothing shows as stuck.
-  Future<bool> _enqueue(DownloadTask task, String itemId) async {
-    bool queued = false;
-    try {
-      queued = await ref.read(backgroundDownloaderProvider).enqueue(task);
-    } finally {
-      if (!queued) {
-        ref
-            .read(activeDownloadTasksProvider.notifier)
-            .update((state) => state.where((element) => element.creationTime != task.creationTime).toList());
-        ref.read(downloadTasksProvider(itemId).notifier).state = DownloadStream.empty();
-      }
-    }
-    return queued;
+  /// Queues [itemId]'s download again (one left unfinished by an older download engine).
+  Future<void> requeue(String itemId) async {
+    final item = await getSyncedItem(itemId);
+    if (item == null) return;
+    await syncFile(item, false, transcodeModel: item.transcodeDownloadModel);
   }
 
   Future<void> removeAllSyncedData() async {
@@ -1032,11 +1048,17 @@ extension SyncNotifierHelpers on SyncNotifier {
     );
 
     final itemBaseModel = response.body;
-    if (itemBaseModel == null) return null;
+    if (itemBaseModel == null) {
+      log('Movie ${item.id}: no item details from server (${response.statusCode})', name: 'sync', level: 900);
+      return null;
+    }
 
     SyncedItem syncItem = await createSyncItem(itemBaseModel);
 
-    if (!syncItem.directory.existsSync()) return null;
+    if (!syncItem.directory.existsSync()) {
+      log('Movie ${item.id}: download folder missing: ${syncItem.directory.path}', name: 'sync', level: 900);
+      return null;
+    }
 
     await _db.insertItem(syncItem);
 
@@ -1350,8 +1372,6 @@ extension SyncNotifierHelpers on SyncNotifier {
     try {
       for (var i = 0; i < seasons.length; i++) {
         final newSeason = seasons[i];
-        final syncedSeason = await createSyncItem(newSeason, parent: seriesItem);
-        newItems.add(syncedSeason);
         final episodesResponse = await api.showsSeriesIdEpisodesGet(
           isMissing: false,
           enableUserData: true,
@@ -1382,7 +1402,10 @@ extension SyncNotifierHelpers on SyncNotifier {
                     ep.seasonId == newSeason.id && (wholeShow || newSeason.id == season?.id || wanted.contains(ep.id)))
                 .toList() ??
             [];
+        // Only seasons something was picked from get a row: no empty seasons in Synced items.
         if (episodes.isEmpty && !wholeShow && newSeason.id != season?.id) continue;
+        final syncedSeason = await createSyncItem(newSeason, parent: seriesItem);
+        newItems.add(syncedSeason);
 
         final episodeResults = await Future.wait(
           episodes.map((ep) async {
@@ -1394,7 +1417,8 @@ extension SyncNotifierHelpers on SyncNotifier {
         for (final (ep, newEpisode) in episodeResults) {
           newItems.add(newEpisode);
           if (episode?.id == ep.id ||
-              (newSeason.id == season?.id || episodeIds?.contains(ep.id) == true) &&
+              // The whole show's download button downloads every episode too, not just sets the show up.
+              (wholeShow || newSeason.id == season?.id || episodeIds?.contains(ep.id) == true) &&
                   !await newEpisode.videoFile.exists()) {
             itemsToDownload.add(newEpisode);
           }
@@ -1407,10 +1431,23 @@ extension SyncNotifierHelpers on SyncNotifier {
       ]);
     }
 
+    // Episodes are prepared in parallel, so give the queue their order explicitly: S1E1, S1E2, ... S2E1.
+    int order(SyncedItem e) => switch (e.itemModel) {
+          EpisodeModel ep => ep.season * 10000 + ep.episode,
+          _ => 0,
+        };
+    itemsToDownload.sort((a, b) => order(a).compareTo(order(b)));
+    Future<void> previous = Future.value();
     for (var i = 0; i < itemsToDownload.length; i++) {
       final item = itemsToDownload[i];
+      final queued = Completer<void>();
+      void done() {
+        if (!queued.isCompleted) queued.complete();
+      }
+
       //No need to await file sync happens in the background
-      syncFile(item, false, transcodeModel: transcodeModel);
+      syncFile(item, false, transcodeModel: transcodeModel, enqueueAfter: previous, onQueued: done).whenComplete(done);
+      previous = queued.future;
     }
 
     return seriesItem;
@@ -1481,34 +1518,17 @@ extension SyncNotifierHelpers on SyncNotifier {
     if (fileName == null || fileName.isEmpty) return null;
 
     try {
-      final currentTask = ref.read(downloadTasksProvider(photoItem.id));
-      if (currentTask.task != null) {
-        await ref.read(backgroundDownloaderProvider).cancelTaskWithId(currentTask.id);
-      }
 
       await photoItem.directory.create(recursive: true);
 
-      final downloadTask = DownloadTask(
-        taskId: photoItem.id,
-        url: buildServerUrl(ref, pathSegments: ['Items', photoItem.id, 'Download']),
-        directory: photoItem.directory.path,
-        filename: fileName,
-        updates: Updates.statusAndProgress,
-        baseDirectory: BaseDirectory.root,
-        headers: user.credentials.header(ref),
-        requiresWiFi: ref.read(clientSettingsProvider.select((value) => value.requireWifi)),
-        retries: 3,
-        allowPause: true,
-      );
-
-      ref.read(activeDownloadTasksProvider.notifier).update((state) {
-        final existingTasks = state.where((element) => element.taskId != downloadTask.taskId).toList();
-        return [...existingTasks, downloadTask];
-      });
-
-      final defaultDownloadStream = DownloadStream(id: photoItem.id, task: downloadTask, status: TaskStatus.enqueued);
-      ref.read(downloadTasksProvider(photoItem.id).notifier).update((state) => defaultDownloadStream);
-      return await _enqueue(downloadTask, photoItem.id);
+      return await ref.read(mediaDownloadsProvider).start(
+            itemId: photoItem.id,
+            url: buildServerUrl(ref, pathSegments: ['Items', photoItem.id, 'Download']),
+            headers: Map<String, String>.from(user.credentials.header(ref)),
+            path: path.join(photoItem.directory.path, fileName),
+            title: fileName,
+            wifiOnly: ref.read(clientSettingsProvider.select((value) => value.requireWifi)),
+          );
     } catch (e) {
       log('Error syncing photo ${photoItem.id}: ${e.toString()}');
       return null;

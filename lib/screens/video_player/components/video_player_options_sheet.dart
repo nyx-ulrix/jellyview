@@ -29,6 +29,7 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/map_bool_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/util/string_extensions.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/enum_selection.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -188,7 +189,7 @@ class _VideoOptionsMobileState extends ConsumerState<VideoOptions> {
                     width: 64,
                     child: Text("${(offset.inMilliseconds / 1000).toStringAsFixed(2)}s", textAlign: TextAlign.center),
                   ),
-                  IconButton(onPressed: () => shift(250), icon: const Icon(IconsaxPlusLinear.add_circle)),
+                  IconButton(onPressed: () => shift(250), icon: const AppIcon(AppGlyph.plus)),
                 ],
               ),
             );

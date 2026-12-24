@@ -46,6 +46,7 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/wrappers/pip_manager.dart';
 
 class DesktopControls extends ConsumerStatefulWidget {
@@ -363,7 +364,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           isSelected: true,
           iconSize: 65,
           tooltip: "Resume video",
-          icon: const Icon(IconsaxPlusBold.play),
+          icon: const AppIcon(AppGlyph.play),
         ),
       ),
     );
@@ -476,7 +477,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                       children: <Widget>[
                         IconButton(
                             onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
-                            icon: const Icon(Icons.more_horiz)),
+                            icon: const AppIcon(AppGlyph.more)),
                         if (pipPlatformSupported && MediaQuery.orientationOf(context) == Orientation.landscape)
                           IconButton(
                             tooltip: context.localized.pictureInPictureTitle,
@@ -543,8 +544,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     onPressed: () {
                       ref.read(videoPlayerProvider).playOrPause();
                     },
-                    icon: Icon(
-                      playing ? IconsaxPlusBold.pause : IconsaxPlusBold.play,
+                    icon: AppIcon(
+                      playing ? AppGlyph.pause : AppGlyph.play,
                     ),
                   ),
                   seekForwardButton(ref),

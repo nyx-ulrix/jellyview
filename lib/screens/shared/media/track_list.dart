@@ -14,6 +14,7 @@ import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -150,7 +151,7 @@ class _TrackListState extends ConsumerState<TrackList> {
     return [
       ItemActionButton(
         action: () => widget.onPlaySelected?.call(selectedTracks),
-        icon: const Icon(IconsaxPlusLinear.play),
+        icon: const AppIcon(AppGlyph.play),
         label: Text(context.localized.playLabel),
       ),
       ItemActionButton(
@@ -533,8 +534,8 @@ class _TrackListItemState extends ConsumerState<_TrackListItem> {
                                     alignment: Alignment.topRight,
                                     child: Transform.translate(
                                       offset: const Offset(6, -6),
-                                      child: Icon(
-                                        IconsaxPlusBold.heart,
+                                      child: AppIcon(
+                                        AppGlyph.heart,
                                         color: Theme.of(context).colorScheme.primary,
                                       ),
                                     ),
@@ -544,7 +545,7 @@ class _TrackListItemState extends ConsumerState<_TrackListItem> {
                                     onPressed: widget.onTrackPlayTap != null
                                         ? () => widget.onTrackPlayTap?.call(widget.track)
                                         : null,
-                                    icon: const Icon(IconsaxPlusBold.play),
+                                    icon: const AppIcon(AppGlyph.play),
                                   )
                               ],
                             ),

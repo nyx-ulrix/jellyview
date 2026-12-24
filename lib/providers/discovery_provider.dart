@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:dart_mappable/dart_mappable.dart';
@@ -9,6 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/services/local_network_permission.dart';
+import 'package:fladder/util/app_log.dart';
 
 part 'discovery_provider.g.dart';
 part 'discovery_provider.mapper.dart';

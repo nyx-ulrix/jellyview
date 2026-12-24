@@ -51,6 +51,7 @@ class MainActivity : AudioServiceFragmentActivity(), NativeVideoActivity {
             flutterEngine.dartExecutor.binaryMessenger,
             WallpaperApiUtility(this, wallpaperLauncher)
         )
+        MediaDownloads.setUp(flutterEngine.dartExecutor.binaryMessenger, applicationContext)
         VideoPlayerApi.setUp(
             flutterEngine.dartExecutor.binaryMessenger,
             videoPlayerHost.implementation

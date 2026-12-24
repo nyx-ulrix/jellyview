@@ -23,6 +23,7 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/util/router_extension.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/settings_user_icon.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
@@ -377,7 +378,16 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                 if (item != null) ...[
                                   ref.watch(syncedItemProvider(item)).when(
                                         error: (error, stackTrace) => const SizedBox.shrink(),
-                                        data: (syncedItem) {
+                                        data: (stored) {
+                                          // A download that was cancelled or failed keeps its record but has no
+                                          // file and no task: offer Download again (it reuses the record) instead
+                                          // of a "Not Found" panel with no way to restart it.
+                                          final stream = ref.watch(downloadTasksProvider(item!.id));
+                                          final stale = stored != null &&
+                                              stored.hasVideoFile &&
+                                              !stored.videoFile.existsSync() &&
+                                              (stream.task == null || stream.status.isFinalState);
+                                          final syncedItem = stale ? null : stored;
                                           if (syncedItem == null &&
                                               ref.read(userProvider.select(
                                                 (value) => value?.canDownload ?? false,
@@ -386,8 +396,8 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                             return IconButton(
                                               onPressed: () =>
                                                   ref.read(syncProvider.notifier).addSyncItem(context, item!),
-                                              icon: const Icon(
-                                                IconsaxPlusLinear.import_3,
+                                              icon: const AppIcon(
+                                                AppGlyph.download,
                                               ),
                                             );
                                           } else if (syncedItem != null) {

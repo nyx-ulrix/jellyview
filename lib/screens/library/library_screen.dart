@@ -25,6 +25,7 @@ import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/sliver_list_padding.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/background_image.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/button_group.dart';
 import 'package:fladder/widgets/shared/horizontal_list.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
@@ -126,7 +127,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with SingleTicker
                             FilledButton.tonalIcon(
                               onPressed: () => context.pushRoute(LibrarySearchRoute(parentId: [selectedView.id])),
                               label: Text("${context.localized.search} ${selectedView.name}..."),
-                              icon: const Icon(IconsaxPlusLinear.search_normal),
+                              icon: const AppIcon(AppGlyph.search),
                             ),
                             const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 4.0),
@@ -281,7 +282,7 @@ class LibraryRow extends ConsumerWidget {
         final List<ItemActionButton> combinedViewActions = [
           ItemActionButton(
             label: Text(context.localized.search),
-            icon: const Icon(IconsaxPlusLinear.search_normal),
+            icon: const AppIcon(AppGlyph.search),
             action: () => context.pushRoute(LibrarySearchRoute(parentId: [view.id])),
           ),
           ItemActionButton(

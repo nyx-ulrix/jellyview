@@ -67,7 +67,11 @@ Future<AppBootstrapResult> bootstrapApplication(List<String> args) async {
 
   var applicationDirectory = Directory('');
   if (!kIsWeb) {
-    applicationDirectory = await getApplicationDocumentsDirectory();
+    // Android: downloads go to the app's external folder (still private, removed on uninstall) because the
+    // system DownloadManager that fetches them can only write there. Older downloads keep their own path.
+    applicationDirectory = Platform.isAndroid
+        ? await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory()
+        : await getApplicationDocumentsDirectory();
   }
 
   final applicationInfo = ApplicationInfo(

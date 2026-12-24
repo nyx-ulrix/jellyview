@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -13,6 +12,7 @@ import 'package:fladder/models/book_model.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/util/app_log.dart';
 
 class BookViewerModel {
   final BookModel? book;

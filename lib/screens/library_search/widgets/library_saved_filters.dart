@@ -14,6 +14,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/map_bool_helper.dart';
 import 'package:fladder/util/option_dialogue.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
 Future<void> showSavedFilters(
@@ -246,7 +247,7 @@ class FilterListItem extends ConsumerWidget {
           },
           backgroundColor: Theme.of(context).colorScheme.errorContainer,
           foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
-          icon: const Icon(IconsaxPlusLinear.trash),
+          icon: const AppIcon(AppGlyph.trash),
         ),
       ];
     }
@@ -284,7 +285,7 @@ class FilterListItem extends ConsumerWidget {
             ),
             if (smallSize)
               PopupMenuButton(
-                icon: const Icon(Icons.more_horiz),
+                icon: const AppIcon(AppGlyph.more),
                 itemBuilder: (context) => filterActions(filter).map((e) => e.toPopupMenuItem(useIcons: true)).toList(),
               )
             else

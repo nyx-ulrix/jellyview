@@ -10,11 +10,12 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/models/syncing/transcode_download_model.dart';
 import 'package:fladder/models/syncing/transcode_music_download_model.dart';
-import 'package:fladder/providers/sync/background_download_provider.dart';
+import 'package:fladder/providers/sync/media_downloads.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/filled_button_await.dart';
 
 class SyncOptionsButton extends ConsumerWidget {
@@ -51,9 +52,6 @@ class SyncOptionsButton extends ConsumerWidget {
             .nonNulls
             .toList();
 
-        final runningTasks = syncTasks.where((element) => element.status == TaskStatus.running).toList();
-        final enqueuedTasks = syncTasks.where((element) => element.status == TaskStatus.enqueued).toList();
-        final pausedTasks = syncTasks.where((element) => element.status == TaskStatus.paused).toList();
         return <PopupMenuEntry>[
           PopupMenuItem(
             child: Row(
@@ -96,7 +94,7 @@ class SyncOptionsButton extends ConsumerWidget {
               child: Row(
                 spacing: 12,
                 children: [
-                  const Icon(IconsaxPlusLinear.trash),
+                  const AppIcon(AppGlyph.trash),
                   Text(context.localized.syncDeleteAll),
                 ],
               ),
@@ -104,45 +102,18 @@ class SyncOptionsButton extends ConsumerWidget {
             ),
             const PopupMenuDivider(),
             PopupMenuItem(
-              enabled: pausedTasks.isNotEmpty,
+              enabled: syncTasks.any((t) => !t.status.isFinalState),
               child: Row(
                 spacing: 12,
                 children: [
-                  const Icon(IconsaxPlusLinear.play),
-                  Text(context.localized.syncResumeAll),
-                ],
-              ),
-              onTap: () => ref
-                  .read(backgroundDownloaderProvider)
-                  .resumeAll(tasks: pausedTasks.map((e) => e.task).nonNulls.toList()),
-            ),
-            PopupMenuItem(
-              enabled: runningTasks.isNotEmpty,
-              child: Row(
-                spacing: 12,
-                children: [
-                  const Icon(IconsaxPlusLinear.pause),
-                  Text(context.localized.syncPauseAll),
-                ],
-              ),
-              onTap: () {
-                ref
-                    .read(backgroundDownloaderProvider)
-                    .pauseAll(tasks: runningTasks.map((e) => e.task).nonNulls.toList());
-              },
-            ),
-            PopupMenuItem(
-              enabled: [...runningTasks, ...pausedTasks, ...enqueuedTasks].isNotEmpty,
-              child: Row(
-                spacing: 12,
-                children: [
-                  const Icon(IconsaxPlusLinear.stop),
+                  const AppIcon(AppGlyph.stop),
                   Text(context.localized.syncStopAll),
                 ],
               ),
               onTap: () {
-                ref.read(backgroundDownloaderProvider).cancelAll(
-                    tasks: [...runningTasks, ...pausedTasks, ...enqueuedTasks].map((e) => e.task).nonNulls.toList());
+                // Every unfinished task, including "waiting to retry" ones that may still be downloading.
+                ref.read(mediaDownloadsProvider).cancel(
+                    syncTasks.where((t) => !t.status.isFinalState).map((e) => e.id).where((id) => id.isNotEmpty));
               },
             ),
           ]

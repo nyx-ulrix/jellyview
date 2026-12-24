@@ -14,6 +14,7 @@ import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
@@ -192,8 +193,8 @@ class PosterPlaceHolder extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   spacing: 8,
                   children: [
-                    const Icon(
-                      Icons.more_horiz,
+                    const AppIcon(
+                      AppGlyph.more,
                       size: 46,
                     ),
                     Text(

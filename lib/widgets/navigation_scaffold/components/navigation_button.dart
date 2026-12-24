@@ -55,7 +55,10 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
     final foreGroundColor = widget.selected
         ? widget.expanded
             ? Theme.of(context).colorScheme.onPrimary
-            : Theme.of(context).colorScheme.primary
+            // Bottom tab bar: plain white when selected, like a streaming app's tabs; side rail keeps its accent.
+            : widget.horizontal
+                ? Theme.of(context).colorScheme.primary
+                : Theme.of(context).colorScheme.onSurface
         : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45);
     final isFocused = onHover || hasFocus;
 
@@ -200,16 +203,17 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
                                   Flexible(child: Text(widget.label!))
                               ],
                             ),
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 250),
-                              margin: EdgeInsets.only(top: widget.selected ? 4 : 0),
-                              height: widget.selected ? 6 : 0,
-                              width: widget.selected ? 14 : 0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: Theme.of(context).colorScheme.primary.withValues(alpha: widget.selected ? 1 : 0),
+                            // Small label under the icon instead of a coloured pill.
+                            if (widget.label != null && !widget.horizontal)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: Text(
+                                  widget.label!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: foreGroundColor),
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/deluge_provider.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 /// The dashboard's Library page, native: every show and movie on the drive, with tracking, quality,
 /// subtitles and delete. Filters match the dashboard's (Incomplete, Tracked, Not tracked, Can upgrade, No subtitles).
@@ -209,7 +209,7 @@ class _LibraryRow extends StatelessWidget {
         ],
       ),
       trailing: PopupMenuButton<String>(
-        icon: const Icon(Icons.more_horiz),
+        icon: const AppIcon(AppGlyph.more),
         onSelected: (action) async {
           switch (action) {
             case 'track':
@@ -265,7 +265,7 @@ class _LibraryRow extends StatelessWidget {
             child: Row(
               spacing: 8,
               children: [
-                Icon(IconsaxPlusLinear.trash, color: Theme.of(context).colorScheme.error, size: 20),
+                AppIcon(AppGlyph.trash, color: Theme.of(context).colorScheme.error, size: 20),
                 Text('Delete', style: TextStyle(color: Theme.of(context).colorScheme.error)),
               ],
             ),

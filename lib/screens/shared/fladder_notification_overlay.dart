@@ -7,6 +7,7 @@ import 'package:fladder/models/api_result.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class FladderSnack {
   static final FladderSnack _instance = FladderSnack._internal();
@@ -474,7 +475,7 @@ class _NotificationCard extends StatelessWidget {
                 ),
               if (showCloseButton && !showAction)
                 IconButton(
-                  icon: const Icon(Icons.close),
+                  icon: const AppIcon(AppGlyph.close),
                   onPressed: onDismiss,
                   color: foregroundColor,
                 ),

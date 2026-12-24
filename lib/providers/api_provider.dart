@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:chopper/chopper.dart';
@@ -13,6 +12,8 @@ import 'package:fladder/providers/auth_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/util/app_log.dart';
+
 part 'api_provider.g.dart';
 
 final serverUrlProvider = StateProvider<String?>((ref) {
@@ -112,11 +113,12 @@ class JellyRequest implements Interceptor {
             headers,
           ),
         );
-        unawaited(connectivityNotifier.checkConnectivityThrottled());
         return response;
       } catch (e) {
-        if (!_isConnectionError(e) || attempt == _maxRetries) {
-          unawaited(connectivityNotifier.checkConnectivity(immediate: true));
+        if (!_isConnectionError(e)) rethrow;
+        if (attempt == _maxRetries) {
+          // The route failed: the only time, besides a download or playback starting, that routes are checked.
+          unawaited(connectivityNotifier.recheckRoute());
           rethrow;
         }
 

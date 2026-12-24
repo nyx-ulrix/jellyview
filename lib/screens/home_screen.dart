@@ -7,15 +7,15 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
-import 'package:fladder/providers/deluge_provider.dart';
-import 'package:fladder/screens/deluge/get_screen.dart';
 import 'package:fladder/providers/dashboard_mode_provider.dart';
+import 'package:fladder/providers/deluge_provider.dart';
 import 'package:fladder/providers/sync/auto_sync_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/update_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/window_title_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
+import 'package:fladder/screens/deluge/get_screen.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/screens/shared/global_hotkeys.dart';
 import 'package:fladder/seerr/seerr_models.dart';
@@ -25,6 +25,7 @@ import 'package:fladder/widgets/keyboard/slide_in_keyboard.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/adaptive_fab.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/destination_model.dart';
 import 'package:fladder/widgets/navigation_scaffold/navigation_scaffold.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 
 enum HomeTabs {
@@ -94,8 +95,7 @@ void _goToDownloadsIfStillOffline(BuildContext context, WidgetRef ref) {
     if (!context.mounted || !ref.read(offlineStateProvider)) return;
     // Re-probe first: a cold Tailscale tunnel often misses the first 2 s probe.
     final connectivity = ref.read(connectivityStatusProvider.notifier);
-    await connectivity.checkConnectivity(immediate: true);
-    await connectivity.waitForProbe();
+    await connectivity.recheckRoute();
     if (!context.mounted || !ref.read(offlineStateProvider)) return;
     const homeTabs = {DashboardRoute.name, LibraryRoute.name, FavouritesRoute.name, SeerrRoute.name};
     final current = context.router.innerRouterOf<StackRouter>(HomeRoute.name)?.current.name;
@@ -195,7 +195,7 @@ class HomeScreen extends ConsumerWidget {
                   title: context.localized.search,
                   key: Key(e.name.capitalize()),
                   onPressed: () => context.router.navigate(LibrarySearchRoute()),
-                  child: const Icon(IconsaxPlusLinear.search_normal_1),
+                  child: const AppIcon(AppGlyph.search),
                 ),
               );
             case HomeTabs.favorites:

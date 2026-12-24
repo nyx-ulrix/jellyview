@@ -17,6 +17,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/deep_link_helper.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/filled_button_await.dart';
 
 Future<void> openAuthLinkDialog(
@@ -215,7 +216,7 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
                           mainAxisSize: MainAxisSize.min,
                           spacing: 8,
                           children: [
-                            const Icon(IconsaxPlusLinear.close_circle),
+                            const AppIcon(AppGlyph.close),
                             Text(context.localized.close),
                           ],
                         ),

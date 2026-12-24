@@ -4,10 +4,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/focus_provider.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 
 abstract class ItemAction {
@@ -139,7 +139,7 @@ class ItemActionButton extends ItemAction {
               : Row(
                   children: [
                     if (label != null) Expanded(child: label!),
-                    if (selected) Icon(IconsaxPlusBold.tick_circle, size: 24, color: resolvedForegroundColor),
+                    if (selected) AppIcon(AppGlyph.check, size: 24, color: resolvedForegroundColor),
                   ],
                 );
 

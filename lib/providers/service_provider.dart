@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 
@@ -30,6 +29,7 @@ import 'package:fladder/providers/incognito_mode_provider.dart';
 import 'package:fladder/providers/low_resource_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/jellyfin_extension.dart';
 
 const _userSettings = "usersettings";

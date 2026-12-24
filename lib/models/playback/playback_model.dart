@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart' hide ConnectionState;
 
 import 'package:background_downloader/background_downloader.dart';
@@ -26,7 +24,6 @@ import 'package:fladder/models/playback/playback_queue_source.dart';
 import 'package:fladder/models/playback/playback_queue_state.dart';
 import 'package:fladder/models/playback/transcode_playback_model.dart';
 import 'package:fladder/models/playback/tv_playback_model.dart';
-export 'playback_queue_source.dart';
 import 'package:fladder/models/settings/video_player_settings.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/models/video_stream_model.dart';
@@ -38,12 +35,15 @@ import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/bitrate_helper.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/map_bool_helper.dart';
 import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/wrappers/media_control_wrapper.dart';
+
+export 'playback_queue_source.dart';
 
 class Media {
   final String url;
@@ -370,6 +370,11 @@ class PlaybackModelHelper {
     try {
       final userId = ref.read(userProvider)?.id;
       if (userId?.isEmpty == true) return null;
+
+      // The faster route (local or remote) is picked as playback starts, before the stream is requested.
+      if (item is! ChannelModel) {
+        await ref.read(connectivityStatusProvider.notifier).pickRoute(item.id, audio: item is AudioModel);
+      }
 
       final newStreamModel = streamModel ?? item.streamModel;
       final videoPlayerSettings = ref.read(videoPlayerSettingsProvider);

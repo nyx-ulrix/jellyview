@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
+import 'package:fladder/models/syncing/transcode_download_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/sync/auto_sync_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
@@ -13,11 +14,11 @@ import 'package:fladder/screens/settings/settings_list_tile.dart';
 import 'package:fladder/screens/settings/widgets/settings_label_divider.dart';
 import 'package:fladder/screens/settings/widgets/settings_list_group.dart';
 import 'package:fladder/screens/shared/default_alert_dialog.dart';
-import 'package:fladder/models/syncing/transcode_download_model.dart';
-import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/size_formatting.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
+import 'package:fladder/widgets/shared/item_actions.dart';
 
 List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Function setState) {
   final clientSettings = ref.watch(clientSettingsProvider);
@@ -164,7 +165,7 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
             ),
           ),
           SettingsListTile(
-            leading: const Icon(IconsaxPlusLinear.trash),
+            leading: const AppIcon(AppGlyph.trash),
             label: const Text("Auto-delete watched episodes"),
             subLabel: const Text("Remove the download once you finish an episode"),
             onTap: () => ref
@@ -209,7 +210,7 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
                   ),
                   Text("${clientSettings.autoDownloadEpisodeCount}", style: Theme.of(context).textTheme.titleMedium),
                   IconButton(
-                    icon: const Icon(IconsaxPlusLinear.add_circle),
+                    icon: const AppIcon(AppGlyph.plus),
                     onPressed: clientSettings.autoDownloadEpisodeCount >= 10
                         ? null
                         : () => ref

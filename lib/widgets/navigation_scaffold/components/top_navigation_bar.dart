@@ -17,6 +17,7 @@ import 'package:fladder/widgets/navigation_scaffold/components/background_image.
 import 'package:fladder/widgets/navigation_scaffold/components/destination_model.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/navigation_button.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/settings_user_icon.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/horizontal_list.dart';
 
 final topBarNode = FocusScopeNode(debugLabel: 'topBarScope');
@@ -253,7 +254,7 @@ class TopNavigationBar extends ConsumerWidget {
           title: context.localized.search,
           key: const Key("Search"),
           onPressed: () => context.router.navigate(LibrarySearchRoute()),
-          child: const Icon(IconsaxPlusLinear.search_normal_1),
+          child: const AppIcon(AppGlyph.search),
         );
   }
 }

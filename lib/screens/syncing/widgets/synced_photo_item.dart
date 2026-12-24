@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/photos_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
@@ -17,6 +16,7 @@ import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/size_formatting.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/icon_button_await.dart';
 
 class SyncedPhotoItem extends ConsumerWidget {
@@ -77,7 +77,7 @@ class SyncedPhotoItem extends ConsumerWidget {
         if (!hasFile && !downloadTask.hasDownload)
           IconButtonAwait(
             onPressed: () async => await ref.read(syncProvider.notifier).syncSyncedItem(context, syncedItem),
-            icon: const Icon(IconsaxPlusLinear.import_3),
+            icon: const AppIcon(AppGlyph.download),
           )
         else if (hasFile)
           IconButtonAwait(
@@ -96,7 +96,7 @@ class SyncedPhotoItem extends ConsumerWidget {
                 context.localized.cancel,
               );
             },
-            icon: const Icon(IconsaxPlusLinear.trash),
+            icon: const AppIcon(AppGlyph.trash),
           ),
       ].addInBetween(const SizedBox(width: 16)),
     );

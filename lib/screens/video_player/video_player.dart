@@ -56,9 +56,10 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
     SystemChrome.setPreferredOrientations(_openedUpright
         ? const [DeviceOrientation.portraitUp]
         : const [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
-    // Then free rotation again, once the screen has turned back.
-    Future.delayed(
-        const Duration(milliseconds: 1500), () => SystemChrome.setPreferredOrientations(DeviceOrientation.values));
+    // Then hand rotation back to the system once the screen has turned back. An empty list means "follow the
+    // phone's own auto-rotate setting"; listing all four orientations forced full-sensor rotation and so turned
+    // the whole app's rotation on even with the phone's rotation lock on. Only the player rotates.
+    Future.delayed(const Duration(milliseconds: 1500), () => SystemChrome.setPreferredOrientations(const []));
     super.dispose();
   }
 

@@ -6,6 +6,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/providers/directory_browser_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
 
 class ControlLibraryLocationEditor extends StatelessWidget {
@@ -49,7 +50,7 @@ class ControlLibraryLocationEditor extends StatelessWidget {
                     ),
                   );
                 },
-                icon: const Icon(IconsaxPlusBold.add_circle),
+                icon: const AppIcon(AppGlyph.plus),
               )
             ],
           ),
@@ -70,7 +71,7 @@ class ControlLibraryLocationEditor extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(IconsaxPlusLinear.trash),
+                    icon: const AppIcon(AppGlyph.trash),
                     style: IconButton.styleFrom(
                       backgroundColor: Theme.of(context).colorScheme.errorContainer,
                       foregroundColor: Theme.of(context).colorScheme.error,
@@ -135,7 +136,7 @@ class DirectorySelectionDialog extends ConsumerWidget {
                           onPressed: () {
                             Navigator.of(context).pop();
                           },
-                          icon: const Icon(Icons.close),
+                          icon: const AppIcon(AppGlyph.close),
                         )
                     ],
                   ),

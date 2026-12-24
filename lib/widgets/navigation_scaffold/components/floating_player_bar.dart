@@ -18,6 +18,7 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/music_player_bar_content.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/video_player_bar_content.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
 double floatingPlayerHeight(BuildContext context) => switch (AdaptiveLayout.viewSizeOf(context)) {
@@ -114,7 +115,7 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
       ItemActionButton(
         label: Text(context.localized.stop),
         action: () async => ref.read(videoPlayerProvider).stop(),
-        icon: const Icon(IconsaxPlusBold.stop),
+        icon: const AppIcon(AppGlyph.stop),
       ),
     ];
 

@@ -3,13 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/series_model.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/screens/syncing/widgets/download_row.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 /// Episodes the user asked to download that haven't started downloading yet (still being prepared or
 /// waiting in line). Lets the button react the instant it's tapped while the work happens in the background.
@@ -63,7 +64,7 @@ class EpisodeDownloadButton extends ConsumerWidget {
                 color: scheme.primary,
                 backgroundColor: scheme.onSurface.withValues(alpha: 0.12),
               ),
-              Icon(IconsaxPlusLinear.import_3, size: 18, color: scheme.onSurfaceVariant),
+              AppIcon(AppGlyph.download, size: 18, color: scheme.onSurfaceVariant),
             ],
           ),
         );
@@ -72,21 +73,25 @@ class EpisodeDownloadButton extends ConsumerWidget {
     if (synced != null && synced.hasVideoFile && synced.videoFile.existsSync()) {
       return IconButton(
         tooltip: 'Downloaded',
-        onPressed: () {}, // catches the tap so the row doesn't open the episode
-        icon: Icon(IconsaxPlusBold.tick_circle, color: scheme.primary),
+        // Tap: the same options as the Downloads page (play, delete); also stops the row opening the episode.
+        onPressed: () => showDownloadOptions(context, ref, synced, stream),
+        icon: AppIcon(AppGlyph.check, color: scheme.primary),
       );
     }
-    if (stream.task != null) {
+    if (stream.task != null && !stream.status.isFinalState) {
       // Downloading: the ring is drawn round the button as the file arrives (spins while still queued).
       return IconButton(
-          tooltip: 'Downloading', padding: EdgeInsets.zero, onPressed: () {}, icon: ring(value: stream.progress));
+          tooltip: 'Downloading',
+          padding: EdgeInsets.zero,
+          onPressed: synced == null ? () {} : () => showDownloadOptions(context, ref, synced, stream),
+          icon: ring(value: stream.progress));
     }
     if (pending) {
       return IconButton(tooltip: 'Getting ready', padding: EdgeInsets.zero, onPressed: () {}, icon: ring());
     }
     return IconButton(
       tooltip: 'Download',
-      icon: const Icon(IconsaxPlusLinear.import_3),
+      icon: const AppIcon(AppGlyph.download),
       onPressed: () => queueEpisodeDownloads(ref, episode.parentBaseModel, {episode.id},
           messenger: ScaffoldMessenger.maybeOf(context)),
     );

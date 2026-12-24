@@ -10,6 +10,7 @@ import 'package:fladder/screens/control_panel/control_livetv/listing_provider_ed
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 
 class RefreshGuideButton extends ConsumerWidget {
   static const String refreshGuideTaskId = 'bea9b218c97bbf98c5dc1303bdb9a0ca';
@@ -52,7 +53,7 @@ class RefreshGuideButton extends ConsumerWidget {
                   }
                 }
               },
-              icon: const Icon(IconsaxPlusLinear.add),
+              icon: const AppIcon(AppGlyph.plus),
               label: Text(context.localized.addProvider),
             ),
             const SizedBox(width: 8),

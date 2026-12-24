@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/incognito_mode_provider.dart';
@@ -16,6 +15,7 @@ import 'package:fladder/screens/settings/widgets/settings_message_box.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/option_dialogue.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
 List<Widget> buildClientSettingsAdvanced(BuildContext context, WidgetRef ref) {
@@ -65,7 +65,7 @@ List<Widget> buildClientSettingsAdvanced(BuildContext context, WidgetRef ref) {
                         color: isEnabled ? null : Theme.of(context).disabledColor,
                       ),
                     ),
-                    if (isCurrent) const Icon(IconsaxPlusLinear.tick_circle, size: 16),
+                    if (isCurrent) const AppIcon(AppGlyph.check, size: 16),
                   ],
                 );
               }).toList(),
@@ -114,7 +114,7 @@ List<Widget> buildClientSettingsAdvanced(BuildContext context, WidgetRef ref) {
                         color: isEnabled ? null : Theme.of(context).disabledColor,
                       ),
                     ),
-                    if (isCurrent) const Icon(IconsaxPlusLinear.tick_circle, size: 16),
+                    if (isCurrent) const AppIcon(AppGlyph.check, size: 16),
                   ],
                 );
               }).toList(),

@@ -1,9 +1,8 @@
-import 'dart:developer';
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
+import 'package:fladder/util/app_log.dart';
 
 part 'control_device_discovery_provider.freezed.dart';
 part 'control_device_discovery_provider.g.dart';
