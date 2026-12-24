@@ -294,27 +294,62 @@ class _GetScreenState extends ConsumerState<GetScreen> {
   }
 
   Future<void> editUrl() async {
-    final controller = TextEditingController(text: ref.read(delugeUrlProvider));
-    final url = await showDialog<String>(
+    final home = TextEditingController(text: ref.read(delugeUrlProvider));
+    final away = TextEditingController(text: ref.read(delugeAwayUrlProvider));
+    String? awayError;
+    final saved = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Media server address'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.url,
-          autocorrect: false,
-          decoration: const InputDecoration(hintText: 'https://wehavedelugeathome.<tailnet>.ts.net'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Save')),
-        ],
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) {
+          void save() {
+            if (!saveDelugeAwayUrl(ref, away.text)) {
+              return setState(() => awayError = 'This address has to start with https://');
+            }
+            saveDelugeUrl(ref, home.text);
+            Navigator.pop(context, true);
+          }
+
+          return AlertDialog(
+            title: const Text('Media server address'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 16,
+              children: [
+                TextField(
+                  controller: home,
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    labelText: 'At home or on Tailscale',
+                    hintText: 'https://wehavedelugeathome.<tailnet>.ts.net',
+                  ),
+                ),
+                TextField(
+                  controller: away,
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  onSubmitted: (_) => save(),
+                  decoration: InputDecoration(
+                    labelText: 'Away, without Tailscale (optional)',
+                    helperText: 'Your Jellyfin sign-in is sent to this address, so only enter your own.',
+                    helperMaxLines: 2,
+                    errorText: awayError,
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+              FilledButton(onPressed: save, child: const Text('Save')),
+            ],
+          );
+        },
       ),
     );
-    controller.dispose();
-    if (url == null) return;
-    saveDelugeUrl(ref, url);
-    await refresh();
+    home.dispose();
+    away.dispose();
+    if (saved == true) await refresh();
   }
 
   @override

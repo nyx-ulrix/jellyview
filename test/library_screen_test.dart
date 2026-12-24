@@ -119,7 +119,7 @@ class _FakeApi extends DelugeApi {
       };
 
   @override
-  Future<dynamic> post(String path, Map<String, dynamic> body) async {
+  Future<dynamic> post(String path, Map<String, dynamic> body, [Duration? timeout]) async {
     posts.add((path, body));
     return {'ok': true, 'command': 5, 'locked': true, 'searching': 12, 'cancelled': 1};
   }

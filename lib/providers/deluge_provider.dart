@@ -114,11 +114,11 @@ class DelugeApi {
   }
 
   /// POSTs need this header plus JSON; the server rejects anything else (its CSRF guard).
-  Future<dynamic> post(String path, Map<String, dynamic> body) async {
+  Future<dynamic> post(String path, Map<String, dynamic> body, [Duration timeout = const Duration(seconds: 30)]) async {
     final res = await _send((auth) => http
         .post(_uri(path),
             headers: {...auth, 'X-Requested-With': 'get', 'Content-Type': 'application/json'}, body: jsonEncode(body))
-        .timeout(const Duration(seconds: 30)));
+        .timeout(timeout));
     return _decode(res);
   }
 
@@ -264,7 +264,7 @@ class DelugeApi {
       Map<String, dynamic>.from(await get('/api/packs', {'id': '$showId'}, _trackerSearch) as Map);
 
   Future<Map<String, dynamic>> grabPack(int showId, String guid, int indexerId) async => Map<String, dynamic>.from(
-      await post('/api/packs/grab', {'id': showId, 'guid': guid, 'indexerId': indexerId}) as Map);
+      await post('/api/packs/grab', {'id': showId, 'guid': guid, 'indexerId': indexerId}, _trackerSearch) as Map);
 
   // ---- Uploading your own files (.mkv, .mp4, .srt) ----
   Future<dynamic> checkUpload(String name, int size) => get('/api/upload/check', {'name': name, 'size': '$size'});
@@ -300,8 +300,10 @@ class DelugeApi {
 
   /// Files the upload into the library: {done} for a subtitle, {command} to follow for a video.
   Future<Map<String, dynamic>> importUpload(String uploadId, String kind, int itemId, {int? episode}) async =>
-      Map<String, dynamic>.from(await post('/api/upload/import',
-          {'id': uploadId, 'kind': kind, 'item': itemId, if (episode != null) 'episode': episode}) as Map);
+      Map<String, dynamic>.from(await post(
+          '/api/upload/import',
+          {'id': uploadId, 'kind': kind, 'item': itemId, if (episode != null) 'episode': episode},
+          const Duration(minutes: 2)) as Map);
 
   Future<Map<String, dynamic>> uploadStatus(String uploadId, String kind, int command) async =>
       Map<String, dynamic>.from(
