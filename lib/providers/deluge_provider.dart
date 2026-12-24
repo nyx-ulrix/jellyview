@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,8 +8,10 @@ import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 
 /// Client for the "We have Deluge at home" dashboard (nyx-ulrix/media-stack, app/server.py).
-/// The server only answers the home network / Tailscale and has no login, so no credentials are sent.
+/// At home or on Tailscale the server has no login, so no credentials are sent there. Away from both, requests go
+/// to its locked gate, which answers only the owner's Jellyfin account: that one gets the Jellyfin token.
 const _urlKey = 'delugeUrl';
+const _awayUrlKey = 'delugeAwayUrl';
 
 /// Dashboard address. Defaults to the same tailnet as the Jellyfin server
 /// (`jellyfin.<tailnet>.ts.net` -> `wehavedelugeathome.<tailnet>.ts.net`); can be overridden in the Get tab.
@@ -27,38 +30,103 @@ void saveDelugeUrl(WidgetRef ref, String url) {
   ref.read(delugeUrlProvider.notifier).state = clean;
 }
 
-final delugeApiProvider = Provider<DelugeApi>((ref) => DelugeApi(ref.watch(delugeUrlProvider)));
+/// Address of the locked gate, used only when [delugeUrlProvider] can't be reached. Empty = off.
+final delugeAwayUrlProvider =
+    StateProvider<String>((ref) => ref.read(sharedPreferencesProvider).getString(_awayUrlKey) ?? '');
+
+/// Returns false, saving nothing, unless [url] is empty or https: the sign-in token is sent to it.
+bool saveDelugeAwayUrl(WidgetRef ref, String url) {
+  final clean = url.trim().replaceAll(RegExp(r'/+$'), '');
+  if (clean.isNotEmpty && !isSafeAwayUrl(clean)) return false;
+  ref.read(sharedPreferencesProvider).setString(_awayUrlKey, clean);
+  ref.read(delugeAwayUrlProvider.notifier).state = clean;
+  return true;
+}
+
+/// https only (plain http just for this device itself, in tests).
+bool isSafeAwayUrl(String url) {
+  final uri = Uri.tryParse(url);
+  if (uri == null || uri.host.isEmpty || uri.userInfo.isNotEmpty) return false;
+  return uri.scheme == 'https' || (uri.scheme == 'http' && uri.host == '127.0.0.1');
+}
+
+final delugeApiProvider = Provider<DelugeApi>((ref) => DelugeApi(
+      ref.watch(delugeUrlProvider),
+      away: ref.watch(delugeAwayUrlProvider),
+      token: () => ref.read(userProvider)?.credentials.token ?? '',
+    ));
 
 class DelugeApi {
-  DelugeApi(this.base);
+  DelugeApi(this.base, {this.away = '', this.token});
   final String base;
+  final String away;
+  final String Function()? token;
+
+  bool _useAway = false;
+  DateTime? _routeUntil;
+  Future<void>? _choosing;
+
+  /// Picks home or away before a request instead of retrying after a failed one, so nothing is ever sent twice.
+  Future<void> _chooseRoute() async {
+    if (away.isEmpty || !isSafeAwayUrl(away)) return;
+    if (_routeUntil?.isAfter(DateTime.now()) ?? false) return;
+    await (_choosing ??= _probeHome().whenComplete(() => _choosing = null));
+  }
+
+  Future<void> _probeHome() async {
+    try {
+      final res = await http.get(_uri('/api/site', null, base)).timeout(const Duration(seconds: 3));
+      _useAway = res.statusCode != 200;
+    } catch (_) {
+      _useAway = true;
+    }
+    _routeUntil = DateTime.now().add(const Duration(minutes: 1));
+  }
+
+  /// A failed connection usually means the network changed: check the route again next time.
+  Future<T> _send<T>(Future<T> Function(Map<String, String> auth) request) async {
+    await _chooseRoute();
+    final t = _useAway ? token?.call() ?? '' : '';
+    try {
+      return await request({if (t.isNotEmpty) 'Authorization': 'MediaBrowser Token="$t"'});
+    } on http.ClientException {
+      _routeUntil = null;
+      rethrow;
+    } on TimeoutException {
+      _routeUntil = null;
+      rethrow;
+    }
+  }
 
   /// Searching every tracker can take a minute or two.
   static const _trackerSearch = Duration(minutes: 4);
 
-  Uri _uri(String path, [Map<String, String>? query]) {
-    final uri = Uri.parse(base);
+  Uri _uri(String path, [Map<String, String>? query, String? server]) {
+    final uri = Uri.parse(server ?? (_useAway ? away : base));
     if (uri.scheme != 'https' && uri.scheme != 'http')
       throw const FormatException('Set the media server address first.');
     return uri.replace(path: path, queryParameters: query);
   }
 
   Future<dynamic> get(String path, [Map<String, String>? query, Duration timeout = const Duration(seconds: 20)]) async {
-    final res = await http.get(_uri(path, query)).timeout(timeout);
+    final res = await _send((auth) => http.get(_uri(path, query), headers: auth).timeout(timeout));
     return _decode(res);
   }
 
   /// POSTs need this header plus JSON; the server rejects anything else (its CSRF guard).
   Future<dynamic> post(String path, Map<String, dynamic> body) async {
-    final res = await http
+    final res = await _send((auth) => http
         .post(_uri(path),
-            headers: {'X-Requested-With': 'get', 'Content-Type': 'application/json'}, body: jsonEncode(body))
-        .timeout(const Duration(seconds: 30));
+            headers: {...auth, 'X-Requested-With': 'get', 'Content-Type': 'application/json'}, body: jsonEncode(body))
+        .timeout(const Duration(seconds: 30)));
     return _decode(res);
   }
 
   dynamic _decode(http.Response res) {
     final data = res.body.isEmpty ? null : jsonDecode(res.body);
+    if (res.statusCode == 404 && _useAway) {
+      throw Exception('The media server refused this account. Sign in with the account it was set up for.');
+    }
     if (res.statusCode != 200) {
       throw Exception(data is Map && data['error'] != null ? data['error'] : 'Server error ${res.statusCode}');
     }
@@ -204,25 +272,30 @@ class DelugeApi {
   /// Streams the file, so a many-gigabyte video never sits in memory. Returns {id, type}.
   Future<Map<String, dynamic>> upload(String name, int size, Stream<List<int>> bytes,
       {void Function(double progress)? onProgress}) async {
-    final req = http.StreamedRequest('PUT', _uri('/api/upload', {'name': name}))
-      ..headers['X-Requested-With'] = 'get'
-      ..contentLength = size;
-    final client = http.Client();
-    try {
-      final response = client.send(req);
-      var sent = 0;
-      // addStream waits for the socket, so progress follows what was really sent. If the server refuses the
-      // upload early the connection drops; the response then carries the reason.
-      final body = req.sink.addStream(bytes.map((chunk) {
-        sent += chunk.length;
-        if (size > 0) onProgress?.call(sent / size);
-        return chunk;
-      })).whenComplete(req.sink.close);
-      body.ignore();
-      return Map<String, dynamic>.from(_decode(await http.Response.fromStream(await response)) as Map);
-    } finally {
-      client.close();
-    }
+    return _send((auth) async {
+      final req = http.StreamedRequest('PUT', _uri('/api/upload', {'name': name}))
+        ..headers.addAll({...auth, 'X-Requested-With': 'get'})
+        ..followRedirects = false
+        ..contentLength = size;
+      final client = http.Client();
+      try {
+        final response = client.send(req);
+        var sent = 0;
+        // addStream waits for the socket, so progress follows what was really sent. If the server refuses the
+        // upload early the connection drops; the response then carries the reason.
+        req.sink
+            .addStream(bytes.map((chunk) {
+              sent += chunk.length;
+              if (size > 0) onProgress?.call(sent / size);
+              return chunk;
+            }))
+            .whenComplete(req.sink.close)
+            .ignore();
+        return Map<String, dynamic>.from(_decode(await http.Response.fromStream(await response)) as Map);
+      } finally {
+        client.close();
+      }
+    });
   }
 
   /// Files the upload into the library: {done} for a subtitle, {command} to follow for a video.
