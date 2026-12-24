@@ -14,7 +14,11 @@ import 'package:fladder/providers/user_provider.dart';
 
 class _Online extends ConnectivityStatus {
   @override
-  ConnectionState build() => ConnectionState.wifi;
+  ConnectionState build() {
+    ref.listen(userProvider, (_, __) {}); // like the real one
+    return ConnectionState.wifi;
+  }
+
   @override
   Future<void> recheckRoute() async {}
 }

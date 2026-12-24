@@ -211,7 +211,8 @@ class User extends _$User {
     }
     if (response == null || !response.isSuccessful) {
       // Offline it is kept on this device and sent later.
-      if (ref.read(connectivityStatusProvider) != ConnectionState.offline) {
+      // Through the container: that provider listens to this one.
+      if (ref.container.read(connectivityStatusProvider) != ConnectionState.offline) {
         FladderSnack.show("Couldn't save that. Please try again.");
       }
       return null;
