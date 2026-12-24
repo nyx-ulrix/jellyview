@@ -113,7 +113,7 @@ class AuthLinkData {
       );
 
   static AuthLinkData? parse(String encoded) {
-    String removeUrlPrefix = encoded.trim().replaceFirst(RegExp(r'^fladder:\/\/\/?login\?authLink='), '');
+    String removeUrlPrefix = encoded.trim().replaceFirst(RegExp(r'^(?:jellyview|fladder):\/\/\/?login\?authLink='), '');
     try {
       final pad = removeUrlPrefix.length % 4;
       if (pad != 0) {

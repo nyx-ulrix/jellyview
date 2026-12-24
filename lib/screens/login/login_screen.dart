@@ -48,19 +48,29 @@ class _LoginPageState extends ConsumerState<LoginScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(authProvider.notifier).initModel();
-      if (widget.authLink != null) {
-        final data = AuthLinkData.parse(widget.authLink!);
-        if (data != null) {
-          initLink(data);
-        } else {
-          FladderSnack.show("Invalid auth link");
-        }
-      }
+      openAuthLink();
     });
   }
 
+  @override
+  void didUpdateWidget(LoginScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A login link opened while this screen is already showing.
+    if (widget.authLink != oldWidget.authLink) WidgetsBinding.instance.addPostFrameCallback((_) => openAuthLink());
+  }
+
+  void openAuthLink() {
+    if (!mounted || widget.authLink == null) return;
+    final data = AuthLinkData.parse(widget.authLink!);
+    if (data != null) {
+      initLink(data);
+    } else {
+      FladderSnack.show("Invalid auth link");
+    }
+  }
+
   Future<void> initLink(AuthLinkData value) async {
-    parsedAuthLink = value;
+    setState(() => parsedAuthLink = value);
     ref.read(authProvider.notifier).addNewUser();
   }
 
@@ -117,6 +127,7 @@ class _LoginPageState extends ConsumerState<LoginScreen> {
                         AnimatedFadeSize(
                           child: switch (screen) {
                             LoginScreenType.login || LoginScreenType.code => LoginScreenCredentials(
+                                key: ValueKey(parsedAuthLink),
                                 authLinkData: parsedAuthLink,
                               ),
                             _ => LoginUserGrid(
