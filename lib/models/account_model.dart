@@ -13,7 +13,6 @@ import 'package:local_auth/local_auth.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/credentials_model.dart';
 import 'package:fladder/models/library_filters_model.dart';
-import 'package:fladder/models/seerr_credentials_model.dart';
 import 'package:fladder/models/settings/home_settings_model.dart';
 import 'package:fladder/util/localization_helper.dart';
 
@@ -33,13 +32,11 @@ abstract class AccountModel with _$AccountModel {
     @Default(false) bool askForAuthOnLaunch,
     @Default("") String localPin,
     @CredentialsConverter() required CredentialsModel credentials,
-    SeerrCredentialsModel? seerrCredentials,
     @Default([]) List<String> latestItemsExcludes,
     @Default([]) List<String> searchQueryHistory,
     @Default(false) bool quickConnectState,
     @Default([]) List<LibraryFiltersModel> libraryFilters,
     @Default(false) bool updateNotificationsEnabled,
-    @Default(false) bool seerrRequestsEnabled,
     @Default(false) bool includeHiddenViews,
     bool? incognitoMode,
 

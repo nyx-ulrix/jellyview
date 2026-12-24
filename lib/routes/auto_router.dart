@@ -70,10 +70,6 @@ final List<AutoRoute> homeRoutes = [
     path: 'dashboard',
   ),
   AutoRoute(
-    page: SeerrRoute.page,
-    path: 'seerr',
-  ),
-  AutoRoute(
     page: FavouritesRoute.page,
     path: 'favourites',
   ),
@@ -100,8 +96,6 @@ final List<AutoRoute> detailsRoutes = [
     usesPathAsKey: true,
   ),
   AutoRoute(page: LiveTvRoute.page, path: 'live-tv'),
-  AutoRoute(page: SeerrSearchRoute.page, path: 'seerr-search'),
-  AutoRoute(page: SeerrDetailsRoute.page, path: 'seerr/:mediaType/:tmdbId'),
 ];
 
 final List<AutoRoute> _defaultRoutes = [

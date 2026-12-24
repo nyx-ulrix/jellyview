@@ -552,7 +552,7 @@
     },
     "selected": "Wybrano",
     "invalidUrlDesc": "URL musi się zaczynać od http(s)://",
-    "settingsProfileDesc": "Ekran blokady, Lokalne URL, Seerr",
+    "settingsProfileDesc": "Ekran blokady, Lokalne URL",
     "settingsPosterSlider": "Pokaż suwak skalowania",
     "lockscreen": "Blokada ekranu",
     "mediaTypeBase": "Typ bazowy",
@@ -958,39 +958,6 @@
             }
         }
     },
-    "popularity": "Popularność",
-    "contentRating": "Ocena treści",
-    "runtimeMinutesTitle": "Czas trwania (minuty)",
-    "runtimeRangeMinutes": "{min} - {max} minut",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Dostawcy ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Preferowany język napisów",
     "settingsProfileSubtitleMode": "Tryb napisów",
     "subtitlePlaybackModeDefault": "Domyślnie",
@@ -1011,7 +978,6 @@
     },
     "autoNextOffSmartDesc": "Pokazuje ekran następnego elementu gdy napisy końcowe się zaczynają jeśli pozostało nie więcej niż 10 sekund po napisach. Inaczej pokazuje ekran następnego elementu z 30 sekundami czasu odtwarzania pozostałego",
     "unableToPlayMedia": "Wystąpił błąd podczas wyszukiwania kompatybilnego typu mediów",
-    "deleteRequestConfirmation": "Czy jesteś pewien, że chcesz usunąć to żądanie?",
     "libraryFiltersRemoveAllConfirm": "To usunie wszystkie zapisane filtry dla każdej biblioteki",
     "deviceOrientationLandscapeLeft": "Poziomo Lewy",
     "deviceOrientationLandscapeRight": "Poziomo Prawy",
@@ -1475,49 +1441,9 @@
         }
     },
     "recentlyAdded": "Ostatnio dodano",
-    "recentRequests": "Ostatnie żądania",
-    "trending": "Popularne",
-    "popularMovies": "Popularne filmy",
-    "popularSeries": "Popularne seriale",
-    "expectedMovies": "Oczekiwane filmy",
-    "expectedSeries": "Oczekiwane seriale",
-    "requestConfiguration": "Konfiguracja Żądania",
-    "qualityProfile": "Profil Jakości",
-    "selectProfile": "Wybierz profil",
-    "rootFolder": "Folder główny",
-    "selectFolder": "Wybierz folder",
     "tags": "Tagi",
-    "noTags": "Brak tagów",
-    "requestAs": "Zażądaj jako",
-    "requestQuotaStatus": "{remaining} z {limit} pozostało (resetuje się co {days} dni)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Limit żądań osiągnięty dla {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Wyślij żądanie",
-    "noOverviewAvailable": "Brak dostępnego przeglądu.",
     "downloading": "pobieranie",
     "request": "Żądanie",
-    "requestMore": "Zażądaj więcej",
-    "viewRequest": "Wyświetl żądanie",
-    "email": "Email",
     "username": "Nazwa użytkownika",
     "ok": "OK",
     "transcodeInfoTitle": "Informacje o Transkodowaniu",
@@ -1529,108 +1455,12 @@
     "bitrateLabel": "Bitrate",
     "kbps": "kbps",
     "resolutionLabel": "Rozdzielczość",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Nie skonfigurowano",
-    "seerrLoadingUser": "Ładowanie użytkownika",
-    "seerrUnknownUser": "Nieznany użytkownik",
-    "loggedInAs": "Zalogowano jako {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Serwer Seerr",
-    "seerrAuthenticateLocal": "Seerr uwierzytelnianie (lokalne)",
-    "rootFolderDefaultLabel": "{folder} (Domyślny)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Ten serial jest anime.",
-    "seerrAutoApproveNotice": "Żądania które złożysz są automatycznie zatwierdzane.",
-    "seerrPermissionDenied": "Nie masz uprawnień aby zażądać tego typu mediów.",
-    "seerrRequestStatusPending": "Oczekujące",
-    "seerrRequestStatusApproved": "Zatwierdzone",
-    "seerrRequestStatusDeclined": "Odrzucone",
-    "seerrRequestStatusFailed": "Nieudane",
-    "seerrRequestStatusCompleted": "Ukończone",
-    "seerrMediaStatusProcessing": "Przetwarzanie",
-    "seerrMediaStatusPartiallyAvailable": "Częściowo Dostępne",
-    "seerrMediaStatusAvailable": "Dostępne",
-    "seerrMediaStatusBlacklisted": "Na Czarnej Liście",
-    "seerrMediaStatusDeleted": "Usunięte",
-    "seerrAuthApiKey": "Klucz API",
-    "seerrAuthLocal": "Lokalne",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Nie udało się pobrać użytkownika z Seerr",
-    "seerrEnterServerUrlFirst": "Najpierw wprowadź URL serwera Seerr",
-    "seerrUrlSchemeWarning": "Nie można było automatycznie wykryć schematu URL. Domyślnie https://. Dodaj przedrostek http:// jeśli twój serwer nie używa HTTPS.",
-    "seerrApiKeySaved": "Klucz API zapisany",
-    "seerrLoggedIn": "Zalogowano do Seerr",
-    "seerrConnectedToServer": "Połączono z serwerem Seerr: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "Niestandardowe nagłówki",
-    "seerrHeader": "Nagłówek",
-    "seerrHeaderValue": "Wartość",
-    "emailUsername": "Email/Nazwa użytkownika",
-    "discover": "Odkryj",
     "sponsor": "Sponsor",
     "sponsorMessage": "Jeśli lubisz używać Fladdera, rozważ wspieranie projektu aby wspomóc ciągły rozwój i ulepszenia. Dzięki za Twoje wsparcie!",
     "min": "min",
     "max": "maks",
-    "manageRequest": "Zarządzaj żądaniem",
-    "requestAll": "Zażądaj wszystkie",
-    "openInSeerr": "Otwórz w Seerr",
-    "openInSonarr": "Otwórz w Sonarr",
-    "openInRadarr": "Otwórz w Radarr",
-    "removeFromSonarr": "Usuń z Sonarr",
-    "removeFromRadarr": "Usuń z Radarr",
-    "markAllSeasonsAsAvailable": "Oznacz wszystkie sezony jako dostępne",
-    "markAsAvailable": "Oznacz jako dostępne",
-    "deleteData": "Usuń dane",
-    "removeSeriesFromSonarrConfirm": "Usunąć ten serial z Sonarr? To usunie wszystkie dane, WŁĄCZNIE z plikami.",
-    "removeMovieFromRadarrConfirm": "Usunąć ten film z Radarr? To usunie wszystkie dane, WŁĄCZNIE z plikami.",
-    "removedFromSonarr": "Usunięty z Sonarr",
-    "removedFromRadarr": "Usunięty z Radarr",
-    "markAllSeasonsAsAvailableConfirm": "Oznacz wszystkie sezony jako dostępne?",
-    "markAsAvailableConfirm": "Oznacz jako dostępne?",
-    "markedAsAvailable": "Oznaczono jako dostępne",
-    "deleteSeerrDataConfirm": "Usunąć wszystkie pliki z Seerr? Ta akcja nie może być cofnięta.\nJeśli dane są nadal obecne w {service}, mogą być ponownie zaimportowane.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Dane usunięte",
-    "approve": "Zatwierdź",
     "decline": "Odrzuć",
-    "pendingRequests": "{count, plural, one{{count} oczekujące żądanie} few{{count} oczekujące żądania} many{{count} oczekujących żądań} other{{count} oczekujących żądań}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Przetwarzanie",
-    "seerrDetails": "Szczegóły Seerr",
     "watch": "Obejrzyj",
     "watchChannel": "Obejrzyj {channel}",
     "@watchChannel": {
@@ -1791,20 +1621,10 @@
     "notifications": "Powiadomienia",
     "showNewItemNotificationTitle": "Powiadomienia dla elementów biblioteki",
     "notificationChannelDescription": "Powiadomienia dla nowo dodanych elementów",
-    "seerrRequestNotifications": "Powiadomienia dla żądań Seerr",
     "notificationNewEpisodes": "Nowe dodane odcinki",
     "notificationNewItems": "{count, plural, one{{count} nowy element} few{{count} nowe elementy} many{{count} nowych elementów} other{{count} nowych elementów}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} nowe żądanie} few{{count} nowe żądania} many{{count} nowych żądań} other{{count} nowych żądań}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -1836,15 +1656,6 @@
     "settingsBlurEffectsDesc": "Włącz efekty rozmycia w interfejsie. Wyłączenie tego może poprawić wydajność na słabszych urządzeniach.",
     "profileSettingsOpenAuthAtLaunch": "Pokaż metodę uwierzytelniania na blokadzie aplikacji",
     "toggleSidebar": "Przełącz pasek boczny",
-    "requestedSuccessForItem": "Pomyślnie zażądano {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Dane Łącza",
     "passwordNotRequired": "Nie wymagane, pozostaw puste aby nie uwzględniać hasła w łączu",
     "authLinkButtonToolTip": "Otwórz dialog łącza auth",
@@ -1884,7 +1695,6 @@
         }
     },
     "today": "Dzisiaj",
-    "viewTrailer": "Zobacz zwiastun",
     "gestures": "Gesty",
     "enableEdgeGesturesTitle": "Włącz gęsty krawędziowe",
     "enableEdgeGesturesDesc": "Kontroluj jasność i głośność przez pociągnięcie w górę lub w dół na krawędziach ekranu",
@@ -1928,8 +1738,6 @@
             }
         }
     },
-    "seerrMovies": "Odkryj filmy",
-    "seerrSeries": "Odkryj seriale",
     "seekForwardInstant": "Przewiń do przodu (natychmiast)",
     "seekBackInstant": "Przewiń do tyłu (natychmiast)",
     "addToQueue": "Dodaj do kolejki",

@@ -588,7 +588,6 @@
             }
         }
     },
-    "popularity": "Suosio",
     "reWatch": "Katso uudelleen",
     "read": "Lue {item}",
     "@read": {
@@ -622,7 +621,6 @@
     "refreshPopupContentMetadata": "Metatiedot päivitetään hallintapaneelissa käyttöön otettujen asetusten ja internetpalveluiden perusteella.",
     "related": "Liittyvät",
     "releaseDate": "Julkaisupäivä",
-    "contentRating": "Sisältöluokitus",
     "removeAsFavorite": "Poista suosikeista",
     "removeFromCollection": "Poista kokoelmasta",
     "removeFromPlaylist": "Poista soittolistalta",
@@ -643,37 +641,6 @@
     "retrievePublicListOfUsers": "Hae julkinen käyttäjäluettelo",
     "retry": "Yritä uudelleen",
     "runTime": "Kesto",
-    "runtimeMinutesTitle": "Kesto (minuuttia)",
-    "runtimeRangeMinutes": "{min} - {max} minuuttia",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Palveluntarjoajat ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "save": "Tallenna",
     "saved": "Tallennettu",
     "scanBiometricHint": "Vahvista henkilöllisyys",
@@ -780,7 +747,7 @@
     "settingsPlayerVideoHWAccelTitle": "Laitteistokiihdytys",
     "settingsPosterPinch": "Skaalaa julisteita nipistyszoomilla",
     "settingsPosterSize": "Julisteen koko",
-    "settingsProfileDesc": "Lukitusnäyttö, Paikallinen URL, Seerr",
+    "settingsProfileDesc": "Lukitusnäyttö, Paikallinen URL",
     "settingsProfileTitle": "Profiili",
     "settingsProfileSubtitleLanguage": "Ensisijainen tekstityskieli",
     "anyLanguage": "Mikä tahansa kieli",
@@ -1089,7 +1056,6 @@
         }
     },
     "deleteFilterConfirmation": "Haluatko varmasti poistaa tämän suodattimen?",
-    "deleteRequestConfirmation": "Haluatko varmasti poistaa tämän pyynnön?",
     "libraryFiltersLimitReached": "Suodattimien yläraja saavutettu (10), poista joitakin suodattimia",
     "libraryFiltersRemoveAll": "Poista kaikki suodattimet",
     "libraryFiltersRemoveAllConfirm": "Tämä poistaa kaikki tallennetut suodattimet jokaisesta kirjastosta",
@@ -1745,49 +1711,9 @@
     "recentlyPlayed": "Äskettäin toistetut",
     "recentlyFavorited": "Äskettäin suosikkeihin lisätyt",
     "mostPlayed": "Eniten toistetut",
-    "recentRequests": "Viimeisimmät pyynnöt",
-    "trending": "Suosittua",
-    "popularMovies": "Suositut elokuvat",
-    "popularSeries": "Suositut sarjat",
-    "expectedMovies": "Odotetut elokuvat",
-    "expectedSeries": "Odotetut sarjat",
-    "requestConfiguration": "Pyynnön määritykset",
-    "qualityProfile": "Laatuprofiili",
-    "selectProfile": "Valitse profiili",
-    "rootFolder": "Juurikansio",
-    "selectFolder": "Valitse kansio",
     "tags": "Tunnisteet",
-    "noTags": "Ei tunnisteita",
-    "requestAs": "Pyydä käyttäjänä",
-    "requestQuotaStatus": "{remaining}/{limit} jäljellä (nollautuu {days} päivän välein)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Pyyntöraja saavutettu tyypille {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Lähetä pyyntö",
-    "noOverviewAvailable": "Yhteenvetoa ei ole saatavilla.",
     "downloading": "ladataan",
     "request": "Pyydä",
-    "requestMore": "Pyydä lisää",
-    "viewRequest": "Näytä pyyntö",
-    "email": "Sähköposti",
     "username": "Käyttäjänimi",
     "ok": "OK",
     "transcodeInfoTitle": "Transkoodaustiedot",
@@ -1799,109 +1725,12 @@
     "bitrateLabel": "Bittinopeus",
     "kbps": "kbps",
     "resolutionLabel": "Tarkkuus",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Ei määritetty",
-    "seerrLoadingUser": "Ladataan käyttäjää",
-    "seerrUnknownUser": "Tuntematon käyttäjä",
-    "loggedInAs": "Kirjautuneena käyttäjänä {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr-palvelin",
-    "seerrAuthenticateLocal": "Seerr-todennus (paikallinen)",
-    "rootFolderDefaultLabel": "{folder} (oletus)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Tämä sarja on anime.",
-    "seerrAutoApproveNotice": "Lähettämäsi pyynnöt hyväksytään automaattisesti.",
-    "seerrPermissionDenied": "Sinulla ei ole oikeutta pyytää tätä mediatyyppiä.",
-    "seerrRequestStatusPending": "Odottaa",
-    "seerrRequestStatusApproved": "Hyväksytty",
-    "seerrRequestStatusDeclined": "Hylätty",
-    "seerrRequestStatusFailed": "Epäonnistui",
-    "seerrRequestStatusCompleted": "Valmis",
-    "seerrMediaStatusProcessing": "Käsitellään",
-    "seerrMediaStatusPartiallyAvailable": "Osittain saatavilla",
-    "seerrMediaStatusAvailable": "Saatavilla",
-    "seerrMediaStatusBlacklisted": "Estolistalla",
-    "seerrMediaStatusDeleted": "Poistettu",
-    "seerrAuthApiKey": "API-avain",
-    "seerrAuthLocal": "Paikallinen",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Käyttäjän haku Seerristä epäonnistui",
-    "seerrEnterServerUrlFirst": "Anna ensin Seerr-palvelimen URL-osoite",
-    "seerrUrlSchemeWarning": "URL-skeemaa ei voitu tunnistaa automaattisesti. Käytetään oletuksena https://. Lisää eteen http://, jos palvelimesi ei käytä HTTPS:ää.",
-    "seerrApiKeySaved": "API-avain tallennettu",
-    "seerrLoggedIn": "Kirjauduttu sisään Seerriin",
-    "seerrConnectedToServer": "Yhdistetty Seerr-palvelimeen: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "Mukautetut otsakkeet",
-    "seerrHeader": "Otsake",
-    "seerrHeaderValue": "Arvo",
-    "emailUsername": "Sähköposti/käyttäjänimi",
-    "discover": "Löydä",
     "sponsor": "Tue projektia",
     "sponsorMessage": "Jos pidät Fladderin käytöstä, harkitse projektin tukemista jatkuvan kehityksen ja parannusten ylläpitämiseksi. Kiitos tuestasi!",
     "min": "min",
     "max": "max",
-    "manageRequest": "Hallinnoi pyyntöä",
-    "requestAll": "Pyydä kaikki",
-    "openInSeerr": "Avaa Seerrissä",
-    "openInSonarr": "Avaa Sonarrissa",
-    "openInRadarr": "Avaa Radarrissa",
-    "removeFromSonarr": "Poista Sonarrista",
-    "removeFromRadarr": "Poista Radarrista",
-    "markAllSeasonsAsAvailable": "Merkitse kaikki kaudet saataville",
-    "markAsAvailable": "Merkitse saatavilla olevaksi",
-    "deleteData": "Poista tiedot",
-    "removeSeriesFromSonarrConfirm": "Poistetaanko tämä sarja Sonarrista? Tämä poistaa kaikki tiedot, MYÖS tiedostot.",
-    "removeMovieFromRadarrConfirm": "Poistetaanko tämä elokuva Radarrista? Tämä poistaa kaikki tiedot, MYÖS tiedostot.",
-    "removedFromSonarr": "Poistettu Sonarrista",
-    "removedFromRadarr": "Poistettu Radarrista",
-    "markAllSeasonsAsAvailableConfirm": "Merkitäänkö kaikki kaudet saataville?",
-    "markAsAvailableConfirm": "Merkitäänkö saatavilla olevaksi?",
-    "markedAsAvailable": "Merkitty saatavilla olevaksi",
-    "deleteSeerrDataConfirm": "Poistetaanko kaikki tiedostot Seerristä? Tätä toimintoa ei voi kumota.\nJos tiedot ovat yhä palvelussa {service}, ne saatetaan tuoda uudelleen.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Tiedot poistettu",
-    "approve": "Hyväksy",
     "decline": "Hylkää",
-    "pendingRequests": "{count, plural, other{Ei odottavia pyyntöjä} one{{count} odottava pyyntö} two{{count} odottavaa pyyntöä}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Käsitellään",
-    "seerrDetails": "Seerr-tiedot",
-    "viewTrailer": "Katso traileri",
     "watch": "Katso",
     "watchChannel": "Katso {channel}",
     "@watchChannel": {
@@ -2075,20 +1904,10 @@
     "notifications": "Ilmoitukset",
     "showNewItemNotificationTitle": "Kirjaston kohteiden ilmoitukset",
     "notificationChannelDescription": "Ilmoitukset uusista lisätyistä kohteista",
-    "seerrRequestNotifications": "Seerr-pyyntöjen ilmoitukset",
     "notificationNewEpisodes": "Uusia jaksoja lisätty",
     "notificationNewItems": "{count, plural, one{{count} uusi kohde} other{{count} uutta kohdetta}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} uusi pyyntö} other{{count} uutta pyyntöä}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -2120,15 +1939,6 @@
     "settingsBlurEffectsDesc": "Ota sumennustehosteet käyttöön käyttöliittymässä. Tämän poistaminen käytöstä voi parantaa suorituskykyä heikkotehoisemmilla laitteilla.",
     "profileSettingsOpenAuthAtLaunch": "Näytä todennustapa sovelluslukituksessa",
     "toggleSidebar": "Näytä tai piilota sivupalkki",
-    "requestedSuccessForItem": "Kohde {itemName} pyydettiin onnistuneesti",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Linkin tiedot",
     "passwordNotRequired": "Ei pakollinen, jätä tyhjäksi jos et halua sisällyttää salasanaa linkkiin",
     "authLinkButtonToolTip": "Avaa todennuslinkin valintaikkuna",
@@ -2180,8 +1990,6 @@
             }
         }
     },
-    "seerrMovies": "Löydä elokuvia",
-    "seerrSeries": "Löydä sarjoja",
     "today": "Tänään",
     "musicDashboard": "Musiikkikojelauta",
     "quiet": "Hiljainen",

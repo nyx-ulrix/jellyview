@@ -43,11 +43,7 @@ class UpdateNotifications {
 
   Future<void> registerBackgroundTask() async {
     await Future.delayed(const Duration(milliseconds: 500));
-    final accounts = ref
-        .read(sharedUtilityProvider)
-        .getAccounts()
-        .where((a) => a.updateNotificationsEnabled || a.seerrRequestsEnabled)
-        .toList();
+    final accounts = ref.read(sharedUtilityProvider).getAccounts().where((a) => a.updateNotificationsEnabled).toList();
     if (accounts.isEmpty) {
       await unregisterBackgroundTask();
       return;
@@ -102,11 +98,8 @@ class UpdateNotifications {
   Future<void> conditionallyUnregisterBackgroundTask() async {
     try {
       await Future.delayed(const Duration(milliseconds: 500));
-      final accounts = ref
-          .read(sharedUtilityProvider)
-          .getAccounts()
-          .where((a) => a.updateNotificationsEnabled || a.seerrRequestsEnabled)
-          .toList();
+      final accounts =
+          ref.read(sharedUtilityProvider).getAccounts().where((a) => a.updateNotificationsEnabled).toList();
       if (accounts.isEmpty) {
         _desktopTimer?.cancel();
         _desktopTimer = null;

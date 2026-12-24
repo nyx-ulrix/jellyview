@@ -15,9 +15,6 @@ _AccountModel _$AccountModelFromJson(Map<String, dynamic> json) => _AccountModel
       askForAuthOnLaunch: json['askForAuthOnLaunch'] as bool? ?? false,
       localPin: json['localPin'] as String? ?? "",
       credentials: const CredentialsConverter().fromJson(json['credentials']),
-      seerrCredentials: json['seerrCredentials'] == null
-          ? null
-          : SeerrCredentialsModel.fromJson(json['seerrCredentials'] as Map<String, dynamic>),
       latestItemsExcludes:
           (json['latestItemsExcludes'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const [],
       searchQueryHistory: (json['searchQueryHistory'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const [],
@@ -27,7 +24,6 @@ _AccountModel _$AccountModelFromJson(Map<String, dynamic> json) => _AccountModel
               .toList() ??
           const [],
       updateNotificationsEnabled: json['updateNotificationsEnabled'] as bool? ?? false,
-      seerrRequestsEnabled: json['seerrRequestsEnabled'] as bool? ?? false,
       includeHiddenViews: json['includeHiddenViews'] as bool? ?? false,
       incognitoMode: json['incognitoMode'] as bool?,
       userSettings:
@@ -43,13 +39,11 @@ Map<String, dynamic> _$AccountModelToJson(_AccountModel instance) => <String, dy
       'askForAuthOnLaunch': instance.askForAuthOnLaunch,
       'localPin': instance.localPin,
       'credentials': const CredentialsConverter().toJson(instance.credentials),
-      'seerrCredentials': instance.seerrCredentials,
       'latestItemsExcludes': instance.latestItemsExcludes,
       'searchQueryHistory': instance.searchQueryHistory,
       'quickConnectState': instance.quickConnectState,
       'libraryFilters': instance.libraryFilters,
       'updateNotificationsEnabled': instance.updateNotificationsEnabled,
-      'seerrRequestsEnabled': instance.seerrRequestsEnabled,
       'includeHiddenViews': instance.includeHiddenViews,
       'incognitoMode': instance.incognitoMode,
       'userSettings': instance.userSettings,

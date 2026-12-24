@@ -35,12 +35,6 @@ class PersonModelMapper extends SubClassMapperBase<PersonModel> {
   static const Field<PersonModel, List<MovieModel>> _f$movies = Field('movies', _$movies);
   static List<SeriesModel> _$series(PersonModel v) => v.series;
   static const Field<PersonModel, List<SeriesModel>> _f$series = Field('series', _$series);
-  static List<SeerrDashboardPosterModel> _$seerrMovies(PersonModel v) => v.seerrMovies;
-  static const Field<PersonModel, List<SeerrDashboardPosterModel>> _f$seerrMovies =
-      Field('seerrMovies', _$seerrMovies, opt: true, def: const []);
-  static List<SeerrDashboardPosterModel> _$seerrSeries(PersonModel v) => v.seerrSeries;
-  static const Field<PersonModel, List<SeerrDashboardPosterModel>> _f$seerrSeries =
-      Field('seerrSeries', _$seerrSeries, opt: true, def: const []);
   static String _$name(PersonModel v) => v.name;
   static const Field<PersonModel, String> _f$name = Field('name', _$name);
   static String _$id(PersonModel v) => v.id;
@@ -73,8 +67,6 @@ class PersonModelMapper extends SubClassMapperBase<PersonModel> {
     #providerIds: _f$providerIds,
     #movies: _f$movies,
     #series: _f$series,
-    #seerrMovies: _f$seerrMovies,
-    #seerrSeries: _f$seerrSeries,
     #name: _f$name,
     #id: _f$id,
     #overview: _f$overview,
@@ -105,8 +97,6 @@ class PersonModelMapper extends SubClassMapperBase<PersonModel> {
         providerIds: data.dec(_f$providerIds),
         movies: data.dec(_f$movies),
         series: data.dec(_f$series),
-        seerrMovies: data.dec(_f$seerrMovies),
-        seerrSeries: data.dec(_f$seerrSeries),
         name: data.dec(_f$name),
         id: data.dec(_f$id),
         overview: data.dec(_f$overview),
@@ -140,10 +130,6 @@ abstract class PersonModelCopyWith<$R, $In extends PersonModel, $Out> implements
   MapCopyWith<$R, String, dynamic, ObjectCopyWith<$R, dynamic, dynamic>>? get providerIds;
   ListCopyWith<$R, MovieModel, MovieModelCopyWith<$R, MovieModel, MovieModel>> get movies;
   ListCopyWith<$R, SeriesModel, SeriesModelCopyWith<$R, SeriesModel, SeriesModel>> get series;
-  ListCopyWith<$R, SeerrDashboardPosterModel, ObjectCopyWith<$R, SeerrDashboardPosterModel, SeerrDashboardPosterModel>>
-      get seerrMovies;
-  ListCopyWith<$R, SeerrDashboardPosterModel, ObjectCopyWith<$R, SeerrDashboardPosterModel, SeerrDashboardPosterModel>>
-      get seerrSeries;
   @override
   OverviewModelCopyWith<$R, OverviewModel, OverviewModel> get overview;
   @override
@@ -155,8 +141,6 @@ abstract class PersonModelCopyWith<$R, $In extends PersonModel, $Out> implements
       Map<String, dynamic>? providerIds,
       List<MovieModel>? movies,
       List<SeriesModel>? series,
-      List<SeerrDashboardPosterModel>? seerrMovies,
-      List<SeerrDashboardPosterModel>? seerrSeries,
       String? name,
       String? id,
       OverviewModel? overview,
@@ -192,14 +176,6 @@ class _PersonModelCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, PersonMod
   ListCopyWith<$R, SeriesModel, SeriesModelCopyWith<$R, SeriesModel, SeriesModel>> get series =>
       ListCopyWith($value.series, (v, t) => v.copyWith.$chain(t), (v) => call(series: v));
   @override
-  ListCopyWith<$R, SeerrDashboardPosterModel, ObjectCopyWith<$R, SeerrDashboardPosterModel, SeerrDashboardPosterModel>>
-      get seerrMovies =>
-          ListCopyWith($value.seerrMovies, (v, t) => ObjectCopyWith(v, $identity, t), (v) => call(seerrMovies: v));
-  @override
-  ListCopyWith<$R, SeerrDashboardPosterModel, ObjectCopyWith<$R, SeerrDashboardPosterModel, SeerrDashboardPosterModel>>
-      get seerrSeries =>
-          ListCopyWith($value.seerrSeries, (v, t) => ObjectCopyWith(v, $identity, t), (v) => call(seerrSeries: v));
-  @override
   OverviewModelCopyWith<$R, OverviewModel, OverviewModel> get overview =>
       $value.overview.copyWith.$chain((v) => call(overview: v));
   @override
@@ -211,8 +187,6 @@ class _PersonModelCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, PersonMod
           Object? providerIds = $none,
           List<MovieModel>? movies,
           List<SeriesModel>? series,
-          List<SeerrDashboardPosterModel>? seerrMovies,
-          List<SeerrDashboardPosterModel>? seerrSeries,
           String? name,
           String? id,
           OverviewModel? overview,
@@ -231,8 +205,6 @@ class _PersonModelCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, PersonMod
         if (providerIds != $none) #providerIds: providerIds,
         if (movies != null) #movies: movies,
         if (series != null) #series: series,
-        if (seerrMovies != null) #seerrMovies: seerrMovies,
-        if (seerrSeries != null) #seerrSeries: seerrSeries,
         if (name != null) #name: name,
         if (id != null) #id: id,
         if (overview != null) #overview: overview,
@@ -253,8 +225,6 @@ class _PersonModelCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, PersonMod
       providerIds: data.get(#providerIds, or: $value.providerIds),
       movies: data.get(#movies, or: $value.movies),
       series: data.get(#series, or: $value.series),
-      seerrMovies: data.get(#seerrMovies, or: $value.seerrMovies),
-      seerrSeries: data.get(#seerrSeries, or: $value.seerrSeries),
       name: data.get(#name, or: $value.name),
       id: data.get(#id, or: $value.id),
       overview: data.get(#overview, or: $value.overview),

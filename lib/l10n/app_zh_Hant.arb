@@ -548,7 +548,7 @@
     "settingsPosterPinch": "雙指縮放以調整海報大小",
     "settingsPosterSize": "海報大小",
     "settingsPosterSlider": "顯示比例滑桿",
-    "settingsProfileDesc": "鎖定畫面, 本地 URL, Seerr",
+    "settingsProfileDesc": "鎖定畫面, 本地 URL",
     "settingsProfileTitle": "個人資料",
     "settingsQuickConnectTitle": "快速連線",
     "settingsSecurity": "安全性",
@@ -1081,39 +1081,6 @@
     "settingsLocalUrlTitle": "本地伺服器網址",
     "settingsLocalUrlSetTitle": "配置本地網址",
     "settingsLocalUrlSetDesc": "指定本地伺服器地址。當您的設備與伺服器位於同一網路時，Fladder 將自動使用此網址。",
-    "popularity": "熱門",
-    "contentRating": "內容分級",
-    "runtimeMinutesTitle": "運行時間 (分鐘)",
-    "runtimeRangeMinutes": "{min} - {max} 分鐘",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} 分鐘",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "發行商 ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "偏好字幕語言",
     "settingsProfileSubtitleMode": "字幕模式",
     "subtitlePlaybackModeDefault": "預設",
@@ -1121,7 +1088,6 @@
     "subtitlePlaybackModeOnlyForced": "僅限強制",
     "subtitlePlaybackModeNone": "無",
     "subtitlePlaybackModeSmart": "自動",
-    "deleteRequestConfirmation": "您確定要刪除此請求嗎？",
     "segmentActionSkipOnce": "略過一次",
     "takeScreenshot": "截圖",
     "takeScreenshotClean": "截圖 (不含字幕)",
@@ -1438,148 +1404,17 @@
         }
     },
     "recentlyAdded": "最近添加",
-    "recentRequests": "最近的請求",
-    "trending": "熱門趨勢",
-    "popularMovies": "熱門電影",
-    "popularSeries": "熱門節目",
-    "expectedMovies": "預計上映的電影",
-    "expectedSeries": "預計上映的節目",
-    "requestConfiguration": "請求設定",
-    "qualityProfile": "品質設定檔",
-    "selectProfile": "選擇設定檔",
-    "rootFolder": "根目錄",
-    "selectFolder": "選取資料夾",
     "tags": "標籤",
-    "noTags": "無標籤",
-    "requestAs": "請求為",
-    "requestQuotaStatus": "還剩 {remaining} / {limit} (每 {days} 天重置一次)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "{mediaType} 的請求次數以達上限。",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "送出請求",
-    "noOverviewAvailable": "沒有可用的概覽。",
     "downloading": "正在下載",
     "request": "請求",
-    "viewRequest": "查看請求",
-    "email": "電子郵件",
     "username": "使用者名稱",
     "ok": "確定",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "尚未完成設定",
-    "seerrLoadingUser": "正在載入使用者",
-    "seerrUnknownUser": "未知使用者",
-    "loggedInAs": "已登入為 {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr 伺服器",
-    "seerrAuthenticateLocal": "Seerr 身份驗證 (本地)",
-    "rootFolderDefaultLabel": "{folder} (預設)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* 這系列是一部動畫片。",
-    "seerrAutoApproveNotice": "您提交的請求已自動批准。",
-    "seerrPermissionDenied": "您沒有權限請求此媒體類型。",
-    "seerrRequestStatusPending": "待處理",
-    "seerrRequestStatusApproved": "核准",
-    "seerrRequestStatusDeclined": "拒絕",
-    "seerrRequestStatusFailed": "失敗",
-    "seerrRequestStatusCompleted": "完成",
-    "seerrMediaStatusProcessing": "處理中",
-    "seerrMediaStatusPartiallyAvailable": "部分可用",
-    "seerrMediaStatusAvailable": "可用",
-    "seerrMediaStatusBlacklisted": "列入黑名單",
-    "seerrMediaStatusDeleted": "刪除",
-    "seerrAuthApiKey": "API 密鑰",
-    "seerrAuthLocal": "本地",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "無法從 Seerr 取得使用者資料",
-    "seerrEnterServerUrlFirst": "請先輸入 Seerr 伺服器 URL",
-    "seerrApiKeySaved": "API 密鑰已存檔",
-    "seerrLoggedIn": "已登入 Seerr",
-    "seerrConnectedToServer": "已連接至 Seerr 伺服器: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "emailUsername": "電子郵件/使用者名稱",
-    "discover": "探索",
     "sponsor": "贊助",
     "sponsorMessage": "如果您喜歡使用 Fladder，請考慮贊助此專案以支持持續的開發與改進。感謝您的支持！",
     "min": "最小",
     "max": "最大",
-    "manageRequest": "管理請求",
-    "requestAll": "請求全部",
-    "openInSeerr": "在 Seerr 中開啟",
-    "openInSonarr": "在 Sonarr 中開啟",
-    "openInRadarr": "在 Radarr 中開啟",
-    "removeFromSonarr": "從 Sonarr 中移除",
-    "removeFromRadarr": "從 Radarr 中移除",
-    "markAllSeasonsAsAvailable": "將所有季標示為播出中",
-    "markAsAvailable": "標示為播出中",
-    "deleteData": "刪除資料",
-    "removeSeriesFromSonarrConfirm": "要從 Sonarr 移除這個節目嗎？這將會移除所有資料，包含檔案。",
-    "removeMovieFromRadarrConfirm": "從 Radarr 中移除這部電影嗎？這將移除所有數據，包括檔案。",
-    "removedFromSonarr": "從 Sonarr 中移除",
-    "removedFromRadarr": "從 Radarr 中移除",
-    "markAllSeasonsAsAvailableConfirm": "將所有季標示為播出中？",
-    "markAsAvailableConfirm": "標示為播出中？",
-    "markedAsAvailable": "標示為播出中",
-    "deleteSeerrDataConfirm": "要從 Seerr 刪除所有檔案嗎？此動作無法還原。\n如果資料仍存在於 {service} 中，則可能可以重新匯入。",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "資料已刪除",
-    "approve": "核准",
     "decline": "拒絕",
-    "pendingRequests": "{count, plural, other{沒有待處理的請求} one{{count} 個待處理的請求} two{{count} 個待處理的請求}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "處理中",
-    "seerrDetails": "Seerr 詳情",
     "homeBannerDetailed": "詳請",
     "homeBannerTV": "電視",
     "mediaTypeTV": "{count, plural, one{電視頻道} other{電視頻道}}",
@@ -1601,10 +1436,6 @@
     "enableDoubleTapSeekTitle": "雙擊以跳轉/播放/暫停",
     "enableDoubleTapSeekDesc": "雙擊螢幕左側/右側可快退/快轉。雙擊中央可播放/暫停",
     "showLess": "顯示較少",
-    "requestMore": "請求更多",
-    "seerrCustomHeaders": "自訂標頭",
-    "seerrHeader": "標頭",
-    "seerrHeaderValue": "值",
     "watch": "觀看",
     "watchChannel": "觀看 {channel}",
     "@watchChannel": {
@@ -1765,20 +1596,10 @@
     "notifications": "通知",
     "showNewItemNotificationTitle": "媒體庫項目通知",
     "notificationChannelDescription": "新增項目通知",
-    "seerrRequestNotifications": "Seerr 請求的通知",
     "notificationNewEpisodes": "新增劇集",
     "notificationNewItems": "{count, plural, one{{count} 新項目} other{{count} 新項目}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} 新請求} other{{count} 新請求}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -1826,15 +1647,6 @@
     "invalidAuthLink": "登入連結無效",
     "advancedVideoOptionsTitle": "進階視訊選項",
     "advancedVideoOptionsDesc": "啟用 HDR、色調映射與進階色彩處理（部分裝置可能不穩定）",
-    "requestedSuccessForItem": "成功請求 {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "連結資料",
     "passwordNotRequired": "非必填，留空表示連結中不包含密碼",
     "authLinkButtonToolTip": "開啟身份驗證連結對話框",

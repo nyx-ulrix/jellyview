@@ -1,18 +1,7 @@
 {
     "nativeName": "فارسی",
-    "requestMore": "درخواست بیشتر",
     "ok": "تأیید",
-    "loggedInAs": "وارد شده به عنوان {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAutoApproveNotice": "درخواست‌هایی که ارسال می‌کنید به صورت خودکار تأیید می‌شوند.",
     "sponsor": "حمایت مالی",
-    "deleteData": "حذف داده‌ها",
     "activeTvChannels": "کانال‌های تلویزیونی فعال",
     "tunerDevices": "دستگاه‌های تیونر",
     "deleteTunerHost": "حذف میزبان تیونر",
@@ -34,7 +23,6 @@
     },
     "sportsCategories": "دسته‌بندی‌های ورزشی",
     "tunerIpAddress": "آدرس IP تیونر",
-    "seerrRequestNotifications": "اعلان‌ها برای درخواست‌های Seerr",
     "updateCheckIntervalDesc": "وظیفه پس‌زمینه هر چند وقت یکبار اجرا می‌شود",
     "notificationsIntervalClientReminder": "بازه زمانی اعلان برای همه کاربران تنظیم شده است.",
     "updateCheckInterval": "بازه زمانی بررسی به‌روزرسانی",
@@ -95,20 +83,7 @@
     "contentType": "نوع محتوا",
     "selectFolderToAdd": "انتخاب پوشه برای افزودن",
     "recentlyAdded": "به‌تازگی اضافه‌شده",
-    "qualityProfile": "نمایه کیفیت",
-    "noOverviewAvailable": "خلاصه‌ای در دسترس نیست.",
-    "email": "ایمیل",
     "transcodeInfoNoMetadata": "هیچ متادیتای تبدیل فرمتی در دسترس نیست.",
-    "seerrNotConfigured": "پیکربندی نشده است",
-    "rootFolderDefaultLabel": "{folder} (پیش‌فرض)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* این سریال یک انیمه است.",
     "about": "درباره",
     "epgProviderDeletedSuccessfully": "ارائه‌دهنده راهنمای برنامه‌ها با موفقیت حذف شد",
     "failedToDeleteEpgProvider": "حذف ارائه‌دهنده راهنمای برنامه‌ها ناموفق بود: {error}",
@@ -127,17 +102,6 @@
     "bitrateLabel": "نرخ بیت",
     "kbps": "kbps",
     "resolutionLabel": "وضوح",
-    "seerrEnterServerUrlFirst": "ابتدا یک نشانی سرور Seerr وارد کنید",
-    "seerrCustomHeaders": "هدرهای سفارشی",
-    "emailUsername": "ایمیل/نام کاربری",
-    "discover": "کشف",
-    "openInSeerr": "باز کردن در Seerr",
-    "openInSonarr": "باز کردن در Sonarr",
-    "openInRadarr": "باز کردن در Radarr",
-    "removeFromSonarr": "حذف از Sonarr",
-    "removeFromRadarr": "حذف از Radarr",
-    "markAllSeasonsAsAvailable": "علامت‌گذاری همه فصل‌ها به عنوان در دسترس",
-    "markAsAvailable": "علامت‌گذاری به عنوان در دسترس",
     "watchChannel": "تماشای {channel}",
     "@watchChannel": {
         "placeholders": {
@@ -158,7 +122,6 @@
     "libraryOrderDescription": "برای تغییر ترتیب کتابخانه‌های رسانه در صفحه اصلی بکشید. کتابخانه‌های رسانه‌ای که تیک ندارند، موارد به‌تازگی اضافه‌شده را نشان نمی‌دهند.",
     "hidePlayedInLatestTitle": "پنهان کردن محتوای تماشا‌شده",
     "max": "حداکثر",
-    "dataDeleted": "داده‌ها حذف شدند",
     "liveTV": "تلویزیون زنده",
     "liveTvManageTunersEpg": "مدیریت دستگاه‌های تیونر و ارائه‌دهندگان راهنمای برنامه‌ها",
     "noTunerDevicesConfigured": "هیچ دستگاه تیونری پیکربندی نشده است",
@@ -185,7 +148,7 @@
     "separate": "جداگانه",
     "server": "سرور",
     "settingsPosterSize": "اندازه پوستر",
-    "settingsProfileDesc": "صفحه قفل، نشانی محلی، Seerr",
+    "settingsProfileDesc": "صفحه قفل، نشانی محلی",
     "settingsProfileTitle": "نمایه",
     "sortBy": "مرتب‌سازی بر اساس",
     "syncDeletePopupPermanent": "این عمل دائمی است و تمام فایل‌های همگام‌سازی‌شده محلی را حذف خواهد کرد",
@@ -220,11 +183,7 @@
     "enableAndRankMediaSegmentProviders": "ارائه‌دهندگان بخش رسانه ترجیحی خود را بر اساس اولویت فعال و رتبه‌بندی کنید.",
     "chapterImages": "تصاویر بخش‌ها",
     "subtitleDownloaders": "دانلودکنندگان زیرنویس",
-    "seerrRequestStatusPending": "در انتظار",
-    "seerrRequestStatusApproved": "تأیید شده",
-    "seerrApiKeySaved": "کلید API ذخیره شد",
     "processing": "در حال پردازش",
-    "seerrDetails": "جزئیات Seerr",
     "enableNewTVLayout": "فعال‌سازی چیدمان جدید تلویزیون",
     "accept": "پذیرفتن",
     "active": "فعال",
@@ -326,16 +285,6 @@
     "quickConnectTitle": "اتصال سریع",
     "quickConnectWrongCode": "کد اشتباه",
     "random": "تصادفی",
-    "streamingServices": "ارائه‌دهندگان ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "saved": "ذخیره شد",
     "scanBiometricHint": "تأیید هویت",
     "scanLibrary": "پویش کتابخانه رسانه",
@@ -510,24 +459,9 @@
     "saveArtWorkNextToMediaDesc": "ذخیره آثار هنری در پوشه‌های رسانه‌ای آن‌ها را در مکانی قرار می‌دهد که به راحتی قابل ویرایش باشند.",
     "select": "انتخاب",
     "primary": "اصلی",
-    "selectProfile": "انتخاب نمایه",
-    "rootFolder": "پوشه ریشه",
-    "selectFolder": "انتخاب پوشه",
     "tags": "برچسب‌ها",
-    "noTags": "بدون برچسب",
     "downloading": "در حال دانلود",
     "request": "درخواست",
-    "viewRequest": "مشاهده درخواست",
-    "seerr": "Seerr",
-    "seerrServer": "سرور Seerr",
-    "seerrRequestStatusDeclined": "رد شده",
-    "seerrRequestStatusFailed": "ناموفق",
-    "seerrRequestStatusCompleted": "تکمیل شده",
-    "seerrMediaStatusProcessing": "در حال پردازش",
-    "seerrMediaStatusPartiallyAvailable": "تا حدی در دسترس",
-    "seerrMediaStatusAvailable": "در دسترس",
-    "seerrMediaStatusBlacklisted": "در لیست سیاه",
-    "markAllSeasonsAsAvailableConfirm": "همه فصل‌ها به عنوان در دسترس علامت‌گذاری شوند؟",
     "generateLoginLink": "کد برای {userName}",
     "@generateLoginLink": {
         "description": "Code for a user to share",
@@ -607,9 +541,6 @@
     "extractTrickplayImagesDuringLibraryScan": "استخراج تصاویر Trickplay در طول پویش کتابخانه رسانه",
     "saveTrickplayImagesNextToMedia": "ذخیره تصاویر Trickplay در کنار رسانه",
     "enableChapterImageExtraction": "فعال‌سازی استخراج تصاویر بخش‌ها",
-    "seerrLoadingUser": "در حال بارگذاری کاربر",
-    "seerrUnknownUser": "کاربر ناشناخته",
-    "seerrMediaStatusDeleted": "حذف شده",
     "importFavoritesOnly": "وارد کردن فقط کانال‌های مورد علاقه",
     "nextUp": "قسمت بعدی",
     "dashboardRecentlyAdded": "به‌تازگی اضافه‌شده در {name}",
@@ -1017,17 +948,6 @@
         }
     },
     "retry": "تلاش مجدد",
-    "runtimeRangeMinutes": "{min} - {max} دقیقه",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
     "save": "ذخیره",
     "scanYourFingerprintToAuthenticate": "اثر انگشت خود را برای تأیید هویت {user} اسکن کنید",
     "@scanYourFingerprintToAuthenticate": {
@@ -1401,35 +1321,9 @@
             }
         }
     },
-    "requestQuotaStatus": "{remaining} از {limit} باقی‌مانده (هر {days} روز بازنشانی می‌شود)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
     "username": "نام کاربری",
     "transcodeInfoTitle": "اطلاعات تبدیل فرمت",
     "containerLabel": "کانتینر",
-    "seerrAuthApiKey": "کلید API",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrConnectedToServer": "به سرور Seerr متصل شد: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrHeader": "هدر",
-    "approve": "تأیید",
     "watch": "تماشا",
     "switchChannelDesc": "آیا می‌خواهید «{programName}» را در {channelName} تماشا کنید؟",
     "@switchChannelDesc": {
@@ -1483,15 +1377,6 @@
             }
         }
     },
-    "notificationNewRequests": "{count, plural, one{{count} درخواست جدید} other{{count} درخواست جدید}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "deletedItem": "{itemName} حذف شد",
     "@deletedItem": {
         "description": "Message shown when a item is deleted",
@@ -1513,7 +1398,6 @@
     "openParent": "باز کردن والد",
     "openShow": "باز کردن سریال",
     "parentalRating": "رده‌بندی سنی",
-    "popularity": "محبوبیت",
     "read": "خواندن {item}",
     "@read": {
         "description": "read",
@@ -1525,7 +1409,6 @@
     },
     "refresh": "تازه‌سازی",
     "refreshMetadata": "تازه‌سازی متادیتا",
-    "contentRating": "رده‌بندی محتوایی",
     "removeAsFavorite": "حذف از علاقه‌مندی‌ها",
     "removeFromCollection": "حذف از مجموعه",
     "removeFromPlaylist": "حذف از لیست پخش",
@@ -1545,16 +1428,6 @@
     },
     "retrievePublicListOfUsers": "دریافت لیست عمومی کاربران",
     "runTime": "زمان اجرا",
-    "runtimeMinutesTitle": "زمان اجرا (دقیقه)",
-    "minutesShort": "{count} دقیقه",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
     "scrollToTop": "پیمایش به بالا",
     "search": "جستجو",
     "selectAll": "انتخاب همه",
@@ -1593,7 +1466,6 @@
     "syncplayAccessNone": "هیچ‌کدام",
     "passwordResetFailed": "بازنشانی گذرواژه ناموفق بود",
     "enabledEmbeddedTitles": "عناوین جاسازی‌شده فعال‌شده",
-    "seerrHeaderValue": "مقدار",
     "downloadTranscoded": "دانلود تبدیل فرمت شده",
     "stepForward": "گام به جلو",
     "stepBack": "گام به عقب",
@@ -1697,54 +1569,9 @@
     "metadataImageLongPressTouch": "فشار طولانی برای حذف تصویر",
     "metadataImageLongPressClick": "کلیک راست برای حذف تصویر",
     "systemRootFolder": "پوشه ریشه سیستم",
-    "recentRequests": "درخواست‌های اخیر",
-    "trending": "پرطرفدار",
-    "popularMovies": "فیلم‌های محبوب",
-    "popularSeries": "سریال‌های محبوب",
-    "expectedMovies": "فیلم‌های مورد انتظار",
-    "expectedSeries": "سریال‌های مورد انتظار",
-    "requestConfiguration": "پیکربندی درخواست",
-    "requestAs": "درخواست به عنوان",
-    "requestQuotaLimitReached": "به محدودیت درخواست برای {mediaType} رسیدید.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "ارسال درخواست",
     "videoCodecLabel": "کدک ویدیو",
     "audioCodecLabel": "کدک صدا",
-    "seerrAuthenticateLocal": "احراز هویت Seerr (محلی)",
-    "seerrPermissionDenied": "شما اجازه درخواست این نوع رسانه را ندارید.",
-    "seerrAuthLocal": "محلی",
-    "seerrLoggedIn": "وارد Seerr شدید",
     "sponsorMessage": "اگر از استفاده از Fladder لذت می‌برید، لطفاً برای حمایت از توسعه و بهبودهای مداوم پروژه، از آن حمایت مالی کنید. از حمایت شما سپاسگزاریم!",
-    "manageRequest": "مدیریت درخواست",
-    "requestAll": "درخواست همه",
-    "removeSeriesFromSonarrConfirm": "این سریال از Sonarr حذف شود؟ این کار تمام داده‌ها از جمله فایل‌ها را حذف می‌کند.",
-    "deleteSeerrDataConfirm": "همه فایل‌ها از Seerr حذف شوند؟ این عمل قابل بازگشت نیست.\nاگر داده‌ها هنوز در {service} موجود باشند، ممکن است دوباره وارد شوند.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "pendingRequests": "{count, plural, other{هیچ درخواست در انتظاری نیست} one{{count} درخواست در انتظار} two{{count} درخواست در انتظار}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
-    "viewTrailer": "مشاهده پیش‌نمایش",
     "noPrograms": "هیچ برنامه‌ای در دسترس نیست",
     "switchChannel": "تغییر کانال",
     "failedToAddTunerHost": "افزودن میزبان تیونر ناموفق بود: {error}",
@@ -1784,15 +1611,6 @@
     "batteryOptimizationDesc": "بهینه‌سازی‌های باتری ممکن است اعلان‌های پس‌زمینه Fladder را به تأخیر بیندازند.\nبرای باز کردن تنظیمات سیستم و غیرفعال کردن بهینه‌سازی‌ها برای Fladder جهت بهبود قابلیت اطمینان اعلان‌ها ضربه بزنید.",
     "settingsBlurEffectsDesc": "جلوه‌های تاری را در رابط کاربری فعال کنید. غیرفعال کردن این گزینه می‌تواند عملکرد را در دستگاه‌های ضعیف‌تر بهبود بخشد.",
     "toggleSidebar": "تغییر وضعیت نوار کناری",
-    "requestedSuccessForItem": "{itemName} با موفقیت درخواست شد",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "داده‌های پیوند",
     "authLinkButtonToolTip": "باز کردن کادر محاوره‌ای پیوند احراز هویت",
     "connectWithAuthLink": "اتصال با پیوند احراز هویت",
@@ -1804,7 +1622,6 @@
             }
         }
     },
-    "seerrSeries": "کشف سریال‌ها",
     "today": "امروز",
     "backgroundColor": "رنگ پس‌زمینه",
     "somethingWentWrongPasswordCheck": "مشکلی پیش آمد. گذرواژه خود را بررسی کنید.",
@@ -1843,16 +1660,10 @@
     },
     "performance": "عملکرد",
     "allowLiveTVRecording": "اجازه مدیریت ضبط تلویزیون زنده",
-    "seerrUserFetchFailed": "دریافت کاربر از Seerr ناموفق بود",
     "metadataRefreshDefault": "پویش برای فایل‌های جدید و به‌روزرسانی‌شده",
     "metadataRefreshFull": "جایگزینی همه متادیتاها",
     "playPause": "پخش/توقف موقت",
     "playerSettingsScreensaverTitle": "محافظ صفحه",
-    "removeMovieFromRadarrConfirm": "این فیلم از Radarr حذف شود؟ این کار تمام داده‌ها از جمله فایل‌ها را حذف می‌کند.",
-    "removedFromSonarr": "از Sonarr حذف شد",
-    "removedFromRadarr": "از Radarr حذف شد",
-    "markAsAvailableConfirm": "به عنوان در دسترس علامت‌گذاری شود؟",
-    "markedAsAvailable": "به عنوان در دسترس علامت‌گذاری شد",
     "decline": "رد کردن",
     "anyLanguage": "هر زبانی",
     "showAlbum": "نمایش آلبوم",
@@ -1933,7 +1744,6 @@
     "errorOpeningMedia": "هنگام تلاش برای پخش این رسانه مشکلی پیش آمد",
     "unableToPlayBooksOnWeb": "کتاب‌ها در حال حاضر در وب پشتیبانی نمی‌شوند",
     "updateFilterForLibrary": "به‌روزرسانی فیلتر",
-    "deleteRequestConfirmation": "آیا مطمئن هستید که می‌خواهید این درخواست را حذف کنید؟",
     "libraryFiltersLimitReached": "به محدودیت فیلتر (۱۰) رسیدید، برخی از فیلترها را حذف کنید",
     "playerSettingsOrientationDesc": "اجبار پخش‌کننده ویدیو به جهت‌گیری‌های خاص",
     "deviceOrientationPortraitUp": "عمودی رو به بالا",
@@ -2011,7 +1821,6 @@
     "passwordResetSuccess": "گذرواژه با موفقیت بازنشانی شد",
     "onlyPerfectSubtitleMatch": "فقط زیرنویس‌هایی را دانلود کن که کاملاً با رسانه مطابقت دارند",
     "skipSubtitlesIfAudioMatches": "رد کردن اگر تراک صدای پیش‌فرض با زبان دانلود مطابقت دارد",
-    "seerrUrlSchemeWarning": "طرح نشانی به صورت خودکار شناسایی نشد. به صورت پیش‌فرض روی https:// تنظیم می‌شود. اگر سرور شما از HTTPS استفاده نمی‌کند، با http:// پیشوند دهید.",
     "min": "حداقل",
     "hidePlayedInLatestDescription": "پنهان کردن محتوای تماشا‌شده از 'رسانه به‌تازگی اضافه‌شده'",
     "groupedFoldersDescription": "محتوای کتابخانه‌های رسانه زیر را به صورت خودکار در نماهایی مانند 'فیلم‌ها'، 'موسیقی' و 'تلویزیون' گروه‌بندی کنید.",
@@ -2035,7 +1844,6 @@
             }
         }
     },
-    "seerrMovies": "کشف فیلم‌ها",
     "editEpgProvider": "ویرایش ارائه‌دهنده راهنمای برنامه‌ها",
     "xmltvPathUrl": "مسیر/نشانی XMLTV",
     "enableAllTuners": "فعال‌سازی برای همه تیونرها",

@@ -20,8 +20,6 @@ mixin _$LoginScreenModel {
   String? get errorMessage;
   bool get hasBaseUrl;
   bool get loading;
-  String? get tempSeerrUrl;
-  String? get tempSeerrSessionCookie;
 
   /// Create a copy of LoginScreenModel
   /// with the given fields replaced by the non-null parameter values.
@@ -33,7 +31,7 @@ mixin _$LoginScreenModel {
 
   @override
   String toString() {
-    return 'LoginScreenModel(accounts: $accounts, screen: $screen, serverLoginModel: $serverLoginModel, errorMessage: $errorMessage, hasBaseUrl: $hasBaseUrl, loading: $loading, tempSeerrUrl: $tempSeerrUrl, tempSeerrSessionCookie: $tempSeerrSessionCookie)';
+    return 'LoginScreenModel(accounts: $accounts, screen: $screen, serverLoginModel: $serverLoginModel, errorMessage: $errorMessage, hasBaseUrl: $hasBaseUrl, loading: $loading)';
   }
 }
 
@@ -49,9 +47,7 @@ abstract mixin class $LoginScreenModelCopyWith<$Res> {
       ServerLoginModel? serverLoginModel,
       String? errorMessage,
       bool hasBaseUrl,
-      bool loading,
-      String? tempSeerrUrl,
-      String? tempSeerrSessionCookie});
+      bool loading});
 
   $ServerLoginModelCopyWith<$Res>? get serverLoginModel;
 }
@@ -75,8 +71,6 @@ class _$LoginScreenModelCopyWithImpl<$Res>
     Object? errorMessage = freezed,
     Object? hasBaseUrl = null,
     Object? loading = null,
-    Object? tempSeerrUrl = freezed,
-    Object? tempSeerrSessionCookie = freezed,
   }) {
     return _then(_self.copyWith(
       accounts: null == accounts
@@ -103,14 +97,6 @@ class _$LoginScreenModelCopyWithImpl<$Res>
           ? _self.loading
           : loading // ignore: cast_nullable_to_non_nullable
               as bool,
-      tempSeerrUrl: freezed == tempSeerrUrl
-          ? _self.tempSeerrUrl
-          : tempSeerrUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      tempSeerrSessionCookie: freezed == tempSeerrSessionCookie
-          ? _self.tempSeerrSessionCookie
-          : tempSeerrSessionCookie // ignore: cast_nullable_to_non_nullable
-              as String?,
     ));
   }
 
@@ -228,9 +214,7 @@ extension LoginScreenModelPatterns on LoginScreenModel {
             ServerLoginModel? serverLoginModel,
             String? errorMessage,
             bool hasBaseUrl,
-            bool loading,
-            String? tempSeerrUrl,
-            String? tempSeerrSessionCookie)?
+            bool loading)?
         $default, {
     required TResult orElse(),
   }) {
@@ -243,9 +227,7 @@ extension LoginScreenModelPatterns on LoginScreenModel {
             _that.serverLoginModel,
             _that.errorMessage,
             _that.hasBaseUrl,
-            _that.loading,
-            _that.tempSeerrUrl,
-            _that.tempSeerrSessionCookie);
+            _that.loading);
       case _:
         return orElse();
     }
@@ -272,9 +254,7 @@ extension LoginScreenModelPatterns on LoginScreenModel {
             ServerLoginModel? serverLoginModel,
             String? errorMessage,
             bool hasBaseUrl,
-            bool loading,
-            String? tempSeerrUrl,
-            String? tempSeerrSessionCookie)
+            bool loading)
         $default,
   ) {
     final _that = this;
@@ -286,9 +266,7 @@ extension LoginScreenModelPatterns on LoginScreenModel {
             _that.serverLoginModel,
             _that.errorMessage,
             _that.hasBaseUrl,
-            _that.loading,
-            _that.tempSeerrUrl,
-            _that.tempSeerrSessionCookie);
+            _that.loading);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -314,9 +292,7 @@ extension LoginScreenModelPatterns on LoginScreenModel {
             ServerLoginModel? serverLoginModel,
             String? errorMessage,
             bool hasBaseUrl,
-            bool loading,
-            String? tempSeerrUrl,
-            String? tempSeerrSessionCookie)?
+            bool loading)?
         $default,
   ) {
     final _that = this;
@@ -328,9 +304,7 @@ extension LoginScreenModelPatterns on LoginScreenModel {
             _that.serverLoginModel,
             _that.errorMessage,
             _that.hasBaseUrl,
-            _that.loading,
-            _that.tempSeerrUrl,
-            _that.tempSeerrSessionCookie);
+            _that.loading);
       case _:
         return null;
     }
@@ -346,9 +320,7 @@ class _LoginScreenModel implements LoginScreenModel {
       this.serverLoginModel,
       this.errorMessage,
       this.hasBaseUrl = false,
-      this.loading = false,
-      this.tempSeerrUrl,
-      this.tempSeerrSessionCookie})
+      this.loading = false})
       : _accounts = accounts;
 
   final List<AccountModel> _accounts;
@@ -373,10 +345,6 @@ class _LoginScreenModel implements LoginScreenModel {
   @override
   @JsonKey()
   final bool loading;
-  @override
-  final String? tempSeerrUrl;
-  @override
-  final String? tempSeerrSessionCookie;
 
   /// Create a copy of LoginScreenModel
   /// with the given fields replaced by the non-null parameter values.
@@ -388,7 +356,7 @@ class _LoginScreenModel implements LoginScreenModel {
 
   @override
   String toString() {
-    return 'LoginScreenModel(accounts: $accounts, screen: $screen, serverLoginModel: $serverLoginModel, errorMessage: $errorMessage, hasBaseUrl: $hasBaseUrl, loading: $loading, tempSeerrUrl: $tempSeerrUrl, tempSeerrSessionCookie: $tempSeerrSessionCookie)';
+    return 'LoginScreenModel(accounts: $accounts, screen: $screen, serverLoginModel: $serverLoginModel, errorMessage: $errorMessage, hasBaseUrl: $hasBaseUrl, loading: $loading)';
   }
 }
 
@@ -406,9 +374,7 @@ abstract mixin class _$LoginScreenModelCopyWith<$Res>
       ServerLoginModel? serverLoginModel,
       String? errorMessage,
       bool hasBaseUrl,
-      bool loading,
-      String? tempSeerrUrl,
-      String? tempSeerrSessionCookie});
+      bool loading});
 
   @override
   $ServerLoginModelCopyWith<$Res>? get serverLoginModel;
@@ -433,8 +399,6 @@ class __$LoginScreenModelCopyWithImpl<$Res>
     Object? errorMessage = freezed,
     Object? hasBaseUrl = null,
     Object? loading = null,
-    Object? tempSeerrUrl = freezed,
-    Object? tempSeerrSessionCookie = freezed,
   }) {
     return _then(_LoginScreenModel(
       accounts: null == accounts
@@ -461,14 +425,6 @@ class __$LoginScreenModelCopyWithImpl<$Res>
           ? _self.loading
           : loading // ignore: cast_nullable_to_non_nullable
               as bool,
-      tempSeerrUrl: freezed == tempSeerrUrl
-          ? _self.tempSeerrUrl
-          : tempSeerrUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      tempSeerrSessionCookie: freezed == tempSeerrSessionCookie
-          ? _self.tempSeerrSessionCookie
-          : tempSeerrSessionCookie // ignore: cast_nullable_to_non_nullable
-              as String?,
     ));
   }
 

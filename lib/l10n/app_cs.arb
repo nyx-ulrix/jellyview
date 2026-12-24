@@ -556,7 +556,7 @@
     "settingsPlayerVideoHWAccelTitle": "Hardwarová akcelerace",
     "settingsPosterSize": "Velikost posterů",
     "settingsPosterSlider": "Zobrazit posuvník měřítka",
-    "settingsProfileDesc": "Zamykací obrazovka, Místní URL, Seerr",
+    "settingsProfileDesc": "Zamykací obrazovka, Místní URL",
     "settingsProfileTitle": "Profil",
     "settingsQuickConnectTitle": "Rychlé připojení",
     "settingsSecurity": "Zabezpečení",
@@ -1145,38 +1145,6 @@
         }
     },
     "playMusic": "Přehrát hudbu",
-    "popularity": "Popularita",
-    "runtimeMinutesTitle": "Délka (minuty)",
-    "runtimeRangeMinutes": "{min} - {max} minut",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Služby ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "authenticateWithBiometrics": "Ověřte se pomocí biometrických údajů jako {user}",
     "@authenticateWithBiometrics": {
         "description": "Prompt shown to the user when biometric authentication is requested",
@@ -1210,7 +1178,6 @@
             }
         }
     },
-    "contentRating": "Hodnocení obsahu",
     "audioPlayerRepeatOne": "Opakovat jeden",
     "enableSpeedBoostTitle": "Povolit zvýšení rychlosti",
     "brightnessIndicator": "Jas: {brightness}",
@@ -1519,7 +1486,6 @@
     "enableEdgeGesturesDesc": "Ovládejte jas a hlasitost posunutím prstu nahoru a dolů po okrajích obrazovky",
     "reverseEdgeGesturesTitle": "Prohodit gesta na okrajích",
     "reverseEdgeGesturesDesc": "Vyměňit stranu ovládání jasu a hlasitosti",
-    "deleteRequestConfirmation": "Opravdu chcete tuto žádost smazat?",
     "settingsPlayerCrossfadeTitle": "Prolínání",
     "settingsPlayerCrossfadeDesc": "Prolínání mezi skladbami, které nejsou po sobě v albu",
     "settingsPlayerCrossfadeDurationTitle": "Trvání prolínání",
@@ -1768,49 +1734,9 @@
     "recentlyPlayed": "Nedávno přehrané",
     "recentlyFavorited": "Nedávno přidáno do oblíbených",
     "mostPlayed": "Nejpřehrávanější",
-    "recentRequests": "Nedávné požadavky",
-    "trending": "Trendující",
-    "popularMovies": "Populární filmy",
-    "popularSeries": "Populární seriály",
-    "expectedMovies": "Očekáváné filmy",
-    "expectedSeries": "Očekáváné seriály",
-    "requestConfiguration": "Vyžádat konfiguraci",
-    "qualityProfile": "Profil kvality",
-    "selectProfile": "Vyberte profil",
-    "rootFolder": "Kořenová složka",
-    "selectFolder": "Vyberte složku",
     "tags": "Štítky",
-    "noTags": "Žádné štítky",
-    "requestAs": "Zažádat jako",
-    "requestQuotaStatus": "Zbývá {remaining} z {limit} (resetuje se každých {days} dní)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Pro {mediaType} byl dosažen limit požadavků.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Odeslat žádost",
-    "noOverviewAvailable": "Přehled není k dispozici.",
     "downloading": "stahování",
     "request": "Žádost",
-    "requestMore": "Zažádat o více",
-    "viewRequest": "Zobrazit požadavek",
-    "email": "Email",
     "username": "Uživatelské jméno",
     "ok": "OK",
     "transcodeInfoTitle": "Informace o překódování",
@@ -1822,109 +1748,12 @@
     "bitrateLabel": "Bitrate",
     "kbps": "kbps",
     "resolutionLabel": "Rozlišení",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Není nakonfigurováno",
-    "seerrLoadingUser": "Načítání uživatele",
-    "seerrUnknownUser": "Neznámý uživatel",
-    "loggedInAs": "Přihlášen/a jako {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr server",
-    "seerrAuthenticateLocal": "Seerr ověření (lokální)",
-    "rootFolderDefaultLabel": "{folder} (Výchozí)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Tento seriál je anime.",
-    "seerrAutoApproveNotice": "Žádosti, které odešlete, jsou automaticky schváleny.",
-    "seerrPermissionDenied": "Nemáte oprávnění k požadání o tento typ médií.",
-    "seerrRequestStatusPending": "Čeká na vyřízení",
-    "seerrRequestStatusApproved": "Schváleno",
-    "seerrRequestStatusDeclined": "Zamítnuto",
-    "seerrRequestStatusFailed": "Selhalo",
-    "seerrRequestStatusCompleted": "Dokončeno",
-    "seerrMediaStatusProcessing": "Zpracovává se",
-    "seerrMediaStatusPartiallyAvailable": "Částečně k dispozici",
-    "seerrMediaStatusAvailable": "K dispozici",
-    "seerrMediaStatusBlacklisted": "Na černé listině",
-    "seerrMediaStatusDeleted": "Smazáno",
-    "seerrAuthApiKey": "API klíč",
-    "seerrAuthLocal": "Lokální",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Nepodařilo se načíst uživatele ze Seerru",
-    "seerrEnterServerUrlFirst": "Nejprve zadejte URL adresu serveru Seerr",
-    "seerrUrlSchemeWarning": "Nepodařilo se automaticky rozpoznat schéma adresy URL. Výchozí nastavení je https://. Pokud váš server nepoužívá HTTPS, přidejte předponu http://.",
-    "seerrApiKeySaved": "API klíč uložen",
-    "seerrLoggedIn": "Přihlášen/a do Seerru",
-    "seerrConnectedToServer": "Připojeno k serveru Seerr: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "Vlastní záhlaví",
-    "seerrHeader": "Záhlaví",
-    "seerrHeaderValue": "Hodnota",
-    "emailUsername": "Email/Uživatelské jméno",
-    "discover": "Objevit",
     "sponsor": "Sponzorovat",
     "sponsorMessage": "Pokud rádi používáte Fladder, zvažte sponzorování projektu, abyste podpořili jeho neustálý vývoj a vylepšení. Děkujeme za vaši podporu!",
     "min": "min",
     "max": "max",
-    "manageRequest": "Spravovat požadavek",
-    "requestAll": "Vyžádat vše",
-    "openInSeerr": "Otevřít v Seerru",
-    "openInSonarr": "Otevřít v Sonarru",
-    "openInRadarr": "Otevřít v Radarru",
-    "removeFromSonarr": "Odstranit z Sonarru",
-    "removeFromRadarr": "Odstranit z Radarru",
-    "markAllSeasonsAsAvailable": "Označit všechny série jako dostupné",
-    "markAsAvailable": "Označit jako dostupné",
-    "deleteData": "Smazat data",
-    "removeSeriesFromSonarrConfirm": "Odebrat tuto sérii ze Sonarru? Tímto se odstraní všechna data VČETNĚ souborů.",
-    "removeMovieFromRadarrConfirm": "Odebrat tuto sérii z Radarru? Tímto se odstraní všechna data VČETNĚ souborů.",
-    "removedFromSonarr": "Odstraněno ze Sonarru",
-    "removedFromRadarr": "Odstraněno z Radarru",
-    "markAllSeasonsAsAvailableConfirm": "Označit všechny série jako dostupné?",
-    "markAsAvailableConfirm": "Označit jako dostupné?",
-    "markedAsAvailable": "Označit jako dostupné",
-    "deleteSeerrDataConfirm": "Smazat všechny soubory ze služby Seerr? Tuto akci nelze vrátit zpět.\nPokud jsou data stále přítomna ve službě {service}, mohou být znovu importována.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Data smazána",
-    "approve": "Schválit",
     "decline": "Zamítnout",
-    "pendingRequests": "{count, plural, other{Žádné čekající žádosti} one{{count} čekající žádost} two{{count} čekajících žádostí}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Zpracovává se",
-    "seerrDetails": "Seerr podrobnosti",
-    "viewTrailer": "Pustit upoutávku",
     "watch": "Sledovat",
     "watchChannel": "Sledovat {channel}",
     "@watchChannel": {
@@ -1982,20 +1811,10 @@
     "playerSettingsReplayGainLevelTitle": "ReplayGain úroveň",
     "playerSettingsReplayGainLevelDesc": "Nastavte cílovou úroveň hlasitosti pro normalizaci ReplayGain. Běžný standard je -14 dB, ale můžete si ji upravit podle svých preferencí.",
     "notificationChannelDescription": "Oznámení o nově přidaných položkách",
-    "seerrRequestNotifications": "Oznámení o požadavcích Seerr",
     "notificationNewEpisodes": "Přidány nové epizody",
     "notificationNewItems": "{count, plural, one {{count} nová položka} few {{count} nové položky} many {{count} nové položky} other {{count} nových položek}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one {{count} nová žádost} few {{count} nové žádosti} many {{count} nové žádosti} other {{count} nových žádostí}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -2023,15 +1842,6 @@
     },
     "includeHiddenItems": "Zahrnout skryté knihovny",
     "includeHiddenItemsDesc": "Zahrnout knihovny skryté z řídicího panelu",
-    "requestedSuccessForItem": "Úspěšně vyžádáno {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Propojení dat",
     "passwordNotRequired": "Není povinné, ponechte prázdné, pokud chcete, aby odkaz nezahrnoval heslo",
     "authLinkButtonToolTip": "Otevřít dialogové okno autorizačního odkazu",
@@ -2083,8 +1893,6 @@
             }
         }
     },
-    "seerrMovies": "Objevte filmy",
-    "seerrSeries": "Objevte seriály",
     "today": "Dnes",
     "musicDashboard": "Hudební panel",
     "quiet": "Potichu",

@@ -894,27 +894,6 @@
             }
         }
     },
-    "popularity": "लोकप्रियता",
-    "runtimeRangeMinutes": "{min} - {max} मिनिट",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} मि",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "पसंतीची सबटायटल भाषा",
     "subtitlePlaybackModeNone": "नको",
     "backgroundColor": "पार्श्वभूमीचा रंग",
@@ -1117,82 +1096,13 @@
             }
         }
     },
-    "deleteRequestConfirmation": "तुम्हाला नक्की ही विनंती डिलीट करायची आहे का?",
     "recentlyAdded": "अलीकडील जोडलेले",
-    "recentRequests": "अलीकडील विनंत्या",
-    "trending": "ट्रेंडिंग",
-    "popularMovies": "लोकप्रिय चित्रपट",
-    "expectedMovies": "अपेक्षित चित्रपट",
-    "expectedSeries": "अपेक्षित मालिका",
-    "qualityProfile": "गुणवत्ता प्रोफाइल",
-    "selectProfile": "प्रोफाइल निवडा",
-    "rootFolder": "रूट फोल्डर",
-    "selectFolder": "फोल्डर निवडा",
     "tags": "टॅग",
-    "noTags": "टॅग नाहीत",
-    "requestQuotaLimitReached": "{mediaType} साठीची विनंती मर्यादा गाठली.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "विनंती सादर करा",
     "downloading": "डाउनलोड करत आहे",
     "request": "विनंती",
-    "viewRequest": "विनंती पाहा",
-    "email": "ईमेल",
     "ok": "ठीक आहे",
-    "seerr": "Seerr",
-    "loggedInAs": "{displayName} म्हणून लॉगइन केले आहे",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr सरव्हर",
-    "rootFolderDefaultLabel": "{folder} (डिफॉल्ट)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* ही मालिका आनिमे आहे.",
-    "seerrAutoApproveNotice": "तुम्ही सादर केलेल्या विनंत्या आपोआप स्वीकारल्या जातात.",
-    "seerrAuthApiKey": "API की",
-    "seerrAuthJellyfin": "जेलिफिन",
-    "seerrApiKeySaved": "API की सेव्ह केली",
-    "seerrLoggedIn": "Seerr मध्ये लॉगइन केले",
-    "discover": "शोध लावा",
     "min": "किमान",
     "max": "कमाल",
-    "manageRequest": "विनंती सांभाळा",
-    "openInSeerr": "Seerr मध्ये उघडा",
-    "openInSonarr": "Sonarr मध्ये उघडा",
-    "openInRadarr": "Radarr मध्ये उघडा",
-    "removeFromSonarr": "Sonarr मधून काढून टाका",
-    "removeFromRadarr": "Radarr मधून काढून टाका",
-    "markAllSeasonsAsAvailable": "सर्व सीझन उपलब्ध असे चिन्हित करा",
-    "markAsAvailable": "उपलब्ध असे चिन्हित करा",
-    "deleteData": "डेटा काढून टाका",
-    "removedFromSonarr": "Sonarr मधून काढून टाकले",
-    "removedFromRadarr": "Radarr मधून काढून टाकले",
-    "markAllSeasonsAsAvailableConfirm": "सर्व सीझन उपलब्ध असे चिन्हित करायचे का?",
-    "markAsAvailableConfirm": "उपलब्ध असे चिन्हित करायचे का?",
-    "markedAsAvailable": "उपलब्ध असे चिन्हित केले",
-    "seerrRequestStatusApproved": "स्वीकारलेले",
-    "seerrRequestStatusPending": "अनिर्णीत असलेले",
-    "seerrRequestStatusDeclined": "नाकारलेले",
-    "seerrRequestStatusFailed": "अपयशी",
-    "seerrRequestStatusCompleted": "पूर्ण झाले",
-    "seerrMediaStatusAvailable": "उपलब्ध",
-    "seerrMediaStatusDeleted": "काढून टाकलेले",
-    "approve": "स्वीकारा",
     "decline": "नाकारा",
     "playbackTypeTV": "टीव्ही",
     "watch": "बघा",
@@ -1218,7 +1128,6 @@
             }
         }
     },
-    "seerrHeaderValue": "मूल्य",
     "showLess": "कमी दाखवा",
     "liveTV": "लाईव्ह टीव्ही",
     "tunerDevices": "ट्यूनर उपकरण",
@@ -1254,7 +1163,6 @@
     "path": "मार्ग",
     "noCategories": "वर्ग नाहीत",
     "notificationNewEpisodes": "नवीन भाग जोडले आहेत",
-    "requestMore": "अजून विनंती करा",
     "shareQRCode": "क्यूआर कोड शेअर करा",
     "invalidAuthLink": "लॉगइन लिंक अवैध आहे",
     "linkData": "लिंक डेटा",

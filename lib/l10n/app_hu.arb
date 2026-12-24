@@ -431,11 +431,9 @@
     },
     "quickConnectAction": "Add meg a gyorscsatlakozási kódot a",
     "quickConnectTitle": "Gyors csatlakozás",
-    "popularity": "Népszerűség",
     "refreshPopupContentMetadata": "A metadatok a kezelőpulton bekapcsolt internetes szolgáltatók és a beállítások alapján frissülnek.",
     "related": "Kapcsolódó",
     "releaseDate": "Kiadás dátuma",
-    "contentRating": "Tartalmi besorolás",
     "removeAsFavorite": "Eltávolítás a kedvencekból",
     "removeFromCollection": "Eltávolítás a gyűjteményből",
     "removeFromPlaylist": "Eltávolítás a lejátszási listáról",
@@ -456,37 +454,6 @@
     "retrievePublicListOfUsers": "A nyilvános felhasználói lista letöltése",
     "retry": "Újra",
     "runTime": "Lejátszási idő",
-    "runtimeMinutesTitle": "Lejátszási idő (perc)",
-    "runtimeRangeMinutes": "{min} - {max} perc",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} perc",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Szolgáltatók ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "save": "Mentés",
     "saved": "Mentve",
     "scanBiometricHint": "Azonosító ellenőrzése",

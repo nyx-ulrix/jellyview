@@ -1385,142 +1385,12 @@
     },
     "segmentActionSkipOnce": "Eén keer overslaan",
     "recentlyAdded": "Recent toegevoegd",
-    "recentRequests": "Recente verzoeken",
-    "trending": "Trending",
-    "popularMovies": "Populaire films",
-    "expectedMovies": "Verwachte films",
-    "expectedSeries": "Verwachte series",
-    "requestConfiguration": "Seerr configuratie",
-    "qualityProfile": "Kwaliteitsprofiel",
-    "selectProfile": "Profiel selecteren",
-    "rootFolder": "Basis map",
-    "selectFolder": "Map selecteren",
     "tags": "Tags",
-    "noTags": "Geen tags",
-    "requestAs": "Verzoek als",
     "requestQuotaTitle": "Verzoekquotum",
-    "requestQuotaStatus": "{remaining} van {limit} resterend (reset elke {days} dagen)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Verzoeklimiet bereikt voor {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Verzoek indienen",
-    "noOverviewAvailable": "Geen overzicht beschikbaar.",
     "downloading": "downloaden",
     "request": "Verzoek",
-    "viewRequest": "Verzoek bekijken",
-    "email": "Email",
     "username": "Gebruikersnaam",
     "ok": "Ok",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Niet geconfigureerd",
-    "seerrLoadingUser": "Gebruiker laden",
-    "seerrUnknownUser": "Onbekende gebruiker",
-    "loggedInAs": "Ingelogd als {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrSetServerFirst": "Stel eerst de Seerr-server in",
-    "seerrLocalLoginTitle": "Seerr Lokale login",
-    "seerrJellyfinLoginTitle": "Seerr Jellyfin login",
-    "seerrSessionSaved": "Seerr sessie opgeslagen",
-    "seerrStatusVersion": "Seerr: {version}",
-    "@seerrStatusVersion": {
-        "placeholders": {
-            "version": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr server",
-    "seerrAuthenticateLocal": "Seerr inloggen (lokaal)",
-    "seerrAuthenticateJellyfin": "Seerr inloggen (Jellyfin)",
-    "seerrSessionConfigured": "Sessie geconfigureerd",
-    "seerrConfigured": "Geconfigureerd",
-    "seerrTestConnection": "Test Seerr verbinding",
-    "rootFolderDefaultLabel": "{folder} (Standaard)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Deze serie is een anime.",
-    "seerrAutoApproveNotice": "Verzoeken die je indient worden automatisch goedgekeurd.",
-    "seerrPermissionDenied": "Je hebt geen toestemming om dit mediatype aan te vragen.",
-    "seerrAuthApiKey": "API-sleutel",
-    "seerrAuthLocal": "Lokaal",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Kan gebruiker niet ophalen van Seerr",
-    "seerrEnterServerUrlFirst": "Voer eerst een Seerr-server URL in",
-    "seerrApiKeySaved": "API-sleutel opgeslagen",
-    "seerrLoggedIn": "Ingelogd bij Seerr",
-    "seerrConnectedToServer": "Verbonden met Seerr-server: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "emailUsername": "Email/Gebruikersnaam",
-    "discover": "Ontdekken",
-    "deleteRequestConfirmation": "Weet je zeker dat je dit vezoek wilt verwijderen?",
-    "popularity": "Populariteit",
-    "contentRating": "Inhoudsclassificatie",
-    "runtimeMinutesTitle": "Duur (minuten)",
-    "runtimeRangeMinutes": "{min} - {max} minuten",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Streaming ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Voorkeursondertiteltaal",
     "settingsProfileSubtitleLanguageTitle": "Stel voorkeursondertiteltaal in",
     "settingsProfileSubtitleMode": "Ondertitelmodus",
@@ -1532,63 +1402,12 @@
     "syncplayAccessCreateAndJoinGroups": "Groepen aanmaken en lid worden",
     "syncplayAccessJoinGroups": "Lid worden",
     "syncplayAccessNone": "Geen",
-    "popularSeries": "Populaire series",
     "sponsor": "Sponsors",
     "sponsorMessage": "Als je Fladder graag gebruikt, overweeg dan om het project te sponsoren ter ondersteuning van voortdurende ontwikkeling en verbeteringen. Bedankt voor je steun!",
     "min": "min",
     "max": "max",
-    "seerrRequestStatusPending": "In behandeling",
-    "seerrRequestStatusApproved": "Goedgekeurd",
-    "seerrRequestStatusDeclined": "Afgewezen",
-    "seerrRequestStatusFailed": "Mislukt",
-    "seerrRequestStatusCompleted": "Voltooid",
-    "seerrMediaStatusProcessing": "Verwerken",
-    "seerrMediaStatusPartiallyAvailable": "Deels beschikbaar",
-    "seerrMediaStatusAvailable": "Beschikbaar",
-    "seerrMediaStatusBlacklisted": "Negeren",
-    "seerrMediaStatusDeleted": "Verwijderd",
-    "manageRequest": "Verzoek beheren",
-    "requestAll": "Alles aanvragen",
-    "openInSeerr": "Openen in Seerr",
-    "openInSonarr": "Openen in Sonarr",
-    "openInRadarr": "Openen in Radarr",
-    "removeFromSonarr": "Verwijderen uit Sonarr",
-    "removeFromRadarr": "Verwijderen uit Radarr",
-    "markAllSeasonsAsAvailable": "All seizoenen markeren als beschikbaar",
-    "markAsAvailable": "Markeer als beschikbaar",
-    "deleteData": "Data verwijderen",
-    "removeSeriesFromSonarrConfirm": "Deze serie uit Sonarr verwijderen? Dit verwijdert alle gegevens, INCLUSIEF bestanden.",
-    "removeMovieFromRadarrConfirm": "Deze film uit Radarr verwijderen? Dit verwijdert alle gegevens, INCLUSIEF bestanden.",
-    "removedFromSonarr": "Verwijderd uit Sonarr",
-    "removedFromRadarr": "Verwijderd uit Radarr",
-    "markAllSeasonsAsAvailableConfirm": "All seizoenen markeren als beschikbaar?",
-    "markAsAvailableConfirm": "Markeren als beschikbaar?",
-    "markedAsAvailable": "Gemarkeerd als beschikbaar",
-    "deleteSeerrDataConfirm": "Alle bestanden uit Seerr verwijderen? Deze actie kan niet ongedaan worden gemaakt. \nAls de data nog aanwezig is in {service}, kan deze opnieuw worden geïmporteerd.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Data verwijderd",
-    "approve": "Goedkeuren",
     "decline": "Weigeren",
-    "pendingRequests": "{count, plural, other{Geen lopende verzoeken} one{{count} verzoek} two{{count} verzoeken}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Verwerken",
-    "seerrDetails": "Seerr details",
     "updateNotifications": "Update notificaties",
     "notificationChannelDescription": "Notificaties voor nieuw toegevoegde items",
     "notificationNewEpisodes": "Nieuwe afleveringen toegevoegd",
@@ -1622,9 +1441,6 @@
     "enableDoubleTapSeekTitle": "Dubbeltik om vooruit/achteruit te spoelen/af te spelen/pauzeren",
     "enableDoubleTapSeekDesc": "Tik twee keer op de linker- of rechterkant van het scherm om terug/vooruit te spoelen. Tik twee keer op het midden om af te spelen/pauzeren",
     "showLess": "Minder laten zien",
-    "seerrCustomHeaders": "Aangepaste headers",
-    "seerrHeader": "Header",
-    "seerrHeaderValue": "Waarde",
     "watch": "Bekijken",
     "watchChannel": "{channel} bekijken",
     "@watchChannel": {
@@ -1788,17 +1604,6 @@
     "updateCheckInterval": "Update controle-interval",
     "updateCheckIntervalDesc": "Hoe vaak de achtergrondtaak wordt uitgevoerd",
     "notificationsIntervalClientReminder": "Het meldingsinterval is ingesteld voor alle gebruikers.",
-    "requestMore": "Meer aanvragen",
-    "seerrRequestNotifications": "Notificaties voor Seerr verzoeken",
-    "notificationNewRequests": "{count, plural, one{{count} nieuwe verzoek} other{{count} nieuwe verzoeken}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "batteryOptimizationDesc": "Batterijoptimalisaties kunnen achtergrondmeldingen voor Fladder vertragen.\nTik om de systeeminstellingen te openen en optimalisaties voor Fladder uit te schakelen om de betrouwbaarheid van meldingen te verbeteren.",
     "lastUpdateAt": "Laatste update op {date} om {time}",
     "@lastUpdateAt": {
@@ -1871,18 +1676,7 @@
     "bitrateLabel": "Bitsnelheid",
     "kbps": "kbps",
     "resolutionLabel": "Resolutie",
-    "seerrUrlSchemeWarning": "Het URL-schema kon niet automatisch worden gedetecteerd. Standaard wordt https:// gebruikt. Voeg http:// toe als uw server geen HTTPS gebruikt.",
-    "viewTrailer": "Trailer bekijken",
     "toggleSidebar": "Zijbalk schakelen",
-    "requestedSuccessForItem": "{itemName} is succesvol aangevraagd",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Link gegevens",
     "passwordNotRequired": "Niet verplicht, laat dit veld leeg om het wachtwoord niet in de link op te nemen",
     "authLinkButtonToolTip": "Open het dialoogvenster voor de authenticatielink",
@@ -1926,8 +1720,6 @@
             }
         }
     },
-    "seerrMovies": "Ontdek films",
-    "seerrSeries": "Ontdek Series",
     "seekBackInstant": "Zoek terug (Direct)",
     "seekForwardInstant": "Zoek vooruit (Direct)",
     "stepForward": "Stap Vooruit",

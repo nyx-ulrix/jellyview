@@ -43,7 +43,6 @@ class DeepLinkTarget {
     final start = segments.indexWhere(_knownRoots.contains);
     if (start == -1) return null;
 
-    final args = segments.sublist(start + 1);
     final query = uri.queryParameters;
     String? optional(String key) => query[key]?.isNotEmpty == true ? query[key] : null;
 
@@ -57,25 +56,14 @@ class DeepLinkTarget {
         final id = optional('id');
         if (id == null) return null;
         return DeepLinkTarget(route: DetailsRoute(id: id), itemId: id, userId: userId, serverId: serverId);
-      case 'seerr':
-        final mediaType = args.isNotEmpty ? args[0] : optional('mediaType');
-        final tmdbId = int.tryParse((args.length > 1 ? args[1] : optional('tmdbId')) ?? '');
-        if (mediaType == null || tmdbId == null) {
-          return DeepLinkTarget(route: const SeerrRoute(), userId: userId, serverId: serverId);
-        }
-        return DeepLinkTarget(
-          route: SeerrDetailsRoute(mediaType: mediaType, tmdbId: tmdbId),
-          userId: userId,
-          serverId: serverId,
-        );
     }
     return null;
   }
 
-  static const _knownRoots = {'login', 'details', 'seerr'};
+  static const _knownRoots = {'login', 'details'};
 }
 
-/// Builds a `fladder://<path>?<query>` link, `path` being e.g. `details` or `seerr/movie/123`.
+/// Builds a `fladder://<path>?<query>` link, `path` being `details` or `login`.
 String buildDeepLink(String path, [Map<String, String?> queryParameters = const {}]) {
   final query = {
     for (final entry in queryParameters.entries)
@@ -87,27 +75,23 @@ String buildDeepLink(String path, [Map<String, String?> queryParameters = const 
 
 class AuthLinkData {
   final String serverUrl;
-  final String? seerrUrl;
   final String userName;
   final String? password;
 
   AuthLinkData({
     required this.serverUrl,
-    this.seerrUrl,
     required this.userName,
     this.password,
   });
 
   Map<String, dynamic> toJson() => {
         'server': serverUrl,
-        if (seerrUrl != null) 'seerr': seerrUrl,
         'userName': userName,
         if (password != null && password!.isNotEmpty) 'password': password,
       };
 
   factory AuthLinkData.fromJson(Map<String, dynamic> json) => AuthLinkData(
         serverUrl: json['server'] as String,
-        seerrUrl: json['seerr'] as String?,
         userName: json['userName'] as String,
         password: json['password'] as String?,
       );
@@ -131,7 +115,7 @@ class AuthLinkData {
 
   @override
   String toString() {
-    return 'AuthLinkData(serverUrl: $serverUrl, seerrUrl: $seerrUrl, userName: $userName, password: ${password != null ? "****" : null})';
+    return 'AuthLinkData(serverUrl: $serverUrl, userName: $userName, password: ${password != null ? "****" : null})';
   }
 }
 
@@ -154,8 +138,6 @@ String pageRouteInfoToPath(PageRouteInfo route) {
   try {
     return switch (route) {
       DetailsRoute() => '/details?id=${route.queryParams.get('id')}',
-      SeerrDetailsRoute(:final args) => '/seerr/${args?.mediaType}/${args?.tmdbId}',
-      SeerrRoute() => '/seerr',
       LoginRoute() => '/login?authLink=${route.queryParams.get('authLink')}',
       _ => '/',
     };
