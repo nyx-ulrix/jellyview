@@ -194,7 +194,14 @@ Future<File> downloadUpdate(String url, void Function(int received, int? total) 
     final res = await client.send(http.Request('GET', uri)).timeout(const Duration(seconds: 30));
     if (res.statusCode != 200) throw Exception('Download failed (${res.statusCode})');
     final name = Platform.isWindows ? 'jellyview-update.exe' : 'jellyview-update.apk';
-    final file = File('${(await (await getTemporaryDirectory()).createTemp('update')).path}/$name');
+    final temp = await getTemporaryDirectory();
+    // Installers of earlier updates.
+    await for (final old in temp.list()) {
+      if (old is Directory && RegExp(r'[/\\]jellyview-update[^/\\]*$').hasMatch(old.path)) {
+        await old.delete(recursive: true).then((_) {}, onError: (_) {});
+      }
+    }
+    final file = File('${(await temp.createTemp('jellyview-update')).path}/$name');
     final sink = file.openWrite();
     var received = 0;
     try {

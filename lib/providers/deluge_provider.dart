@@ -14,6 +14,7 @@ import 'package:fladder/providers/user_provider.dart';
 const _urlKey = 'delugeUrl';
 const _awayUrlKey = 'delugeAwayUrl';
 const _savedForKey = 'delugeSavedForServer';
+const _awaySavedForKey = 'delugeAwaySavedForServer';
 
 /// Dashboard address. Defaults to the same tailnet as the Jellyfin server
 /// (`jellyfin.<tailnet>.ts.net` -> `wehavedelugeathome.<tailnet>.ts.net`); can be overridden in the Get tab.
@@ -42,7 +43,9 @@ final delugeAwayUrlProvider =
 bool saveDelugeAwayUrl(WidgetRef ref, String url) {
   final clean = url.trim().replaceAll(RegExp(r'/+$'), '');
   if (clean.isNotEmpty && !isSafeAwayUrl(clean)) return false;
-  ref.read(sharedPreferencesProvider).setString(_awayUrlKey, clean);
+  ref.read(sharedPreferencesProvider)
+    ..setString(_awayUrlKey, clean)
+    ..setString(_awaySavedForKey, ref.read(userProvider)?.credentials.serverId ?? '');
   ref.read(delugeAwayUrlProvider.notifier).state = clean;
   return true;
 }
@@ -57,21 +60,24 @@ bool isSafeAwayUrl(String url) {
 final delugeApiProvider = Provider<DelugeApi>((ref) => DelugeApi(
       ref.watch(delugeUrlProvider),
       away: ref.watch(delugeAwayUrlProvider),
-      token: () => _tokenFor(ref),
+      token: () => _tokenFor(ref, _awaySavedForKey),
+      homeToken: () => _tokenFor(ref, _savedForKey),
     ));
 
-/// The sign-in token, or nothing when the dashboard address was guessed or saved for another Jellyfin server.
-String _tokenFor(Ref ref) {
+/// The sign-in token, or nothing when that dashboard address was guessed or saved for another Jellyfin server.
+String _tokenFor(Ref ref, String savedForKey) {
   final credentials = ref.read(userProvider)?.credentials;
-  final savedFor = ref.read(sharedPreferencesProvider).getString(_savedForKey) ?? '';
+  final savedFor = ref.read(sharedPreferencesProvider).getString(savedForKey) ?? '';
   return credentials != null && savedFor.isNotEmpty && savedFor == credentials.serverId ? credentials.token : '';
 }
 
 class DelugeApi {
-  DelugeApi(this.base, {this.away = '', this.token});
+  DelugeApi(this.base, {this.away = '', this.token, String Function()? homeToken}) : homeToken = homeToken ?? token;
   final String base;
   final String away;
-  final String Function()? token;
+
+  /// The sign-in for [away] and for [base]: each is given only for the server that address was saved for.
+  final String Function()? token, homeToken;
 
   bool _useAway = false;
   DateTime? _routeUntil;
@@ -311,7 +317,7 @@ class DelugeApi {
 
   /// Hands over the sign-in for liked shows; does nothing unless the address is https and was saved for this server.
   Future<List<String>> linkJellyfin(String userId) async {
-    final t = token?.call() ?? '';
+    final t = homeToken?.call() ?? '';
     if (t.isEmpty || !isSafeAwayUrl(base)) return [];
     final result = await post('/api/jellyfin-link', {'token': t, 'userId': userId});
     return List<String>.from((result as Map?)?['tracked'] as List? ?? const []);

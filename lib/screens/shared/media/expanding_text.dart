@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:html/parser.dart' as html;
 import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/screens/shared/flat_button.dart';
-import 'package:fladder/screens/shared/media/external_urls.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 
-/// The overview comes from the server: no embedded web pages, and no pictures fetched from other sites.
-class _TextOnlyFactory extends WidgetFactory {
-  @override
-  bool get webView => false;
-
-  @override
-  Widget? buildImage(BuildTree tree, ImageMetadata data) => null;
+/// The overview comes from the server, sometimes with HTML in it. Only its words are shown, so nothing in it can load
+/// pictures, media or pages from somewhere else.
+String overviewText(String overview) {
+  final broken = overview.replaceAllMapped(
+      RegExp(r'<br\s*/?>|</(p|div|li)>', caseSensitive: false), (m) => m[1]?.toLowerCase() == 'p' ? '\n\n' : '\n');
+  final page = html.parseFragment(broken);
+  for (final hidden in page.querySelectorAll('script, style')) {
+    hidden.remove();
+  }
+  return (page.text ?? '').trim();
 }
 
 class ExpandingText extends ConsumerStatefulWidget {
@@ -50,8 +52,9 @@ class _ExpandingTextState extends ConsumerState<ExpandingText> {
     final isDpad = AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad;
 
     final useFlatButton = isDpad || widget.disableBottomButton;
-    final int maxLength = 200;
-    final bool canExpand = (widget.text.length - maxLength) > maxLength * 0.1;
+    final text = overviewText(widget.text);
+    const maxLength = 200;
+    final bool canExpand = text.length > maxLength * 1.1;
     return FlatButton(
       onTap: canExpand && useFlatButton
           ? toggleState
@@ -76,15 +79,9 @@ class _ExpandingTextState extends ConsumerState<ExpandingText> {
                 context.localized.overview,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-            HtmlWidget(
-              widget.text.substring(0, !expanded ? maxLength.clamp(0, widget.text.length) : widget.text.length - 1) +
-                  (!expanded && canExpand ? ' ....' : ''),
-              textStyle: Theme.of(context).textTheme.bodyLarge,
-              factoryBuilder: _TextOnlyFactory.new,
-              onTapUrl: (url) async {
-                await launchUrl(context, url);
-                return true;
-              },
+            Text(
+              canExpand && !expanded ? '${text.substring(0, maxLength)} ....' : text,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             if (canExpand && !useFlatButton)
               Transform.translate(

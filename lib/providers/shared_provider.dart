@@ -22,6 +22,7 @@ import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/providers/sync/media_downloads.dart';
 import 'package:fladder/providers/update_notifications_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/util/app_log.dart';
 
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -133,11 +134,17 @@ class SharedHelper {
     if (account == null) return null;
 
     try {
-      // End the session on the server too, so a copy of the token stops working, and drop its queued downloads.
       await ref?.read(mediaDownloadsProvider).cancelFrom(account.credentials);
+    } catch (e) {
+      log('Could not cancel the downloads of the account signing out', error: e);
+    }
+    try {
+      // End the session on the server too, so a copy of the token stops working.
       await ref?.read(userProvider.notifier).forceLogoutUser(account);
     } catch (e) {
-      log('Unable to log-out user forcing anyway $e');
+      log('Signed out here, but the server could not be told', error: e);
+      FladderSnack.show(
+          "Signed out here, but the server didn't answer. Remove this device in Jellyfin's dashboard too.");
     }
 
     //Remove from local database

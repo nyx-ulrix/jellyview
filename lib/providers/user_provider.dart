@@ -270,12 +270,22 @@ class User extends _$User {
   }
 
   Future<void> forceLogoutUser(AccountModel account) async {
-    final api = createJellyfinApiForAccount(ref, account.credentials.url, account.credentials.header(ref));
-    try {
-      await api.sessionsLogoutPost().timeout(const Duration(seconds: 8));
-    } finally {
-      api.client.dispose();
+    final credentials = account.credentials;
+    final local = credentials.localUrl ?? '';
+    Object error = Exception('The server refused');
+    for (final url in [credentials.url, if (local.isNotEmpty) local]) {
+      final api = createJellyfinApiForAccount(ref, url, credentials.header(ref));
+      try {
+        final response = await api.sessionsLogoutPost().timeout(const Duration(seconds: 8));
+        // 401: that session is already over.
+        if (response.isSuccessful || response.statusCode == 401) return;
+      } catch (e) {
+        error = e;
+      } finally {
+        api.client.dispose();
+      }
     }
+    throw error;
   }
 
   @override

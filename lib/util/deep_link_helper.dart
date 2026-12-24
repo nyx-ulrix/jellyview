@@ -108,7 +108,7 @@ class AuthLinkData {
       final map = jsonDecode(jsonStr) as Map<String, dynamic>;
       return AuthLinkData.fromJson(map);
     } catch (e) {
-      log("Failed to parse auth link data: $e");
+      log("Failed to parse auth link data: ${e.runtimeType}"); // the error quotes the link, which holds the password
       return null;
     }
   }

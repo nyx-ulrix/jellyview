@@ -12,13 +12,19 @@ void log(String message, {String name = '', int level = 0, Object? error, StackT
   Logger(name.isEmpty ? 'app' : name).log(severity, message, error, stackTrace);
 }
 
-final _query = RegExp(r'''(\w+://[^\s?"'<>]*)\?[^\s"'<>]*''');
-final _userInfo = RegExp(r'://[^/\s@]+@');
-final _secret =
-    RegExp(r'''(api_?key|token|authLink|password|\bpw|secret)("?\s*[=:]\s*"?)[^\s"&,}]+''', caseSensitive: false);
+final _query = RegExp(r'''(\b\w{1,15}://[^\s?"'<>]*)\?[^\s"'<>]*''');
+final _userInfo = RegExp(r'://[^/\s@]{1,200}@');
+final _secret = RegExp(r'''(api_?key|token|authLink|password|\bpw|secret)("?\s*[=:]\s*)("[^"]*"?|[^\s"&,}]+)''',
+    caseSensitive: false);
+
+/// Longer lines are cut: the search for secrets gets slow on them, and they are whole pages sent as an error.
+const _longestLine = 2000;
 
 /// [text] without what follows the `?` of an address and without tokens and passwords. Every log line goes through it.
 String withoutSecrets(String text) => text
+    .split('\n')
+    .map((line) => line.length > _longestLine ? '${line.substring(0, _longestLine)}...' : line)
+    .join('\n')
     .replaceAllMapped(_query, (m) => '${m[1]}?...')
     .replaceAll(_userInfo, '://')
     .replaceAllMapped(_secret, (m) => '${m[1]}${m[2]}...');

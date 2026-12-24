@@ -11,6 +11,7 @@ import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/deluge_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/services/local_network_permission.dart';
+import 'package:fladder/screens/shared/media/expanding_text.dart';
 import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/deep_link_helper.dart';
 import 'package:fladder/util/update_checker.dart';
@@ -31,6 +32,21 @@ void main() {
       expect(withoutSecrets(line), isNot(contains(token)), reason: line);
     }
     expect(withoutSecrets('x- 404 GET http://h:8096/Items/1?a=b end'), 'x- 404 GET http://h:8096/Items/1?... end');
+  });
+
+  test('long lines are cut before the search, and a quoted password goes whole', () {
+    final watch = Stopwatch()..start();
+    expect(withoutSecrets('a' * 200000).length, lessThan(3000));
+    expect(watch.elapsedMilliseconds, lessThan(500));
+    expect(withoutSecrets('{"password": "two words", "x": 1}'), isNot(contains('words')));
+  });
+
+  test('an overview is shown as words only', () {
+    expect(
+      overviewText('A <b>bold</b> &amp; good<br>tale<div style="background-image:url(file://host/share)">.</div>'
+          '<video src="http://x/v.mp4"></video><img src="http://x/i.png"><script>x()</script>'),
+      'A bold & good\ntale.',
+    );
   });
 
   test('signing out ends the session on the server', () async {
