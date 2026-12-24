@@ -49,6 +49,7 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
   Timer? _serverUpdateTimer;
   DateTime? _lastRefreshStart;
   bool _refreshing = false;
+  bool _again = false;
   bool _changedWhileWatching = false;
   Future<void>? _firstLoad;
 
@@ -76,7 +77,10 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
     _lastRefreshStart = DateTime.now();
     _refreshing = true;
     try {
-      await widget.onRefresh!();
+      do {
+        _again = false;
+        await widget.onRefresh!();
+      } while (_again && mounted);
       // A refresh that failed doesn't make the tab fresh: coming back tries again.
       if (mounted && !ref.read(offlineStateProvider)) {
         if (widget.loadedTab case final tab?) _tabRefreshed[tab] = DateTime.now();
@@ -139,6 +143,7 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
     return RefreshState(
       refreshKey: refreshKey,
       refreshAble: widget.contextRefresh,
+      onAsked: () => _again = _refreshing,
       child: Focus(
         focusNode: focusNode,
         autofocus: true,

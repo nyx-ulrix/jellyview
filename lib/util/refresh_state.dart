@@ -7,16 +7,21 @@ class RefreshState extends InheritedWidget {
   final GlobalKey<RefreshIndicatorState> refreshKey;
   final bool refreshAble;
 
+  /// Called first: a refresh already on its way asked the server before whatever changed now, so it has to ask again.
+  final VoidCallback? onAsked;
+
   const RefreshState({
     super.key,
     required this.refreshKey,
     this.refreshAble = true,
+    this.onAsked,
     required super.child,
   });
 
   Future<void> refresh() async {
-    if (refreshAble) return await refreshKey.currentState?.show();
-    return;
+    if (!refreshAble) return;
+    onAsked?.call();
+    await refreshKey.currentState?.show();
   }
 
   static RefreshState? maybeOf(BuildContext context) {

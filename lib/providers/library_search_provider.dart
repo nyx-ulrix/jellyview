@@ -248,9 +248,13 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
     );
   }
 
+  /// A saved filter applied while the lists load: its genres and so on can only be ticked once the lists are there.
+  LibraryFilterModel? _appliedWhileLoading;
+
   Future<void> loadFilters(LibraryFilterModel filters) async {
     if (loadedFilters == true) return;
     loadedFilters = true;
+    _appliedWhileLoading = null;
 
     final disabledYearTypes = {
       FladderItemType.photo,
@@ -302,7 +306,13 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
         .expand((element) => element?.tags ?? <String>[])
         .sorted((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
-    final now = state.filters;
+    final applied = _appliedWhileLoading;
+    final now = state.filters.copyWith(
+      genres: applied?.genres ?? state.filters.genres,
+      studios: applied?.studios ?? state.filters.studios,
+      years: applied?.years ?? state.filters.years,
+      tags: applied?.tags ?? state.filters.tags,
+    );
     state = state.copyWith(
       filters: now.copyWith(
         genres: {for (var element in genres) element.name: false}
@@ -481,6 +491,7 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
   void setGroupBy(GroupBy groupBy) => state = state.copyWith(filters: state.filters.copyWith(groupBy: groupBy));
 
   void clearAllFilters() {
+    _appliedWhileLoading = null;
     state = state.copyWith(
       filters: state.filters.clear(),
     );
@@ -990,6 +1001,7 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
   }
 
   void loadModel(LibraryFiltersModel model) {
+    _appliedWhileLoading = model.filter;
     state = state.copyWith(
       filters: state.filters.loadModel(model.filter),
     );
