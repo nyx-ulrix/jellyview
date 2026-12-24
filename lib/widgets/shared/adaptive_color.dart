@@ -20,6 +20,7 @@ class AdaptiveColor extends ConsumerStatefulWidget {
 class AdaptiveColorState extends ConsumerState<AdaptiveColor> with WidgetsBindingObserver {
   ColorScheme? _light;
   ColorScheme? _dark;
+  Color? _accent;
 
   @override
   void initState() {
@@ -62,8 +63,10 @@ class AdaptiveColorState extends ConsumerState<AdaptiveColor> with WidgetsBindin
 
     try {
       final accentColor = await DynamicColorPlugin.getAccentColor();
+      if (accentColor != null && accentColor == _accent) return;
       if (accentColor != null && mounted) {
         setState(() {
+          _accent = accentColor;
           _light = ColorScheme.fromSeed(seedColor: accentColor, brightness: Brightness.light);
           _dark = ColorScheme.fromSeed(seedColor: accentColor, brightness: Brightness.dark);
         });

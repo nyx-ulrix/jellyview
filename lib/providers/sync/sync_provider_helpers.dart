@@ -212,34 +212,3 @@ class SyncDownloadStatus extends _$SyncDownloadStatus {
     );
   }
 }
-
-@riverpod
-class SyncSize extends _$SyncSize {
-  @override
-  int? build(SyncedItem arg, List<SyncedItem>? children) {
-    final nestedChildren = children;
-
-    ref.watch(downloadTasksProvider(arg.id));
-    int size = 0;
-    if (arg.videoFile.existsSync()) {
-      size = arg.videoFile.lengthSync();
-    } else {
-      size = arg.fileSize ?? 0;
-    }
-
-    if (nestedChildren != null) {
-      for (var element in nestedChildren) {
-        ref.watch(downloadTasksProvider(element.id));
-      }
-      for (var element in nestedChildren) {
-        if (element.videoFile.existsSync()) {
-          size += element.videoFile.lengthSync();
-        } else {
-          size += element.fileSize ?? 0;
-        }
-      }
-    }
-
-    return size;
-  }
-}

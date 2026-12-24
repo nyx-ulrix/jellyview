@@ -22,6 +22,7 @@ import 'package:fladder/providers/audio_lyrics_provider.dart';
 import 'package:fladder/providers/dashboard_provider.dart';
 import 'package:fladder/providers/music_dashboard_provider.dart';
 import 'package:fladder/providers/pending_items_provider.dart';
+import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
@@ -35,7 +36,6 @@ import 'package:fladder/screens/metadata/refresh_metadata.dart';
 import 'package:fladder/screens/playlists/add_to_playlists.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/screens/syncing/sync_button.dart';
-import 'package:fladder/screens/syncing/sync_item_details.dart';
 import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/src/wallpaper_api.g.dart';
 import 'package:fladder/util/clipboard_helper.dart';
@@ -162,7 +162,9 @@ extension ItemBaseModelExtensions on ItemBaseModel {
         syncAble &&
         (canDownload ?? false);
     final downloadUrl = ref.read(userProvider.notifier).createDownloadUrl(this);
-    final syncedItemFuture = ref.read(syncProvider.notifier).getSyncedItem(id);
+    final sync = ref.read(syncProvider.notifier);
+    // late: looked up when the menu needs it, not for every poster on the page.
+    late final syncedItemFuture = sync.getSyncedItem(id);
     final hasSeerrData = overview.seerrUrl?.isNotEmpty == true;
     final showMarkAs = switch (this) {
       AlbumModel() => false,
@@ -408,20 +410,16 @@ extension ItemBaseModelExtensions on ItemBaseModel {
               future: syncedItemFuture,
               builder: (context, snapshot) {
                 final syncedItem = snapshot.data;
-                if (syncedItem != null) {
-                  return Text(
-                    context.localized.syncDetails,
-                  );
-                }
-                return Text(context.localized.sync);
+                if (syncedItem == null || _canDownloadAgain(ref, syncedItem)) return Text(context.localized.sync);
+                return Text(_isDownloading(ref, syncedItem) ? 'Cancel download' : 'Open downloads');
               },
             ),
             action: () async {
               final syncedItem = await syncedItemFuture;
-              if (syncedItem != null) {
-                await showSyncItemDetails(context, syncedItem, ref);
-              } else {
+              if (syncedItem == null || _canDownloadAgain(ref, syncedItem)) {
                 await ref.read(syncProvider.notifier).addSyncItem(context, this);
+              } else {
+                await onDownloadIcon(context, ref, syncedItem);
               }
               context.refreshData();
             },
@@ -656,3 +654,12 @@ Widget _buildLyricsTimelineList(BuildContext context, List<SyncedLyricLine> time
     ),
   );
 }
+
+bool _isDownloading(WidgetRef ref, SyncedItem item) {
+  final stream = ref.read(downloadTasksProvider(item.id));
+  return stream.task != null && !stream.status.isFinalState;
+}
+
+/// Cancelled or failed: the record is still there, but no file and no running download.
+bool _canDownloadAgain(WidgetRef ref, SyncedItem item) =>
+    item.hasVideoFile && !item.videoFile.existsSync() && !_isDownloading(ref, item);

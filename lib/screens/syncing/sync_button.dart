@@ -7,7 +7,20 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
+import 'package:fladder/providers/sync_provider.dart';
+import 'package:fladder/screens/syncing/show_downloads_screen.dart';
+import 'package:fladder/screens/syncing/widgets/download_row.dart';
 
+/// What pressing a title's download icon does: stop this one download while it runs, otherwise open its downloads.
+Future<void> onDownloadIcon(BuildContext context, WidgetRef ref, SyncedItem item) {
+  final stream = ref.read(downloadTasksProvider(item.id));
+  final busy = stream.task != null && !stream.status.isFinalState;
+  return busy && !isDownloadContainer(item.itemModel)
+      ? confirmCancelDownload(context, ref, item)
+      : openDownloads(context, ref, item);
+}
+
+/// The icon on a title that has a download. Tappable while it is downloading.
 class SyncButton extends ConsumerWidget {
   final ItemBaseModel item;
   final SyncedItem syncedItem;
@@ -19,11 +32,11 @@ class SyncButton extends ConsumerWidget {
     return switch (nested) {
       AsyncValue<List<SyncedItem>>(:final value) => Builder(
           builder: (context) {
-            final download = ref.watch(syncDownloadStatusProvider(syncedItem, value ?? []));
+            final download = ref.watch(syncDownloadStatusProvider(syncedItem, value ?? const []));
             final status = download?.status ?? TaskStatus.notFound;
             final progress = download?.progress ?? 0.0;
 
-            return Stack(
+            final icon = Stack(
               alignment: Alignment.center,
               children: [
                 Icon(
@@ -51,6 +64,20 @@ class SyncButton extends ConsumerWidget {
                   ),
                 ),
               ],
+            );
+            if (status == TaskStatus.notFound || status.isFinalState) return icon;
+            final label = isDownloadContainer(syncedItem.itemModel) ? 'Open downloads' : 'Cancel download';
+            return Tooltip(
+              message: label,
+              child: Semantics(
+                button: true,
+                label: label,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onDownloadIcon(context, ref, syncedItem),
+                  child: SizedBox.square(dimension: 32, child: icon),
+                ),
+              ),
             );
           },
         ),

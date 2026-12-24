@@ -7,7 +7,9 @@ import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/models/home_model.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/channel_model.dart';
+import 'package:fladder/models/items/item_shared_models.dart';
 import 'package:fladder/models/library_filters_model.dart';
+import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/settings/home_settings_model.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/dashboard_filters_mixin.dart';
@@ -19,6 +21,7 @@ import 'package:fladder/providers/settings/home_settings_provider.dart';
 import 'package:fladder/providers/settings_sync_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/providers/views_provider.dart';
 import 'package:fladder/util/list_extensions.dart';
 
@@ -31,11 +34,18 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
     ref.listen(jellyfinWebSocketProvider, (previous, next) {
       next.whenData(_handleWebSocketEvent);
     });
+    // Leaving the player: now show what was watched.
+    ref.listen(mediaPlaybackProvider.select((value) => value.state == VideoPlayerState.fullScreen), (_, watching) {
+      if (!watching && _changedWhileWatching.isNotEmpty) _applyUserData();
+    });
   }
 
   @override
   final Ref ref;
   bool _refreshRequested = false;
+
+  /// Progress reported while the player covers Home: rebuilding Home every 10 s behind the video made it stutter.
+  final _changedWhileWatching = <String, UserData>{};
 
   late final JellyService api = ref.read(jellyApiProvider);
 
@@ -56,14 +66,8 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
         if (!event.isForUser(ref.read(userProvider)?.id)) return;
         final userData = event.userDataByItemId;
         requests.invalidate(userData.keys);
-        _updateDashboardItems(
-          (item) => userData[item.id] == null ? item : item.copyWith(userData: userData[item.id]!),
-        );
-        _userDataTimer?.cancel();
-        _userDataTimer = Timer(const Duration(seconds: 1), () {
-          refreshNextUpAndResume();
-          refreshDashboardFilters((filter) => filter.usesUserData);
-        });
+        _changedWhileWatching.addAll(userData);
+        if (ref.read(mediaPlaybackProvider).state != VideoPlayerState.fullScreen) _applyUserData();
       case JellyfinLibraryChanged():
         _removeDashboardItems(event.removedIds);
         final loadedIds = _dashboardItems().map((item) => item.id).toSet();
@@ -80,6 +84,19 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
       case JellyfinWebSocketReconnected():
         unawaited(refreshLoadedSections());
     }
+  }
+
+  void _applyUserData() {
+    final userData = Map.of(_changedWhileWatching);
+    _changedWhileWatching.clear();
+    _updateDashboardItems(
+      (item) => userData[item.id] == null ? item : item.copyWith(userData: userData[item.id]!),
+    );
+    _userDataTimer?.cancel();
+    _userDataTimer = Timer(const Duration(seconds: 1), () {
+      refreshNextUpAndResume();
+      refreshDashboardFilters((filter) => filter.usesUserData);
+    });
   }
 
   List<ItemBaseModel> _dashboardItems() => [

@@ -10,7 +10,7 @@ import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/home_screen.dart';
 import 'package:fladder/screens/shared/nested_scaffold.dart';
 import 'package:fladder/screens/shared/nested_sliver_appbar.dart';
-import 'package:fladder/screens/syncing/sync_item_details.dart';
+import 'package:fladder/screens/syncing/show_downloads_screen.dart';
 import 'package:fladder/screens/syncing/sync_list_item.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/focus_provider.dart';
@@ -118,7 +118,7 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                               IconButton(
                                 tooltip: 'Details',
                                 onPressed: () =>
-                                    showSyncItemDetails(context, items.firstWhere((e) => e.id == picked.first), ref),
+                                    openDownloads(context, ref, items.firstWhere((e) => e.id == picked.first)),
                                 icon: const Icon(IconsaxPlusLinear.info_circle),
                               ),
                             IconButton(

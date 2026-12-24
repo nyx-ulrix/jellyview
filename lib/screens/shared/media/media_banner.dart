@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
@@ -41,7 +39,10 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
   int currentPage = 0;
   double slidePosition = 1;
 
-  late final RestartableTimer timer = RestartableTimer(const Duration(seconds: 8), () => nextSlide());
+  late final RestartableTimer timer = RestartableTimer(const Duration(seconds: 8), () {
+    // Covered by another page or the player: don't crossfade where nobody can see it.
+    TickerMode.getValuesNotifier(context).value.enabled ? nextSlide() : timer.reset();
+  });
 
   @override
   void initState() {
@@ -91,11 +92,8 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                   stops: [0, 0.4],
                   colors: [Colors.white, Colors.transparent],
                 ).createShader(rect),
-                child: ImageFiltered(
-                  imageFilter: ImageFilter.blur(sigmaX: 18, sigmaY: 18, tileMode: TileMode.clamp),
-                  child:
-                      FladderImage(fit: BoxFit.cover, image: image, alignment: Alignment.topCenter, disableBlur: true),
-                ),
+                // BlurHash: already blurred, so nothing is re-blurred on every frame.
+                child: FladderImage(fit: BoxFit.cover, image: image, blurOnly: true),
               ),
             ],
           );

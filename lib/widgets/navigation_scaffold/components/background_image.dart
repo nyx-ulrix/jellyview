@@ -36,7 +36,11 @@ class _BackgroundImageState extends ConsumerState<BackgroundImage> {
     }
   }
 
+  /// What the current picture was taken from; kept until it leaves the page.
+  Object? _source;
+
   void updateItems() {
+    if (_source != null && (widget.images.contains(_source) || widget.items.contains(_source))) return;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final enabled = ref.read(
         clientSettingsProvider.select((value) => value.backgroundImage != BackgroundType.disabled),
@@ -46,9 +50,12 @@ class _BackgroundImageState extends ConsumerState<BackgroundImage> {
       ImageData? newImage;
 
       if (widget.images.isNotEmpty) {
-        newImage = widget.images.shuffled().firstOrNull?.randomBackDrop;
+        final images = widget.images.shuffled().first;
+        _source = images;
+        newImage = images.randomBackDrop;
       } else if (widget.items.isNotEmpty) {
         final randomItem = widget.items.shuffled().firstOrNull;
+        _source = randomItem;
         final itemId = switch (randomItem?.type) {
           FladderItemType.folder => randomItem?.id,
           FladderItemType.series => randomItem?.parentId ?? randomItem?.id,

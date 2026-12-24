@@ -121,11 +121,12 @@ class MediaDownloads {
 
   // --- Android ---
 
-  Future<void> _setSlots() => _channel.invokeMethod(
-      'setSlots', {'slots': ref.read(localConnectionAvailableProvider) ? _localSlots : _remoteSlots});
+  Future<void> _setSlots() => _channel
+      .invokeMethod('setSlots', {'slots': ref.read(localConnectionAvailableProvider) ? _localSlots : _remoteSlots});
 
-  Future<List<Map<String, dynamic>>> _rows() async =>
-      (await _channel.invokeMethod<List<dynamic>>('query') ?? []).map((r) => Map<String, dynamic>.from(r as Map)).toList();
+  Future<List<Map<String, dynamic>>> _rows() async => (await _channel.invokeMethod<List<dynamic>>('query') ?? [])
+      .map((r) => Map<String, dynamic>.from(r as Map))
+      .toList();
 
   /// A server address without the trailing slash.
   static String _base(String url) {
@@ -145,7 +146,8 @@ class MediaDownloads {
     if (!_android || base.isEmpty) return false;
     try {
       return (await _rows()).any((r) =>
-          isOn(r['url'] as String? ?? '', base) && (runningOnly ? r['status'] == 2 : const [1, 2].contains(r['status'])));
+          isOn(r['url'] as String? ?? '', base) &&
+          (runningOnly ? r['status'] == 2 : const [1, 2].contains(r['status'])));
     } catch (_) {
       return false;
     }
@@ -211,7 +213,8 @@ class MediaDownloads {
         _loggedWait.remove(itemId);
       }
       if (status == TaskStatus.complete) {
-        if (_loggedEnd.add(itemId)) log('$itemId: download finished (${_mb(total)}${_speed(itemId, total)})', name: 'download');
+        if (_loggedEnd.add(itemId))
+          log('$itemId: download finished (${_mb(total)}${_speed(itemId, total)})', name: 'download');
         _set(itemId, DownloadStream.empty().copyWith(id: itemId, status: TaskStatus.complete));
       } else if (status == TaskStatus.failed) {
         if (_loggedEnd.add(itemId)) {
@@ -288,12 +291,13 @@ class MediaDownloads {
     final client = http.Client();
     _desktop[itemId] = client;
     final part = File('$path.part');
+    IOSink? sink;
     try {
       final response = await client.send(http.Request('GET', Uri.parse(url))..headers.addAll(headers));
       if (response.statusCode != 200) throw HttpException('HTTP ${response.statusCode}');
       final total = response.contentLength ?? 0;
       await part.parent.create(recursive: true);
-      final sink = part.openWrite();
+      sink = part.openWrite();
       var done = 0;
       var lastUpdate = DateTime.now();
       await for (final chunk in response.stream) {
@@ -312,14 +316,19 @@ class MediaDownloads {
       log('$itemId: download finished (${_mb(done)})', name: 'download');
       _set(itemId, DownloadStream.empty().copyWith(id: itemId, status: TaskStatus.complete));
     } catch (e, st) {
-      final cancelled = !_desktop.containsKey(itemId);
-      if (part.existsSync()) part.deleteSync();
+      final cancelled = _desktop[itemId] != client;
+      try {
+        await sink?.close(); // Windows can't delete a file that is still open
+        if (part.existsSync()) await part.delete();
+      } catch (e) {
+        log('$itemId: could not remove the partial file', name: 'download', level: 900, error: e);
+      }
       if (!cancelled) {
         log('$itemId: download of "$title" failed', name: 'download', error: e, stackTrace: st);
         _set(itemId, DownloadStream(id: itemId, status: TaskStatus.failed));
       }
     } finally {
-      _desktop.remove(itemId);
+      if (_desktop[itemId] == client) _desktop.remove(itemId);
       client.close();
     }
   }

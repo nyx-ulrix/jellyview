@@ -97,7 +97,8 @@ class SideNavigationRail extends ConsumerWidget {
           data: AdaptiveLayout.of(context).copyWith(
             // -0.1 offset to fix single visible pixel line
             // On touch the open menu slides over the page instead of pushing it aside.
-            sideBarWidth: (fullyExpanded && !touchMenu ? expandedWidth : collapsedWidth) - 0.1,
+            // +20 keeps pages clear of the rail's 25 px fade, which would dim their first letters.
+            sideBarWidth: (fullyExpanded && !touchMenu ? expandedWidth : collapsedWidth) - 0.1 + 20,
           ),
           child: child,
         ),

@@ -167,12 +167,26 @@ abstract class SyncedItem with _$SyncedItem {
     return dirSize;
   }
 
+  /// Parsed data.json (with overlay.json applied) by path. Every database change reads the items again, and
+  /// parsing their files each time stalled the interface.
+  static final _parsedFiles = <String, (String, BaseItemDto)>{};
+
   ItemBaseModel? createItemModel(Ref ref) {
-    if (!dataFile.existsSync()) return null;
-    BaseItemDto itemDto = BaseItemDto.fromJson(jsonDecode(dataFile.readAsStringSync()));
-    if (overlayFile.existsSync()) {
-      final overlay = jsonDecode(overlayFile.readAsStringSync()) as Map<String, dynamic>;
-      itemDto = _applyOverlay(itemDto, overlay);
+    final data = dataFile.statSync();
+    if (data.type == FileSystemEntityType.notFound) return null;
+    final overlayStat = overlayFile.statSync();
+    final version = '${data.modified}|${data.size}|${overlayStat.modified}|${overlayStat.size}';
+    final cached = _parsedFiles[dataFile.path];
+    BaseItemDto itemDto;
+    if (cached != null && cached.$1 == version) {
+      itemDto = cached.$2;
+    } else {
+      itemDto = BaseItemDto.fromJson(jsonDecode(dataFile.readAsStringSync()));
+      if (overlayStat.type != FileSystemEntityType.notFound) {
+        final overlay = jsonDecode(overlayFile.readAsStringSync()) as Map<String, dynamic>;
+        itemDto = _applyOverlay(itemDto, overlay);
+      }
+      _parsedFiles[dataFile.path] = (version, itemDto);
     }
     final itemModel = ItemBaseModel.fromBaseDto(itemDto, ref);
     if (itemModel is PhotoModel) {

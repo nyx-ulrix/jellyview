@@ -5,6 +5,7 @@ import 'package:chopper/chopper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/seerr_service_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/seerr/seerr_chopper_service.dart';
@@ -28,7 +29,7 @@ class SeerrApi extends _$SeerrApi {
       interceptors: [
         SeerrRequest(ref),
         SeerrResponse(ref),
-        HttpLoggingInterceptor(level: Level.basic),
+        const RequestLog(),
       ],
     );
 

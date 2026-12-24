@@ -103,6 +103,12 @@ class AppDatabase extends _$AppDatabase {
         ..orderBy([(t) => OrderingTerm(expression: t.sortName)]))
       .map(databaseConverter);
 
+  /// Only the shows, movies and albums themselves: reading every episode as well is slow with many downloads.
+  Selectable<SyncedItem> get getRootItems =>
+      ((select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.parentId.isNull()))
+            ..orderBy([(t) => OrderingTerm(expression: t.sortName)]))
+          .map(databaseConverter);
+
   Selectable<SyncedItem> getChildren(String parentId) =>
       ((select(databaseItems)..where((tbl) => (tbl.parentId.equals(parentId) & tbl.userId.equals(userId))))
             ..orderBy([(t) => OrderingTerm(expression: t.sortName)]))

@@ -6,9 +6,11 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/images_models.dart';
+import 'package:fladder/models/items/series_model.dart';
 import 'package:fladder/models/syncing/download_stream.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/sync_provider.dart';
+import 'package:fladder/screens/shared/default_alert_dialog.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
@@ -52,7 +54,8 @@ class DownloadRow extends ConsumerWidget {
     };
     final size = isContainer ? episodes.fold<int>(0, (sum, e) => sum + (e.fileSize ?? 0)) : (item.fileSize ?? 0);
     final details = [
-      if (isContainer) '${episodes.length} ${episodes.length == 1 ? 'episode' : 'episodes'}',
+      if (isContainer)
+        '${episodes.length} ${model is SeriesModel ? 'episode' : 'item'}${episodes.length == 1 ? '' : 's'}',
       if (!isContainer) model?.overview.runTime.humanize,
       if (size > 0) size.byteFormat,
     ].nonNulls.join(' · ');
@@ -142,8 +145,10 @@ class DownloadRow extends ConsumerWidget {
                 )
               else
                 IconButton(
-                  tooltip: 'Download options',
-                  onPressed: () => showDownloadOptions(context, ref, item, stream),
+                  tooltip: busy ? 'Cancel download' : 'Download options',
+                  onPressed: () => busy
+                      ? confirmCancelDownload(context, ref, item)
+                      : showDownloadOptions(context, ref, item, stream),
                   icon: _StatusIcon(hasFile: hasFile, stream: stream),
                 ),
             ],
@@ -205,6 +210,31 @@ class _StatusIcon extends StatelessWidget {
   }
 }
 
+Future<void> _removeDownload(BuildContext context, WidgetRef ref, SyncedItem item) async {
+  final sync = ref.read(syncProvider.notifier);
+  if (item.parentId == null) {
+    await sync.removeSync(context, item);
+  } else {
+    await sync.deleteFullSyncFiles(item, ref.read(downloadTasksProvider(item.id)).task);
+  }
+}
+
+/// Asks, then stops this one download; the rest of the season keeps going.
+Future<void> confirmCancelDownload(BuildContext context, WidgetRef ref, SyncedItem item) => showDefaultAlertDialog(
+      context,
+      'Cancel this download?',
+      item.itemModel?.detailedName(context.localized) ?? item.itemModel?.name,
+      (dialogContext) async {
+        Navigator.of(dialogContext).pop();
+        // It may have finished while the question was open: keep a finished file.
+        if (item.videoFile.existsSync() || !context.mounted) return;
+        await _removeDownload(context, ref, item);
+      },
+      'Cancel download',
+      (dialogContext) => Navigator.of(dialogContext).pop(),
+      'Keep downloading',
+    );
+
 /// Options for one downloaded (or downloading) title: play, details, cancel or delete.
 Future<void> showDownloadOptions(BuildContext context, WidgetRef ref, SyncedItem item, DownloadStream stream) {
   final model = item.itemModel;
@@ -260,11 +290,7 @@ Future<void> showDownloadOptions(BuildContext context, WidgetRef ref, SyncedItem
             title: Text(hasFile ? 'Delete download' : 'Cancel download'),
             onTap: () async {
               Navigator.pop(sheetContext);
-              if (item.parentId == null) {
-                await ref.read(syncProvider.notifier).removeSync(context, item);
-              } else {
-                await ref.read(syncProvider.notifier).deleteFullSyncFiles(item, task);
-              }
+              await _removeDownload(context, ref, item);
             },
           ),
         ],

@@ -52,14 +52,28 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
     _textLog = File('${(external ?? directory).path}/jellyview.log');
   }
 
-  // ponytail: synchronous append per record; fine at this log volume, buffer it if logging gets chatty.
-  void _appendText(String line) {
+  final _pendingLines = StringBuffer();
+  Timer? _flushTimer;
+
+  /// Lines are written once a second, warnings and errors at once: a write per record stalled page changes.
+  void _appendText(String line, {required bool now}) {
+    if (_textLog == null) return;
+    _pendingLines.writeln(line);
+    if (now) return _flushText();
+    _flushTimer ??= Timer(const Duration(seconds: 1), _flushText);
+  }
+
+  void _flushText() {
+    _flushTimer?.cancel();
+    _flushTimer = null;
     final file = _textLog;
-    if (file == null) return;
+    if (file == null || _pendingLines.isEmpty) return;
+    final text = _pendingLines.toString();
+    _pendingLines.clear();
     try {
       // Keep it small: start over past ~1 MB.
       final tooBig = file.existsSync() && file.lengthSync() > 1024 * 1024;
-      file.writeAsStringSync('$line\n', mode: tooBig ? FileMode.write : FileMode.append);
+      file.writeAsStringSync(text, mode: tooBig ? FileMode.write : FileMode.append);
     } catch (_) {}
   }
 
@@ -116,7 +130,7 @@ class CrashLogNotifier extends StateNotifier<List<ErrorLogModel>> {
     final line = '${rec.time.toIso8601String()} ${rec.level.name} [${rec.loggerName}] ${rec.message}'
         '${rec.error != null ? ' | ${rec.error}' : ''}${rec.stackTrace != null ? '\n${rec.stackTrace}' : ''}';
     debugPrint(line); // logcat (tag "flutter"), release builds too
-    _appendText(line);
+    _appendText(line, now: rec.level > Level.INFO);
     if (rec.level > Level.INFO) {
       state = [ErrorLogModel.fromLogRecord(rec), ...state];
       if (state.length >= maxLength) {

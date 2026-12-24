@@ -298,9 +298,20 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     final keepForegroundAlive =
         value.playing || value.buffering || _audioQueueTransitioning || _audioQueueCompletionPending;
 
-    playbackState.add(playbackState.value.copyWith(
+    // The player reports its position many times a second; the system controls count on by themselves, so they
+    // only need changes and one update a second.
+    final processingState = value.buffering ? AudioProcessingState.buffering : AudioProcessingState.ready;
+    final shown = playbackState.value;
+    if (!value.completed &&
+        shown.playing == keepForegroundAlive &&
+        shown.processingState == processingState &&
+        (value.position - shown.updatePosition).abs() < const Duration(seconds: 1)) {
+      return _applyWakelock(_shouldKeepScreenOn(keepForegroundAlive));
+    }
+
+    playbackState.add(shown.copyWith(
       bufferedPosition: value.buffer,
-      processingState: value.buffering ? AudioProcessingState.buffering : AudioProcessingState.ready,
+      processingState: processingState,
       updatePosition: value.position,
       playing: keepForegroundAlive,
     ));

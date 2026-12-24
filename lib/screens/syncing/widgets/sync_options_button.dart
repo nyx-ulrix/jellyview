@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
@@ -32,7 +31,7 @@ class SyncOptionsButton extends ConsumerWidget {
     return PopupMenuButton(
       itemBuilder: (context) {
         final unSyncedChildren = children.where((element) {
-          final hasDownload = ref.read(syncDownloadStatusProvider(element, []));
+          final hasDownload = ref.read(syncDownloadStatusProvider(element, const []));
           final canSync = element.itemModel?.syncAble == true || element.hasVideoFile;
           return canSync && !element.videoFile.existsSync() && hasDownload?.status == TaskStatus.notFound;
         }).toList();
@@ -42,7 +41,7 @@ class SyncOptionsButton extends ConsumerWidget {
 
         final syncTasks = children
             .map((element) {
-              final task = ref.read(syncDownloadStatusProvider(element, []));
+              final task = ref.read(syncDownloadStatusProvider(element, const []));
               if (task?.status != TaskStatus.notFound) {
                 return task;
               } else {
@@ -63,7 +62,6 @@ class SyncOptionsButton extends ConsumerWidget {
             ),
             onTap: () {
               syncedItem.itemModel?.navigateTo(context);
-              context.maybePop();
             },
           ),
           PopupMenuItem(

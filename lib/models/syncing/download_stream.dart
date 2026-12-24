@@ -2,6 +2,7 @@ import 'package:background_downloader/background_downloader.dart' as dl;
 
 class DownloadStream {
   final String id;
+
   /// Set while a download exists for this item (queued, running or waiting); null when there is none.
   final String? task;
   final double progress;
@@ -46,6 +47,20 @@ class DownloadStream {
       status: status ?? this.status,
     );
   }
+
+  // Equal values don't rebuild anything: progress is polled every 2 seconds, changed or not.
+  @override
+  bool operator ==(Object other) =>
+      other is DownloadStream &&
+      other.id == id &&
+      other.task == task &&
+      other.progress == progress &&
+      other.downloadSpeed == downloadSpeed &&
+      other.isTranscoding == isTranscoding &&
+      other.status == status;
+
+  @override
+  int get hashCode => Object.hash(id, task, progress, downloadSpeed, isTranscoding, status);
 
   @override
   String toString() {

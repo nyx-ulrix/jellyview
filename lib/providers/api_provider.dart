@@ -43,7 +43,7 @@ class JellyApi extends _$JellyApi {
       interceptors: [
         JellyRequest(ref),
         JellyResponse(ref),
-        HttpLoggingInterceptor(level: Level.basic),
+        const RequestLog(),
       ],
     );
     ref.onDispose(api.client.dispose);
@@ -56,9 +56,30 @@ JellyfinOpenApi createJellyfinApiForAccount(Ref ref, String baseUrl, Map<String,
     interceptors: [
       _TempJellyRequest(baseUrl: baseUrl, headers: headers),
       JellyResponse(ref),
-      HttpLoggingInterceptor(level: Level.basic),
+      const RequestLog(),
     ],
   );
+}
+
+/// One line per request. The library's own logger decodes every reply twice more just to print its size.
+/// Only the path is logged: the query can hold a login token.
+class RequestLog implements Interceptor {
+  const RequestLog();
+
+  @override
+  FutureOr<Response<BodyType>> intercept<BodyType>(Chain<BodyType> chain) async {
+    final watch = Stopwatch()..start();
+    final call = '${chain.request.method} ${chain.request.url.path}';
+    try {
+      final response = await chain.proceed(chain.request);
+      log('$call: ${response.statusCode} (${watch.elapsedMilliseconds} ms, ${response.bodyBytes.length} bytes)',
+          name: 'http');
+      return response;
+    } catch (e) {
+      log('$call: ${e.runtimeType} (${watch.elapsedMilliseconds} ms)', name: 'http');
+      rethrow;
+    }
+  }
 }
 
 class _TempJellyRequest implements Interceptor {

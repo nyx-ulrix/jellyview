@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:chopper/chopper.dart';
 
+import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart' as dto;
 import 'package:fladder/models/last_seen_notifications_model.dart';
 import 'package:fladder/models/seerr_credentials_model.dart';
@@ -39,7 +40,7 @@ class NotificationHelpers {
             apiKey: credentials.apiKey.trim(),
             cookie: credentials.sessionCookie.trim(),
             customHeaders: credentials.customHeaders),
-        HttpLoggingInterceptor(level: Level.basic),
+        const RequestLog(),
       ],
     );
 

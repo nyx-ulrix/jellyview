@@ -15,7 +15,6 @@ import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/window_title_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/syncing/sync_button.dart';
-import 'package:fladder/screens/syncing/sync_item_details.dart';
 import 'package:fladder/shaders/fade_edges.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/fladder_image.dart';
@@ -117,11 +116,17 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
     _updateDominantColor();
     if (widget.backDrops != oldWidget.backDrops) {
       lastImages = widget.backDrops?.backDrop;
-      backgroundImage = widget.backDrops?.randomBackDrop;
+      _keepOrPickBackdrop();
     }
     if (widget.item != null && widget.item?.id != item?.id) {
       item = widget.item;
     }
+  }
+
+  /// Refreshing the page keeps its picture; a new one is only picked when the old one is gone.
+  void _keepOrPickBackdrop() {
+    if (widget.backDrops?.backDrop?.contains(backgroundImage) == true) return;
+    backgroundImage = widget.backDrops?.randomBackDrop;
   }
 
   void updateImage() {
@@ -191,9 +196,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
           await widget.onRefresh?.call();
           if (mounted) {
             setState(() {
-              if (widget.backDrops?.backDrop?.contains(backgroundImage) == true) {
-                backgroundImage = widget.backDrops?.randomBackDrop;
-              }
+              _keepOrPickBackdrop();
             });
           }
         },
@@ -402,7 +405,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                             );
                                           } else if (syncedItem != null) {
                                             return IconButton(
-                                              onPressed: () => showSyncItemDetails(context, syncedItem, ref),
+                                              onPressed: () => onDownloadIcon(context, ref, syncedItem),
                                               icon: SyncButton(item: item!, syncedItem: syncedItem),
                                             );
                                           }

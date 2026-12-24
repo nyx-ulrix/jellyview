@@ -74,7 +74,10 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
     if (widget.vertical) {
       // Let the page settle for a moment, then glide (not jump) down to the next episode, so it's clear
       // where you've landed and that earlier episodes are a scroll up away.
-      Future.delayed(const Duration(milliseconds: 120), () {
+      Future<void> glide() async {
+        await Future.delayed(const Duration(milliseconds: 120));
+        // Not while the page itself is still sliding in: two movements at once stutter.
+        if (mounted && ModalRoute.of(context)?.animation?.isCompleted == false) return glide();
         final row = nextUpKey.currentContext;
         // Only on a fresh page: never yank the view while the user is already scrolling.
         if (row != null && row.mounted && (Scrollable.maybeOf(row)?.position.pixels ?? 0) == 0) {
@@ -86,7 +89,9 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
             curve: Curves.easeOutCubic,
           );
         }
-      });
+      }
+
+      glide();
     }
   }
 
@@ -106,7 +111,9 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
 
   @override
   Widget build(BuildContext context) {
-    final indexOfCurrent = (episodes.nextUp != null ? episodes.indexOf(episodes.nextUp!) : 0).clamp(0, episodes.length);
+    final episodes = this.episodes;
+    final nextUp = episodes.nextUp;
+    final indexOfCurrent = (nextUp != null ? episodes.indexOf(nextUp) : 0).clamp(0, episodes.length);
     final episodesBySeason = widget.episodes.episodesBySeason;
     final allPlayed = episodes.allPlayed;
 
@@ -156,10 +163,10 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
             final unwatched = episodes.where((e) => !e.userData.played && e.playAble && e.syncAble).toList();
             // Reacts the moment it's tapped: episodes already downloaded, downloading or queued don't count.
             final pending = ref.watch(pendingDownloadsProvider);
-            bool downloaded(EpisodeModel e) =>
-                ref.watch(syncedItemProvider(e)).value?.videoFile.existsSync() ?? false;
+            bool downloaded(EpisodeModel e) => ref.watch(syncedItemProvider(e)).value?.videoFile.existsSync() ?? false;
             bool busy(EpisodeModel e) =>
-                pending.contains(e.id) || ref.watch(downloadTasksProvider(e.id).select((s) => s.task != null && !s.status.isFinalState));
+                pending.contains(e.id) ||
+                ref.watch(downloadTasksProvider(e.id).select((s) => s.task != null && !s.status.isFinalState));
             final notDownloaded = unwatched.where((e) => !downloaded(e)).toList();
             if (notDownloaded.isEmpty) return const SizedBox.shrink();
             final toQueue = notDownloaded.where((e) => !busy(e)).map((e) => e.id).toSet();
@@ -193,7 +200,7 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
                 ),
               for (final episode in episodes)
                 _EpisodeRow(
-                  key: episode == episodes.nextUp ? nextUpKey : null,
+                  key: episode == nextUp ? nextUpKey : null,
                   episode: episode,
                   padding: widget.contentPadding,
                   isCurrent: widget.selectedEpisode == episode,
@@ -650,14 +657,9 @@ mixin EpisodePicker<T extends ConsumerStatefulWidget> on ConsumerState<T> {
               );
             }),
             IconButton(tooltip: 'Download', onPressed: downloadPicked, icon: const AppIcon(AppGlyph.download)),
+            IconButton(tooltip: 'Mark watched', onPressed: () => markPicked(true), icon: const AppIcon(AppGlyph.check)),
             IconButton(
-                tooltip: 'Mark watched',
-                onPressed: () => markPicked(true),
-                icon: const AppIcon(AppGlyph.check)),
-            IconButton(
-                tooltip: 'Mark unwatched',
-                onPressed: () => markPicked(false),
-                icon: const AppIcon(AppGlyph.check)),
+                tooltip: 'Mark unwatched', onPressed: () => markPicked(false), icon: const AppIcon(AppGlyph.check)),
           ],
         ),
       );

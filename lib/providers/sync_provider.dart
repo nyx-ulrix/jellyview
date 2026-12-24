@@ -149,18 +149,14 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
     await cleanUpEmptyDatabaseEntries();
 
-    final queryStream = _db.getAllItems.watch().map(_rootSyncItems);
-    final initItems = _rootSyncItems(await _db.getAllItems.get());
+    final queryStream = _db.getRootItems.watch();
+    final initItems = await _db.getRootItems.get();
 
     state = state.copyWith(items: initItems);
 
     _subscription = queryStream.listen((items) {
       state = state.copyWith(items: items);
     });
-  }
-
-  List<SyncedItem> _rootSyncItems(List<SyncedItem> items) {
-    return items.where((item) => item.parentId == null).toList();
   }
 
   Future<void> cleanupTemporaryFiles() async {
@@ -272,7 +268,7 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     super.dispose();
   }
 
-  Future<void> refresh() async => state = state.copyWith(items: _rootSyncItems(await _db.getAllItems.get()));
+  Future<void> refresh() async => state = state.copyWith(items: await _db.getRootItems.get());
 
   Future<List<SyncedItem>> getNestedChildren(SyncedItem? item) async {
     if (item == null) return [];
@@ -790,6 +786,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       return null;
     }
 
+    // Cancelling clears the download's status; without a download there is nothing to cancel.
+    bool cancelled() => !skipDownload && ref.read(downloadTasksProvider(syncItem.id)).status == TaskStatus.notFound;
+
     // The media file is queued first; subtitles, previews and chapter images are fetched while it downloads, so a
     // season's extras never hold back its first episode.
     bool? started;
@@ -808,6 +807,11 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
         ref.read(downloadTasksProvider(syncItem.id).notifier).state =
             DownloadStream(id: syncItem.id, task: syncItem.id, status: TaskStatus.enqueued);
         await enqueueAfter;
+        // Cancelled while it waited for its turn: don't start it after all.
+        if (cancelled()) {
+          onQueued?.call();
+          return false;
+        }
         started = await ref.read(mediaDownloadsProvider).start(
               itemId: syncItem.id,
               url: downloadUrl,
@@ -830,6 +834,9 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
     final trickPlayFile = isAudioItem ? null : await saveTrickPlayData(item, directory);
     final mediaSegments = isAudioItem ? null : (await api.mediaSegmentsGet(id: syncItem.id))?.body;
+
+    // Cancelled meanwhile: saving now would bring back files and records that were just removed.
+    if (cancelled()) return false;
 
     syncItem = syncItem.copyWith(
       fChapters: await saveChapterImages(item.overview.chapters, directory) ?? [],
@@ -1518,7 +1525,6 @@ extension SyncNotifierHelpers on SyncNotifier {
     if (fileName == null || fileName.isEmpty) return null;
 
     try {
-
       await photoItem.directory.create(recursive: true);
 
       return await ref.read(mediaDownloadsProvider).start(
