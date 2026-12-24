@@ -134,7 +134,7 @@ class SharedHelper {
 
     try {
       // End the session on the server too, so a copy of the token stops working, and drop its queued downloads.
-      await ref?.read(mediaDownloadsProvider).cancelFrom(account.credentials);
+      await ref?.read(mediaDownloadsProvider).cancelFrom(account);
       await ref?.read(userProvider.notifier).forceLogoutUser(account);
     } catch (e) {
       log('Unable to log-out user forcing anyway $e');

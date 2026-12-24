@@ -21,11 +21,14 @@ import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/playback/audio_prefetch_buffer.dart';
 import 'package:fladder/models/playback/audio_url_resolver.dart';
+import 'package:fladder/models/playback/direct_playback_model.dart';
 import 'package:fladder/models/playback/playback_model.dart';
 import 'package:fladder/models/playback/playback_queue_state.dart';
+import 'package:fladder/models/playback/transcode_playback_model.dart';
 import 'package:fladder/models/settings/video_player_settings.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/audio_lyrics_provider.dart';
+import 'package:fladder/providers/connectivity_provider.dart' hide ConnectionState;
 import 'package:fladder/providers/live_tv_provider.dart';
 import 'package:fladder/providers/low_resource_provider.dart';
 import 'package:fladder/providers/sync/auto_sync_provider.dart';
@@ -292,7 +295,12 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
       unawaited(_onAudioTrackCompleted().whenComplete(() => _audioQueueCompletionPending = false));
     }
 
-    if (value.completed && !_wasCompleted) _playNextEpisodeAtEnd(value);
+    if (value.completed && !_wasCompleted) {
+      _playNextEpisodeAtEnd(value);
+      if (droppedStream(ref.read(playBackModel), value, ref.read(mediaPlaybackProvider).position)) {
+        unawaited(_resumeDroppedStream());
+      }
+    }
     _wasCompleted = value.completed;
 
     final keepForegroundAlive =
@@ -335,6 +343,39 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     final duration = value.duration > Duration.zero ? value.duration : model.item.overview.runTime ?? Duration.zero;
     final position = value.position > shown ? value.position : shown;
     return position < duration * 0.95 ? null : model.nextVideo;
+  }
+
+  /// The player reports "completed" long before the end: the connection dropped and the buffer ran out.
+  @visibleForTesting
+  static bool droppedStream(PlaybackModel? model, PlayerState value, Duration shown) {
+    if (model is! DirectPlaybackModel && model is! TranscodePlaybackModel) return false;
+    final duration = value.duration > Duration.zero ? value.duration : model!.item.overview.runTime ?? Duration.zero;
+    final position = value.position > shown ? value.position : shown;
+    return duration > const Duration(minutes: 1) && position > Duration.zero && position < duration * 0.95;
+  }
+
+  String? _reloadedItem;
+  int _reloads = 0;
+
+  /// Goes on where the picture stopped, on whichever server address still answers; at most twice per video.
+  Future<void> _resumeDroppedStream() async {
+    final model = ref.read(playBackModel);
+    if (model == null) return;
+    if (_reloadedItem != model.item.id) _reloads = 0;
+    _reloadedItem = model.item.id;
+    while (_reloads < 2) {
+      _reloads++;
+      log('The stream of ${model.item.id} dropped, starting it again ($_reloads)', name: 'player', level: 900);
+      try {
+        await ref.read(connectivityStatusProvider.notifier).recheckRoute();
+        if (!identical(ref.read(playBackModel), model)) return; // closed, or something else is playing
+        return await ref.read(playbackModelHelper).shouldReload(model, always: true);
+      } catch (e) {
+        log('Could not start it again', name: 'player', level: 900, error: e);
+        await Future.delayed(const Duration(seconds: 5));
+        if (!identical(ref.read(playBackModel), model)) return;
+      }
+    }
   }
 
   @override

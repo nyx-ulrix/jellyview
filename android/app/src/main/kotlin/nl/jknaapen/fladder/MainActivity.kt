@@ -39,6 +39,12 @@ class MainActivity : AudioServiceFragmentActivity(), NativeVideoActivity {
     private lateinit var videoPlayerLauncher: ActivityResultLauncher<Intent>
     private var videoPlayerCallback: ((Result<StartResult>) -> Unit)? = null
 
+    override fun onResume() {
+        super.onResume()
+        // Android may have ended the downloads' daily time while the app was in the background.
+        DownloadEngine.get(applicationContext).resume()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 

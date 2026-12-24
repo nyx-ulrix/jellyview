@@ -198,7 +198,7 @@ Future<File> downloadUpdate(String url, void Function(int received, int? total) 
     final sink = file.openWrite();
     var received = 0;
     try {
-      await for (final chunk in res.stream) {
+      await for (final chunk in res.stream.timeout(const Duration(seconds: 30))) {
         sink.add(chunk);
         received += chunk.length;
         onProgress(received, res.contentLength);

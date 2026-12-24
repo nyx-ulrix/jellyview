@@ -42,6 +42,13 @@ abstract class TranscodeDownloadModel with _$TranscodeDownloadModel {
         "Known-Content-Length": calculatedContentLength(duration, item: item).toString(),
       };
 
+  /// Whether a video is already within this size, so shrinking it would only cost time and quality.
+  bool fits(int? height, int? bitrate) {
+    final limit = maxBitrate.bitRate;
+    if (height == null || height <= 0 || bitrate == null || bitrate <= 0 || limit == null) return false;
+    return height <= maxHeight.value && bitrate <= limit;
+  }
+
   /// Estimates download file size based on bitrate and duration.
   /// Adds 10% overhead for container and metadata.
   int calculatedContentLength(Duration duration, {ItemBaseModel? item}) {

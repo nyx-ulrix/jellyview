@@ -142,6 +142,8 @@ abstract class SyncedItem with _$SyncedItem {
     bool success = true;
     for (final entity in [
       videoFile,
+      File('${videoFile.path}.part'),
+      File('${videoFile.path}.part.tag'),
       overlayFile,
       lyricsFile,
       Directory(joinAll([directory.path, trickPlayPath])),
