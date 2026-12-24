@@ -42,7 +42,7 @@ class _ClientSettingsPageState extends ConsumerState<ClientSettingsPage> {
     final clientSettings = ref.watch(clientSettingsProvider);
 
     return SettingsScaffold(
-      label: "Fladder",
+      label: "JellyView",
       items: [
         ...buildClientSettingsDownload(context, ref, setState),
         ...settingsListGroup(

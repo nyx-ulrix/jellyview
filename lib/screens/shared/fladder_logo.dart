@@ -24,7 +24,8 @@ class FladderLogo extends ConsumerWidget {
           const FladderIcon(),
           Text(
             ref.read(applicationInfoProvider).name.capitalize(),
-            style: context.textTheme.displayLarge,
+            style: context.textTheme.displayLarge
+                ?.copyWith(fontFamily: 'Geist', fontVariations: const [FontVariation('wght', 700)]),
             textAlign: TextAlign.center,
           )
         ],

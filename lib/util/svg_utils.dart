@@ -1,12 +1,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SvgUtils {
-  static List<String> allSvgs = [
-    'icons/fladder_icon.svg',
-    'icons/fladder_icon_outline.svg',
-    'icons/tomato.svg',
-    'icons/popcorn_bucket.svg'
-  ];
+  static List<String> allSvgs = ['icons/tomato.svg', 'icons/popcorn_bucket.svg'];
 
   static Future<void> preCacheSVGs() async {
     try {

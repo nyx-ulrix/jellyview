@@ -29,7 +29,7 @@ enum EpisodeStatus {
   const EpisodeStatus();
 
   Color get color => switch (this) {
-        EpisodeStatus.available => const Color(0xFF3DFF8F),
+        EpisodeStatus.available => const Color(0xFF23F659),
         EpisodeStatus.unaired => const Color(0xFFF5E663),
         EpisodeStatus.missing => const Color(0xFFFF8A4C),
       };

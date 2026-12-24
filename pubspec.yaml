@@ -247,8 +247,8 @@ flutter:
           style: italic
 
 flutter_native_splash:
-  color: "#0B0A0E"
-  color_dark: "#0B0A0E"
+  color: "#0F0F0F"
+  color_dark: "#0F0F0F"
   image: icons/production/fladder_icon.png
   image_dark: icons/production/fladder_icon.png
   android: true

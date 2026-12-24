@@ -5,5 +5,5 @@ services:
     ports:
       - 80:80
     environment:
-      - BASE_URL=https://server-url #OPTIONAL: Locks the Fladder front-end to a certain jellyfin server
-      - FLADDER_WEBPATH=/ #OPTIONAL: Configures a subpath to run Fladder at
+      - BASE_URL=https://server-url #OPTIONAL: Locks the JellyView front-end to a certain jellyfin server
+      - FLADDER_WEBPATH=/ #OPTIONAL: Configures a subpath to run JellyView at

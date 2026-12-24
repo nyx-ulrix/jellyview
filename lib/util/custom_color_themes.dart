@@ -9,7 +9,7 @@ enum ColorThemes {
   @JsonValue('netflix')
   neon(
     name: 'Neon Riso',
-    color: Color(0xFFFF4FA3),
+    color: Color(0xFFF53E9C),
   ),
   fladder(
     name: 'Fladder',

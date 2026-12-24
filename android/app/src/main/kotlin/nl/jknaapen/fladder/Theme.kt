@@ -21,32 +21,32 @@ import com.materialkolor.rememberDynamicColorScheme
 import nl.jknaapen.fladder.objects.PlayerSettingsObject
 
 // The default theme's pink. Same inks as FladderTheme.neonScheme in lib/theme.dart; a generated palette would shift both.
-private val NeonPink = Color(0xFFFF4FA3)
+private val NeonPink = Color(0xFFF53E9C)
 private val NeonScheme = darkColorScheme(
     primary = NeonPink,
-    onPrimary = Color(0xFF16050E),
-    primaryContainer = Color(0xFF2A2630),
-    onPrimaryContainer = Color(0xFFF4F1F6),
-    secondary = Color(0xFF3DFF8F),
-    onSecondary = Color(0xFF03140A),
-    secondaryContainer = Color(0xFF12301F),
-    onSecondaryContainer = Color(0xFFB4FFD2),
+    onPrimary = Color(0xFF1A0010),
+    primaryContainer = Color(0xFF301C29),
+    onPrimaryContainer = Color(0xFFFAF7F2),
+    secondary = Color(0xFF23F659),
+    onSecondary = Color(0xFF00170A),
+    secondaryContainer = Color(0xFF0E3319),
+    onSecondaryContainer = Color(0xFFB2FFC4),
     tertiary = Color(0xFFF5E663),
     onTertiary = Color(0xFF171400),
     error = Color(0xFFFF8A4C),
     onError = Color(0xFF1C0900),
-    background = Color(0xFF0B0A0E),
-    onBackground = Color(0xFFF4F1F6),
-    surface = Color(0xFF0B0A0E),
-    onSurface = Color(0xFFF4F1F6),
-    surfaceVariant = Color(0xFF2A2630),
-    onSurfaceVariant = Color(0xFFBDB7C6),
-    surfaceContainerLow = Color(0xFF121117),
-    surfaceContainer = Color(0xFF18161E),
-    surfaceContainerHigh = Color(0xFF211E29),
-    surfaceContainerHighest = Color(0xFF2A2630),
-    outline = Color(0xFF8A8296),
-    outlineVariant = Color(0xFF3A3544),
+    background = Color(0xFF0F0F0F),
+    onBackground = Color(0xFFFAF7F2),
+    surface = Color(0xFF0F0F0F),
+    onSurface = Color(0xFFFAF7F2),
+    surfaceVariant = Color(0xFF301C29),
+    onSurfaceVariant = Color(0xFFCBB7C3),
+    surfaceContainerLow = Color(0xFF170A13),
+    surfaceContainer = Color(0xFF1E0F19),
+    surfaceContainerHigh = Color(0xFF271521),
+    surfaceContainerHighest = Color(0xFF301C29),
+    outline = Color(0xFF947A8A),
+    outlineVariant = Color(0xFF4A3040),
 )
 
 @Composable

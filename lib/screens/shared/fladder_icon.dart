@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:fladder/util/theme_extensions.dart';
 
 class FladderIcon extends StatelessWidget {
@@ -9,21 +7,7 @@ class FladderIcon extends StatelessWidget {
   const FladderIcon({this.size = 100, super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    Widget ink(Color color) => SvgPicture.asset(
-          "icons/fladder_icon.svg",
-          width: size,
-          colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        );
-    // Two inks, the green one printed slightly off register.
-    return Stack(
-      children: [
-        Transform.translate(offset: Offset(size * 0.04, size * 0.04), child: ink(scheme.secondary)),
-        ink(scheme.primary),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Image.asset("icons/logo.png", width: size, height: size);
 }
 
 class FladderIconOutlined extends StatelessWidget {
@@ -33,10 +17,6 @@ class FladderIconOutlined extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      "icons/fladder_icon_outline.svg",
-      width: size,
-      colorFilter: ColorFilter.mode(color ?? context.colors.onSurfaceVariant, BlendMode.srcATop),
-    );
+    return Image.asset("icons/logo_mono.png", width: size, color: color ?? context.colors.onSurfaceVariant);
   }
 }
