@@ -3,6 +3,7 @@ package nl.jknaapen.fladder.composables.controls
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.OptIn
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -32,6 +33,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,7 +51,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -103,6 +107,13 @@ fun CustomVideoControls(
     val buffering by VideoPlayerObject.buffering.collectAsState(true)
     val playing by VideoPlayerObject.playing.collectAsState(false)
     val controlsPadding = 32.dp
+
+    // The skip button sits on top of the bottom controls, and near the screen edge while they are hidden.
+    var bottomControlsHeight by remember { mutableIntStateOf(0) }
+    val skipButtonPadding by animateDpAsState(
+        if (showControls) with(LocalDensity.current) { bottomControlsHeight.toDp() } + 8.dp else controlsPadding,
+        label = "skipButtonPadding"
+    )
 
     ImmersiveSystemBars(isImmersive = !showControls)
 
@@ -232,7 +243,7 @@ fun CustomVideoControls(
                 interactionSource = interactionSource,
             ) {
                 showControls = !showControls
-                if (showControls) lastInteraction.longValue = System.currentTimeMillis()
+                lastInteraction.longValue = System.currentTimeMillis()
             },
         contentAlignment = Alignment.BottomCenter
     ) {
@@ -308,6 +319,7 @@ fun CustomVideoControls(
                 // Progress Bar
                 Column(
                     modifier = Modifier
+                        .onSizeChanged { bottomControlsHeight = it.height }
                         .background(
                             brush = Brush.linearGradient(
                                 colors = listOf(
@@ -350,6 +362,8 @@ fun CustomVideoControls(
         }
         SegmentSkipOverlay(
             lastInteraction = maxOf(lastInteraction.longValue, lastSeekInteraction.longValue),
+            bottomPadding = skipButtonPadding,
+            endPadding = controlsPadding,
         )
         SeekOverlay(value = currentSkipTime)
         if (buffering && !playing) {

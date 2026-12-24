@@ -85,10 +85,10 @@ class SkipSegmentButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AnimatedFadeSize(
-      child: segment != null && skipType != SegmentSkip.none
+      child: segment != null && skipType != SegmentSkip.none && visibility != SegmentVisibility.hidden
           ? AnimatedOpacity(
               opacity: switch (visibility) {
-                SegmentVisibility.hidden => 0,
+                SegmentVisibility.hidden => 0.0,
                 SegmentVisibility.partially => 0.15,
                 SegmentVisibility.visible => 1.0,
               },

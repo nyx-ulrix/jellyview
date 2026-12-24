@@ -40,6 +40,7 @@ import 'package:fladder/screens/video_player/components/video_player_volume_indi
 import 'package:fladder/screens/video_player/components/video_progress_bar.dart';
 import 'package:fladder/screens/video_player/components/video_volume_slider.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
+import 'package:fladder/util/auto_skip_countdown.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/input_handler.dart';
 import 'package:fladder/util/list_padding.dart';
@@ -96,32 +97,16 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   double _hDragRemainder = 0;
 
-  static const _autoSkipDelay = Duration(seconds: 5);
-  Timer? _autoSkipTimer;
-  String? _autoSkipSegment;
-  String? _autoSkipDeclined;
+  final AutoSkipCountdown _autoSkip = AutoSkipCountdown();
 
-  /// Presses the skip button by itself after [_autoSkipDelay] of playback without any input.
-  void _updateAutoSkip(MediaSegment? segment, String? segmentId, bool eligible) {
-    if (!eligible || segmentId == null || segmentId == _autoSkipDeclined) {
-      _autoSkipTimer?.cancel();
-      _autoSkipTimer = null;
-      return;
-    }
-    if (_autoSkipTimer != null && _autoSkipSegment == segmentId) return;
-    _autoSkipTimer?.cancel();
-    _autoSkipSegment = segmentId;
-    _autoSkipTimer = Timer(_autoSkipDelay, () {
-      if (mounted) skipToSegmentEnd(segment, segmentId);
-    });
+  // Listens globally so that input on sheets and dialogs above the player counts too.
+  void _onAnyPointer(PointerEvent event) {
+    if (event is PointerDownEvent || event is PointerHoverEvent || event is PointerSignalEvent) _autoSkip.decline();
   }
 
-  /// Touching the screen or a key while the countdown runs keeps the segment; the button stays.
-  void _declineAutoSkip() {
-    if (_autoSkipTimer?.isActive != true) return;
-    _autoSkipTimer?.cancel();
-    _autoSkipTimer = null;
-    _autoSkipDeclined = _autoSkipSegment;
+  bool _onAnyKey(KeyEvent event) {
+    if (event is KeyDownEvent) _autoSkip.decline();
+    return false;
   }
 
   @override
@@ -129,6 +114,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     super.initState();
     timer.reset();
     _lastSelectedSubtitleIndex = null;
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_onAnyPointer);
+    HardwareKeyboard.instance.addHandler(_onAnyKey);
     WidgetsBinding.instance.addPostFrameCallback((_) => _noticeIfOffline(ref.read(playBackModel)));
   }
 
@@ -149,7 +136,9 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   @override
   void dispose() {
-    _autoSkipTimer?.cancel();
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_onAnyPointer);
+    HardwareKeyboard.instance.removeHandler(_onAnyKey);
+    _autoSkip.cancel();
     _deactivateSpeedBoost();
     super.dispose();
   }
@@ -168,7 +157,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         ],
       );
     }
-    final mediaSegments = ref.watch(playBackModel.select((value) => value?.mediaSegments));
     final subtitleWidget = player.subtitleWidget(showOverlay && !widget.nextUpVisible, controlsKey: _bottomControlsKey);
     final isDesktop = AdaptiveLayout.of(context).isDesktop || kIsWeb;
     final speedBoostEnabled = ref.watch(videoPlayerSettingsProvider.select((value) => value.enableSpeedBoost));
@@ -176,7 +164,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     return MediaQuery(
       data: _stableMediaQuery(context),
       child: Listener(
-        onPointerDown: (_) => _declineAutoSkip(),
         onPointerSignal: setVolume,
         child: InputHandler(
           autoFocus: true,
@@ -281,22 +268,15 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                                 final buffering = ref.watch(mediaPlaybackProvider.select((value) => value.buffering));
                                 return playButton(playing, buffering);
                               }),
-                            IgnorePointer(
-                              ignoring: !showOverlay,
-                              child: AnimatedOpacity(
-                                duration: fadeDuration,
-                                opacity: showOverlay ? 1 : 0,
-                                child: GestureDetector(
-                                  onTap: initInputDevice == InputDevice.pointer ? null : () => toggleOverlay(),
-                                  child: Column(
-                                    children: [
-                                      topButtons(context),
-                                      const Spacer(),
-                                      bottomButtons(context),
-                                    ],
-                                  ),
+                            Column(
+                              children: [
+                                _fadeWithOverlay(topButtons(context)),
+                                // Stays put when the controls fade out: their space is still laid out below it.
+                                Expanded(
+                                  child: Align(alignment: Alignment.bottomRight, child: skipButton(context)),
                                 ),
-                              ),
+                                _fadeWithOverlay(bottomButtons(context)),
+                              ],
                             ),
                             VideoPlayerSeekIndicator(controller: _seekController),
                             const VideoPlayerVolumeIndicator(),
@@ -304,56 +284,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                             const VideoPlayerBrightnessIndicator(),
                             const VideoPlayerSpeedIndicator(),
                             const VideoPlayerScreenshotIndicator(),
-                            Consumer(
-                              builder: (context, ref, child) {
-                                final position = ref.watch(mediaPlaybackProvider.select((value) => value.position));
-                                final skippedSegments =
-                                    ref.watch(mediaPlaybackProvider.select((value) => value.skippedSegments));
-                                MediaSegment? segment = mediaSegments?.atPosition(position);
-                                SegmentVisibility forceShow =
-                                    segment?.visibility(position, force: showOverlay) ?? SegmentVisibility.hidden;
-                                final segmentSkipType = ref.watch(videoPlayerSettingsProvider
-                                    .select((value) => value.segmentSkipSettings[segment?.type]));
-
-                                final segmentId =
-                                    segment != null ? '${segment.type.name}_${segment.start.inMilliseconds}' : null;
-                                final wasSkipped = segmentId != null && skippedSegments.contains(segmentId);
-
-                                final autoSkip = forceShow != SegmentVisibility.hidden &&
-                                    (segmentSkipType == SegmentSkip.skip ||
-                                        (segmentSkipType == SegmentSkip.skipOnce && !wasSkipped)) &&
-                                    player.lastState?.buffering == false;
-
-                                if (autoSkip) {
-                                  skipToSegmentEnd(segment, segmentId);
-                                }
-                                final playing = ref.watch(mediaPlaybackProvider.select((value) => value.playing));
-                                _updateAutoSkip(
-                                  segment,
-                                  segmentId,
-                                  playing &&
-                                      !wasSkipped &&
-                                      forceShow != SegmentVisibility.hidden &&
-                                      segmentSkipType == SegmentSkip.askToSkip,
-                                );
-                                return Stack(
-                                  children: [
-                                    Align(
-                                      alignment: Alignment.centerRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(32),
-                                        child: SkipSegmentButton(
-                                          segment: segment,
-                                          skipType: segmentSkipType,
-                                          visibility: forceShow,
-                                          pressedSkip: () => skipToSegmentEnd(segment, null),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
                           ],
                         ),
                       ),
@@ -367,6 +297,68 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _fadeWithOverlay(Widget child) {
+    return IgnorePointer(
+      ignoring: !showOverlay,
+      child: AnimatedOpacity(
+        duration: fadeDuration,
+        opacity: showOverlay ? 1 : 0,
+        child: GestureDetector(
+          onTap: initInputDevice == InputDevice.pointer ? null : () => toggleOverlay(),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  Widget skipButton(BuildContext context) {
+    return Consumer(
+      builder: (context, ref, child) {
+        final itemId = ref.watch(playBackModel.select((value) => value?.item.id));
+        final mediaSegments = ref.watch(playBackModel.select((value) => value?.mediaSegments));
+        final position = ref.watch(mediaPlaybackProvider.select((value) => value.position));
+        final skippedSegments = ref.watch(mediaPlaybackProvider.select((value) => value.skippedSegments));
+        final playing = ref.watch(mediaPlaybackProvider.select((value) => value.playing));
+        final segment = mediaSegments?.atPosition(position);
+        final visibility = segment?.visibility(position, force: showOverlay) ?? SegmentVisibility.hidden;
+        final skipType =
+            ref.watch(videoPlayerSettingsProvider.select((value) => value.segmentSkipSettings[segment?.type]));
+
+        final segmentId = segment != null ? '${segment.type.name}_${segment.start.inMilliseconds}' : null;
+        final wasSkipped = segmentId != null && skippedSegments.contains(segmentId);
+
+        if (visibility != SegmentVisibility.hidden &&
+            (skipType == SegmentSkip.skip || (skipType == SegmentSkip.skipOnce && !wasSkipped)) &&
+            ref.read(videoPlayerProvider).lastState?.buffering == false) {
+          skipToSegmentEnd(segment, segmentId);
+        }
+        _autoSkip.update(
+          segmentId == null ? null : '$itemId/$segmentId',
+          eligible:
+              playing && !wasSkipped && visibility != SegmentVisibility.hidden && skipType == SegmentSkip.askToSkip,
+          onSkip: () {
+            if (mounted) skipToSegmentEnd(segment, segmentId);
+          },
+        );
+        final isPhone = AdaptiveLayout.viewSizeOf(context) == ViewSize.phone;
+        final safeArea = MediaQuery.paddingOf(context);
+        return Padding(
+          padding: EdgeInsets.only(
+            left: safeArea.left + 16,
+            right: safeArea.right + (isPhone ? 16 : 28),
+            bottom: 8,
+          ),
+          child: SkipSegmentButton(
+            segment: segment,
+            skipType: skipType,
+            visibility: visibility,
+            pressedSkip: () => skipToSegmentEnd(segment, null),
+          ),
+        );
+      },
     );
   }
 
@@ -491,9 +483,9 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           ],
         )),
         child: Padding(
-          padding: MediaQuery.paddingOf(context).add(
-            EdgeInsets.symmetric(horizontal: isPhone ? 8 : 16).copyWith(bottom: 12),
-          ),
+          padding: MediaQuery.paddingOf(context).copyWith(top: 0).add(
+                EdgeInsets.symmetric(horizontal: isPhone ? 8 : 16).copyWith(bottom: 12),
+              ),
           child: Column(
             children: [
               Padding(
@@ -1203,7 +1195,6 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
   }
 
   bool _onKey(VideoHotKeys value) {
-    _declineAutoSkip();
     final mediaSegments = ref.read(playBackModel.select((value) => value?.mediaSegments));
     final position = ref.read(mediaPlaybackProvider).position;
     final playing = ref.read(mediaPlaybackProvider.select((value) => value.playing));

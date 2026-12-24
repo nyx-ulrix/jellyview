@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +34,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import nl.jknaapen.fladder.objects.Localized
@@ -49,6 +50,8 @@ import kotlin.time.Duration.Companion.seconds
 internal fun BoxScope.SegmentSkipOverlay(
     modifier: Modifier = Modifier,
     lastInteraction: Long = 0L,
+    bottomPadding: Dp,
+    endPadding: Dp,
 ) {
     val isAndroidTV = leanBackEnabled(LocalContext.current)
     val focusRequester = remember { FocusRequester() }
@@ -113,9 +116,9 @@ internal fun BoxScope.SegmentSkipOverlay(
     AnimatedVisibility(
         activeSegment != null && skip == SegmentSkip.ASK,
         modifier = Modifier
-            .align(alignment = Alignment.CenterEnd)
-            .padding(16.dp)
-            .safeContentPadding()
+            .align(alignment = Alignment.BottomEnd)
+            .displayCutoutPadding()
+            .padding(end = endPadding, bottom = bottomPadding)
     ) {
         CustomButton(
             modifier = modifier
