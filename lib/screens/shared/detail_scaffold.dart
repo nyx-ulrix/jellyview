@@ -335,15 +335,20 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                         // Always some shade, so the buttons stay visible over a bright picture.
                         final scrolled =
                             _scrollController.hasClients ? (_scrollController.offset / 200).clamp(0.0, 1.0) : 0.0;
-                        final surface = Theme.of(context).colorScheme.surface.withValues(alpha: 0.6 + 0.4 * scrolled);
+                        final surface = Theme.of(context).colorScheme.surface;
+                        double shade(double resting) => resting + (1 - resting) * scrolled;
                         return Container(
-                          height: topRowPadding.resolve(Directionality.of(context)).top + 96,
+                          height: topRowPadding.resolve(Directionality.of(context)).top + 120,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
-                              stops: const [0, 0.7, 1],
-                              colors: [surface, surface, surface.withValues(alpha: 0)],
+                              stops: const [0, 0.55, 1],
+                              colors: [
+                                surface.withValues(alpha: shade(0.75)),
+                                surface.withValues(alpha: shade(0.5)),
+                                surface.withValues(alpha: 0),
+                              ],
                             ),
                           ),
                         );
