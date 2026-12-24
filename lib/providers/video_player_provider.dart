@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
 import 'package:fladder/models/item_base_model.dart';
+import 'package:fladder/models/items/audio_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/playback/playback_model.dart';
 import 'package:fladder/models/playback/playback_queue_state.dart';
@@ -19,6 +20,12 @@ import 'package:fladder/wrappers/media_control_wrapper.dart';
 final mediaPlaybackProvider = StateProvider<MediaPlaybackModel>((ref) => MediaPlaybackModel());
 
 final playBackModel = StateProvider<PlaybackModel?>((ref) => null);
+
+/// A video covers the whole app: pages behind it hold their updates, rebuilding them made it stutter. (Full-screen music
+/// leaves the page beside it in view.)
+final watchingVideoProvider = Provider<bool>((ref) =>
+    ref.watch(mediaPlaybackProvider.select((value) => value.state == VideoPlayerState.fullScreen)) &&
+    ref.watch(playBackModel.select((value) => value?.item)) is! AudioModel);
 
 final videoPlayerProvider = StateNotifierProvider<VideoPlayerNotifier, MediaControlsWrapper>((ref) {
   final videoPlayer = VideoPlayerNotifier(ref);

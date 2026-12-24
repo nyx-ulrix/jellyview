@@ -52,27 +52,17 @@ Future<AppBootstrapResult> bootstrapApplication(List<String> args) async {
     FladderConfig.fromJson(jsonDecode(configString) as Map<String, dynamic>);
   }
 
-  await SvgUtils.preCacheSVGs();
-
-  final sharedPreferences = await SharedPreferences.getInstance();
-  final leanBackEnabled = await resolveLeanBackEnabled() || _storedLeanBackMode(sharedPreferences);
-  final lowResourceDevice = await resolveLowResourceDevice();
-
-  var windowArguments = '';
-  if (isDesktopPlatform) {
-    windowArguments = await _resolveWindowArguments();
-  }
-
-  final packageInfo = await PackageInfo.fromPlatform();
-
-  var applicationDirectory = Directory('');
-  if (!kIsWeb) {
-    // Android: downloads go to the app's external folder (still private, removed on uninstall) because the
-    // system DownloadManager that fetches them can only write there. Older downloads keep their own path.
-    applicationDirectory = Platform.isAndroid
-        ? await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory()
-        : await getApplicationDocumentsDirectory();
-  }
+  final (_, sharedPreferences, leanBackDevice, lowResourceDevice, windowArguments, packageInfo, applicationDirectory) =
+      await (
+    SvgUtils.preCacheSVGs(),
+    SharedPreferences.getInstance(),
+    resolveLeanBackEnabled(),
+    resolveLowResourceDevice(),
+    isDesktopPlatform ? _resolveWindowArguments() : Future.value(''),
+    PackageInfo.fromPlatform(),
+    _resolveApplicationDirectory(),
+  ).wait;
+  final leanBackEnabled = leanBackDevice || _storedLeanBackMode(sharedPreferences);
 
   final applicationInfo = ApplicationInfo(
     name: packageInfo.appName.capitalize(),
@@ -95,6 +85,15 @@ Future<AppBootstrapResult> bootstrapApplication(List<String> args) async {
     argumentsModel: argumentsModel,
     crashProvider: crashProvider,
   );
+}
+
+Future<Directory> _resolveApplicationDirectory() async {
+  if (kIsWeb) return Directory('');
+  // Android: downloads go to the app's external folder (still private, removed on uninstall) because the
+  // system DownloadManager that fetches them can only write there. Older downloads keep their own path.
+  return Platform.isAndroid
+      ? await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory()
+      : await getApplicationDocumentsDirectory();
 }
 
 Future<bool> resolveLeanBackEnabled() async {

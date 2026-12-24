@@ -48,7 +48,7 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
 
   final Ref ref;
 
-  int get pageSize => ref.read(clientSettingsProvider).libraryPageSize ?? 500;
+  int get pageSize => ref.read(clientSettingsProvider).libraryPageSize ?? 100;
 
   LibraryFiltersProvider get filterProvider => libraryFiltersProvider(state.currentIds);
 
@@ -88,8 +88,14 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
         filters?.isDefault == true && findFavouriteFilter != null ? findFavouriteFilter.filter : filters;
     final activeFilter = defaultOrFavourite ?? firstView?.collectionType.defaultFilters ?? const LibraryFilterModel();
 
+    // The choices for the filter chips take several requests; the titles only wait for them when a filter needs them.
+    Future<void>? choices;
     if (firstView != null && state.views.isNotEmpty) {
-      await loadFilters(activeFilter);
+      choices = loadFilters(activeFilter)..ignore();
+      if ([activeFilter.genres, activeFilter.studios, activeFilter.tags, activeFilter.years]
+          .any((choice) => choice.isNotEmpty)) {
+        await choices;
+      }
     }
 
     if (!wasInitialized) {
@@ -102,6 +108,7 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
     await loadMore(init: true);
 
     loading = false;
+    await choices;
   }
 
   Future<void> loadMore({bool? init}) async {
@@ -257,6 +264,23 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
     final disableYearFetching =
         state.folderOverwrite.isNotEmpty || enabledCollections.any((e) => disabledYearTypes.contains(e));
 
+    state = state.copyWith(
+      filters: state.filters.copyWith(
+        searchQuery: filters.searchQuery,
+        types: filters.types.isEmpty
+            ? state.filters.types.setAll(false).setKeys(enabledCollections, true)
+            : state.filters.types.replaceMap(filters.types),
+        itemFilters: {
+          for (var element in {
+            ItemFilter.isplayed,
+            ItemFilter.isunplayed,
+            ItemFilter.isresumable,
+          })
+            element: false
+        }.replaceMap(filters.itemFilters),
+      ),
+    );
+
     final mappedListFuture = Future.wait(itemIds.map((id) => _loadFilters(id)));
     final studiosFuture = Future.wait(itemIds.map((id) => _loadStudios(id)));
     final genresFuture = Future.wait(itemIds.map((id) => _loadGenres(id)));
@@ -276,31 +300,14 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
         .expand((element) => element?.tags ?? <String>[])
         .sorted((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
-    var tempState = state.copyWith();
-    var tempFilters = tempState.filters;
-
-    tempState = tempState.copyWith(
-      filters: tempFilters.copyWith(
-        searchQuery: filters.searchQuery,
-        types: filters.types.isEmpty
-            ? tempFilters.types.setAll(false).setKeys(enabledCollections, true)
-            : tempFilters.types.replaceMap(filters.types),
+    state = state.copyWith(
+      filters: state.filters.copyWith(
         genres: {for (var element in genres) element.name: false}.replaceMap(filters.genres),
         studios: {for (var element in studios) element: false}.replaceMap(filters.studios),
-        itemFilters: {
-          for (var element in {
-            ItemFilter.isplayed,
-            ItemFilter.isunplayed,
-            ItemFilter.isresumable,
-          })
-            element: false
-        }.replaceMap(filters.itemFilters),
         years: {for (var element in years) element: false}.replaceMap(filters.years),
         tags: {for (var element in tags) element: false}.replaceMap(filters.tags),
       ),
     );
-
-    state = tempState;
   }
 
   Future<QueryFilters?> _loadFilters(String id) async {

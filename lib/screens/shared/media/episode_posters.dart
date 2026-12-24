@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
+import 'package:fladder/models/items/overview_model.dart';
 import 'package:fladder/models/items/season_model.dart';
-import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/sync/sync_provider_helpers.dart';
 import 'package:fladder/providers/sync_provider.dart';
@@ -40,6 +41,7 @@ class EpisodePosters extends ConsumerStatefulWidget {
   final double revealAlignment;
 
   /// Touch/pointer: Netflix-style vertical list (thumbnail + title + synopsis) where a tap plays the episode.
+  /// It is a sliver then (rows are built as they come into view): put it in a [SliverContent].
   final bool vertical;
   const EpisodePosters({
     this.vertical = false,
@@ -65,8 +67,8 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
 
   final FocusNode seasonFocusNode = FocusNode();
 
-  /// Row of the next episode to watch; the page opens scrolled to it.
-  final nextUpKey = GlobalKey();
+  /// The rows all have the same height, so the first one tells where any other is.
+  final firstRowKey = GlobalKey();
 
   @override
   void initState() {
@@ -78,17 +80,21 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
         await Future.delayed(const Duration(milliseconds: 120));
         // Not while the page itself is still sliding in: two movements at once stutter.
         if (mounted && ModalRoute.of(context)?.animation?.isCompleted == false) return glide();
-        final row = nextUpKey.currentContext;
+        final row = firstRowKey.currentContext;
+        final nextUp = episodes.nextUp;
+        final box = row?.findRenderObject();
+        if (row == null || !row.mounted || nextUp == null || box is! RenderBox || !box.hasSize) return;
+        final position = Scrollable.maybeOf(row)?.position;
         // Only on a fresh page: never yank the view while the user is already scrolling.
-        if (row != null && row.mounted && (Scrollable.maybeOf(row)?.position.pixels ?? 0) == 0) {
-          // Lands just under the top buttons.
-          Scrollable.ensureVisible(
-            row,
-            alignment: 0.12,
-            duration: const Duration(milliseconds: 450),
-            curve: Curves.easeOutCubic,
-          );
-        }
+        if (position == null || position.pixels != 0) return;
+        // Lands just under the top buttons.
+        final target = RenderAbstractViewport.of(box).getOffsetToReveal(box, 0.12).offset +
+            episodes.indexOf(nextUp) * box.size.height;
+        position.animateTo(
+          target.clamp(position.minScrollExtent, position.maxScrollExtent),
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeOutCubic,
+        );
       }
 
       glide();
@@ -134,7 +140,8 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
 
     final hasSeasons = episodesBySeason.isNotEmpty && episodesBySeason.length > 1;
 
-    return Column(
+    final rows = widget.vertical && !isDPad;
+    final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
@@ -158,64 +165,14 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
               ],
             ),
           ),
-        if (widget.vertical && !isDPad && (ref.watch(userProvider.select((u) => u?.canDownload)) ?? false))
-          Builder(builder: (context) {
-            final unwatched = episodes.where((e) => !e.userData.played && e.playAble && e.syncAble).toList();
-            // Reacts the moment it's tapped: episodes already downloaded, downloading or queued don't count.
-            final pending = ref.watch(pendingDownloadsProvider);
-            bool downloaded(EpisodeModel e) => ref.watch(syncedItemProvider(e)).value?.videoFile.existsSync() ?? false;
-            bool busy(EpisodeModel e) =>
-                pending.contains(e.id) ||
-                ref.watch(downloadTasksProvider(e.id).select((s) => s.task != null && !s.status.isFinalState));
-            final notDownloaded = unwatched.where((e) => !downloaded(e)).toList();
-            if (notDownloaded.isEmpty) return const SizedBox.shrink();
-            final toQueue = notDownloaded.where((e) => !busy(e)).map((e) => e.id).toSet();
-            return Padding(
-              padding: widget.contentPadding,
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  icon: toQueue.isEmpty
-                      ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const AppIcon(AppGlyph.download, size: 18),
-                  label: Text(toQueue.isEmpty
-                      ? 'Downloading ${notDownloaded.length}…'
-                      : 'Download unwatched (${toQueue.length})'),
-                  onPressed: toQueue.isEmpty
-                      ? null
-                      : () => queueEpisodeDownloads(ref, episodes.first.parentBaseModel, toQueue,
-                          messenger: ScaffoldMessenger.maybeOf(context)),
-                ),
-              ),
-            );
-          }),
-        if (widget.vertical && !isDPad)
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (!hasSeasons && widget.label != null)
-                Padding(
-                  padding: widget.contentPadding,
-                  child: Text(widget.label!, style: Theme.of(context).textTheme.titleLarge),
-                ),
-              for (final episode in episodes)
-                _EpisodeRow(
-                  key: episode == nextUp ? nextUpKey : null,
-                  episode: episode,
-                  padding: widget.contentPadding,
-                  isCurrent: widget.selectedEpisode == episode,
-                  selected: picked.contains(episode),
-                  onTap: picked.isNotEmpty
-                      ? () => togglePick(episode)
-                      : episode.playAble
-                          ? () => widget.playEpisode(episode)
-                          : () => episode.navigateTo(context),
-                  onLongPress: () => togglePick(episode),
-                  actions: episode.generateActions(context, ref),
-                ),
-            ],
-          )
-        else
+        if (rows && (ref.watch(userProvider.select((u) => u?.canDownload)) ?? false))
+          _DownloadUnwatched(episodes: episodes, padding: widget.contentPadding),
+        if (rows && !hasSeasons && widget.label != null)
+          Padding(
+            padding: widget.contentPadding,
+            child: Text(widget.label!, style: Theme.of(context).textTheme.titleLarge),
+          ),
+        if (!rows)
           HorizontalList(
             label: !isDPad && hasSeasons ? null : widget.label,
             titleActionsPosition: widget.titleActionsPosition,
@@ -228,7 +185,7 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
             items: episodes,
             itemBuilder: (context, index) {
               final episode = episodes[index];
-              final tag = UniqueKey();
+              final tag = (this, episode.id);
               return EpisodePoster(
                 episode: episode,
                 heroTag: tag,
@@ -262,7 +219,7 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
                   );
                   context.refreshData();
                 },
-                actions: episode.generateActions(context, ref),
+                actions: () => episode.generateActions(context, ref),
                 isCurrentEpisode: widget.selectedEpisode == episode || picked.contains(episode),
               );
             },
@@ -315,6 +272,96 @@ class _EpisodePosterState extends ConsumerState<EpisodePosters> with EpisodePick
           ),
       ],
     );
+    if (!rows) return widget.vertical ? SliverToBoxAdapter(child: column) : column;
+
+    // Built as they come into view, so a long season opens as fast as a short one. One height for all: that of a row
+    // with every line in use.
+    final tallest = episodes.firstOrNull?.copyWith(
+      name: 'x\nx',
+      overview: OverviewModel(
+        summary: episodes.any((e) => e.overview.summary.isNotEmpty) ? 'x\nx\nx\nx' : '',
+        runTime: const Duration(minutes: 60),
+      ),
+    );
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(child: column),
+        if (tallest != null)
+          SliverPrototypeExtentList.builder(
+            prototypeItem: ExcludeFocus(
+              child: ExcludeSemantics(
+                child: _EpisodeRow(
+                  episode: tallest,
+                  padding: widget.contentPadding,
+                  isCurrent: false,
+                  onTap: () {},
+                  onLongPress: () {},
+                  actions: () => const [],
+                ),
+              ),
+            ),
+            itemCount: episodes.length,
+            itemBuilder: (context, index) {
+              final episode = episodes[index];
+              return _EpisodeRow(
+                key: index == 0 ? firstRowKey : ValueKey(episode.id),
+                episode: episode,
+                padding: widget.contentPadding,
+                isCurrent: widget.selectedEpisode == episode,
+                selected: picked.contains(episode),
+                onTap: picked.isNotEmpty
+                    ? () => togglePick(episode)
+                    : episode.playAble
+                        ? () => widget.playEpisode(episode)
+                        : () => episode.navigateTo(context),
+                onLongPress: () => togglePick(episode),
+                actions: () => episode.generateActions(this.context, ref),
+              );
+            },
+          ),
+      ],
+    );
+  }
+}
+
+/// Whether the episode's file is on this device: looked up again only when its download changes, not on every build.
+final _downloadedProvider = Provider.autoDispose.family<bool, EpisodeModel>(
+    (ref, episode) => ref.watch(syncedItemProvider(episode)).value?.videoFile.existsSync() ?? false);
+
+class _DownloadUnwatched extends ConsumerWidget {
+  final List<EpisodeModel> episodes;
+  final EdgeInsets padding;
+  const _DownloadUnwatched({required this.episodes, required this.padding});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Reacts the moment it's tapped: episodes already downloaded, downloading or queued don't count.
+    final pending = ref.watch(pendingDownloadsProvider);
+    bool busy(EpisodeModel e) =>
+        pending.contains(e.id) ||
+        ref.watch(downloadTasksProvider(e.id).select((s) => s.task != null && !s.status.isFinalState));
+    final notDownloaded = episodes
+        .where((e) => !e.userData.played && e.playAble && e.syncAble && !ref.watch(_downloadedProvider(e)))
+        .toList();
+    if (notDownloaded.isEmpty) return const SizedBox.shrink();
+    final toQueue = notDownloaded.where((e) => !busy(e)).map((e) => e.id).toSet();
+    return Padding(
+      padding: padding,
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          icon: toQueue.isEmpty
+              ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : const AppIcon(AppGlyph.download, size: 18),
+          label:
+              Text(toQueue.isEmpty ? 'Downloading ${notDownloaded.length}…' : 'Download unwatched (${toQueue.length})'),
+          onPressed: toQueue.isEmpty
+              ? null
+              : () => queueEpisodeDownloads(ref, episodes.first.parentBaseModel, toQueue,
+                  messenger: ScaffoldMessenger.maybeOf(context)),
+        ),
+      ),
+    );
   }
 }
 
@@ -327,7 +374,9 @@ class _EpisodeRow extends ConsumerWidget {
   final bool selected;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
-  final List<ItemAction> actions;
+
+  /// Made when the menu opens.
+  final List<ItemAction> Function() actions;
 
   const _EpisodeRow({
     super.key,
@@ -361,57 +410,55 @@ class _EpisodeRow extends ConsumerWidget {
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,
-        // Watched episodes are greyed out but stay tappable (a picked one shows at full strength).
-        child: Opacity(
-          opacity: episode.userData.played && !selected ? 0.45 : 1,
-          child: Padding(
-            padding: padding.copyWith(top: 12, bottom: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 8,
-              children: [
-                Row(
-                  crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-                  spacing: 12,
-                  children: [
-                    SizedBox(
-                      width: (MediaQuery.sizeOf(context).width * 0.4).clamp(120.0, 260.0),
-                      child: EpisodePoster(
-                        showSyncStatus: false,
-                        episode: episode,
-                        showLabel: false,
-                        onTap: onTap,
-                        onLongPress: onLongPress,
-                        actions: actions,
-                      ),
+        child: Padding(
+          padding: padding.copyWith(top: 12, bottom: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
+            children: [
+              Row(
+                crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                spacing: 12,
+                children: [
+                  SizedBox(
+                    width: (MediaQuery.sizeOf(context).width * 0.4).clamp(120.0, 260.0),
+                    child: EpisodePoster(
+                      showSyncStatus: false,
+                      // Watched episodes are greyed out (a picked one shows at full strength).
+                      dimmed: episode.userData.played && !selected,
+                      episode: episode,
+                      showLabel: false,
+                      onTap: onTap,
+                      onLongPress: onLongPress,
+                      actions: actions,
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 2,
-                        children: [
-                          Text(
-                            '${episode.episode}. ${episode.name}',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: isCurrent ? theme.colorScheme.primary : null,
-                            ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Text(
+                          '${episode.episode}. ${episode.name}',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: isCurrent ? theme.colorScheme.primary : null,
                           ),
-                          if (runTime != null && runTime.inMinutes > 0)
-                            Text('${runTime.inMinutes}m', style: theme.textTheme.bodySmall?.copyWith(color: muted)),
-                          if (wide) synopsis,
-                        ],
-                      ),
+                        ),
+                        if (runTime != null && runTime.inMinutes > 0)
+                          Text('${runTime.inMinutes}m', style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+                        if (wide) synopsis,
+                      ],
                     ),
-                    // Downloaded / downloading episodes show their status on the thumbnail instead.
-                    EpisodeDownloadButton(episode: episode),
-                  ],
-                ),
-                if (!wide) synopsis,
-              ],
-            ),
+                  ),
+                  // Downloaded / downloading episodes show their status on the thumbnail instead.
+                  EpisodeDownloadButton(episode: episode),
+                ],
+              ),
+              if (!wide) synopsis,
+            ],
           ),
         ),
       ),
@@ -425,13 +472,16 @@ class EpisodePoster extends ConsumerWidget {
   final Function()? onTap;
   final Function()? onLongPress;
   final bool blur;
-  final List<ItemAction> actions;
+
+  /// Made when the menu opens.
+  final List<ItemAction> Function() actions;
   final Function(bool value)? onFocusChanged;
   final bool isCurrentEpisode;
   final Object? heroTag;
 
   /// The small download-status badge on the thumbnail (off in the episode list, which has its own button).
   final bool showSyncStatus;
+  final bool dimmed;
 
   const EpisodePoster({
     super.key,
@@ -445,6 +495,7 @@ class EpisodePoster extends ConsumerWidget {
     this.isCurrentEpisode = false,
     this.heroTag,
     this.showSyncStatus = true,
+    this.dimmed = false,
   });
 
   @override
@@ -454,7 +505,22 @@ class EpisodePoster extends ConsumerWidget {
       child: const Icon(Icons.local_movies_outlined),
     );
     bool episodeAvailable = episode.status == EpisodeStatus.available;
-    final syncedDetails = ref.watch(syncedItemProvider(episode));
+    final syncedItem = showSyncStatus ? ref.watch(syncedItemProvider(episode)).value : null;
+    final image = Container(
+      decoration: BoxDecoration(
+        borderRadius: FladderTheme.smallShape.borderRadius,
+        color: Theme.of(context).colorScheme.surfaceContainer,
+      ),
+      child: FladderImage(
+        image: !episodeAvailable ? episode.parentImages?.primary : episode.images?.primary,
+        placeHolder: placeHolder,
+        blurOnly: !episodeAvailable
+            ? true
+            : ref.watch(clientSettingsProvider.select((value) => value.blurUpcomingEpisodes))
+                ? blur
+                : false,
+      ),
+    );
     return AspectRatio(
       aspectRatio: 1.76,
       child: Column(
@@ -471,27 +537,16 @@ class EpisodePoster extends ConsumerWidget {
                 Offset localPosition = details.globalPosition;
                 RelativeRect position =
                     RelativeRect.fromLTRB(localPosition.dx, localPosition.dy, localPosition.dx, localPosition.dy);
-                await showMenu(context: context, position: position, items: actions.popupMenuItems(useIcons: true));
+                await showMenu(context: context, position: position, items: actions().popupMenuItems(useIcons: true));
               },
-              child: Hero(
-                tag: heroTag ?? UniqueKey(),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: FladderTheme.smallShape.borderRadius,
-                    color: Theme.of(context).colorScheme.surfaceContainer,
-                  ),
-                  child: FladderImage(
-                    image: !episodeAvailable ? episode.parentImages?.primary : episode.images?.primary,
-                    placeHolder: placeHolder,
-                    blurOnly: !episodeAvailable
-                        ? true
-                        : ref.watch(clientSettingsProvider.select((value) => value.blurUpcomingEpisodes))
-                            ? blur
-                            : false,
-                  ),
-                ),
-              ),
+              child: heroTag == null ? image : Hero(tag: heroTag!, child: image),
               overlays: [
+                if (dimmed)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: ColoredBox(color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.55)),
+                    ),
+                  ),
                 if (!episodeAvailable)
                   Align(
                     alignment: Alignment.bottomLeft,
@@ -517,18 +572,7 @@ class EpisodePoster extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      switch (syncedDetails) {
-                        AsyncValue<SyncedItem?>(:final value) => Builder(
-                            builder: (context) {
-                              if (value == null || !showSyncStatus) {
-                                return const SizedBox.shrink();
-                              }
-                              return StatusCard(
-                                child: SyncButton(item: episode, syncedItem: value),
-                              );
-                            },
-                          ),
-                      },
+                      if (syncedItem != null) StatusCard(child: SyncButton(item: episode, syncedItem: syncedItem)),
                       if (episode.userData.isFavourite)
                         StatusCard(
                           color: Theme.of(context).colorScheme.primary,
@@ -557,7 +601,7 @@ class EpisodePoster extends ConsumerWidget {
                   ),
               ],
               focusedOverlays: [
-                if (AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer && actions.isNotEmpty)
+                if (AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer)
                   ExcludeFocus(
                     child: Align(
                       alignment: Alignment.bottomRight,
@@ -567,7 +611,7 @@ class EpisodePoster extends ConsumerWidget {
                           AppGlyph.more,
                           color: Colors.white,
                         ),
-                        itemBuilder: (context) => actions.popupMenuItems(useIcons: true),
+                        itemBuilder: (context) => actions().popupMenuItems(useIcons: true),
                       ),
                     ),
                   ),

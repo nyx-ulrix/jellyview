@@ -5,8 +5,11 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/jellyfin_websocket_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/providers/video_player_provider.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/refresh_state.dart';
 
 class PullToRefresh extends ConsumerStatefulWidget {
@@ -46,6 +49,8 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
   Timer? _serverUpdateTimer;
   DateTime? _lastRefreshStart;
   bool _refreshing = false;
+  bool _changedWhileWatching = false;
+  Future<void>? _firstLoad;
 
   GlobalKey<RefreshIndicatorState> get refreshKey {
     return (widget.refreshKey ?? _refreshIndicatorKey);
@@ -57,9 +62,29 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
     final last = _tabRefreshed[widget.loadedTab];
     final fresh = last != null && DateTime.now().difference(last) < const Duration(minutes: 1);
     if (widget.refreshOnStart && !fresh) {
-      Future.microtask(
-        () => refreshKey.currentState?.show(),
-      );
+      Future.microtask(() {
+        final spinner = refreshKey.currentState;
+        if (!mounted || spinner == null || widget.onRefresh == null) return;
+        // The spinner takes a moment to slide in before it asks: start loading right away and hand it that.
+        _firstLoad = _load();
+        spinner.show();
+      });
+    }
+  }
+
+  Future<void> _load() async {
+    _lastRefreshStart = DateTime.now();
+    _refreshing = true;
+    try {
+      await widget.onRefresh!();
+      // A refresh that failed doesn't make the tab fresh: coming back tries again.
+      if (mounted && !ref.read(offlineStateProvider)) {
+        if (widget.loadedTab case final tab?) _tabRefreshed[tab] = DateTime.now();
+      }
+    } catch (error) {
+      log('Refresh failed: $error');
+    } finally {
+      _refreshing = false;
     }
   }
 
@@ -80,9 +105,17 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
       JellyfinWebSocketReconnected() => true,
     };
     if (!affected) return;
+    _refreshSoon(const Duration(milliseconds: 750));
+  }
+
+  void _refreshSoon(Duration delay) {
     final eventTime = DateTime.now();
     _serverUpdateTimer?.cancel();
-    _serverUpdateTimer = Timer(const Duration(milliseconds: 750), () {
+    _serverUpdateTimer = Timer(delay, () {
+      if (ref.read(watchingVideoProvider)) {
+        _changedWhileWatching = true;
+        return;
+      }
       final lastRefreshStart = _lastRefreshStart;
       final recentlyRefreshed =
           lastRefreshStart != null && eventTime.difference(lastRefreshStart) < const Duration(milliseconds: 1500);
@@ -96,6 +129,11 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
     if (widget.serverUpdateItemId != null) {
       ref.listen(jellyfinWebSocketProvider, (previous, next) {
         next.whenData(_handleWebSocketEvent);
+      });
+      ref.listen(watchingVideoProvider, (_, watching) {
+        if (watching || !_changedWhileWatching) return;
+        _changedWhileWatching = false;
+        _refreshSoon(const Duration(seconds: 2)); // Also longer than the gap between two episodes.
       });
     }
     return RefreshState(
@@ -122,13 +160,9 @@ class _PullToRefreshState extends ConsumerState<PullToRefresh> {
                 displacement: widget.displacement ?? 80 + MediaQuery.of(context).viewPadding.top,
                 key: refreshKey,
                 onRefresh: () {
-                  _lastRefreshStart = DateTime.now();
-                  _refreshing = true;
-                  return widget.onRefresh!().whenComplete(() {
-                    _refreshing = false;
-                    if (!mounted) return;
-                    if (widget.loadedTab case final tab?) _tabRefreshed[tab] = DateTime.now();
-                  });
+                  final first = _firstLoad;
+                  _firstLoad = null;
+                  return first ?? _load();
                 },
                 color: Theme.of(context).colorScheme.onPrimaryContainer,
                 backgroundColor: Theme.of(context).colorScheme.primaryContainer,

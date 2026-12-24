@@ -50,11 +50,12 @@ class User extends _$User {
   Future<Response<AccountModel>?> updateInformation() async {
     if (state == null) return null;
     try {
-      var response = await api.usersMeGet();
-      var quickConnectStatus = await api.quickConnectEnabled();
-      var systemConfiguration = await api.systemConfigurationGet();
-
-      final customConfig = await api.getCustomConfig();
+      final (response, quickConnectStatus, systemConfiguration, customConfig) = await (
+        api.usersMeGet(),
+        api.quickConnectEnabled(),
+        api.systemConfigurationGet(),
+        api.getCustomConfig(),
+      ).wait;
 
       var imageUrl = ref.read(imageUtilityProvider).getUserImageUrl(response.body?.id ?? "");
 

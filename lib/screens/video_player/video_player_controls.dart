@@ -81,6 +81,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
   double? _originalSpeed;
 
   Offset? _doubleTapPosition;
+  (DateTime, Offset)? _lastTap;
 
   final SeekIndicatorController _seekController = SeekIndicatorController();
 
@@ -246,9 +247,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                                     supportedDevices: initInputDevice == InputDevice.pointer
                                         ? (PointerDeviceKind.values.toSet()..remove(PointerDeviceKind.mouse))
                                         : null,
-                                    onTap: () => toggleOverlay(),
-                                    onDoubleTapDown: swipes ? _handleDoubleTapDown : null,
-                                    onDoubleTap: _handleDoubleTapSeek,
+                                    onTapUp: _handleTap,
                                     onLongPressStart: swipes ? _handleLongPressStart : null,
                                     onLongPressEnd: swipes ? _handleLongPressEnd : null,
                                     onVerticalDragStart: swipes ? _handleVerticalDragStart : null,
@@ -1004,11 +1003,21 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   // --- Touch Gesture Handlers (Mobile) ---
 
-  void _handleDoubleTapDown(TapDownDetails details) {
+  /// The controls answer the first tap at once instead of waiting to see whether a second one follows; a second one
+  /// puts them back and seeks.
+  void _handleTap(TapUpDetails details) {
     final doubleTapSeekEnabled = ref.read(videoPlayerSettingsProvider.select((value) => value.enableDoubleTapSeek));
-    if (doubleTapSeekEnabled) {
-      _doubleTapPosition = details.globalPosition;
-    }
+    final last = _lastTap;
+    final now = DateTime.now();
+    final second = doubleTapSeekEnabled &&
+        last != null &&
+        now.difference(last.$1) < kDoubleTapTimeout &&
+        (details.globalPosition - last.$2).distance < kDoubleTapSlop;
+    _lastTap = second ? null : (now, details.globalPosition);
+    toggleOverlay();
+    if (!second) return;
+    if (initInputDevice != InputDevice.dPad) _doubleTapPosition = details.globalPosition;
+    _handleDoubleTapSeek();
   }
 
   void _handleDoubleTapSeek() {

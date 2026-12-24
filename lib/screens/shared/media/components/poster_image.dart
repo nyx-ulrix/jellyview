@@ -27,7 +27,7 @@ import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
 import 'package:fladder/widgets/shared/status_card.dart';
 
-class PosterImage extends ConsumerWidget {
+class PosterImage extends ConsumerStatefulWidget {
   final ItemBaseModel poster;
   final bool? selected;
   final ValueChanged<bool>? playVideo;
@@ -83,10 +83,11 @@ class PosterImage extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PosterImage> createState() => _PosterImageState();
+
+  Widget _build(BuildContext context, WidgetRef ref, Object myKey) {
     final radius = FladderTheme.smallShape.borderRadius;
     final padding = const EdgeInsets.all(5);
-    final myKey = key ?? UniqueKey();
     final isPending = ref.watch(pendingItemsProvider.select((items) => items.contains(poster.id)));
 
     final derivePosterColor = ref.watch(clientSettingsProvider.select((value) => value.dynamicPosterColors));
@@ -286,4 +287,12 @@ class PosterImage extends ConsumerWidget {
           .popupMenuItems(useIcons: true),
     );
   }
+}
+
+class _PosterImageState extends ConsumerState<PosterImage> {
+  /// Kept for as long as the card is there, not made anew on every build.
+  final _tag = UniqueKey();
+
+  @override
+  Widget build(BuildContext context) => widget._build(context, ref, widget.key ?? _tag);
 }

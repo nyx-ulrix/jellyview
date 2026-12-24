@@ -70,7 +70,6 @@ class BookViewerReader extends ConsumerWidget {
       },
       child: ExtendedImage.file(
         fit: BoxFit.contain,
-        imageCacheName: pages[index - 1],
         mode: ExtendedImageMode.gesture,
         initGestureConfigHandler: (state) {
           double? initialScale = !bookViewSettings.keepPageZoom

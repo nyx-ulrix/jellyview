@@ -68,6 +68,7 @@ class _DesktopAppWrapperState extends BaseAppWrapperState<DesktopAppWrapper> wit
 
   @override
   void dispose() {
+    _saveWindowTimer?.cancel();
     windowManager.removeListener(this);
     super.dispose();
   }
@@ -79,37 +80,27 @@ class _DesktopAppWrapperState extends BaseAppWrapperState<DesktopAppWrapper> wit
     super.onWindowClose();
   }
 
-  @override
-  void onWindowResize() async {
-    if (DesktopPipClient.active) return;
-    final size = await windowManager.getSize();
-    ref.read(clientSettingsProvider.notifier).setWindowSize(size);
-    super.onWindowResize();
+  /// Once the window has come to rest; saving on every step of a drag rebuilt whatever reads the settings.
+  Timer? _saveWindowTimer;
+
+  void _saveWindow() {
+    _saveWindowTimer?.cancel();
+    _saveWindowTimer = Timer(const Duration(milliseconds: 300), () async {
+      if (DesktopPipClient.active) return;
+      final size = await windowManager.getSize();
+      final position = await windowManager.getPosition();
+      if (!mounted || DesktopPipClient.active) return;
+      ref.read(clientSettingsProvider.notifier)
+        ..setWindowSize(size)
+        ..setWindowPosition(position);
+    });
   }
 
   @override
-  void onWindowResized() async {
-    if (DesktopPipClient.active) return;
-    final size = await windowManager.getSize();
-    ref.read(clientSettingsProvider.notifier).setWindowSize(size);
-    super.onWindowResized();
-  }
+  void onWindowResize() => _saveWindow();
 
   @override
-  void onWindowMove() async {
-    if (DesktopPipClient.active) return;
-    final position = await windowManager.getPosition();
-    ref.read(clientSettingsProvider.notifier).setWindowPosition(position);
-    super.onWindowMove();
-  }
-
-  @override
-  void onWindowMoved() async {
-    if (DesktopPipClient.active) return;
-    final position = await windowManager.getPosition();
-    ref.read(clientSettingsProvider.notifier).setWindowPosition(position);
-    super.onWindowMoved();
-  }
+  void onWindowMove() => _saveWindow();
 
   @override
   void onWindowEnterFullScreen() {

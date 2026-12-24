@@ -230,7 +230,7 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
         final offset = scroll.hasPixels ? scroll.pixels.clamp(0.0, widget.maxHeight) : 0.0;
         return Opacity(opacity: (1 - offset / widget.maxHeight * 1.3).clamp(0.0, 1.0), child: child);
       },
-      child: banner,
+      child: RepaintBoundary(child: banner),
     );
   }
 

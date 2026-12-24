@@ -242,12 +242,15 @@ class FocusButtonState extends State<FocusButton> {
                     if (widget.overlays.isNotEmpty) ...widget.overlays,
                     if (widget.focusedOverlays.isNotEmpty)
                       Positioned.fill(
-                        child: AnimatedOpacity(
-                          opacity: active ? 1 : 0,
+                        // Only made when needed: most cards on a page are never hovered.
+                        child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 250),
-                          child: Stack(
-                            children: [...widget.focusedOverlays],
-                          ),
+                          child: active
+                              ? Stack(
+                                  fit: StackFit.expand,
+                                  children: [...widget.focusedOverlays],
+                                )
+                              : const SizedBox.shrink(),
                         ),
                       ),
                   ],

@@ -9,7 +9,6 @@ import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/channel_model.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
 import 'package:fladder/models/library_filters_model.dart';
-import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/settings/home_settings_model.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/dashboard_filters_mixin.dart';
@@ -17,12 +16,12 @@ import 'package:fladder/providers/jellyfin_websocket_provider.dart';
 import 'package:fladder/providers/live_tv_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
-import 'package:fladder/providers/settings/home_settings_provider.dart';
 import 'package:fladder/providers/settings_sync_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/providers/views_provider.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/list_extensions.dart';
 
 final dashboardProvider = StateNotifierProvider<DashboardNotifier, HomeModel>((ref) {
@@ -35,8 +34,12 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
       next.whenData(_handleWebSocketEvent);
     });
     // Leaving the player: now show what was watched.
-    ref.listen(mediaPlaybackProvider.select((value) => value.state == VideoPlayerState.fullScreen), (_, watching) {
-      if (!watching && _changedWhileWatching.isNotEmpty) _applyUserData();
+    ref.listen(watchingVideoProvider, (_, watching) {
+      if (watching || _changedWhileWatching.isEmpty) return;
+      // Between two episodes the player is gone for a moment.
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted && !ref.read(watchingVideoProvider) && _changedWhileWatching.isNotEmpty) _applyUserData();
+      });
     });
   }
 
@@ -67,7 +70,7 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
         final userData = event.userDataByItemId;
         requests.invalidate(userData.keys);
         _changedWhileWatching.addAll(userData);
-        if (ref.read(mediaPlaybackProvider).state != VideoPlayerState.fullScreen) _applyUserData();
+        if (!ref.read(watchingVideoProvider)) _applyUserData();
       case JellyfinLibraryChanged():
         _removeDashboardItems(event.removedIds);
         final loadedIds = _dashboardItems().map((item) => item.id).toSet();
@@ -175,46 +178,42 @@ class DashboardNotifier extends StateNotifier<HomeModel> with DashboardFiltersMi
     } catch (_) {}
   }
 
-  Future<void> refreshDashboard() async {
+  /// False when part of it couldn't be loaded; the rest still shows.
+  Future<bool> refreshDashboard() async {
     if (state.loading) {
       _refreshRequested = true;
-      return;
+      return true;
     }
     state = state.copyWith(loading: true);
 
-    await ref.read(viewsProvider.notifier).fetchViews();
+    var complete = true;
+    try {
+      await ref.read(viewsProvider.notifier).fetchViews();
 
-    final dashboardSorting = ref.read(userProvider.select((value) => value?.userSettings?.dashboardSorting)) ??
-        DashboardSorting.defaultSorting;
-    final showBanner = ref.read(homeSettingsProvider.select((value) => value.homeBanner)) != HomeBanner.hide;
-
-    // Load sections in the order they're shown, the banner (next-up/resume) first, hidden sections last
-    final sections = {
-      if (showBanner) DashboardSorting.nextUp,
-      ...dashboardSorting.entries.where((e) => e.value).map((e) => e.key),
-      ...DashboardSorting.values,
-    };
-
-    for (final section in sections) {
-      switch (section) {
-        case DashboardSorting.liveTV:
-          await _fetchLiveTV();
-        case DashboardSorting.nextUp:
-          await _fetchNextUpAndResume();
-        case DashboardSorting.recentlyAdded:
-          await ref.read(viewsProvider.notifier).fetchRecentlyAdded();
-        case DashboardSorting.filters:
-          await fetchDashboardFilters();
-      }
-      state = state.copyWith(loadedSections: {...state.loadedSections, section});
+      // All at once; the page still shows them in its own order (see visibleSections).
+      await Future.wait(DashboardSorting.values.map((section) async {
+        try {
+          await switch (section) {
+            DashboardSorting.liveTV => _fetchLiveTV(),
+            DashboardSorting.nextUp => _fetchNextUpAndResume(),
+            DashboardSorting.recentlyAdded => ref.read(viewsProvider.notifier).fetchRecentlyAdded(),
+            DashboardSorting.filters => fetchDashboardFilters(),
+          };
+        } catch (error) {
+          complete = false;
+          log('Home: ${section.name} could not be loaded: $error');
+        }
+        state = state.copyWith(loadedSections: {...state.loadedSections, section});
+      }));
+    } finally {
+      state = state.copyWith(loading: false);
     }
-
-    state = state.copyWith(loading: false);
 
     if (_refreshRequested) {
       _refreshRequested = false;
-      await refreshDashboard();
+      return refreshDashboard();
     }
+    return complete;
   }
 
   List<CollectionType?> get _viewTypes =>

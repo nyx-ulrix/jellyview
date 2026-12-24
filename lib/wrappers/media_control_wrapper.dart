@@ -37,6 +37,7 @@ import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/providers/window_title_provider.dart';
 import 'package:fladder/src/video_player_helper.g.dart' hide PlaybackState;
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/util/refresh_state.dart';
 import 'package:fladder/wrappers/players/base_player.dart';
 import 'package:fladder/wrappers/players/lib_mdk.dart'
     if (dart.library.html) 'package:fladder/stubs/web/lib_mdk_web.dart';
@@ -443,7 +444,8 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
 
     if (_isNewPlayback || !playbackState.value.playing) {
       _isNewPlayback = false;
-      await ref.read(playBackModel)?.playbackStarted(ref.read(mediaPlaybackProvider).position, ref);
+      final started = ref.read(playBackModel)?.playbackStarted(ref.read(mediaPlaybackProvider).position, ref);
+      unawaited(started?.then<void>((_) {}, onError: (Object e) => log('Failed to report the start: $e')));
     }
     if (playBackItem == null) return;
 
@@ -567,28 +569,19 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
       );
     }
 
+    final position = _player?.lastState.position;
+    final totalDuration = _player?.lastState.duration;
+    _player?.stop();
+
     final playbackModel = ref.read(playBackModel);
     if (playbackModel == null) return;
 
     ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.disposed));
     unawaited(_applyWakelock(false));
 
-    _player?.stop();
     ref.read(windowTitleProvider.notifier).setPlayTitle(null);
 
-    final position = _player?.lastState.position;
-    final totalDuration = _player?.lastState.duration;
-
-    // Small delay so we don't post right after playback/progress update
-    await Future.delayed(const Duration(seconds: 1));
-
-    await playbackModel.playbackStopped(position ?? Duration.zero, totalDuration, ref);
-    unawaited(
-        ref.read(autoSyncProvider).onPlaybackStopped(playbackModel.item, position ?? Duration.zero, totalDuration));
-
-    ref.read(playBackModel.notifier).update((_) => null);
-
-    ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(position: Duration.zero));
+    stopReported = _reportStopped(playbackModel, position ?? Duration.zero, totalDuration, wait: !keepMediaSession);
 
     if (_isAudioQueueMode) {
       _isAudioQueueMode = false;
@@ -603,7 +596,28 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
       await _restorePreviousPlayer();
     }
 
+    // The next video doesn't wait for the server to hear about this one.
+    if (!keepMediaSession) await stopReported;
+
+    // Another video was started meanwhile: what follows would wipe it.
+    if (!identical(ref.read(playBackModel), playbackModel)) return;
+
+    ref.read(playBackModel.notifier).update((_) => null);
+
+    ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(position: Duration.zero));
+
     return super.stop();
+  }
+
+  Future<void> _reportStopped(PlaybackModel model, Duration position, Duration? duration, {required bool wait}) async {
+    try {
+      // Small delay so we don't post right after playback/progress update
+      if (wait) await Future.delayed(const Duration(seconds: 1));
+      await model.playbackStopped(position, duration, ref);
+      unawaited(ref.read(autoSyncProvider).onPlaybackStopped(model.item, position, duration));
+    } catch (error, stackTrace) {
+      log('Failed to tell the server where the video stopped: $error\n$stackTrace');
+    }
   }
 
   Future<void> playOrPause() async {

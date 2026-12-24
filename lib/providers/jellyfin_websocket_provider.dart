@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -87,8 +89,18 @@ Uri? _webSocketUri(String? serverUrl, CredentialsModel? credentials) {
 
 class _JellyfinWebSocket {
   _JellyfinWebSocket(this.uri, this.headers, this.onConnectionChanged) {
+    _lifecycle = AppLifecycleListener(onResume: () {
+      if (!_waitingForApp) return;
+      _waitingForApp = false;
+      _connect();
+    });
     _connect();
   }
+
+  late final AppLifecycleListener _lifecycle;
+
+  /// The connection dropped while the app was out of sight: open it again (and catch up once) when it's back.
+  bool _waitingForApp = false;
 
   final Uri uri;
   final Map<String, String> headers;
@@ -127,7 +139,14 @@ class _JellyfinWebSocket {
     _keepAliveTimer?.cancel();
     if (_closed) return;
     onConnectionChanged(false);
-    _reconnectTimer = Timer(Duration(seconds: _retryDelay), _connect);
+    _reconnectTimer = Timer(Duration(seconds: _retryDelay), () {
+      final app = WidgetsBinding.instance.lifecycleState;
+      if (app == AppLifecycleState.hidden || app == AppLifecycleState.paused) {
+        _waitingForApp = true;
+      } else {
+        _connect();
+      }
+    });
     _retryDelay = (_retryDelay * 2).clamp(1, 30);
   }
 
@@ -162,6 +181,7 @@ class _JellyfinWebSocket {
 
   void close() {
     _closed = true;
+    _lifecycle.dispose();
     onConnectionChanged(false);
     _keepAliveTimer?.cancel();
     _reconnectTimer?.cancel();

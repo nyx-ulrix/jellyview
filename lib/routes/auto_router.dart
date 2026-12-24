@@ -64,28 +64,22 @@ class AutoRouter extends RootStackRouter {
 
 final AutoRoute _homeRoute = AutoRoute(page: HomeRoute.page, path: '/');
 final List<AutoRoute> homeRoutes = [
-  AutoRoute(
-    page: DashboardRoute.page,
-    initial: true,
-    path: 'dashboard',
-  ),
-  AutoRoute(
-    page: FavouritesRoute.page,
-    path: 'favourites',
-  ),
-  AutoRoute(
-    page: GetRoute.page,
-    path: 'get',
-  ),
-  AutoRoute(
-    page: SyncedRoute.page,
-    path: 'synced',
-  ),
-  AutoRoute(
-    page: LibraryRoute.page,
-    path: 'libraries',
-  ),
+  _tab(DashboardRoute.page, 'dashboard', initial: true),
+  _tab(FavouritesRoute.page, 'favourites'),
+  _tab(GetRoute.page, 'get'),
+  _tab(SyncedRoute.page, 'synced'),
+  _tab(LibraryRoute.page, 'libraries'),
 ];
+
+/// Tabs fade: they are side by side, not one inside the other, and a page slide on every switch felt slow.
+AutoRoute _tab(PageInfo page, String path, {bool initial = false}) => CustomRoute(
+      page: page,
+      path: path,
+      initial: initial,
+      duration: const Duration(milliseconds: 150),
+      reverseDuration: const Duration(milliseconds: 150),
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    );
 
 final List<AutoRoute> detailsRoutes = [
   AutoRoute(page: DetailsRoute.page, path: 'details'),

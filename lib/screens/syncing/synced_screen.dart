@@ -62,6 +62,7 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
 
     return PullToRefresh(
       refreshOnStart: true,
+      loadedTab: items.isEmpty ? null : HomeTabs.sync,
       onRefresh: () => ref.read(syncProvider.notifier).refresh(),
       child: (context) => NestedScaffold(
         background: BackgroundImage(images: items.map((value) => value.images).nonNulls.toList()),
