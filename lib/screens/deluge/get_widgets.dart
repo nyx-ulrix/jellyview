@@ -302,15 +302,17 @@ class GetPage extends StatelessWidget {
         child: Focus(
           autofocus: true,
           skipTraversal: true,
-          child: Scaffold(
-            appBar: AppBar(title: Text(title)),
-            body: RefreshIndicator(
-              onRefresh: onRefresh,
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: AdaptiveLayout.adaptivePadding(context)
-                    .copyWith(top: 8, bottom: 32 + MediaQuery.paddingOf(context).bottom),
-                children: children,
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(start: AdaptiveLayout.maybeOf(context)?.data.sideBarWidth ?? 0),
+            child: Scaffold(
+              appBar: AppBar(title: Text(title)),
+              body: RefreshIndicator(
+                onRefresh: onRefresh,
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: MediaQuery.paddingOf(context).copyWith(top: 0) + const EdgeInsets.fromLTRB(12, 8, 12, 32),
+                  children: children,
+                ),
               ),
             ),
           ),

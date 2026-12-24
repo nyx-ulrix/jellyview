@@ -13,6 +13,7 @@ import 'package:fladder/providers/settings/subtitle_settings_provider.dart';
 import 'package:fladder/screens/settings/client_sections/client_settings_theme.dart';
 import 'package:fladder/screens/settings/settings_list_tile.dart';
 import 'package:fladder/screens/video_player/components/video_subtitle_controls.dart';
+import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 
@@ -30,58 +31,61 @@ class CustomizePage extends ConsumerWidget {
     final showBanner = ref.watch(homeSettingsProvider.select((value) => value.homeBanner)) != HomeBanner.hide;
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Customize')),
-      body: Column(
-        children: [
-          ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
-            child: const SingleChildScrollView(child: _Preview()),
-          ),
-          const Divider(height: 1),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: 32),
-              children: [
-                ...buildClientSettingsTheme(context, ref),
-                _Heading('Home', theme),
-                SettingsListTile(
-                  label: const Text('Show slideshow'),
-                  subLabel: const Text('The big rotating banner at the top of Home'),
-                  onTap: () => ref
-                      .read(homeSettingsProvider.notifier)
-                      .update((s) => s.copyWith(homeBanner: showBanner ? HomeBanner.hide : HomeBanner.banner)),
-                  trailing: Switch(
-                    value: showBanner,
-                    onChanged: (on) => ref
-                        .read(homeSettingsProvider.notifier)
-                        .update((s) => s.copyWith(homeBanner: on ? HomeBanner.banner : HomeBanner.hide)),
-                  ),
-                ),
-                SettingsListTile(
-                  label: const Text('Poster size'),
-                  trailing: Text('${(clientSettings.posterSize * 100).round()}%', style: theme.textTheme.bodyLarge),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: FladderSlider(
-                    min: 0.5,
-                    max: 1.5,
-                    divisions: 20,
-                    value: clientSettings.posterSize,
-                    onChanged: (value) =>
-                        ref.read(clientSettingsProvider.notifier).update((c) => c.copyWith(posterSize: value)),
-                  ),
-                ),
-                _Heading('Subtitles', theme),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: VideoSubtitleControls(),
-                ),
-              ],
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: AdaptiveLayout.maybeOf(context)?.data.sideBarWidth ?? 0),
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Customize')),
+        body: Column(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
+              child: const SingleChildScrollView(child: _Preview()),
             ),
-          ),
-        ],
+            const Divider(height: 1),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: 32),
+                children: [
+                  ...buildClientSettingsTheme(context, ref),
+                  _Heading('Home', theme),
+                  SettingsListTile(
+                    label: const Text('Show slideshow'),
+                    subLabel: const Text('The big rotating banner at the top of Home'),
+                    onTap: () => ref
+                        .read(homeSettingsProvider.notifier)
+                        .update((s) => s.copyWith(homeBanner: showBanner ? HomeBanner.hide : HomeBanner.banner)),
+                    trailing: Switch(
+                      value: showBanner,
+                      onChanged: (on) => ref
+                          .read(homeSettingsProvider.notifier)
+                          .update((s) => s.copyWith(homeBanner: on ? HomeBanner.banner : HomeBanner.hide)),
+                    ),
+                  ),
+                  SettingsListTile(
+                    label: const Text('Poster size'),
+                    trailing: Text('${(clientSettings.posterSize * 100).round()}%', style: theme.textTheme.bodyLarge),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    child: FladderSlider(
+                      min: 0.5,
+                      max: 1.5,
+                      divisions: 20,
+                      value: clientSettings.posterSize,
+                      onChanged: (value) =>
+                          ref.read(clientSettingsProvider.notifier).update((c) => c.copyWith(posterSize: value)),
+                    ),
+                  ),
+                  _Heading('Subtitles', theme),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: VideoSubtitleControls(),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -109,7 +113,7 @@ class _Preview extends ConsumerWidget {
     final subtitles = ref.watch(subtitleSettingsProvider);
     final home = ref.watch(dashboardProvider);
     // Real artwork from Home when it's loaded; plain tiles otherwise.
-    final List<ItemBaseModel?> posters = [...home.nextUp, ...home.resumeVideo].take(4).toList();
+    final posters = <ItemBaseModel?>[...home.nextUp, ...home.resumeVideo].take(4).toList();
     while (posters.length < 4) {
       posters.add(null);
     }

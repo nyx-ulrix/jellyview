@@ -695,15 +695,20 @@ mixin EpisodePicker<T extends ConsumerStatefulWidget> on ConsumerState<T> {
         child: Padding(
           padding: padding.copyWith(top: 0, bottom: 0),
           child: Row(
-            spacing: 4,
             children: [
               IconButton(
                 tooltip: context.localized.cancel,
                 onPressed: () => setState(picked.clear),
                 icon: const AppIcon(AppGlyph.close),
               ),
-              Text('${picked.length} selected', style: Theme.of(context).textTheme.titleMedium),
-              const Spacer(),
+              Expanded(
+                child: Text(
+                  '${picked.length} selected',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
               Builder(builder: (context) {
                 final allPicked = all.every(picked.contains);
                 return IconButton(

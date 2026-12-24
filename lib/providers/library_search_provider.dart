@@ -105,10 +105,15 @@ class LibrarySearchNotifier extends StateNotifier<LibrarySearchModel> {
       );
     }
 
-    await loadMore(init: true);
-
-    loading = false;
-    await choices;
+    // A filter changed while the titles load: they were asked for without it, so they are asked for again.
+    while (true) {
+      final asked = state.filters;
+      await loadMore(init: true);
+      loading = false;
+      await choices;
+      if (!mounted || state.filters == asked) return;
+      state = state.resetLazyLoad();
+    }
   }
 
   Future<void> loadMore({bool? init}) async {

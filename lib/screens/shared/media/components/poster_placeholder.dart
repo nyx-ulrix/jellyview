@@ -40,7 +40,8 @@ class PosterPlaceholder extends StatelessWidget {
                     ),
                 softWrap: true,
               )),
-              if (item.label(context.localized) != null) ...[
+              // A film's label is its title again.
+              if (item.label(context.localized) != null && item.label(context.localized) != item.title) ...[
                 Flexible(
                     child: Text(
                   item.label(context.localized)!,

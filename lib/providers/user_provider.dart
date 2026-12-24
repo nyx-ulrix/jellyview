@@ -22,6 +22,8 @@ import 'package:fladder/providers/settings_sync_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
+import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/debouncer.dart';
 import 'package:fladder/util/map_bool_helper.dart';
 
@@ -198,9 +200,19 @@ class User extends _$User {
   }
 
   Future<Response<UserData>?> setAsFavorite(bool favorite, String itemId) async {
-    final response = await (favorite
-        ? api.usersUserIdFavoriteItemsItemIdPost(itemId: itemId)
-        : api.usersUserIdFavoriteItemsItemIdDelete(itemId: itemId));
+    Response<UserItemDataDto>? response;
+    try {
+      response = await (favorite
+          ? api.usersUserIdFavoriteItemsItemIdPost(itemId: itemId)
+          : api.usersUserIdFavoriteItemsItemIdDelete(itemId: itemId));
+    } catch (e) {
+      log('Could not save the favourite', error: e);
+    }
+    if (response == null || !response.isSuccessful) {
+      // Offline it is kept on this device and sent later.
+      if (!ref.read(offlineStateProvider)) FladderSnack.show("Couldn't save that. Please try again.");
+      return null;
+    }
     // Liking a show also tracks it on the media server, so new episodes download as they air.
     if (favorite) unawaited(trackLikedShows(ref).catchError((_) => <String>[]));
     return Response(response.base, UserData.fromDto(response.body));
