@@ -85,6 +85,9 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
   bool _wakelockEnabled = false;
   bool _wasCompleted = false;
 
+  /// Goes up each time the player is closed, so a video still loading at that moment doesn't start afterwards.
+  int stopRequests = 0;
+
   AudioPrefetchBuffer? _prefetchBuffer;
   List<ItemBaseModel> _mpvPlaylistItems = [];
   int _mpvPlaylistCurrentIndex = 0;
@@ -310,15 +313,17 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
 
   /// Always continues with the next episode, even with the next-up screen off or dismissed.
   void _playNextEpisodeAtEnd(PlayerState value) {
-    final model = ref.read(playBackModel);
-    final nextVideo = model?.nextVideo;
-    if (model?.item is! EpisodeModel || nextVideo == null) return;
+    final next = nextEpisodeAtEnd(ref.read(playBackModel), value, ref.read(mediaPlaybackProvider).position);
+    if (next != null) unawaited(ref.read(playbackModelHelper).loadNewVideo(next));
+  }
+
+  @visibleForTesting
+  static ItemBaseModel? nextEpisodeAtEnd(PlaybackModel? model, PlayerState value, Duration shown) {
+    if (model == null || model.item is! EpisodeModel) return null;
     // A dropped stream also reports "completed": only continue when the episode really reached its end.
-    final duration = value.duration > Duration.zero ? value.duration : model!.item.overview.runTime ?? Duration.zero;
-    final shown = ref.read(mediaPlaybackProvider).position;
+    final duration = value.duration > Duration.zero ? value.duration : model.item.overview.runTime ?? Duration.zero;
     final position = value.position > shown ? value.position : shown;
-    if (position < duration * 0.95) return;
-    unawaited(ref.read(playbackModelHelper).loadNewVideo(nextVideo));
+    return position < duration * 0.95 ? null : model.nextVideo;
   }
 
   @override
@@ -529,6 +534,7 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
 
   @override
   Future<void> stop({bool keepMediaSession = false}) async {
+    if (!keepMediaSession) stopRequests++;
     if (_isStopped) return;
     _isStopped = true;
 

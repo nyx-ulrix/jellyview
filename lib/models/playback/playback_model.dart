@@ -178,6 +178,7 @@ class PlaybackModelHelper {
   Future<PlaybackModel?> _loadNewVideo(ItemBaseModel newItem) async {
     ref.read(videoPlayerProvider).pause();
     ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: true));
+    final stopRequests = ref.read(videoPlayerProvider).stopRequests;
     final currentModel = ref.read(playBackModel);
     final newModel = (await createPlaybackModel(
           null,
@@ -190,7 +191,11 @@ class PlaybackModelHelper {
           await ref.read(syncProvider.notifier).getSyncedItem(newItem.id),
           oldModel: currentModel,
         );
-    if (newModel == null) return null;
+    if (ref.read(videoPlayerProvider).stopRequests != stopRequests) return null;
+    if (newModel == null) {
+      ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: false));
+      return null;
+    }
     final advancedQueue = currentModel?.playbackQueue.advanceFromCurrentTo(currentModel.item.id, newItem.id);
     final modelToLoad = advancedQueue != null ? newModel.updatePlaybackQueue(advancedQueue) : newModel;
     await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(modelToLoad, Duration.zero);

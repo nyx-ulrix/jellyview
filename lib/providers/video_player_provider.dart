@@ -37,11 +37,6 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
 
   MediaPlaybackModel get playbackState => ref.read(mediaPlaybackProvider);
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   void applySettingsChanged(VideoPlayerSettingsModel settings) {
     final currentItem = ref.read(playBackModel)?.item;
     if (currentItem != null) {
@@ -134,8 +129,10 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
   }
 
   Future<bool> loadPlaybackItem(PlaybackModel model, Duration startPosition) async {
+    final stopRequests = state.stopRequests;
     ref.read(playBackModel)?.dispose();
     await state.stop(keepMediaSession: true);
+    if (state.stopRequests != stopRequests) return false;
     ref.read(playbackRateProvider.notifier).state = 1.0;
     ref.read(subtitleTimingOffsetProvider.notifier).state = Duration.zero; //reset subtitle offset on new video
 
@@ -159,10 +156,15 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
     if (media != null) {
       ref.read(playBackModel.notifier).update((state) => newPlaybackModel);
       await state.loadVideo(model, effectiveStartPosition, true);
+      if (state.stopRequests != stopRequests) {
+        await state.stop();
+        return false;
+      }
       await state.setVolume(ref.read(videoPlayerSettingsProvider).volume);
 
       await state.setAudioTrack(null, model);
       await state.setSubtitleTrack(null, model);
+      if (state.stopRequests != stopRequests) return false;
 
       ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(
             state: useMinimizedPlayer ? VideoPlayerState.minimized : VideoPlayerState.fullScreen,
