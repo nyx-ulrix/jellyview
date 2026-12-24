@@ -110,8 +110,9 @@ class SyncOptionsButton extends ConsumerWidget {
               ),
               onTap: () {
                 // Every unfinished task, including "waiting to retry" ones that may still be downloading.
-                ref.read(mediaDownloadsProvider).cancel(
-                    syncTasks.where((t) => !t.status.isFinalState).map((e) => e.id).where((id) => id.isNotEmpty));
+                // The show itself too: episodes still being prepared must not start after all.
+                ref.read(mediaDownloadsProvider).cancel([syncedItem.id].followedBy(
+                    syncTasks.where((t) => !t.status.isFinalState).map((e) => e.id).where((id) => id.isNotEmpty)));
               },
             ),
           ]

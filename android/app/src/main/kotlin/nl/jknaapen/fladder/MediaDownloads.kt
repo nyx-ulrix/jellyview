@@ -33,7 +33,8 @@ import java.net.URL
  * stall forever on some phones.
  *
  * - Each file is fetched over one HTTP connection into "<name>.part", which is renamed when complete.
- * - Any drop resumes from the last byte (HTTP Range); a moved route ([DownloadEngine.rebase]) resumes on the new
+ * - Any drop resumes from the last byte (HTTP Range), unless the file was replaced on the server meanwhile (If-Range:
+ *   then it starts again); a moved route ([DownloadEngine.rebase]) resumes on the new
  *   address.
  * - Network errors retry with backoff (2 s up to 60 s) for as long as it takes; without a network it waits.
  * - A few files run at once ([DownloadEngine.setSlots], set by the app per route), the rest wait in queue order.
@@ -59,8 +60,14 @@ object MediaDownloads {
                             path = call.argument<String>("path")!!,
                             title = call.argument<String>("title") ?: "",
                             wifiOnly = call.argument<Boolean>("wifiOnly") == true,
+                            userId = call.argument<String>("userId") ?: "",
+                            estimate = call.argument<Number>("estimate")?.toLong() ?: 0L,
                         )
                     )
+                    "setWifiOnly" -> {
+                        engine.setWifiOnly(call.argument<Boolean>("wifiOnly") == true)
+                        result.success(null)
+                    }
                     "query" -> result.success(engine.rows())
                     "remove" -> {
                         engine.remove(call.argument<List<String>>("itemIds")!!)
@@ -138,9 +145,15 @@ class DownloadEngine private constructor(private val context: Context) {
         val headers: Map<String, String>,
         val path: String,
         val title: String,
-        val wifiOnly: Boolean,
+        @Volatile var wifiOnly: Boolean,
         val order: Long,
+        /** Expected size of a file the server shrinks while sending (it can't tell the real one); 0 otherwise. */
+        val estimate: Long = 0L,
+        /** Whose sign-in is in [headers]; empty in queues saved by older versions. */
+        val userId: String = "",
     ) {
+        /** The file's Last-Modified when its first bytes arrived: only the same file may be continued. */
+        @Volatile var modified = ""
         @Volatile var status = QUEUED
         @Volatile var reason = 0
         @Volatile var done = 0L
@@ -200,13 +213,19 @@ class DownloadEngine private constructor(private val context: Context) {
         path: String,
         title: String,
         wifiOnly: Boolean,
+        estimate: Long,
+        userId: String,
     ): Map<String, Any?> {
         synchronized(lock) {
             val existing = entries[itemId]
             if (existing != null && existing.status in OPEN) return mapOf("kept" to true)
             // New, or failed/finished before: queue it (a partial file left by a failure is resumed, not discarded).
-            val entry = Entry(itemId, url, headers, path, title, wifiOnly, nextOrder++)
+            val entry = Entry(itemId, url, headers, path, title, wifiOnly, nextOrder++, estimate, userId)
             entry.done = entry.part.length()
+            if (existing != null && existing.path == path) {
+                entry.modified = existing.modified
+                entry.total = existing.total
+            }
             entries.remove(itemId)
             entries[itemId] = entry
         }
@@ -251,6 +270,17 @@ class DownloadEngine private constructor(private val context: Context) {
         schedule()
     }
 
+    /** The "Wi-Fi only" setting changed: it also counts for what is already queued or receiving. */
+    fun setWifiOnly(on: Boolean) {
+        synchronized(lock) {
+            entries.values.filter { it.status in OPEN && it.wifiOnly != on }.forEach {
+                it.wifiOnly = on
+                workers[it.itemId]?.reconnect()
+            }
+        }
+        save()
+    }
+
     fun rows(): List<Map<String, Any?>> = synchronized(lock) {
         entries.values.map {
             mapOf(
@@ -258,9 +288,10 @@ class DownloadEngine private constructor(private val context: Context) {
                 "status" to it.status,
                 "reason" to it.reason,
                 "done" to it.done,
-                "total" to it.total,
+                "total" to expected(it),
                 "localUri" to "file://${it.path}",
                 "url" to it.url,
+                "userId" to it.userId,
             )
         }
     }
@@ -275,9 +306,11 @@ class DownloadEngine private constructor(private val context: Context) {
             open.size.toLong(),
             open.count { it.status == RUNNING }.toLong(),
             open.sumOf { it.done },
-            open.sumOf { if (it.total > 0) it.total else it.done },
+            open.sumOf { expected(it).coerceAtLeast(it.done) },
         )
     }
+
+    private fun expected(e: Entry) = if (e.total > 0 || e.estimate <= 0) e.total else maxOf(e.estimate, e.done)
 
     fun resume() {
         stopped = false
@@ -313,6 +346,7 @@ class DownloadEngine private constructor(private val context: Context) {
     private fun download(w: Worker) {
         val e = w.entry
         var backoff = 2_000L
+        var shortEnd = -1L // where a suspiciously small file of unknown size ended last time
         while (!w.cancelled) {
             val network = networkState(e.wifiOnly)
             if (network != 0) {
@@ -321,19 +355,24 @@ class DownloadEngine private constructor(private val context: Context) {
                 if (!pause(w, 3_000)) return
                 continue
             }
-            e.status = RUNNING
-            e.reason = 0
             val part = e.part
             var have = if (part.exists()) part.length() else 0L
+            // Nothing known about where these bytes came from: they can't be continued safely.
+            if (e.modified.isEmpty() && e.total <= 0) have = 0
             try {
-                val c = URL(e.url).openConnection() as HttpURLConnection
+                // Anything but a web address (a damaged or tampered queue) must not be opened.
+                val c = URL(e.url).takeIf { it.protocol == "http" || it.protocol == "https" }
+                    ?.openConnection() as? HttpURLConnection ?: return fail(e, 0)
                 w.connection = c
                 c.connectTimeout = 15_000
                 c.readTimeout = 30_000
                 c.instanceFollowRedirects = true
                 e.headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
                 c.setRequestProperty("Accept-Encoding", "identity")
-                if (have > 0) c.setRequestProperty("Range", "bytes=$have-")
+                if (have > 0) {
+                    c.setRequestProperty("Range", "bytes=$have-")
+                    if (e.modified.isNotEmpty()) c.setRequestProperty("If-Range", e.modified)
+                }
                 val code = c.responseCode
                 when {
                     code == 416 -> {
@@ -343,24 +382,34 @@ class DownloadEngine private constructor(private val context: Context) {
                         continue
                     }
                     code == 401 || code == 403 || code == 404 -> return fail(e, code)
-                    code >= 400 -> throw IOException("HTTP $code")
+                    code != 200 && code != 206 -> throw IOException("HTTP $code")
+                    // The sign-in page of a hotel or train Wi-Fi, not the video.
+                    c.contentType?.startsWith("text/html", ignoreCase = true) == true -> throw IOException("a web page")
                 }
                 var append = false
                 if (code == 206) {
                     // "bytes <start>-<end>/<total>": it must continue exactly where the file ends.
                     val range = Regex("""bytes (\d+)-\d+/(\d+)""").find(c.getHeaderField("Content-Range") ?: "")
-                    if (range == null || range.groupValues[1].toLong() != have) {
+                    val total = range?.groupValues?.get(2)?.toLongOrNull()
+                    if (range == null || total == null || range.groupValues[1].toLongOrNull() != have || (e.total > 0 && total != e.total)) {
                         part.delete()
+                        e.total = -1L
                         continue
                     }
-                    e.total = range.groupValues[2].toLong()
+                    e.total = total
                     append = true
                 } else {
                     have = 0 // a full response: write the file from the start
                     e.total = c.contentLengthLong
+                    e.modified = c.getHeaderField("Last-Modified") ?: ""
+                    save()
                 }
-                if (e.total > 0 && freeSpace(part) < e.total - have) return fail(e, 1006)
+                // An estimate is on the high side, so half of it has to fit.
+                val left = if (e.total > 0) e.total - have else e.estimate / 2 - have
+                if (freeSpace(part) < left + othersNeed(e)) return fail(e, 1006)
                 e.done = have
+                e.status = RUNNING // only now: an address that doesn't answer is not a working route
+                e.reason = 0
                 part.parentFile?.mkdirs()
                 FileOutputStream(part, append).use { out ->
                     c.inputStream.use { input ->
@@ -378,9 +427,17 @@ class DownloadEngine private constructor(private val context: Context) {
                 }
                 if (w.cancelled) return
                 if (e.total > 0 && have < e.total) throw IOException("ended at $have of ${e.total} bytes")
+                // A shrunk file has no known size. Far too small: the server's encoder probably stopped, so try again,
+                // unless it ends at the same place twice (then the video just compresses very well).
+                if (e.total <= 0 && have < e.estimate / 4 && Math.abs(have - shortEnd) > have / 50) {
+                    shortEnd = have
+                    throw IOException("ended early at $have bytes")
+                }
                 return finish(e)
-            } catch (ex: IOException) {
+            } catch (ex: Exception) {
                 if (w.cancelled) return
+                if (ex !is IOException && !w.retryNow) return fail(e, 0) // not the network: it would only happen again
+                if (freeSpace(e.part) < 8L * 1024 * 1024) return fail(e, 1006)
                 if (w.retryNow) {
                     w.retryNow = false
                     Thread.interrupted() // clear the reconnect's interrupt
@@ -425,6 +482,11 @@ class DownloadEngine private constructor(private val context: Context) {
         e.finishedAt = System.currentTimeMillis()
     }
 
+    /** Bytes the other running downloads still have to write to the same storage. */
+    private fun othersNeed(e: Entry): Long = synchronized(lock) {
+        entries.values.filter { it !== e && it.status == RUNNING && it.total > 0 }.sumOf { it.total - it.done }
+    }
+
     private fun freeSpace(file: File): Long = try {
         val dir = file.absoluteFile.parentFile!!
         dir.mkdirs()
@@ -454,7 +516,9 @@ class DownloadEngine private constructor(private val context: Context) {
                     o.getString("itemId"), o.getString("url"),
                     h.keys().asSequence().associateWith { h.getString(it) },
                     o.getString("path"), o.getString("title"), o.getBoolean("wifiOnly"), o.getLong("order"),
+                    o.optLong("estimate"), o.optString("userId"),
                 )
+                e.modified = o.optString("modified")
                 e.status = o.getInt("status").let { if (it in OPEN) QUEUED else it }
                 e.reason = o.optInt("reason")
                 e.total = o.optLong("total", -1)
@@ -478,21 +542,26 @@ class DownloadEngine private constructor(private val context: Context) {
                             .put("path", it.path).put("title", it.title).put("wifiOnly", it.wifiOnly)
                             .put("order", it.order).put("status", it.status).put("reason", it.reason)
                             .put("total", it.total).put("finishedAt", it.finishedAt)
+                            .put("modified", it.modified).put("estimate", it.estimate).put("userId", it.userId)
                     )
                 }
             }.toString()
         }
         synchronized(stateFile) {
-            val tmp = File(stateFile.path + ".tmp")
-            tmp.writeText(json)
-            tmp.renameTo(stateFile)
+            try {
+                val tmp = File(stateFile.path + ".tmp")
+                tmp.writeText(json)
+                tmp.renameTo(stateFile)
+            } catch (_: IOException) {
+                // Storage full: the last saved queue stays, and the next save tries again.
+            }
         }
     }
 }
 
 /**
  * Keeps the app's process running while downloads are left (a foreground service with one progress notification)
- * and holds the CPU and Wi-Fi awake for them. Stops itself when everything is done.
+ * and holds the CPU and Wi-Fi awake while something is receiving. Stops itself when everything is done.
  */
 class DownloadService : Service() {
     companion object {
@@ -563,10 +632,10 @@ class DownloadService : Service() {
             startForeground(ONGOING, notification)
         }
         wakeLock = (getSystemService(Context.POWER_SERVICE) as PowerManager)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "jellyview:downloads").apply { acquire() }
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "jellyview:downloads").apply { setReferenceCounted(false); acquire() }
         @Suppress("DEPRECATION")
         wifiLock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager)
-            .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "jellyview:downloads").apply { acquire() }
+            .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "jellyview:downloads").apply { setReferenceCounted(false); acquire() }
         ticker = Thread { tick() }.also { it.start() }
         return START_NOT_STICKY
     }
@@ -576,10 +645,14 @@ class DownloadService : Service() {
         val engine = DownloadEngine.get(this)
         var lastBytes = -1L
         var seconds = 0
+        var idle = 0
         try {
             while (engine.hasWork()) {
                 val p = engine.progress()
                 val (left, active, done, total) = p.toList()
+                // Waiting for a network or Wi-Fi can take all day: after a minute without data the phone may sleep.
+                idle = if (active > 0) 0 else idle + 1
+                if (idle == 60) keepAwake(false) else if (idle == 0) keepAwake(true)
                 val speed = if (lastBytes in 0..done) done - lastBytes else 0
                 lastBytes = done
                 val percent = if (total > 0) (done * 100 / total).toInt() else 0
@@ -591,6 +664,16 @@ class DownloadService : Service() {
         } catch (_: InterruptedException) {
         }
         stopSelf()
+    }
+
+    private fun keepAwake(on: Boolean) {
+        if (on) {
+            if (wakeLock?.isHeld == false) wakeLock?.acquire()
+            if (wifiLock?.isHeld == false) wifiLock?.acquire()
+        } else {
+            if (wakeLock?.isHeld == true) wakeLock?.release()
+            if (wifiLock?.isHeld == true) wifiLock?.release()
+        }
     }
 
     private fun ongoing(text: String, progress: Int, max: Int): Notification =
@@ -607,8 +690,8 @@ class DownloadService : Service() {
     override fun onDestroy() {
         running = false
         ticker?.interrupt()
-        wakeLock?.let { if (it.isHeld) it.release() }
-        wifiLock?.let { if (it.isHeld) it.release() }
+        ticker?.join(500) // so it can't take the locks again
+        keepAwake(false)
         @Suppress("DEPRECATION")
         stopForeground(true)
         super.onDestroy()

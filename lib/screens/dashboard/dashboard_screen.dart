@@ -120,8 +120,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           .contains(ref.read(homeSettingsProvider).carouselSettings)) {
         await ref.read(favouritesProvider.notifier).fetchFavourites();
       }
-      if (!complete || ref.read(viewsProvider).failed)
-        throw Exception('part of Home is missing'); // so it isn't taken for fresh
+      if (!complete || ref.read(viewsProvider).failed) {
+        // so it isn't taken for fresh
+        throw Exception('part of Home is missing');
+      }
     } finally {
       _refreshing = false;
     }

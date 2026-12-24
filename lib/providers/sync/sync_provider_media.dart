@@ -16,6 +16,9 @@ import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/string_extensions.dart';
 
+/// Shared: one request each opened a new connection for every picture of every episode.
+final _http = http.Client();
+
 extension SyncMediaHelpers on SyncNotifier {
   Future<List<SubStreamModel>> saveExternalSubtitles(List<SubStreamModel>? subtitles, SyncedItem item) async {
     if (subtitles == null) return [];
@@ -28,7 +31,7 @@ extension SyncMediaHelpers on SyncNotifier {
       final canDownload = element.isExternal || (element.supportsExternalStream && element.url != null);
       if (canDownload) {
         try {
-          final response = await http.get(Uri.parse(element.url!));
+          final response = await _http.get(Uri.parse(element.url!)).timeout(_imageTimeout);
           if (response.statusCode == 200 && response.bodyBytes.isNotEmpty) {
             final ext = subtitleExtension(element.codec);
             // Server-supplied titles can contain "/" or "..": keep the name a plain file inside the item folder.
@@ -71,7 +74,7 @@ extension SyncMediaHelpers on SyncNotifier {
     for (var index = 0; index < (trickPlayData?.body?.images.length ?? 0); index++) {
       final image = trickPlayData?.body?.images[index];
       if (image != null) {
-        final http.Response response = await http.get(Uri.parse(image));
+        final http.Response response = await _http.get(Uri.parse(image)).timeout(_imageTimeout);
         File? newFile;
         final fileName = "tile_$index.jpg";
         if (response.statusCode == 200) {
@@ -120,7 +123,7 @@ extension SyncMediaHelpers on SyncNotifier {
       final fileName = '$safeName.jpg';
 
       try {
-        final response = await http.get(Uri.parse(event.imageUrl)).timeout(_imageTimeout);
+        final response = await _http.get(Uri.parse(event.imageUrl)).timeout(_imageTimeout);
         if (response.statusCode != 200 || response.bodyBytes.isEmpty) return event;
 
         final file = File(path.joinAll([saveDirectory.path, fileName]));
@@ -146,7 +149,7 @@ extension SyncMediaHelpers on SyncNotifier {
   Future<ImageData?> urlDataToFileData(ImageData? data, Directory directory, String fileName) async {
     if (data?.path == null) return null;
     try {
-      final response = await http.get(Uri.parse(data?.path ?? "")).timeout(_imageTimeout);
+      final response = await _http.get(Uri.parse(data?.path ?? "")).timeout(_imageTimeout);
       if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
         log('Skipped $fileName: HTTP ${response.statusCode}', name: 'sync', level: 900);
         return null;

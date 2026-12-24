@@ -134,7 +134,7 @@ class SharedHelper {
     if (account == null) return null;
 
     try {
-      await ref?.read(mediaDownloadsProvider).cancelFrom(account.credentials);
+      await ref?.read(mediaDownloadsProvider).cancelFrom(account);
     } catch (e) {
       log('Could not cancel the downloads of the account signing out', error: e);
     }

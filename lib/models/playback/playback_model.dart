@@ -285,10 +285,20 @@ class PlaybackModelHelper {
       final userId = ref.read(userProvider)?.id;
       if (userId?.isEmpty == true) return null;
 
+      // A downloaded file plays without the server: it gets 2 s to add its details (show queue, resume position).
+      final onDevice = switch (item) {
+        SeriesModel _ || SeasonModel _ => null,
+        _ => await ref.read(syncProvider.notifier).getSyncedItem(item.id),
+      };
+      final ready = onDevice?.status == TaskStatus.complete;
+      Future<T?> details<T>(Future<T> request) =>
+          ready ? request.then<T?>((v) => v).timeout(const Duration(seconds: 2)).catchError((_) => null) : request;
+      final itemRequest = ready ? details(api.usersUserIdItemsItemIdGet(itemId: item.id)) : null;
+
       // The whole show is only needed to pick an episode or for what comes after: not waited for before that.
       final queue = switch (oldModel?.queue ?? libraryQueue) {
         final known? => Future.value(known),
-        null => collectQueue(item)..ignore(),
+        null => details(collectQueue(item)).then((v) => v ?? <ItemBaseModel>[])..ignore(),
       };
       final effectiveQueueSource = oldModel?.queueSource ?? queueSource;
 
@@ -299,9 +309,9 @@ class PlaybackModelHelper {
 
       if (firstItemToPlay == null) return null;
 
-      final fullItemResponse = await api.usersUserIdItemsItemIdGet(itemId: firstItemToPlay.id);
+      final fullItemResponse = await (itemRequest ?? api.usersUserIdItemsItemIdGet(itemId: firstItemToPlay.id));
 
-      final fullItem = fullItemResponse.body;
+      final fullItem = fullItemResponse?.body ?? (ready ? onDevice?.itemModel : null);
 
       if (fullItem == null) {
         return null;
@@ -595,7 +605,8 @@ class PlaybackModelHelper {
     return Response(response.base, (response.body?.items?.map((e) => EpisodeModel.fromBaseDto(e, ref)).toList() ?? []));
   }
 
-  Future<void> shouldReload(PlaybackModel playbackModel) async {
+  /// Asks for the stream again after a change of quality; [always] also when it stays the same kind of stream.
+  Future<void> shouldReload(PlaybackModel playbackModel, {bool always = false}) async {
     if (playbackModel is OfflinePlaybackModel) {
       return;
     }
@@ -698,7 +709,7 @@ class PlaybackModelHelper {
       );
     }
     if (newModel == null) return;
-    if (newModel.runtimeType != playbackModel.runtimeType || newModel is TranscodePlaybackModel) {
+    if (always || newModel.runtimeType != playbackModel.runtimeType || newModel is TranscodePlaybackModel) {
       ref.read(videoPlayerProvider.notifier).loadPlaybackItem(newModel, currentPosition);
     }
   }

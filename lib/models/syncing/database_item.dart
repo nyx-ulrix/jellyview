@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
@@ -53,14 +52,8 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => 1;
 
-  Future<void> clearDatabase() async {
-    final dbPath = await getApplicationSupportDirectory();
-    final dbFile = File(p.join(dbPath.path, '$_databseName.sqlite'));
-
-    if (await dbFile.exists()) {
-      await dbFile.delete(recursive: true);
-    }
-  }
+  /// Not by deleting the file: it is open, which Windows refuses and Android answers by losing later downloads.
+  Future<void> clearDatabase() => delete(databaseItems).go();
 
   Future<List<SyncedItem>> getNestedChildrenRecursive(String rootId) async {
     final currentUserId = userId;
@@ -89,6 +82,24 @@ class AppDatabase extends _$AppDatabase {
 
   Selectable<SyncedItem> getItem(String id) =>
       (select(databaseItems)..where((tbl) => tbl.id.equals(id) & tbl.userId.equals(userId))).map(databaseConverter);
+
+  /// The row is compared before it is read: any write to the table asks every open watcher again.
+  Stream<SyncedItem?> watchItem(String id) =>
+      (select(databaseItems)..where((tbl) => tbl.id.equals(id) & tbl.userId.equals(userId)))
+          .watchSingleOrNull()
+          .distinct()
+          .map((row) => row == null ? null : databaseConverter(row));
+
+  /// Items watched offline whose state the server doesn't have yet.
+  Selectable<SyncedItem> get getUnsyncedItems =>
+      (select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.unSyncedData.equals(true)))
+          .map(databaseConverter);
+
+  /// The media file of every item (id -> path), without reading the items' own files.
+  Future<Map<String, String>> getMediaPaths() async => {
+        for (final row in await (select(databaseItems)..where((tbl) => tbl.userId.equals(userId))).get())
+          if (row.path != null && (row.videoFileName ?? '').isNotEmpty) row.id: p.join(row.path!, row.videoFileName!),
+      };
 
   Selectable<SyncedItem> getParent(String id) =>
       (select(databaseItems)..where((tbl) => tbl.parentId.equals(id) & tbl.userId.equals(userId)))

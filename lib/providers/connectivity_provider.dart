@@ -41,14 +41,15 @@ final localConnectionAvailableProvider = StateProvider<bool>((ref) => false);
 /// Which server address (local or remote) requests and downloads use, and whether the server can be reached.
 ///
 /// Routes are compared only when a download or playback starts ([pickRoute]) or after something failed
-/// ([recheckRoute]); never on network changes, at app start or in the background. Network changes only update the
-/// connection type, and leaving Wi-Fi/Ethernet drops the local route (it can't be reached from there).
+/// ([recheckRoute]); never at app start or in the background. Leaving Wi-Fi/Ethernet drops the local route (it can't be
+/// reached from there); joining one looks once whether the local server answers, so a queue moves back to it.
 @Riverpod(keepAlive: true)
 class ConnectivityStatus extends _$ConnectivityStatus {
   int _probeId = 0;
   Completer<void>? _probeCompleter;
   Future<void>? _picking;
-  DateTime? _lastPick;
+  DateTime? _lastPick; // null once the network changed or something failed
+  bool? _wasOnLan;
 
   @override
   ConnectionState build() {
@@ -83,11 +84,11 @@ class ConnectivityStatus extends _$ConnectivityStatus {
 
   /// Picks the faster route for a download or playback of [itemId] that is about to start: tests the local server
   /// (if it answers as this server) and the remote one by fetching up to 4 MB of the file, and uses the faster.
-  /// While a download is running from the local server the route stays local without testing; a batch (a season)
-  /// is tested once.
+  /// While a download is running from the local server the route stays local without testing. The result is kept until
+  /// the network changes or something fails (10 minutes at most: moving between two Wi-Fi networks can go unnoticed).
   Future<void> pickRoute(String itemId, {bool audio = false}) {
     final last = _lastPick;
-    if (last != null && DateTime.now().difference(last) < const Duration(minutes: 1)) return Future.value();
+    if (last != null && DateTime.now().difference(last) < const Duration(minutes: 10)) return Future.value();
     return _picking ??= _pickRoute(itemId, audio).whenComplete(() => _picking = null);
   }
 
@@ -103,7 +104,7 @@ class ConnectivityStatus extends _$ConnectivityStatus {
         _setLocal(false);
         return;
       }
-      if (await downloads.anyFrom(localUrl)) {
+      if (await downloads.anyFrom(localUrl, runningOnly: true)) {
         _setLocal(true);
         log('Route: staying on the local server, a download is using it', name: 'route');
         return;
@@ -113,7 +114,8 @@ class ConnectivityStatus extends _$ConnectivityStatus {
       final headers = user.credentials.header(ref);
       var local = 0.0;
       if ((await fetchSystemInfoDynamic(localUrl))?.id == user.credentials.serverId) {
-        local = await _measure(localUrl, path, headers);
+        // It answered, so give a sleeping disk time to spin up.
+        local = await _measure(localUrl, path, headers, firstByte: const Duration(seconds: 8));
       }
       _lastPick = DateTime.now();
       if (local == 0) {
@@ -123,9 +125,11 @@ class ConnectivityStatus extends _$ConnectivityStatus {
         unawaited(downloads.moveTo(remoteUrl));
         return;
       }
-      final remote = remoteUrl.isEmpty ? 0.0 : await _measure(remoteUrl, path, headers);
+      // Fast enough for anything: timing the other one would only hold up the start.
+      final remote = remoteUrl.isEmpty || local > _plenty ? 0.0 : await _measure(remoteUrl, path, headers);
       final useLocal = local >= remote;
-      log('Route: ${useLocal ? 'local' : 'remote'} (local ${_mbit(local)}, remote ${_mbit(remote)})', name: 'route');
+      log('Route: ${useLocal ? 'local' : 'remote'} (local ${_mbit(local)}, remote ${remote == 0 ? 'not timed' : _mbit(remote)})',
+          name: 'route');
       _setLocal(useLocal);
       // Not awaited: a pick never waits on moving downloads.
       unawaited(downloads.moveTo(useLocal ? localUrl : remoteUrl));
@@ -137,6 +141,7 @@ class ConnectivityStatus extends _$ConnectivityStatus {
   /// After a request or a download failed: uses the local server if it answers, else the remote one, else goes
   /// offline. Downloads that can move (see [MediaDownloads.moveTo]) follow a changed route.
   Future<void> recheckRoute() async {
+    _lastPick = null;
     final results = await Connectivity().checkConnectivity();
     final hardware = _parseHardwareState(results);
     if (hardware == ConnectionState.offline) return _handleHardwareChange(results);
@@ -146,15 +151,17 @@ class ConnectivityStatus extends _$ConnectivityStatus {
   void _handleHardwareChange(List<ConnectivityResult> results) {
     final hardware = _parseHardwareState(results);
     // Off Wi-Fi/Ethernet the local server can't be reached: drop it without testing (a request to it would only hang).
-    if (!_onLan(results)) {
-      _setLocal(false);
-      _lastPick = null;
-    }
+    final onLan = _onLan(results);
+    final joinedLan = onLan && _wasOnLan == false;
+    _wasOnLan = onLan;
+    if (!onLan || joinedLan) _lastPick = null;
+    if (!onLan) _setLocal(false);
     if (hardware == ConnectionState.offline) {
       _probeId++;
       _resolveProbe();
       state = ConnectionState.offline;
-    } else if (state == ConnectionState.offline) {
+    } else if (state == ConnectionState.offline ||
+        (joinedLan && (ref.read(userProvider)?.credentials.localUrl ?? '').isNotEmpty)) {
       _runProbe((id) => _probeReachability(id, hardware));
     } else {
       state = hardware;
@@ -231,18 +238,24 @@ class ConnectivityStatus extends _$ConnectivityStatus {
     return ConnectionState.offline;
   }
 
-  /// Bytes per second fetching up to 4 MB of [path] from [base] within 3 s (connecting included); 0 if it fails.
-  static Future<double> _measure(String base, List<String> path, Map<String, String> headers) async {
+  static const _plenty = 100e6 / 8; // 100 Mbit/s, in bytes per second
+
+  /// Bytes per second fetching up to 4 MB of [path] from [base] within 3 s, counted from the first byte (whichever
+  /// server is asked first also has to wake the disk); 0 if it fails or doesn't start within [firstByte].
+  static Future<double> _measure(String base, List<String> path, Map<String, String> headers,
+      {Duration firstByte = const Duration(seconds: 3)}) async {
     final uri = buildServerUriFromBase(base, pathSegments: path, queryParameters: {'Static': 'true'});
     if (uri == null) return 0;
     final client = http.Client();
-    final watch = Stopwatch()..start();
+    final watch = Stopwatch();
     var bytes = 0;
     try {
+      final response = await client
+          .send(http.Request('GET', uri)..headers.addAll({...headers, 'Range': 'bytes=0-${4 * 1024 * 1024 - 1}'}))
+          .timeout(firstByte);
+      if (response.statusCode >= 300) return 0;
+      watch.start();
       await () async {
-        final response = await client.send(http.Request('GET', uri)
-          ..headers.addAll({...headers, 'Range': 'bytes=0-${4 * 1024 * 1024 - 1}'}));
-        if (response.statusCode >= 300) return;
         await for (final chunk in response.stream) {
           bytes += chunk.length;
           if (bytes >= 4 * 1024 * 1024) break;
@@ -255,7 +268,7 @@ class ConnectivityStatus extends _$ConnectivityStatus {
       client.close();
     }
     final seconds = watch.elapsedMicroseconds / 1e6;
-    return bytes == 0 ? 0 : bytes / seconds;
+    return bytes == 0 || seconds == 0 ? 0 : bytes / seconds;
   }
 
   static String _mbit(double bytesPerSecond) => '${(bytesPerSecond * 8 / 1e6).toStringAsFixed(1)} Mbit/s';
