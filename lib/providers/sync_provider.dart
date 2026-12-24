@@ -878,10 +878,11 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     return started;
   }
 
-  /// Details saved for a title after it was removed; a title that still has its record keeps everything.
+  /// Details saved for a title after it was removed; a title that still has its record keeps everything, whoever's
+  /// it is: signing out in the middle also ends up here.
   Future<void> _discardLeftovers(SyncedItem item) async {
     try {
-      if (await getSyncedItem(item.id) != null || !await item.directory.exists()) return;
+      if (await isKnownDownload(item.id) || !await item.directory.exists()) return;
       await item.directory.delete(recursive: true);
     } catch (e) {
       log('${item.id}: could not remove what was saved after cancelling', name: 'sync', level: 900, error: e);

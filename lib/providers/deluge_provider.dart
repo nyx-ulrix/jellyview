@@ -139,12 +139,15 @@ class DelugeApi {
 
   /// POSTs need this header plus JSON; the server rejects anything else (its CSRF guard).
   Future<dynamic> post(String path, Map<String, dynamic> body, [Duration timeout = const Duration(seconds: 30)]) async {
-    final res = await _send((auth) => _client
-        .post(_uri(path),
-            headers: {...auth, 'X-Requested-With': 'get', 'Content-Type': 'application/json'}, body: jsonEncode(body))
-        .timeout(timeout));
-    return _decode(res);
+    return _decode(await _send((auth) => _post(auth, path, body, timeout)));
   }
+
+  Future<http.Response> _post(
+          Map<String, String> auth, String path, Map<String, dynamic> body, Duration timeout) =>
+      _client
+          .post(_uri(path),
+              headers: {...auth, 'X-Requested-With': 'get', 'Content-Type': 'application/json'}, body: jsonEncode(body))
+          .timeout(timeout);
 
   dynamic _decode(http.Response res) {
     final data = res.body.isEmpty ? null : jsonDecode(res.body);
@@ -324,9 +327,14 @@ class DelugeApi {
 
   /// Hands over the sign-in for liked shows; does nothing unless the address is https and was saved for this server.
   Future<List<String>> linkJellyfin(String userId) async {
-    final t = homeToken?.call() ?? '';
-    if (t.isEmpty || !isSafeAwayUrl(base)) return [];
-    final result = await post('/api/jellyfin-link', {'token': t, 'userId': userId});
+    final res = await _send<http.Response?>((auth) async {
+      // Asked for once the route is known: each address may have been saved for another server.
+      final t = (_useAway ? token : homeToken)?.call() ?? '';
+      if (t.isEmpty || !isSafeAwayUrl(_useAway ? away : base)) return null;
+      return _post(auth, '/api/jellyfin-link', {'token': t, 'userId': userId}, const Duration(seconds: 30));
+    });
+    if (res == null) return [];
+    final result = _decode(res);
     return List<String>.from((result as Map?)?['tracked'] as List? ?? const []);
   }
 

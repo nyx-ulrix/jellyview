@@ -47,6 +47,19 @@ void main() {
     expect(awayLog, ['POST /api/pause MediaBrowser Token="T"', 'PUT /api/upload MediaBrowser Token="T"']);
   });
 
+  test('liked shows: the gate never gets a sign-in saved for the home address only', () async {
+    final (homePort, awayPort) = (home.port, away.port);
+    DelugeApi link(String gateToken) => DelugeApi('http://127.0.0.1:$homePort',
+        away: 'http://127.0.0.1:$awayPort', token: () => gateToken, homeToken: () => 'HOME');
+    await link('').linkJellyfin('u');
+    expect(homeLog, ['GET /api/site -', 'POST /api/jellyfin-link -']);
+    await home.close(force: true);
+    await link('').linkJellyfin('u');
+    expect(awayLog, isEmpty);
+    await link('GATE').linkJellyfin('u');
+    expect(awayLog, ['POST /api/jellyfin-link MediaBrowser Token="GATE"']);
+  });
+
   test('without a gate address nothing changes', () async {
     await DelugeApi('http://127.0.0.1:${home.port}', token: () => 'T').get('/api/queue');
     expect(homeLog, ['GET /api/queue -']);
