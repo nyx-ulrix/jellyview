@@ -29,4 +29,30 @@ void main() {
     await open(null);
     expect(loads, 2, reason: 'nothing to show yet');
   });
+
+  testWidgets('a refresh that failed does not count as fresh', (tester) async {
+    var loads = 0;
+    Future<void> open() async {
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          home: PullToRefresh(
+            key: UniqueKey(),
+            loadedTab: 'failing tab',
+            onRefresh: () async {
+              if (++loads == 1) throw Exception('server away');
+            },
+            child: (context) => ListView(),
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+    }
+
+    await open();
+    expect(loads, 1);
+    await open();
+    expect(loads, 2, reason: 'tried again');
+    await open();
+    expect(loads, 2, reason: 'that one worked');
+  });
 }

@@ -107,6 +107,8 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
         return;
       }
     }
+    // This runs on every position update.
+    if (!show && !showOverwrite) return;
     setState(() {
       show = false;
       showOverwrite = false;

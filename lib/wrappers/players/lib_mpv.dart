@@ -15,6 +15,7 @@ import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/audio_model.dart';
 import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/models/playback/playback_model.dart';
+import 'package:fladder/models/playback/transcode_playback_model.dart';
 import 'package:fladder/models/settings/subtitle_settings_model.dart';
 import 'package:fladder/models/settings/video_player_settings.dart';
 import 'package:fladder/providers/settings/subtitle_settings_provider.dart';
@@ -558,6 +559,8 @@ class LibMPV extends BasePlayer {
       await _player?.setAudioTrack(mpv.AudioTrack.no());
     } else {
       final index = (playbackModel.audioStreams?.indexOf(wantedAudioStream) ?? -1) - 1;
+      // A transcode only carries the track that was asked for: there is nothing to wait for or pick.
+      if (playbackModel is TranscodePlaybackModel) return wantedAudioStream.index;
       await _awaitTrack(index, (tracks) => tracks.audio.length);
       final internalTracks = audioTracks.getRange(2, audioTracks.length).toList();
       final audioTrack = internalTracks.elementAtOrNull(index);
@@ -583,7 +586,9 @@ class LibMPV extends BasePlayer {
     // A delivery URL means the server serves this track separately (external file, or External delivery
     // when transcoding to HLS, where the stream carries no subtitle track) - load it by URL, don't wait.
     final byUrl = wantedSubtitle.isExternal || wantedSubtitle.url != null;
-    if (!byUrl) await _awaitTrack(index, (tracks) => tracks.subtitle.length);
+    if (!byUrl && playbackModel is! TranscodePlaybackModel) {
+      await _awaitTrack(index, (tracks) => tracks.subtitle.length);
+    }
     final internalTrack = subTracks.getRange(2, subTracks.length).toList();
     final subTrack = internalTrack.elementAtOrNull(index);
     if (byUrl && wantedSubtitle.url != null && (wantedSubtitle.isExternal || subTrack == null)) {

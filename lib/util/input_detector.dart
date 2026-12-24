@@ -93,7 +93,8 @@ class _InputDetectorState extends State<InputDetector> {
       onPointerDown: _handlePointerEvent,
       behavior: HitTestBehavior.translucent,
       child: IgnorePointer(
-        ignoring: _currentInput == InputDevice.dPad,
+        // Only on a TV: on a computer the mouse keeps working after an arrow key.
+        ignoring: widget.htpcMode && _currentInput == InputDevice.dPad,
         child: Builder(
           builder: (context) => widget.child(_currentInput),
         ),

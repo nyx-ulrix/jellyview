@@ -73,6 +73,7 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
       backDrops: details?.images,
       content: (detailsContext, padding) => details != null
           ? [
+              ...[
               OverviewHeader(
                 name: details.name,
                 image: details.images,
@@ -106,7 +107,9 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                   children: [
                     SelectableIconButton(
                       onPressed: () async {
-                        await ref.read(userProvider.notifier).setAsFavorite(!details.userData.isFavourite, details.id);
+                          await ref
+                              .read(userProvider.notifier)
+                              .setAsFavorite(!details.userData.isFavourite, details.id);
                       },
                       selected: details.userData.isFavourite,
                       selectedIcon: IconsaxPlusBold.heart,
@@ -214,9 +217,12 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                     );
                   }),
                 ),
+              ].addPadding(const EdgeInsets.symmetric(vertical: 16)),
               if (details.availableEpisodes?.isNotEmpty ?? false)
-                Builder(builder: (context) {
-                  return EpisodePosters(
+                SliverContent(
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(vertical: 32),
+                    sliver: EpisodePosters(
                     vertical: true,
                     contentPadding: padding,
                     selectedEpisode: currentEpisode,
@@ -239,8 +245,12 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                       ref.read(providerId.notifier).fetchDetails(widget.item);
                     },
                     episodes: details.availableEpisodes ?? [],
-                  );
-                }),
+                    ),
+                  ),
+                )
+              else
+                const SizedBox(height: 32),
+              ...[
               // Touch uses the season chips above the episodes; the poster row is for TV remotes.
               if ((details.seasons?.isNotEmpty ?? false) && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad)
                 SeasonsRow(
@@ -265,7 +275,8 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
                     urls: details.overview.externalUrls,
                   ),
                 )
-            ].addPadding(const EdgeInsets.symmetric(vertical: 16))
+              ].addPadding(const EdgeInsets.symmetric(vertical: 16)),
+            ]
           : [],
     );
   }

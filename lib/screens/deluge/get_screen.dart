@@ -59,6 +59,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
   DateTime? updated;
   String? error;
   bool searching = false;
+  bool polling = false;
 
   /// What [results] is for, and which search is the latest (a slow older one must not replace it).
   String query = '';
@@ -78,7 +79,14 @@ class _GetScreenState extends ConsumerState<GetScreen> {
       if (titles.isNotEmpty && mounted) toast('Now tracking ${titles.join(', ')} (you liked them)');
     }).catchError((_) {});
     // ponytail: fixed 5 s poll while the tab is open; a push channel if the server ever grows one
-    poll = Timer.periodic(const Duration(seconds: 5), (_) => refreshQueue());
+    poll = Timer.periodic(const Duration(seconds: 5), (_) async {
+      // Not behind another page or the player, not while the app is out of sight, and one at a time.
+      final app = WidgetsBinding.instance.lifecycleState;
+      final hidden = app == AppLifecycleState.hidden || app == AppLifecycleState.paused;
+      if (polling || hidden || !TickerMode.getValuesNotifier(context).value.enabled) return;
+      polling = true;
+      await refreshQueue().whenComplete(() => polling = false);
+    });
   }
 
   @override

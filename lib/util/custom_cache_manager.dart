@@ -6,7 +6,7 @@ class CustomCacheManager {
     Config(
       key,
       stalePeriod: const Duration(days: 30),
-      maxNrOfCacheObjects: 1000,
+      maxNrOfCacheObjects: 5000,
       fileService: HttpFileService(),
     ),
   );

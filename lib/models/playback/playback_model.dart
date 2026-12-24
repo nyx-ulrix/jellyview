@@ -285,11 +285,15 @@ class PlaybackModelHelper {
       final userId = ref.read(userProvider)?.id;
       if (userId?.isEmpty == true) return null;
 
-      final queue = oldModel?.queue ?? libraryQueue ?? await collectQueue(item);
+      // The whole show is only needed to pick an episode or for what comes after: not waited for before that.
+      final queue = switch (oldModel?.queue ?? libraryQueue) {
+        final known? => Future.value(known),
+        null => collectQueue(item)..ignore(),
+      };
       final effectiveQueueSource = oldModel?.queueSource ?? queueSource;
 
       final firstItemToPlay = switch (item) {
-        SeriesModel _ || SeasonModel _ => (queue.whereType<EpisodeModel>().toList().nextUp),
+        SeriesModel _ || SeasonModel _ => ((await queue).whereType<EpisodeModel>().toList().nextUp),
         _ => item,
       };
 
@@ -387,7 +391,7 @@ class PlaybackModelHelper {
     MediaStreamsModel? streamModel,
     PlaybackType? type, {
     PlaybackModel? oldModel,
-    required List<ItemBaseModel> libraryQueue,
+    required Future<List<ItemBaseModel>> libraryQueue,
     PlaybackQueueSource? queueSource,
     Duration? startPosition,
   }) async {
@@ -399,6 +403,9 @@ class PlaybackModelHelper {
       if (item is! ChannelModel) {
         await ref.read(connectivityStatusProvider.notifier).pickRoute(item.id, audio: item is AudioModel);
       }
+
+      final segments = api.mediaSegmentsGet(id: item.id)..ignore();
+      final trickPlayRequest = api.getTrickPlay(item: item, ref: ref)..ignore();
 
       final newStreamModel = streamModel ?? item.streamModel;
       final videoPlayerSettings = ref.read(videoPlayerSettingsProvider);
@@ -473,9 +480,9 @@ class PlaybackModelHelper {
         defaultSubStreamIndex: subStreamIndex,
       );
 
-      final mediaSegments = await api.mediaSegmentsGet(id: item.id);
-
-      final trickPlayResp = await api.getTrickPlay(item: item, ref: ref);
+      final mediaSegments = await segments;
+      final trickPlayResp = await trickPlayRequest;
+      final queue = await libraryQueue;
 
       final trickPlay = trickPlayResp?.body;
       final chapters = item.overview.chapters ?? [];
@@ -487,7 +494,7 @@ class PlaybackModelHelper {
           channel: item as ChannelModel,
           isNativePlayerBackend: isNativePlayer,
           item: item,
-          queue: libraryQueue,
+          queue: queue,
           playbackQueue: oldModel?.playbackQueue,
           queueSource: queueSource,
           playbackInfo: playbackInfo,
@@ -519,7 +526,7 @@ class PlaybackModelHelper {
 
         return DirectPlaybackModel(
           item: item,
-          queue: libraryQueue,
+          queue: queue,
           playbackQueue: oldModel?.playbackQueue,
           queueSource: queueSource,
           mediaSegments: mediaSegments?.body,
@@ -533,7 +540,7 @@ class PlaybackModelHelper {
       } else if ((mediaSource.supportsTranscoding ?? false) && mediaSource.transcodingUrl != null) {
         return TranscodePlaybackModel(
           item: item,
-          queue: libraryQueue,
+          queue: queue,
           playbackQueue: oldModel?.playbackQueue,
           queueSource: queueSource,
           mediaSegments: mediaSegments?.body,

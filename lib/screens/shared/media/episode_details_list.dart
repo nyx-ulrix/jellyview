@@ -68,7 +68,7 @@ class _EpisodeDetailsListState extends ConsumerState<EpisodeDetailsList> with Ep
                   child: EpisodePoster(
                     episode: episode,
                     showLabel: false,
-                    actions: episode.generateActions(context, ref),
+                    actions: () => episode.generateActions(context, ref),
                     onTap: tapFor(episode),
                     onLongPress:
                         AdaptiveLayout.inputDeviceOf(context) == InputDevice.touch ? () => togglePick(episode) : null,
@@ -155,7 +155,7 @@ class _EpisodeDetailsListState extends ConsumerState<EpisodeDetailsList> with Ep
               final episode = episodes[index];
               return EpisodePoster(
                 episode: episode,
-                actions: episode.generateActions(context, ref),
+                actions: () => episode.generateActions(context, ref),
                 onTap: tapFor(episode),
                 onLongPress:
                     AdaptiveLayout.inputDeviceOf(context) == InputDevice.touch ? () => togglePick(episode) : null,

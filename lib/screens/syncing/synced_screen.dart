@@ -63,6 +63,7 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
 
     return PullToRefresh(
       refreshOnStart: true,
+      loadedTab: items.isEmpty ? null : HomeTabs.sync,
       onRefresh: () => ref.read(syncProvider.notifier).refresh(),
       child: (context) => CallbackShortcuts(
         bindings: {

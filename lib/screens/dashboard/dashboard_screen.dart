@@ -13,7 +13,6 @@ import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/library_filters_model.dart';
 import 'package:fladder/models/library_search/library_search_options.dart';
-import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/settings/home_settings_model.dart';
 import 'package:fladder/providers/dashboard_mode_provider.dart';
 import 'package:fladder/providers/dashboard_provider.dart';
@@ -87,8 +86,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
   bool get _canRefresh {
     final appInForeground = WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
-    final videoFullScreen = ref.read(mediaPlaybackProvider).state == VideoPlayerState.fullScreen;
-    return _visible && appInForeground && !videoFullScreen;
+    return _visible && appInForeground && !ref.read(watchingVideoProvider);
   }
 
   void _refreshLiveTV() {
@@ -117,11 +115,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     _refreshing = true;
     try {
       await ref.read(userProvider.notifier).updateInformation();
-      await ref.read(dashboardProvider.notifier).refreshDashboard();
+      final complete = await ref.read(dashboardProvider.notifier).refreshDashboard();
       if (const {HomeCarouselSettings.favourites, HomeCarouselSettings.combined}
           .contains(ref.read(homeSettingsProvider).carouselSettings)) {
         await ref.read(favouritesProvider.notifier).fetchFavourites();
       }
+      if (!complete || ref.read(viewsProvider).failed)
+        throw Exception('part of Home is missing'); // so it isn't taken for fresh
     } finally {
       _refreshing = false;
     }
@@ -386,7 +386,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       (index, child) => SliverToBoxAdapter(
                         child: FocusProvider(
                           autoFocus: !showsBanner && index == 0,
-                          child: child,
+                          child: _UnchangedRow(child),
                         ),
                       ),
                     )
@@ -412,4 +412,35 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
     );
   }
+}
+
+/// Home is built again for every section that loads; a row whose titles are still the same is left alone.
+class _UnchangedRow extends StatefulWidget {
+  final PosterRow row;
+  const _UnchangedRow(this.row);
+
+  @override
+  State<_UnchangedRow> createState() => _UnchangedRowState();
+}
+
+class _UnchangedRowState extends State<_UnchangedRow> {
+  late PosterRow row = widget.row;
+
+  @override
+  void didUpdateWidget(_UnchangedRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final next = widget.row;
+    // By identity: titles count as equal when only their progress differs.
+    final same = next.label == row.label &&
+        next.tvMode == row.tvMode &&
+        next.height == row.height &&
+        next.contentPadding == row.contentPadding &&
+        next.collectionAspectRatio == row.collectionAspectRatio &&
+        next.posters.length == row.posters.length &&
+        next.posters.indexed.every((e) => identical(e.$2, row.posters[e.$1]));
+    if (!same) row = next;
+  }
+
+  @override
+  Widget build(BuildContext context) => row;
 }

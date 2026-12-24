@@ -17,6 +17,7 @@ import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/jellyfin_websocket_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/providers/views_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
 
@@ -66,12 +67,18 @@ class LibraryScreen extends _$LibraryScreen {
   late final JellyService api = ref.read(jellyApiProvider);
 
   Timer? _refreshTimer;
+  bool _changedWhileWatching = false;
 
   @override
   LibraryScreenModel build() {
     ref.onDispose(() => _refreshTimer?.cancel());
     ref.listen(jellyfinWebSocketProvider, (previous, next) {
       next.whenData(_handleWebSocketEvent);
+    });
+    ref.listen(watchingVideoProvider, (_, watching) {
+      if (watching || !_changedWhileWatching) return;
+      _changedWhileWatching = false;
+      _reloadSoon(const Duration(seconds: 2));
     });
     return LibraryScreenModel();
   }
@@ -85,8 +92,19 @@ class LibraryScreen extends _$LibraryScreen {
       JellyfinWebSocketReconnected() => true,
     };
     if (!affected) return;
+    _reloadSoon(const Duration(milliseconds: 750));
+  }
+
+  void _reloadSoon(Duration delay) {
     _refreshTimer?.cancel();
-    _refreshTimer = Timer(const Duration(milliseconds: 750), () => unawaited(loadLibrary(selectedView)));
+    _refreshTimer = Timer(delay, () {
+      final selectedView = state.selectedViewModel;
+      if (ref.read(watchingVideoProvider)) {
+        _changedWhileWatching = true;
+      } else if (selectedView != null) {
+        unawaited(loadLibrary(selectedView));
+      }
+    });
   }
 
   Future<void> fetchAllLibraries() async {
@@ -110,15 +128,11 @@ class LibraryScreen extends _$LibraryScreen {
   }
 
   Future<Response?> loadLibrary(ViewModel viewModel) async {
-    if (state.viewType.contains(LibraryViewType.recommended)) {
-      await loadRecommendations(viewModel);
-    }
-    if (state.viewType.contains(LibraryViewType.favourites)) {
-      await loadFavourites(viewModel);
-    }
-    if (state.viewType.contains(LibraryViewType.genres)) {
-      await loadGenres(viewModel);
-    }
+    await Future.wait([
+      if (state.viewType.contains(LibraryViewType.recommended)) loadRecommendations(viewModel),
+      if (state.viewType.contains(LibraryViewType.favourites)) loadFavourites(viewModel),
+      if (state.viewType.contains(LibraryViewType.genres)) loadGenres(viewModel),
+    ]);
     return null;
   }
 

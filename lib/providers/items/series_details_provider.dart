@@ -31,6 +31,24 @@ class SeriesDetailViewNotifier extends StateNotifier<SeriesModel?> {
       if (seriesModel is SeriesModel) {
         state = state ?? seriesModel;
       }
+      // Asked for together, shown as they arrive.
+      final seasonsRequest = api.showsSeriesIdSeasonsGet(
+        seriesId: seriesModel.id,
+        enableUserData: false,
+      )..ignore();
+      final episodesRequest = api.showsSeriesIdEpisodesGet(
+        seriesId: seriesModel.id,
+        enableUserData: true,
+        fields: [
+          ItemFields.mediastreams,
+          ItemFields.mediasources,
+          ItemFields.overview,
+          ItemFields.candownload,
+        ],
+      )..ignore();
+      final specialFeaturesRequest = api.itemsItemIdSpecialFeaturesGet(itemId: seriesModel.id)..ignore();
+      final relatedRequest = ref.read(relatedUtilityProvider).relatedContent(seriesModel.id)..ignore();
+
       SeriesModel? newState;
       final response = await api.usersUserIdItemsItemIdGet(itemId: seriesModel.id);
       if (response.body == null) return null;
@@ -43,21 +61,8 @@ class SeriesDetailViewNotifier extends StateNotifier<SeriesModel?> {
 
       state = newState;
 
-      final seasons = await api.showsSeriesIdSeasonsGet(
-        seriesId: seriesModel.id,
-        enableUserData: false,
-      );
-
-      final episodes = await api.showsSeriesIdEpisodesGet(
-        seriesId: seriesModel.id,
-        enableUserData: true,
-        fields: [
-          ItemFields.mediastreams,
-          ItemFields.mediasources,
-          ItemFields.overview,
-          ItemFields.candownload,
-        ],
-      );
+      final seasons = await seasonsRequest;
+      final episodes = await episodesRequest;
 
       final newEpisodes = EpisodeModel.episodesFromDto(
         episodes.body?.items,
@@ -66,7 +71,7 @@ class SeriesDetailViewNotifier extends StateNotifier<SeriesModel?> {
 
       List<BaseItemDto> specialFeatures;
       try {
-        specialFeatures = (await api.itemsItemIdSpecialFeaturesGet(itemId: seriesModel.id)).body ?? [];
+        specialFeatures = (await specialFeaturesRequest).body ?? [];
       } on Exception catch (e, s) {
         specialFeatures = [];
         log("Failed to get special features for series id ${seriesModel.id} due to $e",
@@ -101,8 +106,10 @@ class SeriesDetailViewNotifier extends StateNotifier<SeriesModel?> {
         availableEpisodes: newEpisodes,
       );
 
-      final related = await ref.read(relatedUtilityProvider).relatedContent(seriesModel.id);
-      state = newState.copyWith(
+      state = newState;
+
+      final related = await relatedRequest;
+      state = state?.copyWith(
         related: related.body,
       );
       return response;

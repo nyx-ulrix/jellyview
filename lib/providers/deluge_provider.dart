@@ -64,6 +64,10 @@ final delugeApiProvider = Provider<DelugeApi>((ref) => DelugeApi(
       homeToken: () => _tokenFor(ref, _savedForKey),
     ));
 
+/// One for all requests, so they share a connection. Never closed: idle connections close by themselves, and closing it
+/// when an address changes would cut off a request that is still running.
+final _client = http.Client();
+
 /// The sign-in token, or nothing when that dashboard address was guessed or saved for another Jellyfin server.
 String _tokenFor(Ref ref, String savedForKey) {
   final credentials = ref.read(userProvider)?.credentials;
@@ -86,13 +90,16 @@ class DelugeApi {
   /// Picks home or away before a request instead of retrying after a failed one, so nothing is ever sent twice.
   Future<void> _chooseRoute() async {
     if (away.isEmpty || !isSafeAwayUrl(away)) return;
-    if (_routeUntil?.isAfter(DateTime.now()) ?? false) return;
-    await (_choosing ??= _probeHome().whenComplete(() => _choosing = null));
+    final until = _routeUntil;
+    if (until != null && until.isAfter(DateTime.now())) return;
+    final choosing = _choosing ??= _probeHome().whenComplete(() => _choosing = null);
+    // The route worked a minute ago: carry on with it while it is checked again.
+    if (until == null) await choosing;
   }
 
   Future<void> _probeHome() async {
     try {
-      final res = await http.get(_uri('/api/site', null, base)).timeout(const Duration(seconds: 3));
+      final res = await _client.get(_uri('/api/site', null, base)).timeout(const Duration(seconds: 3));
       _useAway = res.statusCode != 200;
     } catch (_) {
       _useAway = true;
@@ -126,13 +133,13 @@ class DelugeApi {
   }
 
   Future<dynamic> get(String path, [Map<String, String>? query, Duration timeout = const Duration(seconds: 20)]) async {
-    final res = await _send((auth) => http.get(_uri(path, query), headers: auth).timeout(timeout));
+    final res = await _send((auth) => _client.get(_uri(path, query), headers: auth).timeout(timeout));
     return _decode(res);
   }
 
   /// POSTs need this header plus JSON; the server rejects anything else (its CSRF guard).
   Future<dynamic> post(String path, Map<String, dynamic> body, [Duration timeout = const Duration(seconds: 30)]) async {
-    final res = await _send((auth) => http
+    final res = await _send((auth) => _client
         .post(_uri(path),
             headers: {...auth, 'X-Requested-With': 'get', 'Content-Type': 'application/json'}, body: jsonEncode(body))
         .timeout(timeout));

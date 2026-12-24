@@ -74,8 +74,10 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
   Color? dominantColor;
   final ScrollController _scrollController = ScrollController();
 
-  ImageProvider? _lastRequestedImage;
-  ImageData? _lastColorImage;
+  /// Colours already worked out, by picture: a page opened again has its colour from the first frame.
+  // ponytail: never emptied, one small entry per title opened
+  static final _colors = <String, Color>{};
+  String? _colorKey;
 
   WindowTitleNotifier? _windowTitleNotifier;
 
@@ -92,7 +94,13 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
   @override
   void initState() {
     super.initState();
+    dominantColor = widget.dominantColor;
+    if (dominantColor == null && ref.read(clientSettingsProvider).deriveColorsFromItem) {
+      dominantColor = _colors[_colorImage?.colorKey];
   }
+  }
+
+  ImageData? get _colorImage => widget.item?.getPosters?.primary ?? widget.item?.getPosters?.logo;
 
   @override
   void didChangeDependencies() {
@@ -146,16 +154,18 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
     if (!ref.read(clientSettingsProvider.select((value) => value.deriveColorsFromItem))) {
       return;
     }
-    final newImage = widget.item?.getPosters?.primary ?? widget.item?.getPosters?.logo;
-    if (newImage == null || identical(newImage, _lastColorImage)) return;
-    _lastColorImage = newImage;
+    final newImage = _colorImage;
+    if (newImage == null || newImage.colorKey == _colorKey) return;
+    final key = _colorKey = newImage.colorKey;
 
-    final provider = newImage.imageProvider;
-    _lastRequestedImage = provider;
+    final newColor = _colors[key] ?? await getDominantColor(newImage.imageProvider);
+    if (newColor != null) _colors[key] = newColor;
+    // Not while the page is still sliding in: a new colour rebuilds all of it.
+    while (mounted && ModalRoute.of(context)?.animation?.isCompleted == false) {
+      await Future.delayed(const Duration(milliseconds: 50));
+    }
 
-    final newColor = await getDominantColor(provider);
-
-    if (!mounted || !identical(_lastRequestedImage, provider)) {
+    if (!mounted || key != _colorKey || newColor == dominantColor) {
       return;
     }
 
@@ -235,7 +245,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                 animation: _scrollController,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _scrollController.hasClients ? -_scrollController.offset : 0),
-                  child: child,
+                  child: RepaintBoundary(child: child),
                 ),
                 child: Stack(
                   children: [
@@ -313,12 +323,8 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   scrollCacheExtent: ScrollCacheExtent.pixels(size.height),
                   slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.only(bottom: 64),
-                      sliver: SliverList.list(
-                        children: widget.content(context, contentPadding).map(_KeepAlive.new).toList(),
-                      ),
-                    ),
+                    ..._slivers(widget.content(context, contentPadding)),
+                    const SliverToBoxAdapter(child: SizedBox(height: 64)),
                   ],
                 ),
               ),
@@ -487,6 +493,39 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
       ),
     );
   }
+}
+
+/// Page content that is a sliver itself, for a list too long to build at once. Everything else is an ordinary widget.
+class SliverContent extends StatelessWidget {
+  final Widget sliver;
+  const SliverContent(this.sliver, {super.key});
+
+  @override
+  Widget build(BuildContext context) => sliver;
+}
+
+extension on ImageData {
+  String get colorKey => key.isEmpty ? path : key;
+}
+
+List<Widget> _slivers(List<Widget> content) {
+  final slivers = <Widget>[];
+  var widgets = <Widget>[];
+  void flush() {
+    if (widgets.isNotEmpty) slivers.add(SliverList.list(children: widgets));
+    widgets = [];
+  }
+
+  for (final child in content) {
+    if (child is SliverContent) {
+      flush();
+      slivers.add(child);
+    } else {
+      widgets.add(_KeepAlive(child));
+    }
+  }
+  flush();
+  return slivers;
 }
 
 class _KeepAlive extends StatefulWidget {
