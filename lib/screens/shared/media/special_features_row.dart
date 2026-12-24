@@ -116,6 +116,7 @@ class SpecialFeaturePoster extends ConsumerWidget {
         children: [
           Flexible(
             child: FocusButton(
+              zoom: true,
               onTap: onTap,
               onLongPress: onLongPress,
               onFocusChanged: onFocusChanged,

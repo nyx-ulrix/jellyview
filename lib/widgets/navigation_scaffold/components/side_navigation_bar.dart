@@ -8,7 +8,6 @@ import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/routes/auto_router.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
-import 'package:fladder/screens/shared/animated_fade_size.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/adaptive_fab.dart';
@@ -45,9 +44,6 @@ class SideNavigationRail extends ConsumerWidget {
     final shortRail = MediaQuery.sizeOf(context).height < 560;
     final textDirection = Directionality.of(context);
     final isRtl = textDirection == TextDirection.rtl;
-    final expandedSideBar = ref.watch(clientSettingsProvider.select((value) => value.expandSideBar));
-
-    final expandedWidth = 200.0;
 
     final padding = MediaQuery.paddingOf(context);
     final directionalPadding = EdgeInsetsDirectional.fromSTEB(
@@ -60,8 +56,6 @@ class SideNavigationRail extends ConsumerWidget {
     final tooltipPosition = isRtl ? TooltipPosition.left : TooltipPosition.right;
 
     final largeBar = AdaptiveLayout.layoutModeOf(context) != LayoutMode.single;
-    final fullyExpanded = largeBar ? expandedSideBar : false;
-    final shouldExpand = fullyExpanded;
     final isDesktop = AdaptiveLayout.of(context).isDesktop;
 
     final railPadding = directionalPadding
@@ -83,11 +77,7 @@ class SideNavigationRail extends ConsumerWidget {
         )) &&
         !topBarNoBlurRoutes.contains(context.router.current.name);
 
-    final blurWidth = (shouldExpand ? expandedWidth : collapsedWidth) + 25;
-    final touchMenu = AdaptiveLayout.inputDeviceOf(context) == InputDevice.touch;
-    // Opening and closing ease in and out.
-    const menuDuration = Duration(milliseconds: 320);
-    const menuCurve = Curves.easeInOutCubic;
+    final blurWidth = collapsedWidth + 25;
 
     final surfaceColor = Theme.of(context).colorScheme.surface;
 
@@ -96,38 +86,11 @@ class SideNavigationRail extends ConsumerWidget {
         AdaptiveLayout(
           data: AdaptiveLayout.of(context).copyWith(
             // -0.1 offset to fix single visible pixel line
-            // On touch the open menu slides over the page instead of pushing it aside.
             // +20 keeps pages clear of the rail's 25 px fade, which would dim their first letters.
-            sideBarWidth: (fullyExpanded && !touchMenu ? expandedWidth : collapsedWidth) - 0.1 + 20,
+            sideBarWidth: collapsedWidth - 0.1 + 20,
           ),
           child: child,
         ),
-        // Closed menu on a touch screen (main pages only, never the player): a thin strip beside it, swipe it open.
-        if (largeBar && !expandedSideBar && touchMenu && hasOverlay && !fullScreenChildRoute)
-          PositionedDirectional(
-            start: collapsedWidth,
-            top: 0,
-            bottom: 0,
-            width: 28,
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onHorizontalDragEnd: (details) {
-                final v = (details.primaryVelocity ?? 0) * (isRtl ? -1 : 1);
-                if (v > 200) {
-                  ref.read(clientSettingsProvider.notifier).update((state) => state.copyWith(expandSideBar: true));
-                }
-              },
-            ),
-          ),
-        // Expanded menu on a touch screen: touching anywhere outside it closes it (the touch still goes through).
-        if (largeBar && expandedSideBar && AdaptiveLayout.inputDeviceOf(context) == InputDevice.touch)
-          Positioned.fill(
-            child: Listener(
-              behavior: HitTestBehavior.translucent,
-              onPointerDown: (_) =>
-                  ref.read(clientSettingsProvider.notifier).update((state) => state.copyWith(expandSideBar: false)),
-            ),
-          ),
         Positioned.fill(
           child: Align(
             alignment: AlignmentDirectional.topStart,
@@ -136,20 +99,18 @@ class SideNavigationRail extends ConsumerWidget {
                 duration: const Duration(milliseconds: 250),
                 opacity: !fullScreenChildRoute ? 1 : 0,
                 child: IgnorePointer(
-                  child: AnimatedContainer(
-                    duration: menuDuration,
-                    curve: menuCurve,
+                  child: Container(
                     width: blurWidth,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
                         end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
-                        // Solid behind the rail so scrolled rows never show through its icons, then a short fade.
-                        stops: [0, (blurWidth - 25) / blurWidth, 1],
+                        // See-through: the page runs on under the icons and fades out towards the edge.
+                        stops: const [0, 0.5, 1],
                         colors: [
-                          surfaceColor.withAlpha(255),
-                          surfaceColor.withAlpha(255),
-                          surfaceColor.withAlpha(0),
+                          surfaceColor.withValues(alpha: 0.85),
+                          surfaceColor.withValues(alpha: 0.65),
+                          surfaceColor.withValues(alpha: 0),
                         ],
                       ),
                     ),
@@ -188,108 +149,69 @@ class SideNavigationRail extends ConsumerWidget {
                 child: AnimatedOpacity(
                   duration: const Duration(milliseconds: 250),
                   opacity: !fullScreenChildRoute ? 1 : 0,
-                  child: GestureDetector(
-                    // Swipe the menu open (away from the edge) or closed (towards it).
-                    onHorizontalDragEnd: largeBar
-                        ? (details) {
-                            final v = (details.primaryVelocity ?? 0) * (isRtl ? -1 : 1);
-                            if (expandedSideBar ? v < -200 : v > 200) {
-                              ref
-                                  .read(clientSettingsProvider.notifier)
-                                  .update((state) => state.copyWith(expandSideBar: !expandedSideBar));
-                            }
-                          }
-                        : null,
-                    child: AnimatedContainer(
-                      duration: menuDuration,
-                      curve: menuCurve,
-                      clipBehavior: Clip.hardEdge,
-                      decoration: const BoxDecoration(),
-                      width: shouldExpand ? expandedWidth : collapsedWidth,
-                      child: Padding(
-                        key: const Key('navigation_rail'),
-                        padding: railPadding,
-                        child: _scrollIf(
-                            shortRail,
-                            Column(
-                              spacing: 2,
-                              children: [
-                                Visibility(
-                                  // Open menu: no close button, touching outside closes it.
-                                  visible: !(largeBar && expandedSideBar),
-                                  maintainSize: true,
-                                  maintainAnimation: true,
-                                  maintainState: true,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                                    child: CollapseButton(
-                                      label: null,
-                                      // Always visible: on touch there's no hover to reveal it.
-                                      keepVisible: true,
-                                      icon: Icon(
-                                        largeBar && expandedSideBar ? IconsaxPlusLinear.sidebar_left : Icons.more_horiz,
-                                        color: Theme.of(context).colorScheme.onSurface.withValues(
-                                              alpha: largeBar && expandedSideBar ? 0.65 : 1,
-                                            ),
-                                      ),
-                                      onPressed: !largeBar
-                                          ? () => scaffoldKey.currentState?.openDrawer()
-                                          : () => ref
-                                              .read(clientSettingsProvider.notifier)
-                                              .update((state) => state.copyWith(expandSideBar: !state.expandSideBar)),
-                                    ),
+                  child: SizedBox(
+                    width: collapsedWidth,
+                    child: Padding(
+                      key: const Key('navigation_rail'),
+                      padding: railPadding,
+                      child: _scrollIf(
+                          shortRail,
+                          Column(
+                            spacing: 2,
+                            children: [
+                              if (!largeBar)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                                  child: CollapseButton(
+                                    label: null,
+                                    // Always visible: on touch there's no hover to reveal it.
+                                    keepVisible: true,
+                                    icon: Icon(Icons.more_horiz, color: Theme.of(context).colorScheme.onSurface),
+                                    onPressed: () => scaffoldKey.currentState?.openDrawer(),
                                   ),
+                                )
+                              else
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                                  child: actionButton(context).normal,
                                 ),
-                                if (largeBar) ...[
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 4)
-                                        .copyWith(bottom: expandedSideBar ? 10 : 0),
-                                    child: AnimatedFadeSize(
-                                      duration: const Duration(milliseconds: 250),
-                                      child:
-                                          shouldExpand ? actionButton(context).extended : actionButton(context).normal,
-                                    ),
-                                  ),
-                                ],
-                                // Short windows (a phone on its side): plain buttons in a scrolling rail.
-                                if (shortRail)
-                                  SideNavigationButtons(
-                                    largeBar: false,
+                              // Short windows (a phone on its side): plain buttons in a scrolling rail.
+                              if (shortRail)
+                                SideNavigationButtons(
+                                  largeBar: false,
+                                  destinations: destinations,
+                                  tooltipPosition: tooltipPosition,
+                                  currentIndex: currentIndex,
+                                  shouldExpand: false,
+                                )
+                              else
+                                Expanded(
+                                  child: SideNavigationButtons(
+                                    largeBar: largeBar,
                                     destinations: destinations,
                                     tooltipPosition: tooltipPosition,
                                     currentIndex: currentIndex,
-                                    shouldExpand: shouldExpand,
-                                  )
-                                else
-                                  Expanded(
-                                    child: SideNavigationButtons(
-                                      largeBar: largeBar,
-                                      destinations: destinations,
-                                      tooltipPosition: tooltipPosition,
-                                      currentIndex: currentIndex,
-                                      shouldExpand: shouldExpand,
-                                    ),
+                                    shouldExpand: false,
                                   ),
-                                NavigationButton(
-                                  label: context.localized.settings,
-                                  selected: currentLocation.contains(const SettingsRoute().routeName),
-                                  selectedIcon: const Icon(IconsaxPlusBold.setting_3),
-                                  horizontal: true,
-                                  expanded: shouldExpand,
-                                  icon: const SizedBox.shrink(),
-                                  customIcon: const ExcludeFocusTraversal(
-                                      child: SizedBox.square(dimension: 40, child: SettingsUserIcon())),
-                                  onPressed: () {
-                                    if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.single) {
-                                      context.router.push(const SettingsRoute());
-                                    } else {
-                                      context.router.push(const ClientSettingsRoute());
-                                    }
-                                  },
                                 ),
-                              ],
-                            )),
-                      ),
+                              NavigationButton(
+                                label: context.localized.settings,
+                                selected: currentLocation.contains(const SettingsRoute().routeName),
+                                selectedIcon: const Icon(IconsaxPlusBold.setting_3),
+                                horizontal: true,
+                                icon: const SizedBox.shrink(),
+                                customIcon: const ExcludeFocusTraversal(
+                                    child: SizedBox.square(dimension: 40, child: SettingsUserIcon())),
+                                onPressed: () {
+                                  if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.single) {
+                                    context.router.push(const SettingsRoute());
+                                  } else {
+                                    context.router.push(const ClientSettingsRoute());
+                                  }
+                                },
+                              ),
+                            ],
+                          )),
                     ),
                   ),
                 ),

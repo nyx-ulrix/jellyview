@@ -213,6 +213,7 @@ class _TVPosterItem extends ConsumerWidget {
     final radius = FladderTheme.defaultShape.borderRadius;
 
     return FocusButton(
+      zoom: true,
       onTap: onTap,
       onLongPress: () => _showBottomSheet(context, ref),
       onSecondaryTapDown: (details) => _showContextMenu(context, ref, details.globalPosition),

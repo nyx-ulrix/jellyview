@@ -44,7 +44,7 @@ class SideNavigationButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final expandedSideBar = ref.watch(clientSettingsProvider.select((value) => value.expandSideBar));
+    final expandedSideBar = shouldExpand;
     final views = ref.watch(viewsProvider.select((value) => value.views));
     final usePostersForLibrary = ref.watch(clientSettingsProvider.select((value) => value.usePosterForLibrary));
     final musicDashboard = ref.watch(musicDashboardModeProvider);
@@ -53,6 +53,9 @@ class SideNavigationButtons extends ConsumerWidget {
     final filters = ref.watch(libraryFiltersByKeyProvider(
       musicDashboard ? FilterSortKey.musicDashboard : FilterSortKey.sideBar,
     ));
+
+    // The icon-only rail leaves the libraries to the Libraries page, one click away.
+    final showLibraries = shouldExpand || musicDashboard;
 
     final List<Widget> navItems = [
       if (filters.isNotEmpty)
@@ -81,7 +84,8 @@ class SideNavigationButtons extends ConsumerWidget {
           );
         },
       ),
-      if (views.isNotEmpty) LabelDivider(label: context.localized.library(2), shouldExpand: shouldExpand),
+      if (showLibraries && views.isNotEmpty)
+        LabelDivider(label: context.localized.library(2), shouldExpand: shouldExpand),
       if (musicDashboard) ...[
         ...buildMusicDashboardNavItems(
           context,
@@ -90,7 +94,7 @@ class SideNavigationButtons extends ConsumerWidget {
           shouldExpand,
           ref,
         )
-      ] else ...[
+      ] else if (showLibraries) ...[
         ...views.map(
           (view) => ViewNavigationItem(
             view: view,
@@ -107,7 +111,9 @@ class SideNavigationButtons extends ConsumerWidget {
       ...filters,
       ...(musicDashboard
           ? [...MusicLibraryItem.fromViews(context, views, expandedSideBar, ref), ...playLists.keys]
-          : views),
+          : showLibraries
+              ? views
+              : const []),
     ];
 
     return Column(

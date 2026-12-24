@@ -45,7 +45,7 @@ class TopNavigationBar extends ConsumerWidget {
     final barHeight = 55.0;
 
     final height = barHeight + (MediaQuery.paddingOf(context).top + 12);
-    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
+    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(6));
 
     final useBlurredBackground = ref.watch(clientSettingsProvider.select(
           (value) => value.backgroundImage == BackgroundType.blurred && value.enableBlurEffects,
@@ -181,8 +181,7 @@ class TopNavigationBar extends ConsumerWidget {
                                             borderRadius: buttonShape.borderRadius,
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                color:
-                                                    Theme.of(context).colorScheme.primary.withAlpha(isActive ? 50 : 0),
+                                                color: Theme.of(context).colorScheme.primary.withAlpha(0),
                                                 borderRadius: buttonShape.borderRadius,
                                               ),
                                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -192,20 +191,7 @@ class TopNavigationBar extends ConsumerWidget {
                                                           ? Theme.of(context).colorScheme.primary
                                                           : Theme.of(context).iconTheme.color,
                                                     ),
-                                                child: Row(
-                                                  spacing: 8,
-                                                  children: [
-                                                    if (icon != null) icon,
-                                                    Text(
-                                                      destination.label,
-                                                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                                                            color: isActive
-                                                                ? Theme.of(context).colorScheme.primary
-                                                                : Theme.of(context).textTheme.titleMedium!.color,
-                                                          ),
-                                                    ),
-                                                  ],
-                                                ),
+                                                child: Tooltip(message: destination.label, child: icon),
                                               ),
                                             ),
                                           ),

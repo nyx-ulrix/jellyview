@@ -34,7 +34,6 @@ class _PasswordResetDialogState extends ConsumerState<PasswordResetDialog> {
     final currentUser = ref.watch(userProvider);
     final hasConfiguredPassword = currentUser?.hasConfiguredPassword ?? false;
     return Dialog(
-      backgroundColor: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: ConstrainedBox(

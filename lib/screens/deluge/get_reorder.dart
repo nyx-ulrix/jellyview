@@ -218,7 +218,7 @@ class _ReorderColumnState<T> extends State<ReorderColumn<T>> {
             child: Material(
               elevation: 8,
               color: Theme.of(context).colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(8),
               child: row(lifted),
             ),
           ),

@@ -79,7 +79,7 @@ class RefreshGuideButton extends ConsumerWidget {
                     child: LinearProgressIndicator(
                       value: progress != null ? (progress / 100) : null,
                       minHeight: 8,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(8),
                       backgroundColor: Theme.of(context).colorScheme.primary,
                       color: Theme.of(context).colorScheme.primaryContainer,
                     ),

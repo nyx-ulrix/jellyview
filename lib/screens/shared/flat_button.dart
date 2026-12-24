@@ -62,7 +62,7 @@ class FlatButton extends ConsumerWidget {
               onFocusChange: onFocusChange,
               onDoubleTap: onDoubleTap,
               onSecondaryTapDown: onSecondaryTapDown,
-              borderRadius: borderRadiusGeometry ?? BorderRadius.circular(10),
+              borderRadius: borderRadiusGeometry ?? BorderRadius.circular(8),
               splashColor: splashColor ?? Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
               hoverColor: showFeedback ? null : Colors.transparent,
               splashFactory: InkSparkle.splashFactory,

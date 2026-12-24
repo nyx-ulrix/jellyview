@@ -78,24 +78,6 @@ class _ClientSettingsPageState extends ConsumerState<ClientSettingsPage> {
         const SizedBox(height: 12),
         ...buildClientSettingsTheme(context, ref),
         const SizedBox(height: 12),
-        if (AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer) ...[
-          ...settingsListGroup(context, SettingsLabelDivider(label: context.localized.controls), [
-            SettingsListTile(
-              label: Text(context.localized.mouseDragSupport),
-              subLabel: Text(clientSettings.mouseDragSupport ? context.localized.enabled : context.localized.disabled),
-              onTap: () => ref
-                  .read(clientSettingsProvider.notifier)
-                  .update((current) => current.copyWith(mouseDragSupport: !clientSettings.mouseDragSupport)),
-              trailing: Switch(
-                value: clientSettings.mouseDragSupport,
-                onChanged: (value) => ref
-                    .read(clientSettingsProvider.notifier)
-                    .update((current) => current.copyWith(mouseDragSupport: !clientSettings.mouseDragSupport)),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 12),
-        ],
         if (ref.watch(showAdvancedSettingsProvider)) ...buildClientSettingsAdvanced(context, ref),
         if (kDebugMode) ...[
           const SizedBox(height: 64),

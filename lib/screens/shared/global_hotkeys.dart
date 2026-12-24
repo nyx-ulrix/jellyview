@@ -34,9 +34,8 @@ class GlobalHotkeys extends ConsumerWidget {
 
         switch (result) {
           case GlobalHotKeys.toggleSideBar:
-            if (inputFocused) return false;
-            ref.read(clientSettingsProvider.notifier).toggleSideBar();
-            return true;
+            // The sidebar is always icons only. Kept so saved shortcuts still load.
+            return false;
           case GlobalHotKeys.search:
             if (inputFocused) return false;
             context.navigateTo(LibrarySearchRoute());

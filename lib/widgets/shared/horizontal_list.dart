@@ -311,54 +311,42 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
               ],
             ),
           ),
-          if (widget.items.length > 1)
+          if (hasPointer && widget.items.length > 1)
             ExcludeFocus(
-              child: Card(
-                elevation: 5,
-                color: Theme.of(context).colorScheme.surface,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    if (hasPointer)
-                      GestureDetector(
-                        onLongPress: () => _scrollToStart(),
-                        child: IconButton(
-                            onPressed: () {
-                              _scrollController.animateTo(
-                                  _scrollController.offset + -(MediaQuery.of(context).size.width / 1.75),
-                                  duration: const Duration(milliseconds: 250),
-                                  curve: Curves.easeInOut);
-                            },
-                            icon: const Icon(
-                              IconsaxPlusLinear.arrow_left_1,
-                              size: 20,
-                            )),
-                      ),
-                    if (widget.startIndex != null)
-                      IconButton(
-                          tooltip: "Scroll to current",
-                          onPressed: () => _scrollToPosition(widget.startIndex!),
-                          icon: const Icon(
-                            Icons.circle,
-                            size: 16,
-                          )),
-                    if (hasPointer)
-                      GestureDetector(
-                        onLongPress: () => _scrollToEnd(),
-                        child: IconButton(
-                            onPressed: () {
-                              _scrollController.animateTo(
-                                  _scrollController.offset + (MediaQuery.of(context).size.width / 1.75),
-                                  duration: const Duration(milliseconds: 250),
-                                  curve: Curves.easeInOut);
-                            },
-                            icon: const Icon(
-                              IconsaxPlusLinear.arrow_right_3,
-                              size: 20,
-                            )),
-                      ),
-                  ],
-                ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  GestureDetector(
+                    onLongPress: () => _scrollToStart(),
+                    child: IconButton(
+                        tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+                        onPressed: () {
+                          _scrollController.animateTo(
+                              _scrollController.offset + -(MediaQuery.of(context).size.width / 1.75),
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeInOut);
+                        },
+                        icon: const Icon(
+                          IconsaxPlusLinear.arrow_left_1,
+                          size: 20,
+                        )),
+                  ),
+                  GestureDetector(
+                    onLongPress: () => _scrollToEnd(),
+                    child: IconButton(
+                        tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                        onPressed: () {
+                          _scrollController.animateTo(
+                              _scrollController.offset + (MediaQuery.of(context).size.width / 1.75),
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeInOut);
+                        },
+                        icon: const Icon(
+                          IconsaxPlusLinear.arrow_right_3,
+                          size: 20,
+                        )),
+                  ),
+                ],
               ),
             ),
         ].addPadding(const EdgeInsets.symmetric(horizontal: 6)),

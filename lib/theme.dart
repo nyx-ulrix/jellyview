@@ -34,9 +34,21 @@ ColorScheme _insertAdditionalColours(ColorScheme scheme) => scheme.copyWith(
     );
 
 class FladderTheme {
-  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
-  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
-  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(32));
+  /// Labelled buttons, chips and toggles: square with slightly softened corners, never pills.
+  static const buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(6)));
+  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+
+  /// Panels that lie over a page (sheets): see-through, denser where the text starts.
+  static BoxDecoration panel(ColorScheme scheme, {AlignmentGeometry from = Alignment.topCenter}) => BoxDecoration(
+        borderRadius: FladderTheme.defaultShape.borderRadius,
+        gradient: LinearGradient(
+          begin: from,
+          end: from == Alignment.topCenter ? Alignment.bottomCenter : AlignmentDirectional.centerEnd,
+          colors: [scheme.surfaceContainer.withValues(alpha: 0.75), scheme.surfaceContainer.withValues(alpha: 0.95)],
+        ),
+      );
 
   static BoxDecoration get defaultPosterDecoration => BoxDecoration(
         borderRadius: FladderTheme.smallShape.borderRadius,
@@ -128,7 +140,10 @@ class FladderTheme {
         trackOutlineWidth: const WidgetStatePropertyAll(1),
       ),
       navigationBarTheme: const NavigationBarThemeData(),
-      dialogTheme: DialogThemeData(shape: defaultShape),
+      dialogTheme: DialogThemeData(
+        shape: defaultShape,
+        backgroundColor: scheme?.surfaceContainerHigh.withValues(alpha: 0.85),
+      ),
       scrollbarTheme: ScrollbarThemeData(
           radius: const Radius.circular(16),
           thumbColor: WidgetStateProperty.resolveWith((states) {
@@ -143,16 +158,16 @@ class FladderTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme?.surface,
+        backgroundColor: scheme?.surface.withValues(alpha: 0.85),
       ),
-      buttonTheme: ButtonThemeData(shape: defaultShape),
+      buttonTheme: const ButtonThemeData(shape: buttonShape),
       chipTheme: ChipThemeData(
         side: BorderSide(width: 1, color: scheme?.onSurface.withValues(alpha: 0.05) ?? Colors.white),
-        shape: defaultShape,
+        shape: buttonShape,
       ),
       popupMenuTheme: PopupMenuThemeData(
         shape: defaultShape,
-        color: scheme?.surfaceContainerHigh,
+        color: scheme?.surfaceContainerHigh.withValues(alpha: 0.85),
         iconColor: scheme?.onSurface,
       ),
       listTileTheme: ListTileThemeData(
@@ -174,9 +189,9 @@ class FladderTheme {
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 8, horizontal: 12)),
           elevation: const WidgetStatePropertyAll(5),
           side: const WidgetStatePropertyAll(BorderSide.none),
+          shape: const WidgetStatePropertyAll(buttonShape),
         ),
       ),
-      // Round everywhere: icon buttons are circles, labelled buttons are pills.
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(
           shape: const WidgetStatePropertyAll(CircleBorder()),
@@ -187,25 +202,25 @@ class FladderTheme {
         style: ButtonStyle(
           // Neutral icons/text on secondary buttons; the accent stays reserved for the main action.
           foregroundColor: scheme != null ? WidgetStatePropertyAll(scheme.onSurface) : null,
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          shape: const WidgetStatePropertyAll(buttonShape),
           side: buttonSides,
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          shape: const WidgetStatePropertyAll(buttonShape),
           side: buttonSides,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          shape: const WidgetStatePropertyAll(buttonShape),
           side: buttonSides,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-          shape: const WidgetStatePropertyAll(StadiumBorder()),
+          shape: const WidgetStatePropertyAll(buttonShape),
           side: buttonSides,
         ),
       ),

@@ -18,28 +18,29 @@ List<Widget> buildClientSettingsShortCuts(
     context,
     SettingsLabelDivider(label: context.localized.shortCuts),
     [
-      ...GlobalHotKeys.values.map(
-        (entry) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  entry.label(context),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+      ...GlobalHotKeys.values.where((key) => key != GlobalHotKeys.toggleSideBar).map(
+            (entry) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      entry.label(context),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  Flexible(
+                    child: KeyCombinationWidget(
+                      currentKey: clientSettings.shortcuts[entry],
+                      defaultKey: clientSettings.defaultShortCuts[entry]!,
+                      onChanged: (value) =>
+                          ref.read(clientSettingsProvider.notifier).setShortcuts(MapEntry(entry, value)),
+                    ),
+                  )
+                ],
               ),
-              Flexible(
-                child: KeyCombinationWidget(
-                  currentKey: clientSettings.shortcuts[entry],
-                  defaultKey: clientSettings.defaultShortCuts[entry]!,
-                  onChanged: (value) => ref.read(clientSettingsProvider.notifier).setShortcuts(MapEntry(entry, value)),
-                ),
-              )
-            ],
-          ),
-        ),
-      )
+            ),
+          )
     ],
   );
 }

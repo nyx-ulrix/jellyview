@@ -53,25 +53,18 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
   @override
   Widget build(BuildContext context) {
     final foreGroundColor = widget.selected
-        ? widget.expanded
-            ? Theme.of(context).colorScheme.onPrimary
-            // Bottom tab bar: plain white when selected, like a streaming app's tabs; side rail keeps its accent.
-            : widget.horizontal
-                ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.onSurface
-        : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45);
-    final isFocused = onHover || hasFocus;
+        ? Theme.of(context).colorScheme.primary
+        // Hover only brightens the icon: no box, no outline.
+        : Theme.of(context).colorScheme.onSurface.withValues(alpha: onHover || hasFocus ? 1 : 0.75);
 
-    final backgroundColor = Theme.of(context).colorScheme.primary.withAlpha(widget.expanded && widget.selected
-        ? 255
-        : isFocused
-            ? 25
-            : 0);
-
-    return Padding(
+    final button = Padding(
       padding: EdgeInsets.symmetric(horizontal: widget.horizontal ? 6 : 0),
       child: InkWell(
         focusNode: widget.navFocusNode ? navBarNode : null,
+        hoverColor: Colors.transparent,
+        focusColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
         onHover: (value) => setState(() => onHover = value),
         onFocusChange: (value) => setState(() => hasFocus = value),
         onTap: widget.onPressed,
@@ -82,12 +75,11 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
           margin: EdgeInsets.zero,
           padding: EdgeInsets.zero,
           decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               width: 3.0,
               strokeAlign: BorderSide.strokeAlignInside,
-              color: Theme.of(context).colorScheme.primary.withValues(alpha: isFocused ? 6 : 0),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: hasFocus ? 1 : 0),
             ),
           ),
           child: DefaultTextStyle(
@@ -118,10 +110,8 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
                                 width: 6,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .primary
-                                      .withValues(alpha: widget.selected && !widget.expanded ? 1 : 0),
+                                  color:
+                                      Theme.of(context).colorScheme.primary.withValues(alpha: widget.selected ? 1 : 0),
                                 ),
                               ),
                               if (!(widget.hideIcon && widget.expanded)) ...[
@@ -203,17 +193,14 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
                                   Flexible(child: Text(widget.label!))
                               ],
                             ),
-                            // Small label under the icon instead of a coloured pill.
-                            if (widget.label != null && !widget.horizontal)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: Text(
-                                  widget.label!,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: foreGroundColor),
-                                ),
-                              ),
+                            // A short line under the selected icon.
+                            AnimatedContainer(
+                              duration: widget.duration,
+                              margin: const EdgeInsets.only(top: 6),
+                              height: 2,
+                              width: widget.selected ? 16 : 0,
+                              color: foreGroundColor,
+                            ),
                           ],
                         ),
                       ),
@@ -222,6 +209,11 @@ class _NavigationButtonState extends ConsumerState<NavigationButton> {
           ),
         ),
       ),
+    );
+    if (widget.expanded) return button;
+    // Icon only: screen readers still get the name.
+    return MergeSemantics(
+      child: Semantics(label: widget.label, button: true, selected: widget.selected, child: button),
     );
   }
 }

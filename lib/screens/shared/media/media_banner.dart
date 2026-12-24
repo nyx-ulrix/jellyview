@@ -76,28 +76,14 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
     final surface = Theme.of(context).colorScheme.surface;
     final scroll = Scrollable.maybeOf(context)?.position;
 
-    // Full-bleed artwork: a soft blur that strengthens toward the top (under the status bar and buttons)
-    // and a fade into the page at the bottom. Crossfades between slides.
-    Widget art(ItemBaseModel item) => LayoutBuilder(builder: (context, box) {
-          final image = item.bannerArt(landscape: box.maxWidth >= box.maxHeight);
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              FladderImage(fit: BoxFit.cover, image: image, alignment: Alignment.topCenter),
-              ShaderMask(
-                blendMode: BlendMode.dstIn,
-                shaderCallback: (rect) => const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0, 0.4],
-                  colors: [Colors.white, Colors.transparent],
-                ).createShader(rect),
-                // BlurHash: already blurred, so nothing is re-blurred on every frame.
-                child: FladderImage(fit: BoxFit.cover, image: image, blurOnly: true),
-              ),
-            ],
-          );
-        });
+    // Full-bleed artwork. Crossfades between slides.
+    Widget art(ItemBaseModel item) => LayoutBuilder(
+          builder: (context, box) => FladderImage(
+            fit: BoxFit.cover,
+            image: item.bannerArt(landscape: box.maxWidth >= box.maxHeight),
+            alignment: Alignment.topCenter,
+          ),
+        );
 
     final banner = SizedBox(
       height: widget.maxHeight,
@@ -122,6 +108,8 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                 child: RepaintBoundary(
                   key: Key(currentItem.id),
                   child: FocusButton(
+                    zoom: true,
+                    borderRadius: BorderRadius.zero,
                     onTap: () => currentItem.navigateTo(context),
                     onLongPress: AdaptiveLayout.inputDeviceOf(context) == InputDevice.touch
                         ? () async {
@@ -181,7 +169,8 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
               children: [
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    // The picture runs under the side bar, the words don't.
+                    padding: const EdgeInsets.all(16) + AdaptiveLayout.adaptivePadding(context, horizontalPadding: 0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -223,7 +212,10 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                 ),
               ],
             ),
-            BannerPlayButton(item: currentItem),
+            Padding(
+              padding: AdaptiveLayout.adaptivePadding(context, horizontalPadding: 0),
+              child: BannerPlayButton(item: currentItem),
+            ),
           ],
         ),
       ),

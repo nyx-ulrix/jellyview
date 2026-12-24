@@ -97,6 +97,7 @@ class PosterImage extends ConsumerWidget {
     return Hero(
       tag: myKey,
       child: FocusButton(
+        zoom: true,
         onTap: () async {
           if (onPressed != null) {
             onPressed?.call(() async {

@@ -257,7 +257,7 @@ class FilterListItem extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(vertical: 4),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
           color: isCurrentFilter
               ? Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.75)
               : Theme.of(context).colorScheme.surfaceContainer,

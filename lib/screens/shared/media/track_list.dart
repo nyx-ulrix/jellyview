@@ -458,7 +458,7 @@ class _TrackListItemState extends ConsumerState<_TrackListItem> {
           AnimatedContainer(
             duration: const Duration(milliseconds: 150),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(8),
               color:
                   widget.isSelected ? Theme.of(context).colorScheme.primaryContainer.withAlpha(80) : Colors.transparent,
             ),
@@ -490,7 +490,7 @@ class _TrackListItemState extends ConsumerState<_TrackListItem> {
                 }
                 widget.onSecondaryTap?.call(widget.track, details);
               },
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(8),
               onFocusChanged: (focus) {
                 if (focus) {
                   context.ensureVisible();

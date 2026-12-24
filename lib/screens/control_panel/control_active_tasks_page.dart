@@ -100,7 +100,7 @@ class ControlActiveTasksPage extends ConsumerWidget {
                                                   ? (e.currentProgressPercentage! / 100)
                                                   : null,
                                               minHeight: 8,
-                                              borderRadius: BorderRadius.circular(16),
+                                              borderRadius: BorderRadius.circular(8),
                                               backgroundColor: Theme.of(context).colorScheme.primary,
                                               color: Theme.of(context).colorScheme.primaryContainer,
                                             ),

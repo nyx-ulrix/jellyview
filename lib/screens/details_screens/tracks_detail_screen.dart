@@ -73,7 +73,6 @@ class _TracksDetailsScreenState extends ConsumerState<TracksDetailsScreen> {
       _ => context.localized.latestTracksBy(widget.item.name),
     };
     return Dialog(
-      backgroundColor: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(

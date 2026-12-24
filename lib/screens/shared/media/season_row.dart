@@ -85,6 +85,7 @@ class SeasonPoster extends ConsumerWidget {
             child: Hero(
               tag: myKey,
               child: FocusButton(
+                zoom: true,
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: FladderTheme.smallShape.borderRadius,

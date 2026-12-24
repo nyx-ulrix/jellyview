@@ -117,8 +117,6 @@ class ClientSettingsNotifier extends StateNotifier<ClientSettingsModel> {
 
   void setBlurEffects(bool value) => state = state.copyWith(enableBlurEffects: value);
 
-  void toggleSideBar() => state = state.copyWith(expandSideBar: !state.expandSideBar);
-
   Future<void> setForceLeanBackMode(bool value) async {
     final leanBackIsAvailable = await resolveLeanBackEnabled();
     final newLeanBackMode = leanBackIsAvailable ? true : value;

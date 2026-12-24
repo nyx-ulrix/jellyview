@@ -271,7 +271,7 @@ class AudioPlayerLyricsPreviewCard extends ConsumerWidget {
     return Material(
       color: Colors.transparent,
       child: FocusButton(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         onTap: () {
           ref.read(audioLyricsProvider.notifier).returnToSync();
           onTap();
@@ -280,7 +280,7 @@ class AudioPlayerLyricsPreviewCard extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface.withAlpha(160),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: Theme.of(context).colorScheme.outlineVariant.withAlpha(120),
             ),

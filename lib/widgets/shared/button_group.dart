@@ -77,11 +77,9 @@ class ExpressiveButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final position = PositionProvider.of(context);
     final borderRadius = BorderRadiusDirectional.horizontal(
-      start: isSelected == true || position == PositionContext.first
-          ? const Radius.circular(16)
-          : const Radius.circular(4),
-      end:
-          isSelected == true || position == PositionContext.last ? const Radius.circular(16) : const Radius.circular(4),
+      start:
+          isSelected == true || position == PositionContext.first ? const Radius.circular(6) : const Radius.circular(2),
+      end: isSelected == true || position == PositionContext.last ? const Radius.circular(6) : const Radius.circular(2),
     );
     return ElevatedButton.icon(
       style: ButtonStyle(

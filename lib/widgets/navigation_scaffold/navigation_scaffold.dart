@@ -139,8 +139,7 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
               ),
         extendBodyBehindAppBar: true,
         resizeToAvoidBottomInset: false,
-        // Phones/tablets: pages end above the docked tab bar so nothing (lists, snackbars) hides under it.
-        extendBody: !usesBottomNav(scaffoldContext),
+        extendBody: true,
         // Phones and tablets search from the pill at the top; no round button at the bottom.
         floatingActionButton: !showAudioFullScreen &&
                 !usesBottomNav(scaffoldContext) &&

@@ -51,7 +51,7 @@ class _DeepLinkAccountDialog extends StatelessWidget {
                 (entry) => ListTile(
                   autofocus: entry.$1 == 0,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   leading: SizedBox.square(
                     dimension: 40,
                     child: UserIcon(user: entry.$2, size: const Size.square(40), cornerRadius: 12),

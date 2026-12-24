@@ -95,14 +95,6 @@ class _VideoVolumeSliderState extends ConsumerState<VideoVolumeSlider> {
                 ),
               ),
             ),
-            SizedBox(
-              width: 40,
-              child: Text(
-                (volume).toStringAsFixed(0),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
           ].addInBetween(const SizedBox(width: 6)),
         ),
       ),

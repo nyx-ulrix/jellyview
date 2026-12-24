@@ -238,15 +238,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   ),
                 if (showsBanner) ...{
                   SliverToBoxAdapter(
-                    child: Padding(
-                      padding: AdaptiveLayout.adaptivePadding(
-                        context,
-                        horizontalPadding: 0,
-                      ),
-                      child: HomeBannerWidget(
-                        posters: homeCarouselItems,
-                        onSelect: (poster) => selectedPoster.value = poster,
-                      ),
+                    child: HomeBannerWidget(
+                      posters: homeCarouselItems,
+                      onSelect: (poster) => selectedPoster.value = poster,
                     ),
                   ),
                 },

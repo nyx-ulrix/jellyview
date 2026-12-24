@@ -43,10 +43,8 @@ Future<void> showBottomSheetPill({
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8).add(MediaQuery.paddingOf(context)),
-          child: Card(
-            shape: RoundedRectangleBorder(
-              borderRadius: FladderTheme.largeShape.borderRadius,
-            ),
+          child: Ink(
+            decoration: FladderTheme.panel(Theme.of(context).colorScheme),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

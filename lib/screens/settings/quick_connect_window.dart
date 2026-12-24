@@ -33,7 +33,6 @@ class _QuickConnectDialogState extends ConsumerState<QuickConnectDialog> {
         context.localized.quickConnectTitle,
         textAlign: TextAlign.center,
       ),
-      backgroundColor: Theme.of(context).colorScheme.surface,
       scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,

@@ -38,13 +38,16 @@ Future<void> showModalSideSheet(
           padding: const EdgeInsets.all(16.0).copyWith(
             top: MediaQuery.paddingOf(context).top + AdaptiveLayout.of(context).topBarHeight,
           ),
-          child: Sheet(
-            header: header,
-            backButton: backButton,
-            closeButton: closeButton,
-            actions: actions,
-            content: content,
-            addDivider: addDivider,
+          child: Material(
+            type: MaterialType.transparency,
+            child: Sheet(
+              header: header,
+              backButton: backButton,
+              closeButton: closeButton,
+              actions: actions,
+              content: content,
+              addDivider: addDivider,
+            ),
           ),
         ),
       );
@@ -87,11 +90,8 @@ class Sheet extends StatelessWidget {
 
     return MediaQuery(
       data: mediaQuery.copyWith(padding: resolvedPadding),
-      child: Material(
-        elevation: 1,
-        color: colorScheme.surface,
-        surfaceTintColor: colorScheme.onSurface,
-        borderRadius: FladderTheme.largeShape.borderRadius,
+      child: Ink(
+        decoration: FladderTheme.panel(colorScheme, from: AlignmentDirectional.centerStart),
         child: Padding(
           padding: resolvedPadding,
           child: Container(

@@ -22,7 +22,7 @@ class LibraryTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(4),
       ),
       child: Text(text,
           style: theme.textTheme.labelSmall?.copyWith(color: positive ? null : theme.colorScheme.onSurfaceVariant)),
@@ -50,7 +50,7 @@ class _FocusRingState extends State<FocusRing> {
         child: DecoratedBox(
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
               width: 2,
               color: focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional

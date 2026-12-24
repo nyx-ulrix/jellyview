@@ -44,7 +44,6 @@ class _ControlUserCreateState extends ConsumerState<ControlUserCreate> {
   Widget build(BuildContext context) {
     final viewModels = ref.watch(viewsProvider.select((value) => value.views));
     return Dialog(
-      backgroundColor: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: AnimatedSize(

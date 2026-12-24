@@ -71,6 +71,7 @@ class _NavigationBodyState extends ConsumerState<NavigationBody> {
         ref.watch(clientSettingsProvider.select((value) => value.useTVExpandedLayout));
 
     return BackIntentDpad(
+      swipeBack: true,
       child: FocusTraversalGroup(
         policy: GlobalFallbackTraversalPolicy(fallbackNode: navBarNode),
         child: usesBottomNav(context)

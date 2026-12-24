@@ -154,7 +154,7 @@ class _UserListItem extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 50, maxHeight: 75),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
         padding: const EdgeInsets.all(8.0),

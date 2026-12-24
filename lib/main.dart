@@ -72,7 +72,6 @@ class _FladderApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(clientSettingsProvider.select((value) => value.themeMode));
     final amoledBlack = ref.watch(clientSettingsProvider.select((value) => value.amoledBlack));
-    final mouseDrag = ref.watch(clientSettingsProvider.select((value) => value.mouseDragSupport));
     final language = ref.watch(clientSettingsProvider
         .select((value) => value.selectedLocale ?? WidgetsBinding.instance.platformDispatcher.locale));
     final scrollBehaviour = const FladderScrollBehavior();
@@ -85,10 +84,8 @@ class _FladderApp extends ConsumerWidget {
         child: MaterialApp.router(
           theme: lightTheme,
           scrollBehavior: scrollBehaviour.copyWith(
-            dragDevices: {
-              ...scrollBehaviour.dragDevices,
-              mouseDrag ? PointerDeviceKind.mouse : null,
-            }.nonNulls.toSet(),
+            // Fingers, pens, touchpads and the mouse can all swipe lists and rows.
+            dragDevices: PointerDeviceKind.values.toSet(),
           ),
           localizationsDelegates: FladderLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

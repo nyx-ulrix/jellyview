@@ -146,7 +146,7 @@ class ItemActionButton extends ItemAction {
           return Container(
             decoration: BoxDecoration(
               color: backgroundColor,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(8),
             ),
             padding: const EdgeInsets.all(6.0),
             child: IconTheme(

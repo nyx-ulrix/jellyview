@@ -69,6 +69,7 @@ class PeopleRow extends ConsumerWidget {
                   ),
                   foregroundDecoration: FladderTheme.defaultPosterDecoration,
                   child: FocusButton(
+                    zoom: true,
                     onTap: onTap ??
                         () => Navigator.of(context).push(
                               MaterialPageRoute(

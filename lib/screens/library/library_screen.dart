@@ -26,7 +26,6 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/sliver_list_padding.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/background_image.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
-import 'package:fladder/widgets/shared/button_group.dart';
 import 'package:fladder/widgets/shared/horizontal_list.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
@@ -124,36 +123,26 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with SingleTicker
                           shrinkWrap: true,
                           scrollDirection: Axis.horizontal,
                           children: [
-                            FilledButton.tonalIcon(
+                            IconButton(
                               onPressed: () => context.pushRoute(LibrarySearchRoute(parentId: [selectedView.id])),
-                              label: Text("${context.localized.search} ${selectedView.name}..."),
+                              tooltip: "${context.localized.search} ${selectedView.name}",
                               icon: const AppIcon(AppGlyph.search),
                             ),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 4.0),
-                              child: VerticalDivider(),
-                            ),
-                            ExpressiveButtonGroup(
-                              multiSelection: true,
-                              options: LibraryViewType.values
-                                  .map((element) => ButtonGroupOption(
-                                      value: element,
-                                      icon: Icon(element.icon),
-                                      selected: Icon(element.iconSelected),
-                                      child: Text(
-                                        element.label(context),
-                                      )))
-                                  .toList(),
-                              selectedValues: viewTypes,
-                              onSelected: (value) => ref.read(libraryScreenProvider.notifier).setViewType(value),
-                            ),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 4.0),
-                              child: VerticalDivider(),
-                            ),
-                            ElevatedButton.icon(
+                            const VerticalDivider(),
+                            for (final type in LibraryViewType.values)
+                              IconButton(
+                                isSelected: viewTypes.contains(type),
+                                onPressed: () => ref.read(libraryScreenProvider.notifier).setViewType(
+                                      viewTypes.contains(type) ? viewTypes.difference({type}) : {...viewTypes, type},
+                                    ),
+                                tooltip: type.label(context),
+                                icon: Icon(type.icon),
+                                selectedIcon: Icon(type.iconSelected),
+                              ),
+                            const VerticalDivider(),
+                            IconButton(
                               onPressed: () => showRefreshPopup(context, selectedView.id, selectedView.name),
-                              label: Text(context.localized.scanLibrary),
+                              tooltip: context.localized.scanLibrary,
                               icon: const Icon(IconsaxPlusLinear.refresh),
                             ),
                           ],
@@ -298,6 +287,7 @@ class LibraryRow extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             FocusButton(
+              zoom: true,
               key: Key(view.id),
               onTap: isSelected ? null : () => onSelected?.call(view),
               onLongPress: onLongPress != null
@@ -313,15 +303,10 @@ class LibraryRow extends ConsumerWidget {
                   items: combinedViewActions.popupMenuItems(useIcons: true),
                 );
               },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
+              child: Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.surface,
                   borderRadius: FladderTheme.smallShape.borderRadius,
-                  border: Border.all(
-                    color: Theme.of(context).colorScheme.primary.withValues(alpha: isSelected ? 1.0 : 0.0),
-                    width: isSelected ? 3 : 0,
-                  ),
                 ),
                 clipBehavior: Clip.hardEdge,
                 width: 200,

@@ -89,7 +89,7 @@ class VideoPlayerScreenshotIndicatorState extends ConsumerState<VideoPlayerScree
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(16.0),

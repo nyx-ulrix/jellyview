@@ -32,7 +32,7 @@ class MediaPlayButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = (item?.progress ?? 0) / 100.0;
     final showRestart = progress != 0 && showRestartOption;
-    final radius = BorderRadius.circular(16);
+    final radius = BorderRadius.circular(6);
     final smallRadius = const Radius.circular(4);
     final theme = Theme.of(context);
 
@@ -137,8 +137,8 @@ class _PlayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final position = PositionProvider.of(context);
     final borderRadius = BorderRadius.horizontal(
-      left: position == PositionContext.first ? const Radius.circular(16) : smallRadius,
-      right: showRestart || position == PositionContext.last ? smallRadius : const Radius.circular(16),
+      left: position == PositionContext.first ? const Radius.circular(6) : smallRadius,
+      right: showRestart || position == PositionContext.last ? smallRadius : const Radius.circular(6),
     );
 
     return FocusButton(
@@ -202,8 +202,8 @@ class _RestartButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final position = PositionProvider.of(context);
     final borderRadius = BorderRadius.horizontal(
-      left: position == PositionContext.first ? const Radius.circular(16) : smallRadius,
-      right: position == PositionContext.last ? const Radius.circular(16) : smallRadius,
+      left: position == PositionContext.first ? const Radius.circular(6) : smallRadius,
+      right: position == PositionContext.last ? const Radius.circular(6) : smallRadius,
     );
 
     return FocusButton(

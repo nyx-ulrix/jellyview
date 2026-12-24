@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fladder/theme.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/photos_model.dart';
 import 'package:fladder/providers/settings/photo_view_settings_provider.dart';
@@ -33,7 +34,7 @@ class PhotoViewerInfoPanel extends ConsumerWidget {
     final settings = ref.watch(photoViewSettingsProvider);
     final notifier = ref.read(photoViewSettingsProvider.notifier);
     final dateTaken = photo.dateTaken;
-    const radius = Radius.circular(32);
+    const radius = Radius.circular(8);
     return Material(
       color: theme.colorScheme.surfaceContainer,
       shape: RoundedRectangleBorder(
@@ -56,7 +57,7 @@ class PhotoViewerInfoPanel extends ConsumerWidget {
                   height: 4,
                   decoration: ShapeDecoration(
                     color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
-                    shape: const StadiumBorder(),
+                    shape: FladderTheme.buttonShape,
                   ),
                 ),
               ),

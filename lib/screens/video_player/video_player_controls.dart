@@ -12,6 +12,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:volume_controller/volume_controller.dart';
 
+import 'package:fladder/theme.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/media_segments_model.dart';
 import 'package:fladder/models/items/media_streams_model.dart';
@@ -164,6 +165,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     final subtitleWidget = player.subtitleWidget(showOverlay && !widget.nextUpVisible, controlsKey: _bottomControlsKey);
     final isDesktop = AdaptiveLayout.of(context).isDesktop || kIsWeb;
     final speedBoostEnabled = ref.watch(videoPlayerSettingsProvider.select((value) => value.enableSpeedBoost));
+    final swipes = initInputDevice != InputDevice.dPad;
 
     return MediaQuery(
       data: _stableMediaQuery(context),
@@ -208,7 +210,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                             decoration: ShapeDecoration(
                               color: Colors.black.withValues(alpha: 0.75),
-                              shape: const StadiumBorder(),
+                              shape: FladderTheme.buttonShape,
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -240,28 +242,29 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                                   onPointerCancel: (_) => _deactivateSpeedBoost(),
                                   child: GestureDetector(
                                     behavior: HitTestBehavior.opaque,
-                                    onTap: initInputDevice == InputDevice.pointer ? null : () => toggleOverlay(),
-                                    onDoubleTapDown: initInputDevice == InputDevice.touch ? _handleDoubleTapDown : null,
-                                    onDoubleTap: initInputDevice == InputDevice.pointer
-                                        ? () => fullScreenHelper.toggleFullScreen(ref)
-                                        : _handleDoubleTapSeek,
-                                    onLongPressStart:
-                                        initInputDevice == InputDevice.touch ? _handleLongPressStart : null,
-                                    onLongPressEnd: initInputDevice == InputDevice.touch ? _handleLongPressEnd : null,
-                                    onVerticalDragStart:
-                                        initInputDevice == InputDevice.touch ? _handleVerticalDragStart : null,
-                                    onVerticalDragUpdate:
-                                        initInputDevice == InputDevice.touch ? _handleVerticalDragUpdate : null,
-                                    onVerticalDragEnd:
-                                        initInputDevice == InputDevice.touch ? _handleVerticalDragEnd : null,
-                                    //better play/pause handling on Desktop (works with dragging on click)
-                                    onHorizontalDragDown: initInputDevice == InputDevice.pointer
-                                        ? (details) => player.playOrPause()
+                                    // On a computer, fingers, pens and the touchpad swipe here; the mouse has its own below.
+                                    supportedDevices: initInputDevice == InputDevice.pointer
+                                        ? (PointerDeviceKind.values.toSet()..remove(PointerDeviceKind.mouse))
                                         : null,
-                                    onHorizontalDragUpdate:
-                                        initInputDevice == InputDevice.touch ? _handleHorizontalDragUpdate : null,
-                                    onHorizontalDragEnd:
-                                        initInputDevice == InputDevice.touch ? (_) => _hDragRemainder = 0 : null,
+                                    onTap: () => toggleOverlay(),
+                                    onDoubleTapDown: swipes ? _handleDoubleTapDown : null,
+                                    onDoubleTap: _handleDoubleTapSeek,
+                                    onLongPressStart: swipes ? _handleLongPressStart : null,
+                                    onLongPressEnd: swipes ? _handleLongPressEnd : null,
+                                    onVerticalDragStart: swipes ? _handleVerticalDragStart : null,
+                                    onVerticalDragUpdate: swipes ? _handleVerticalDragUpdate : null,
+                                    onVerticalDragEnd: swipes ? _handleVerticalDragEnd : null,
+                                    onHorizontalDragUpdate: swipes ? _handleHorizontalDragUpdate : null,
+                                    onHorizontalDragEnd: swipes ? (_) => _hDragRemainder = 0 : null,
+                                    child: initInputDevice == InputDevice.pointer
+                                        ? GestureDetector(
+                                            behavior: HitTestBehavior.opaque,
+                                            supportedDevices: const {PointerDeviceKind.mouse},
+                                            onDoubleTap: () => fullScreenHelper.toggleFullScreen(ref),
+                                            //better play/pause handling on Desktop (works with dragging on click)
+                                            onHorizontalDragDown: (_) => player.playOrPause(),
+                                          )
+                                        : null,
                                   ),
                                 ),
                               ),
@@ -1051,7 +1054,9 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     }
 
     final isLeft = details.localPosition.dx < size.width / 2;
-    final isBrightness = settings.reverseEdgeGestures ? !isLeft : isLeft;
+    // A touchpad swipe has no side of the screen, so it is always the volume.
+    final isBrightness =
+        details.kind != PointerDeviceKind.trackpad && (settings.reverseEdgeGestures ? !isLeft : isLeft);
 
     _vDragSide = isBrightness ? 'brightness' : 'volume';
 
