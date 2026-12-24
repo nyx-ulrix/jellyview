@@ -12,6 +12,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/photo_queue_source.dart';
 import 'package:fladder/models/items/photos_model.dart';
+import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/low_resource_provider.dart';
 import 'package:fladder/providers/settings/photo_view_settings_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
@@ -353,7 +354,9 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> with Widg
   }
 
   Future<void> markAsFavourite(PhotoModel photo, {bool? value}) async {
-    await ref.read(userProvider.notifier).setAsFavorite(value ?? !photo.userData.isFavourite, photo.id);
+    final response =
+        await ref.read(userProvider.notifier).setAsFavorite(value ?? !photo.userData.isFavourite, photo.id);
+    if (!mounted || response == null && !ref.read(offlineStateProvider)) return;
 
     setState(() {
       int index = photos.indexOf(photo);

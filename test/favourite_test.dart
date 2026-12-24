@@ -15,6 +15,8 @@ import 'package:fladder/providers/user_provider.dart';
 class _Online extends ConnectivityStatus {
   @override
   ConnectionState build() => ConnectionState.wifi;
+  @override
+  Future<void> recheckRoute() async {}
 }
 
 class _NoDownloads extends StateNotifier<SyncSettingsModel> implements SyncNotifier {
@@ -74,6 +76,12 @@ void main() {
     expect((await user.setAsFavorite(true, 'i1'))?.body?.isFavourite, isTrue);
     expect((await user.setAsFavorite(false, 'i1'))?.body?.isFavourite, isFalse);
     expect(calls, containsAllInOrder(['POST /UserFavoriteItems/i1', 'DELETE /UserFavoriteItems/i1']));
+  });
+
+  test('a heart the server does not take gives nothing back, so nothing fills in', () async {
+    final container = await app();
+    final user = container.read(userProvider.notifier)..loginUser(account('http://127.0.0.1:1'));
+    expect(await user.setAsFavorite(true, 'i1'), isNull);
   });
 
   test('signing out tries the home address only when it is the same server', () async {

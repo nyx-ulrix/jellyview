@@ -9,6 +9,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'package:fladder/models/items/photos_model.dart';
 import 'package:fladder/models/settings/video_player_settings.dart';
+import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/settings/photo_view_settings_provider.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
@@ -317,7 +318,7 @@ class _PhotoViewerControllsState extends ConsumerState<PhotoViewerControls> with
     final response =
         await ref.read(userProvider.notifier).setAsFavorite(!widget.photo.userData.isFavourite, widget.photo.id);
 
-    if (response?.isSuccessful == false) return;
+    if (!mounted || response == null && !ref.read(offlineStateProvider)) return;
 
     widget.onPhotoChanged(widget.photo
         .copyWith(userData: widget.photo.userData.copyWith(isFavourite: !widget.photo.userData.isFavourite)));

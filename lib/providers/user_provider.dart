@@ -199,6 +199,7 @@ class User extends _$User {
         .apiResult;
   }
 
+  /// Null when the server didn't take it.
   Future<Response<UserData>?> setAsFavorite(bool favorite, String itemId) async {
     Response<UserItemDataDto>? response;
     try {
@@ -210,7 +211,9 @@ class User extends _$User {
     }
     if (response == null || !response.isSuccessful) {
       // Offline it is kept on this device and sent later.
-      if (!ref.read(offlineStateProvider)) FladderSnack.show("Couldn't save that. Please try again.");
+      if (ref.read(connectivityStatusProvider) != ConnectionState.offline) {
+        FladderSnack.show("Couldn't save that. Please try again.");
+      }
       return null;
     }
     // Liking a show also tracks it on the media server, so new episodes download as they air.
