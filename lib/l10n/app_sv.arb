@@ -287,37 +287,6 @@
     "retrievePublicListOfUsers": "Hämta offentlig lista över användare",
     "retry": "Försök igen",
     "runTime": "Speltid",
-    "runtimeMinutesTitle": "Speltid (minuter)",
-    "runtimeRangeMinutes": "{min} - {max} minuter",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Streamingtjänster ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "save": "Spara",
     "saved": "Sparad",
     "scanBiometricHint": "Bekräfta identitet",
@@ -393,7 +362,6 @@
     "empty": "Tom",
     "navigationSync": "Synkroniserat",
     "random": "Slumpmässig",
-    "popularity": "Popularitet",
     "reWatch": "Se igen",
     "read": "Läs {item}",
     "@read": {
@@ -456,7 +424,6 @@
         }
     },
     "downloadTranscoded": "Nerladdning transkodad",
-    "seerrSeries": "Upptäck Serier",
     "today": "Idag",
     "quickConnectInputACode": "Mata in en kod",
     "quickConnectWrongCode": "Fel kod",
@@ -546,7 +513,6 @@
             }
         }
     },
-    "seerrMovies": "Upptäck filmer",
     "playFrom": "Spela från {name}",
     "@playFrom": {
         "description": "playFrom",
@@ -569,7 +535,6 @@
     "playVideos": "Spela videor",
     "quickConnectAction": "Ange snabb anslutningskod för",
     "quickConnectTitle": "Snabbanslutning",
-    "contentRating": "Innehållsbetyg",
     "settingsBlurredPlaceholderDesc": "Visa suddig bakgrund när du laddar affischer",
     "settingsContinue": "Fortsätt",
     "settingsHomeBannerDescription": "Visa som en bildspel, karusell eller dölja bannern"

@@ -17,7 +17,6 @@ import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/deluge/get_screen.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/screens/shared/global_hotkeys.dart';
-import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/widgets/keyboard/slide_in_keyboard.dart';
@@ -32,7 +31,6 @@ enum HomeTabs {
   dashboard,
   library,
   favorites,
-  seerr,
   get,
   sync;
 
@@ -42,7 +40,6 @@ enum HomeTabs {
         HomeTabs.dashboard => IconsaxPlusLinear.home_1,
         HomeTabs.library => IconsaxPlusLinear.book,
         HomeTabs.favorites => IconsaxPlusLinear.heart,
-        HomeTabs.seerr => IconsaxPlusLinear.discover_1,
         HomeTabs.get => IconsaxPlusLinear.add_circle,
         HomeTabs.sync => IconsaxPlusLinear.arrow_down_2,
       };
@@ -51,7 +48,6 @@ enum HomeTabs {
         HomeTabs.dashboard => IconsaxPlusBold.home_1,
         HomeTabs.library => IconsaxPlusBold.book,
         HomeTabs.favorites => IconsaxPlusBold.heart,
-        HomeTabs.seerr => IconsaxPlusBold.discover,
         HomeTabs.get => IconsaxPlusBold.add_circle,
         HomeTabs.sync => IconsaxPlusBold.arrow_down_2,
       };
@@ -61,7 +57,6 @@ enum HomeTabs {
       HomeTabs.dashboard => const DashboardRoute(),
       HomeTabs.library => const LibraryRoute(),
       HomeTabs.favorites => const FavouritesRoute(),
-      HomeTabs.seerr => const SeerrRoute(),
       HomeTabs.get => const GetRoute(),
       HomeTabs.sync => const SyncedRoute(),
     };
@@ -79,7 +74,6 @@ enum HomeTabs {
         HomeTabs.dashboard => context.localized.dashboard,
         HomeTabs.library => context.localized.library(0),
         HomeTabs.favorites => context.localized.favorites,
-        HomeTabs.seerr => 'Seerr',
         HomeTabs.get => 'Get',
         HomeTabs.sync => context.localized.sync,
       };
@@ -97,7 +91,7 @@ void _goToDownloadsIfStillOffline(BuildContext context, WidgetRef ref) {
     final connectivity = ref.read(connectivityStatusProvider.notifier);
     await connectivity.recheckRoute();
     if (!context.mounted || !ref.read(offlineStateProvider)) return;
-    const homeTabs = {DashboardRoute.name, LibraryRoute.name, FavouritesRoute.name, SeerrRoute.name};
+    const homeTabs = {DashboardRoute.name, LibraryRoute.name, FavouritesRoute.name};
     final current = context.router.innerRouterOf<StackRouter>(HomeRoute.name)?.current.name;
     if (current == null || homeTabs.contains(current)) HomeTabs.sync.navigate(context);
   });
@@ -163,9 +157,6 @@ class HomeScreen extends ConsumerWidget {
     ref.watch(autoSyncProvider);
     final canDownload = ref.watch(showSyncButtonProviderProvider);
     final isMusicDashboardMode = ref.watch(musicDashboardModeProvider);
-    final seerrAuthenticated = ref.watch(
-      userProvider.select((user) => user?.seerrCredentials?.isConfigured ?? false),
-    );
     final destinations = HomeTabs.values
         .map((e) {
           switch (e) {
@@ -205,25 +196,6 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 action: () => e.navigate(context),
               );
-            case HomeTabs.seerr:
-              if (seerrAuthenticated) {
-                return DestinationModel(
-                  label: context.localized.discover,
-                  icon: Icon(e.icon),
-                  selectedIcon: Icon(e.selectedIcon),
-                  route: const SeerrRoute(),
-                  floatingActionButton: AdaptiveFab(
-                    context: context,
-                    title: context.localized.search,
-                    key: Key(e.name.capitalize()),
-                    onPressed: () => context.router.navigate(SeerrSearchRoute(
-                      mode: SeerrSearchMode.search,
-                    )),
-                    child: const Icon(IconsaxPlusLinear.search_status),
-                  ),
-                  action: () => e.navigate(context),
-                );
-              }
             case HomeTabs.get:
               // The media-stack dashboard lives on the tailnet; hide it when the server is unreachable.
               if (!ref.watch(offlineStateProvider) && ref.watch(delugeUrlProvider).isNotEmpty) {

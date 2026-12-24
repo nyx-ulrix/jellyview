@@ -534,7 +534,7 @@
     "settingsPosterPinch": "捏合缩放以调整海报大小",
     "settingsPosterSize": "海报大小",
     "settingsPosterSlider": "显示比例滑块",
-    "settingsProfileDesc": "锁屏，本地网址，Seerr",
+    "settingsProfileDesc": "锁屏，本地网址",
     "settingsProfileTitle": "个人资料",
     "settingsQuickConnectTitle": "快速连接",
     "settingsSecurity": "安全",
@@ -1393,110 +1393,13 @@
             }
         }
     },
-    "deleteRequestConfirmation": "您确定要删除此请求吗？",
     "recentlyAdded": "最近添加",
-    "recentRequests": "最近请求",
-    "trending": "热门趋势",
-    "popularMovies": "热门电影",
-    "expectedMovies": "预计上映的电影",
-    "expectedSeries": "预计上映的节目",
-    "requestConfiguration": "请求配置",
-    "qualityProfile": "质量配置文件",
-    "selectProfile": "选择配置文件",
-    "rootFolder": "根文件夹",
-    "selectFolder": "选择文件夹",
     "tags": "标签",
-    "noTags": "无标签",
-    "requestAs": "请求为",
     "requestQuotaTitle": "请求配额",
-    "requestQuotaStatus": "{remaining} of {limit} 剩余 (每 {days} 天重置一次)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "{mediaType} 的请求次数已达到上限。",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "提交请求",
-    "noOverviewAvailable": "暂无概述。",
     "downloading": "下载",
     "request": "请求",
-    "viewRequest": "查看请求",
-    "email": "电子邮件",
     "username": "用户名",
     "ok": "确定",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "未配置",
-    "seerrLoadingUser": "正在加载用户",
-    "seerrUnknownUser": "未知用户",
-    "loggedInAs": "已登录，用户名为 {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrSetServerFirst": "请先设置 Seerr 服务器",
-    "seerrLocalLoginTitle": "Seerr 本地登录",
-    "seerrJellyfinLoginTitle": "Seerr Jellyfin 登录",
-    "seerrSessionSaved": "Seerr 会话已保存",
-    "seerrStatusVersion": "Seerr: {version}",
-    "@seerrStatusVersion": {
-        "placeholders": {
-            "version": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Seerr 服务器",
-    "seerrAuthenticateLocal": "Seerr 身份验证（本地）",
-    "seerrAuthenticateJellyfin": "Seerr 身份验证（Jellyfin）",
-    "seerrSessionConfigured": "会话配置",
-    "seerrConfigured": "配置",
-    "seerrTestConnection": "测试 Seerr 连接",
-    "rootFolderDefaultLabel": "{folder} (默认)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* 这部系列作品是一部动画片。",
-    "seerrAutoApproveNotice": "您提交的请求将自动获得批准。",
-    "seerrPermissionDenied": "您无权请求此媒体类型。",
-    "seerrAuthApiKey": "API 密钥",
-    "seerrAuthLocal": "本地",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "从 Seerr 获取用户失败",
-    "seerrEnterServerUrlFirst": "请先输入 Seerr 服务器地址",
-    "seerrApiKeySaved": "API 密钥已保存",
-    "seerrLoggedIn": "已登录 Seerr",
-    "seerrConnectedToServer": "已连接到 Seerr 服务器: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "emailUsername": "电子邮件/用户名",
-    "discover": "发现",
     "settingsProfileSubtitleLanguage": "首选字幕语言",
     "settingsProfileSubtitleLanguageTitle": "设置首选字幕语言",
     "settingsProfileSubtitleLanguageDesc": "输入语言代码 (例如., 'en', 'es', 'fr')",
@@ -1511,94 +1414,10 @@
     "syncplayAccessNone": "无",
     "sponsor": "赞助",
     "sponsorMessage": "如果您喜欢使用 Fladder，可以考虑赞助该项目，以支持持续的开发和改进。感谢您的支持！",
-    "popularity": "热门",
-    "contentRating": "内容分级",
-    "runtimeMinutesTitle": "运行时间（分钟）",
-    "runtimeRangeMinutes": "{min} - {max} 分钟",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} 分钟",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "发行商 ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
-    "popularSeries": "热门节目",
     "min": "最小",
     "max": "最大",
-    "manageRequest": "管理请求",
-    "requestAll": "请求所有",
-    "openInSeerr": "在 Seerr 中打开",
-    "openInSonarr": "在 Sonarr 中打开",
-    "openInRadarr": "在 Radarr 中打开",
-    "removeFromSonarr": "从 Sonarr 中移除",
-    "removeFromRadarr": "从 Radarr 中移除",
-    "markAllSeasonsAsAvailable": "将所有季标记为播出中",
-    "markAsAvailable": "标记为播出中",
-    "markAllSeasonsAsAvailableConfirm": "将所有季标记为播出中？",
-    "markAsAvailableConfirm": "标记为播出中？",
-    "markedAsAvailable": "标记为播出中",
-    "deleteData": "删除数据",
-    "removeSeriesFromSonarrConfirm": "要从 Sonarr 中删除此节目吗？这将删除所有数据，包括文件。",
-    "removeMovieFromRadarrConfirm": "要从 Radarr 中删除此电影吗？这将删除所有数据，包括文件。",
-    "removedFromSonarr": "从 Sonarr 中移除",
-    "removedFromRadarr": "从 Radarr 中移除",
-    "deleteSeerrDataConfirm": "确定要删除 Seerr 中的所有文件吗？此操作无法撤销。\n如果数据仍然存在于 {service} 中，则可以重新导入。",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "数据已删除",
-    "seerrRequestStatusPending": "待处理",
-    "seerrRequestStatusApproved": "批准",
-    "seerrRequestStatusDeclined": "拒绝",
-    "seerrRequestStatusFailed": "失败",
-    "seerrRequestStatusCompleted": "完成",
-    "seerrMediaStatusProcessing": "进程",
-    "seerrMediaStatusPartiallyAvailable": "部分可用",
-    "seerrMediaStatusAvailable": "可用",
-    "seerrMediaStatusBlacklisted": "列入黑名单",
-    "seerrMediaStatusDeleted": "删除",
-    "approve": "批准",
     "decline": "拒绝",
-    "pendingRequests": "{count, plural, other{没有待处理的请求} one{{count} 个待处理的请求} two{{count} 个待处理的请求}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "进程",
-    "seerrDetails": "Seerr 详情",
     "specialFeature": "{count, plural, other{特别功能} one{特别功能} }",
     "@specialFeature": {
         "description": "special feature",
@@ -1620,9 +1439,6 @@
         }
     },
     "playbackTypeTV": "电视",
-    "seerrCustomHeaders": "自定义标头",
-    "seerrHeader": "标头",
-    "seerrHeaderValue": "值",
     "watch": "观看",
     "watchChannel": "观看 {channel}",
     "@watchChannel": {
@@ -1797,17 +1613,6 @@
     "updateCheckInterval": "更新检查间隔",
     "updateCheckIntervalDesc": "后台任务运行频率",
     "notificationsIntervalClientReminder": "已为所有用户设置通知间隔。",
-    "requestMore": "请求更多",
-    "seerrRequestNotifications": "Seerr 请求的通知",
-    "notificationNewRequests": "{count, plural, one{{count} 新请求} other{{count} 新请求}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "lastUpdateAt": "最后更新于 {date}，时间为 {time}",
     "@lastUpdateAt": {
         "description": "lastUpdateAt",
@@ -1845,15 +1650,6 @@
     "invalidAuthLink": "登录链接无效",
     "advancedVideoOptionsTitle": "高级视频选项",
     "advancedVideoOptionsDesc": "启用 HDR、色调映射和高级色彩处理（在某些设备上可能不稳定）",
-    "requestedSuccessForItem": "成功请求 {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "链接数据",
     "passwordNotRequired": "并非必填项，留空则链接中不包含密码",
     "authLinkButtonToolTip": "打开身份验证链接对话框",
@@ -1885,7 +1681,6 @@
     "bitrateLabel": "比特率",
     "kbps": "kbps",
     "resolutionLabel": "分辨率",
-    "seerrUrlSchemeWarning": "无法自动检测 URL 协议。默认使用 https://。如果您的服务器未使用 HTTPS，请在 URL 前添加 http:// 前缀。",
     "downloadTranscoded": "下载转码后的版本",
     "downloadOriginal": "下载原始版本",
     "airsIn": "播出时长 {count} {duration}",
@@ -1917,7 +1712,6 @@
             }
         }
     },
-    "viewTrailer": "观看预告片",
     "personBirthday": "生日: {date}",
     "@personBirthday": {
         "description": "Birthday label with formatted date",
@@ -1945,8 +1739,6 @@
             }
         }
     },
-    "seerrMovies": "推荐电影",
-    "seerrSeries": "推荐节目",
     "stepForward": "向前",
     "stepBack": "向后",
     "seekForwardInstant": "向前（即时）",

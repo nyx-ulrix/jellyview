@@ -458,7 +458,7 @@
     "settingsPlayerMobileWarning": "Durch das Aktivieren von Hardwarebeschleunigung und nativer Untertitelanzeige können Untertitel eventuell nicht gerendert werden.",
     "settingsPlayerVideoHWAccelTitle": "Hardwarebeschleunigung",
     "settingsPlayerVideoHWAccelDesc": "GPU zum Rendern von Videos verwenden (empfohlen)",
-    "settingsProfileDesc": "Sperrbildschirm, Lokale URL, Seerr",
+    "settingsProfileDesc": "Sperrbildschirm, Lokale URL",
     "settingsProfileTitle": "Profil",
     "settingsQuickConnectTitle": "Quick Connect",
     "shadow": "Schatten",
@@ -1402,142 +1402,13 @@
             }
         }
     },
-    "deleteRequestConfirmation": "Sind Sie sicher, dass Sie diese Anfrage löschen möchten?",
     "recentlyAdded": "Kürzlich hinzugefügt",
-    "recentRequests": "Kürzlich angefragt",
-    "trending": "Im Trend",
-    "popularMovies": "Beliebte Filme",
-    "expectedSeries": "Erwartete Serien",
-    "selectFolder": "Ordner auswählen",
     "tags": "Tags",
-    "noTags": "Keine Tags",
-    "requestAs": "Anfordern als",
     "requestQuotaTitle": "Kontingent anfordern",
-    "requestQuotaStatus": "{remaining} von {limit} übrig (Wird alle {days} Tage zurückgesetzt)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "submitRequest": "Anfrage senden",
-    "viewRequest": "Anfrage einsehen",
-    "email": "E-Mail",
     "ok": "OK",
-    "seerrNotConfigured": "Nicht eingerichtet",
-    "loggedInAs": "Angemeldet als {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrSessionSaved": "Seerr Sitzung gespeichert",
-    "seerrStatusVersion": "Seerr: {version}",
-    "@seerrStatusVersion": {
-        "placeholders": {
-            "version": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAuthenticateLocal": "Seerr Authentifizierung (lokal)",
-    "seerrAuthenticateJellyfin": "Seerr Authentifizierung (Jellyfin)",
-    "seerrSessionConfigured": "Session konfiguriert",
-    "seerrTestConnection": "Seerr Verbindung testen",
-    "seerrAutoApproveNotice": "Von Ihnen gesendete Anfragen werden automatisch genehmigt.",
-    "seerrPermissionDenied": "Sie haben keine Berechtigung diesen Medientyp anzufordern.",
-    "seerrAuthLocal": "Lokal",
-    "seerrUserFetchFailed": "Benutzer konnte von Seerr nicht abgeholt werden",
-    "seerrEnterServerUrlFirst": "Geben Sie zuerst eine Seerr Server URL ein",
-    "seerrLoggedIn": "Bei Seerr angemeldet",
-    "seerrConnectedToServer": "Mit Seerr Server verbunden: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "emailUsername": "E-Mail/Benutzername",
-    "expectedMovies": "Erwartete Filme",
-    "requestConfiguration": "Konfiguration anfordern",
-    "qualityProfile": "Qualitätsprofil",
-    "selectProfile": "Profil auswählen",
-    "rootFolder": "Wurzelverzeichnis",
-    "requestQuotaLimitReached": "Anforderungslimit erreicht für {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "noOverviewAvailable": "Keine Übersicht verfügbar.",
     "downloading": "herunterladen",
     "request": "Anfrage",
     "username": "Benutzername",
-    "seerr": "Seer",
-    "seerrLoadingUser": "Benutzer laden",
-    "seerrUnknownUser": "Unbekannter Benutzer",
-    "seerrSetServerFirst": "Seerr Server zuerst einstellen",
-    "seerrLocalLoginTitle": "Seerr Lokale Anmeldung",
-    "seerrJellyfinLoginTitle": "Seerr Jellyfin Login",
-    "seerrServer": "Seerr Server",
-    "seerrConfigured": "Konfiguriert",
-    "rootFolderDefaultLabel": "{folder} (Standard)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Diese Serie ist ein Anime.",
-    "seerrAuthApiKey": "API Schlüssel",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrApiKeySaved": "API Schlüssel gespeichert",
-    "discover": "Entdecken",
-    "popularity": "Popularität",
-    "runtimeMinutesTitle": "Laufzeit (Minuten)",
-    "runtimeRangeMinutes": "{min} - {max} Minuten",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} Min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Anbieter ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Bevorzugte Untertitelsprache",
     "settingsProfileSubtitleMode": "Untertitelmodus",
     "subtitlePlaybackModeDefault": "Standard",
@@ -1548,64 +1419,12 @@
     "syncplayAccessCreateAndJoinGroups": "Gruppen erstellen und beitreten",
     "syncplayAccessJoinGroups": "Gruppen beitreten",
     "syncplayAccessNone": "Keine",
-    "popularSeries": "Beliebte Serien",
     "sponsor": "Sponsor",
     "sponsorMessage": "Wenn dir Fladder gefällt, würde ich mich sehr über eine Spende freuen. Diese trägt zur Weiterentwicklung und Verbesserung des Projektes bei. Vielen Dank für deine Unterstützung!",
     "min": "min",
     "max": "max",
-    "contentRating": "Altersfreigabe",
-    "seerrRequestStatusPending": "Ausstehend",
-    "seerrRequestStatusDeclined": "Abgelehnt",
-    "seerrRequestStatusFailed": "Fehlgeschlagen",
-    "seerrRequestStatusCompleted": "Abgeschlossen",
-    "seerrRequestStatusApproved": "Genehmigt",
-    "seerrMediaStatusProcessing": "Verarbeitung",
-    "seerrMediaStatusPartiallyAvailable": "Teilweise verfügbar",
-    "seerrMediaStatusAvailable": "Verfügbar",
-    "seerrMediaStatusDeleted": "Gelöscht",
-    "manageRequest": "Antrag auf Verwalten",
-    "requestAll": "Alle anfordern",
-    "seerrMediaStatusBlacklisted": "Blockliste",
-    "openInSeerr": "In Seerr öffnen",
-    "openInSonarr": "In Sonarr öffnen",
-    "openInRadarr": "In Radarr öffnen",
-    "removeFromSonarr": "Von Sonarr entfernen",
-    "removeFromRadarr": "Von Radarr entfernen",
-    "markAllSeasonsAsAvailable": "Alle Staffeln als verfügbar markieren",
-    "markAsAvailable": "Als verfügbar markieren",
-    "deleteData": "Daten löschen",
-    "removeSeriesFromSonarrConfirm": "Diese Serie von Sonarr entfernen? Dies wird alle Daten EINSCHLIEßLICH Dateien entfernen.",
-    "removeMovieFromRadarrConfirm": "Diesen Film von Radarr entfernen? Dies wird alle Daten EINSCHLIEßLICH Dateien entfernen.",
-    "markAllSeasonsAsAvailableConfirm": "Alle Staffeln als verfügbar markieren?",
-    "markAsAvailableConfirm": "Als verfügbar markieren?",
-    "markedAsAvailable": "Als Verfügbar markiert",
-    "deleteSeerrDataConfirm": "Alle Dateien von Seerr löschen? Diese Aktion kann nicht rückgängig gemacht werden.\nWenn die Daten noch in {service} vorhanden sind, werden diese eventuell erneut importiert.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "approve": "Genehmigen",
     "decline": "Ablehnen",
-    "pendingRequests": "{count, plural, other{Keine ausstehende Anfrage} one{{count} austehende Anfrage} two{{count} austehenden Anfragen}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
-    "removedFromSonarr": "Von Sonarr entfernt",
-    "removedFromRadarr": "Von Radarr entfernt",
-    "dataDeleted": "Daten gelöscht",
     "processing": "Verarbeitung",
-    "seerrDetails": "Seerr Details",
     "specialFeature": "{count, plural, other{Special Features} one{Special Feature} }",
     "@specialFeature": {
         "description": "special feature",
@@ -1627,9 +1446,6 @@
         }
     },
     "playbackTypeTV": "TV",
-    "seerrCustomHeaders": "Benutzerdefinierte Header",
-    "seerrHeader": "Header",
-    "seerrHeaderValue": "Wert",
     "now": "Aktuell",
     "noPrograms": "Kein Programm verfügbar",
     "switchChannel": "Sender wechseln",
@@ -1804,17 +1620,6 @@
     "updateCheckInterval": "Intervall zur Suche nach Updates",
     "updateCheckIntervalDesc": "Wie oft die Hintergrundaufgabe läuft",
     "notificationsIntervalClientReminder": "Das Benachrichtigungsintervall gilt für alle Benutzer.",
-    "requestMore": "Mehr Anfragen",
-    "seerrRequestNotifications": "Benachrichtigungen für Seerr Anfragen",
-    "notificationNewRequests": "{count, plural, one{{count} neue Anfrage} other{{count} neue Anfragen}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "lastUpdateAt": "Letzte Aktualisierung am {date} um {time}",
     "@lastUpdateAt": {
         "description": "lastUpdateAt",
@@ -1836,15 +1641,6 @@
     "settingsBlurEffectsDesc": "Aktiviert den Unschärfeeffekte in der Benutzeroberfläche. Das Deaktivieren kann die Leistung auf Geräten mit niedrigerer Leistung verbessern.",
     "profileSettingsOpenAuthAtLaunch": "Authentifizierungsmethode beim App sperren anzeigen",
     "toggleSidebar": "Seitenleiste umschalten",
-    "requestedSuccessForItem": "Anfrage erfolgreich: {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "generateLoginLink": "Code für {userName}",
     "@generateLoginLink": {
         "description": "Code for a user to share",
@@ -1894,7 +1690,6 @@
     "resolutionLabel": "Auflösung",
     "downloadTranscoded": "Transkodiert herunterladen",
     "downloadOriginal": "Im Original herunterladen",
-    "seerrUrlSchemeWarning": "Konnte das URL-Schema nicht automatisch erkennen. Es wird standardmäßig https:// verwendet. Nutze das http:// Prefix, wenn dein Server kein HTTPS verwendet.",
     "airsIn": "Wird ausgestrahlt in {count} {duration}",
     "@airsIn": {
         "description": "airsIn",
@@ -1923,7 +1718,6 @@
             }
         }
     },
-    "viewTrailer": "Trailer anzeigen",
     "anyLanguage": "Beliebige Sprache",
     "personBirthday": "Geburtstag: {date}",
     "@personBirthday": {
@@ -1952,8 +1746,6 @@
             }
         }
     },
-    "seerrMovies": "Filme entdecken",
-    "seerrSeries": "Serien entdecken",
     "stepBack": "Schritt zurück",
     "stepForward": "Schritt vorwärts",
     "seekForwardInstant": "Vorspulen (sofort)",

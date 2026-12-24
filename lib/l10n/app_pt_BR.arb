@@ -555,7 +555,7 @@
     "settingsPosterPinch": "Use o gesto de pinça para ampliar os pôsteres",
     "settingsProfileTitle": "Perfil",
     "settingsQuickConnectTitle": "Conexão rápida",
-    "settingsProfileDesc": "Tela de bloqueio, URL local, Seerr",
+    "settingsProfileDesc": "Tela de bloqueio, URL local",
     "settingsShowScaleSlider": "Mostrar slide do tamanho do pôster",
     "settingsVisual": "Visual",
     "shuffleVideos": "Vídeos aleatórios",
@@ -1302,30 +1302,10 @@
             }
         }
     },
-    "minutesShort": "{count} min",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Provedores ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Idioma de legendas preferido",
     "subtitlePlaybackModeDefault": "Padrão",
     "subtitlePlaybackModeNone": "Nenhuma",
     "subtitlePlaybackModeSmart": "Inteligente",
-    "deleteRequestConfirmation": "Tem certeza de que deseja excluir esta solicitação?",
     "syncplayAccessNone": "Nenhuma",
     "assignLibraries": "Atribuir bibliotecas",
     "enableAccessAllLibraries": "Permite acesso a todas as bibliotecas",
@@ -1340,47 +1320,10 @@
     "mediaSegmentProviders": "Provedores de segmento de mídia",
     "enableAndRankMediaSegmentProviders": "Habilite e classifique seus provedores de mediasegment preferidos em ordem de prioridade.",
     "chapterImages": "Imagens do Capítulo",
-    "seerrRequestStatusFailed": "Falhado",
-    "seerrMediaStatusPartiallyAvailable": "Disponível parcialmente",
-    "seerrMediaStatusAvailable": "Disponível",
-    "seerrMediaStatusBlacklisted": "Lista negra",
-    "seerrMediaStatusDeleted": "Excluído",
-    "seerrAuthLocal": "Local",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrConnectedToServer": "Conectado ao servidor Seerr: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "emailUsername": "Email / Nome do usuário",
-    "discover": "Descobrir",
     "sponsor": "Patrocinador",
     "sponsorMessage": "Se você gosta de usar o Fladder, considere patrocinar o projeto para apoiar o desenvolvimento e melhorias contínuas. Obrigado pelo seu apoio!",
     "min": "min",
     "max": "máx",
-    "requestAll": "Solicitar tudo",
-    "deleteData": "Excluir dados",
-    "removeSeriesFromSonarrConfirm": "Remover esta série de Sonarr? Isso irá remover todos os dados INCLUIANDO arquivos.",
-    "removeMovieFromRadarrConfirm": "Remover este filme de Radarr? Isso irá remover todos os dados INCLUIANDO arquivos.",
-    "removedFromSonarr": "Removido de Sonarr",
-    "removedFromRadarr": "Removido de Radarr",
-    "markAsAvailableConfirm": "Marcar como disponível?",
-    "markedAsAvailable": "Marcado como disponível",
-    "deleteSeerrDataConfirm": "Excluir todos os arquivos do Seerr? Esta ação não pode ser desfeita.\nSe os dados ainda estiverem presentes em {service}, pode ser re-importado.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Dados excluídos",
-    "approve": "Aprovar",
     "saveArtWorkNextToMedia": "Salvar arte ao lado de arquivos de mídia",
     "saveArtWorkNextToMediaDesc": "Salvar arte em pastas de mídia vai colocá-los em um lugar onde eles podem ser facilmente editados.",
     "select": "Selecione",
@@ -1407,26 +1350,7 @@
             }
         }
     },
-    "expectedMovies": "Filmes esperados",
-    "expectedSeries": "Série esperada",
-    "selectProfile": "Selecione o perfil",
-    "rootFolder": "Pasta raiz",
-    "selectFolder": "Selecione a pasta",
     "tags": "Etiquetas",
-    "popularity": "Popularidade",
-    "contentRating": "Avaliação do conteúdo",
-    "runtimeMinutesTitle": "Tempo de execução (minutos)",
-    "runtimeRangeMinutes": "{min} - {max} minutos",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
     "settingsProfileSubtitleMode": "Modo de legenda",
     "subtitlePlaybackModeAlways": "Sempre reproduzir",
     "subtitlePlaybackModeOnlyForced": "Apenas forçada",
@@ -1473,35 +1397,8 @@
     "subtitleDownloads": "Download de legendas",
     "downloadLanguages": "Idiomas para Download",
     "subtitleDownloaders": "Downloaders de legendas",
-    "seerrRequestStatusCompleted": "Concluído",
-    "seerrMediaStatusProcessing": "Processando",
-    "seerrAuthApiKey": "Chave da API",
-    "seerrUserFetchFailed": "Falha ao buscar usuário do Seerr",
-    "seerrEnterServerUrlFirst": "Insira primeiro o URL do servidor Seerr",
-    "seerrApiKeySaved": "Chave da API salva",
-    "seerrLoggedIn": "Logado no Seerr",
-    "manageRequest": "Gerenciar solicitação",
-    "openInSeerr": "Abrir no Seerr",
-    "openInSonarr": "Abrir no Sonarr",
-    "openInRadarr": "Abrir no Radarr",
-    "removeFromSonarr": "Remover do Sonarr",
-    "removeFromRadarr": "Remover do Radarr",
-    "markAllSeasonsAsAvailable": "Marque todas as temporadas como disponíveis",
-    "markAsAvailable": "Marcar como disponível",
-    "markAllSeasonsAsAvailableConfirm": "Marcar todas as temporadas como disponíveis?",
     "decline": "Declínio",
-    "pendingRequests": "{count, plural, other{Nenhuma solicitação pendente} one{{count} solicitação pendente} two{{count} solicitações pendentes}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Processando",
-    "seerrDetails": "Detalhes do Seerr",
     "onlyPerfectSubtitleMatch": "Baixe apenas legendas que correspondam perfeitamente à mídia",
     "perfectSubtitleMatchDescription": "Ao exigir uma correspondência perfeita, apenas legendas testadas e verificadas com seu arquivo de vídeo serão incluídas. Se desmarcar, mais legendas estarão disponíveis para download, porém com maior risco de estarem dessincronizadas ou com texto errado.",
     "skipSubtitlesIfAudioMatches": "Ignore se a faixa de áudio padrão corresponder ao idioma do download",
@@ -1520,74 +1417,11 @@
         }
     },
     "recentlyAdded": "Adicionado recentemente",
-    "recentRequests": "Solicitações recentes",
-    "trending": "Tendências",
-    "popularMovies": "Filmes populares",
-    "popularSeries": "Séries populares",
-    "requestConfiguration": "Configuração da solicitação",
-    "qualityProfile": "Perfil de qualidade",
-    "requestAs": "Solicitar como",
-    "requestQuotaStatus": "{remaining} de {limit} restantes (reinicia a cada {days} dias)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Limite de requisições atingido para {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Enviar solicitação",
     "downloading": "baixando",
     "request": "Solicitar",
-    "viewRequest": "Visualizar solicitação",
     "username": "Nome de usuário",
     "ok": "OK",
-    "seerr": "Seerr",
-    "loggedInAs": "Logado como {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAutoApproveNotice": "As solicitações que você enviar serão aprovadas automaticamente.",
-    "seerrPermissionDenied": "Você não tem permissão para solicitar este tipo de mídia.",
-    "seerrRequestStatusDeclined": "Recusado",
-    "noOverviewAvailable": "Nenhuma sinopse disponível.",
-    "noTags": "Nenhuma etiqueta",
-    "email": "Email",
-    "seerrNotConfigured": "Não configurado",
-    "seerrLoadingUser": "Carregando o usuário",
-    "seerrUnknownUser": "Usuário desconhecido",
-    "seerrServer": "Servidor Seerr",
-    "seerrAuthenticateLocal": "Autenticação do Seerr (local)",
-    "rootFolderDefaultLabel": "{folder} (Padrão)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Esta série é um anime.",
-    "seerrRequestStatusPending": "Pendente",
-    "seerrRequestStatusApproved": "Aprovado",
     "enableSpeedBoostTitle": "Ativar aumento de velocidade",
-    "requestMore": "Solicitar mais",
     "watch": "Assistir",
     "watchChannel": "Assistir {channel}",
     "@watchChannel": {
@@ -1712,7 +1546,6 @@
     "kidsCategoriesSubLabel": "Categorias para atribuir a canais correspondentes ao prefixo de crianças",
     "notifications": "Notificações",
     "notificationChannelDescription": "Notificações para itens adicionados recentemente",
-    "seerrRequestNotifications": "Notificações para pedidos do Seerr",
     "notificationNewEpisodes": "Novos episódios adicionados",
     "updateCheckInterval": "Atualizar intervalo de verificação de atualizações",
     "notificationsIntervalClientReminder": "O intervalo de notificação é definido para todos os usuários.",
@@ -1768,15 +1601,6 @@
     "batteryOptimizationDesc": "As otimizações da bateria podem atrasar as notificações em segundo plano do Fladder.\nToque para abrir as configurações do sistema e desativar as otimizações do Fladder para melhorar a confiabilidade das notificações.",
     "profileSettingsOpenAuthAtLaunch": "Mostrar método de autenticação no bloqueio do aplicativo",
     "toggleSidebar": "Alternar barra lateral",
-    "requestedSuccessForItem": "Solicitação bem-sucedida {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Dados do link",
     "connectWithAuthLink": "Conectar com link de autenticação",
     "pasteFladderAuthLink": "Cole o link de autenticação fladder://login?authLink=...",
@@ -1787,8 +1611,6 @@
     "fallbackMaxBitrate": "Taxa de transferência máxima de fallback (Mbps)",
     "updateCheckIntervalDesc": "Com que frequência a tarefa em segundo plano é executada",
     "groupedFoldersTitle": "Bibliotecas agrupadas",
-    "seerrCustomHeaders": "Cabeçalhos personalizados",
-    "seerrHeaderValue": "Valor",
     "url": "URL",
     "moviePrefix": "Prefixo de filme",
     "tunerHostAddedSuccessfully": "Sintonizador adicionado com sucesso",
@@ -1830,22 +1652,11 @@
             }
         }
     },
-    "seerrUrlSchemeWarning": "Não foi possível detectar automaticamente o esquema de URL. O padrão será https://. Adicione o prefixo http:// se o seu servidor não usar HTTPS.",
-    "seerrHeader": "Cabeçalho",
     "friendlyName": "Nome amigável",
     "ignoreDts": "Ignorar data e hora DTS",
     "notificationNewItems": "{count, plural, one{{count} novo item} other{{count} novos itens}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} nova solicitação} other{{count} novas solicitações}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -1880,7 +1691,6 @@
             }
         }
     },
-    "viewTrailer": "Assistir trailer",
     "downloadTranscoded": "Baixar convertido",
     "personBirthday": "Data de nascimento: {date}",
     "@personBirthday": {
@@ -1909,8 +1719,6 @@
             }
         }
     },
-    "seerrMovies": "Descobrir Filmes",
-    "seerrSeries": "Descobrir Séries",
     "today": "Hoje",
     "specialFeature": "{count, plural, other{Conteúdos extra} one{Conteúdo extra} }",
     "@specialFeature": {

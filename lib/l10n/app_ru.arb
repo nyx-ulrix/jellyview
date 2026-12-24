@@ -553,7 +553,7 @@
     "settingsHomeBannerInformationDesc": "Информация для отображения на основном баннере",
     "settingsPlayerBufferSizeTitle": "Размер видеобуфера",
     "settingsPlayerVideoHWAccelTitle": "Аппаратное ускорение",
-    "settingsProfileDesc": "Экран блокировки, Локальный адрес, Seerr",
+    "settingsProfileDesc": "Экран блокировки, Локальный адрес",
     "showAlbum": "Покатать альбом",
     "settingsNextUpCutoffDays": "Лимит дней для \"Следующего\"",
     "somethingWentWrongPasswordCheck": "Что-то пошло не так. Проверьте свой пароль.",
@@ -1088,46 +1088,12 @@
     "screenshotCleanTaken": "Скриншот без субтитров сохранен!",
     "errorTakingScreenshot": "Произошла ошибка при создании скриншота",
     "regenerateTrickplayImages": "Перегенерировать изображения trickplay",
-    "popularity": "Популярность",
-    "contentRating": "Возрастной рейтинг",
-    "runtimeMinutesTitle": "Продолжительность (в минутах)",
-    "runtimeRangeMinutes": "{min} - {max} минут",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} мин",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Поставщики ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
-            }
-        }
-    },
     "settingsProfileSubtitleLanguage": "Предпочитаемый язык субтитров",
     "settingsProfileSubtitleMode": "Режим субтитров",
     "subtitlePlaybackModeDefault": "По умолчанию",
     "subtitlePlaybackModeAlways": "Показывать всегда",
     "subtitlePlaybackModeNone": "Ничего",
     "subtitlePlaybackModeSmart": "Умный",
-    "deleteRequestConfirmation": "Вы уверены, что хотите удалить этот запрос?",
     "segmentActionSkipOnce": "Пропустить один раз",
     "controlPanel": "Настройки сервера",
     "controlPanelDesc": "Сервер, Активность, Пользователи, Библиотека",
@@ -1403,11 +1369,6 @@
     },
     "noLibrarySelected": "Библиотека не выбрана",
     "automaticallyAddToCollection": "Автоматически добавлять в коллекцию",
-    "recentRequests": "Последние запросы",
-    "trending": "Смотрят сейчас",
-    "popularMovies": "Популярные фильмы",
-    "popularSeries": "Популярные сериалы",
-    "discover": "Найти новое",
     "maxConcurrentLibraryScanDesc": "Максимальное количество параллельных задач при сканировании библиотеки. Если оставить пустым, значение будет выбрано автоматически на основе количества процессорных ядер вашей системы. ВНИМАНИЕ: слишком высокое значение может вызвать проблемы с сетевыми файловыми системами; при возникновении неполадок уменьшите это число.",
     "maxImageDecodingThreadsDesc": "Максимальное количество параллельных операций кодирования изображений. Если оставить пустым, значение будет выбрано автоматически на основе количества процессорных ядер вашей системы.",
     "allowMediaConversion": "Разрешить воспроизведение видео, которое требует конвертацию медиафайлов",
@@ -1495,45 +1456,9 @@
         }
     },
     "recentlyAdded": "Недавно добавленное",
-    "expectedMovies": "Ожидаемые фильмы",
-    "expectedSeries": "Ожидаемые сериалы",
-    "requestConfiguration": "Параметры запроса",
-    "qualityProfile": "Профиль качества",
-    "selectProfile": "Выберите профиль",
-    "rootFolder": "Корневая папка",
-    "selectFolder": "Выберите папку",
     "tags": "Теги",
-    "noTags": "Нет тегов",
-    "requestAs": "Запросить как",
-    "requestQuotaStatus": "{remaining} из {limit} осталось (сброс каждые {days} дн.)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Достигнут лимит запросов для {mediaType}.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "submitRequest": "Отправить запрос",
-    "noOverviewAvailable": "Обзор недоступен.",
     "downloading": "загрузка",
     "request": "Запрос",
-    "requestMore": "Запросить ещё",
-    "viewRequest": "Посмотреть запрос",
-    "email": "Электронная почта",
     "username": "Имя пользователя",
     "ok": "Хорошо",
     "transcodeInfoTitle": "Параметры транскодирования",
@@ -1545,107 +1470,12 @@
     "bitrateLabel": "Битрейт",
     "kbps": "кбит/c",
     "resolutionLabel": "Разрешение",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Не настроен",
-    "seerrLoadingUser": "Загрузка пользователя",
-    "seerrUnknownUser": "Неизвестный пользователь",
-    "loggedInAs": "Вход выполнен как {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrServer": "Сервер Seerr",
-    "seerrAuthenticateLocal": "Аутентификация Seerr (локально)",
-    "rootFolderDefaultLabel": "{folder} (По умолчанию)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrAnimeSeriesNote": "* Это аниме-сериал.",
-    "seerrAutoApproveNotice": "Отправленные вами запросы принимаются автоматически.",
-    "seerrPermissionDenied": "У вас недостаточно прав для запроса такого типа контента.",
-    "seerrRequestStatusPending": "На рассмотрении",
-    "seerrRequestStatusApproved": "Принято",
-    "seerrRequestStatusDeclined": "Отклонено",
-    "seerrRequestStatusFailed": "Ошибка",
-    "seerrRequestStatusCompleted": "Завершено",
-    "seerrMediaStatusProcessing": "Обработка",
-    "seerrMediaStatusPartiallyAvailable": "Частично доступно",
-    "seerrMediaStatusAvailable": "Доступно",
-    "seerrMediaStatusBlacklisted": "Заблокировано",
-    "seerrMediaStatusDeleted": "Удалено",
-    "seerrAuthApiKey": "API-ключ",
-    "seerrAuthLocal": "Локально",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Не удалось получить пользователя из Seerr",
-    "seerrEnterServerUrlFirst": "Сначала введите адрес сервера Seerr",
-    "seerrUrlSchemeWarning": "Не удалось автоматически определить схему URL. Используется https://. Добавьте http:// в начале, если ваш сервер не использует HTTPS.",
-    "seerrApiKeySaved": "API-ключ сохранён",
-    "seerrLoggedIn": "Выполнен вход в Seerr",
-    "seerrConnectedToServer": "Успешное подключение к Seerr: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrCustomHeaders": "Пользовательские заголовки",
-    "seerrHeader": "Заголовок",
-    "seerrHeaderValue": "Значение",
-    "emailUsername": "Электронная почта/Имя пользователя",
     "sponsor": "Спонсор",
     "sponsorMessage": "Если вам нравится Fladder, поддержите проект - это поможет его развитию. Спасибо!",
     "min": "мин.",
     "max": "макс.",
-    "manageRequest": "Управление запросом",
-    "requestAll": "Запросить все",
-    "openInSeerr": "Открыть в Seerr",
-    "openInSonarr": "Открыть в Sonarr",
-    "openInRadarr": "Открыть в Radarr",
-    "removeFromSonarr": "Удалить из Sonarr",
-    "removeFromRadarr": "Удалить из Radarr",
-    "markAllSeasonsAsAvailable": "Пометить все сезоны как доступные",
-    "markAsAvailable": "Пометить как доступное",
-    "deleteData": "Удалить данные",
-    "removeSeriesFromSonarrConfirm": "Удалить этот сериал из Sonarr? Это удалит все данные, ВКЛЮЧАЯ ФАЙЛЫ.",
-    "removeMovieFromRadarrConfirm": "Удалить этот фильм из Radarr? Это удалит все данные, ВКЛЮЧАЯ ФАЙЛЫ.",
-    "removedFromSonarr": "Удалено из Sonarr",
-    "removedFromRadarr": "Удалено из Radarr",
-    "markAllSeasonsAsAvailableConfirm": "Пометить все сезоны как доступные?",
-    "markAsAvailableConfirm": "Пометить как доступное?",
-    "markedAsAvailable": "Помечено как доступное",
-    "deleteSeerrDataConfirm": "Удалить все данные из Seerr? Это действие невозможно отменить.\nЕсли данные всё ещё присутствуют в {service}, они могут быть импортированы повторно.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "dataDeleted": "Данные удалены",
-    "approve": "Принять",
     "decline": "Отклонить",
-    "pendingRequests": "{count, plural, =0{Нет ожидающих запросов} one{{count} ожидающий запрос} few{{count} ожидающих запроса} many{{count} ожидающих запросов} other{{count} ожидающих запросов}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "processing": "Обрабатывается",
-    "seerrDetails": "Подробности в Seerr",
     "watch": "Смотреть",
     "watchChannel": "Смотреть {channel}",
     "@watchChannel": {
@@ -1806,20 +1636,10 @@
     "notifications": "Уведомления",
     "showNewItemNotificationTitle": "Уведомления об элементах медиатеки",
     "notificationChannelDescription": "Уведомления о новых элементах",
-    "seerrRequestNotifications": "Уведомления о запросах из Seerr",
     "notificationNewEpisodes": "Добавлены новые эпизоды",
     "notificationNewItems": "{count, plural, one{{count} новый элемент} few{{count} новых элемента} many{{count} новых элементов} other{{count} новых элементов}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} новый запрос} few{{count} новых запроса} many{{count} новых запросов} other{{count} новых запросов}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -1851,15 +1671,6 @@
     "settingsBlurEffectsDesc": "Включить эффект размытия в интерфейсе. Отключение может повысить производительность на слабых устройствах.",
     "profileSettingsOpenAuthAtLaunch": "Показывать метод авторизации на экране блокировки",
     "toggleSidebar": "Переключить боковую панель",
-    "requestedSuccessForItem": "{itemName} успешно запрошено",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "linkData": "Данные ссылки",
     "passwordNotRequired": "Не требуется, оставьте пустым, чтобы не включать пароль в ссылку",
     "connectWithAuthLink": "Подключиться с ссылкой для входа",
@@ -1898,7 +1709,6 @@
             }
         }
     },
-    "viewTrailer": "Смотреть трейлер",
     "personBirthday": "Дата рождения: {date}",
     "@personBirthday": {
         "description": "Birthday label with formatted date",
@@ -1926,8 +1736,6 @@
             }
         }
     },
-    "seerrMovies": "Найти новые фильмы",
-    "seerrSeries": "Найти новые сериалы",
     "anyLanguage": "Любой язык",
     "stepForward": "Кадр вперёд",
     "stepBack": "Кадр назад",

@@ -23,13 +23,11 @@ mixin _$AccountModel implements DiagnosticableTreeMixin {
   String get localPin;
   @CredentialsConverter()
   CredentialsModel get credentials;
-  SeerrCredentialsModel? get seerrCredentials;
   List<String> get latestItemsExcludes;
   List<String> get searchQueryHistory;
   bool get quickConnectState;
   List<LibraryFiltersModel> get libraryFilters;
   bool get updateNotificationsEnabled;
-  bool get seerrRequestsEnabled;
   bool get includeHiddenViews;
   bool? get incognitoMode; //Server values not stored in the database
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -66,13 +64,11 @@ mixin _$AccountModel implements DiagnosticableTreeMixin {
       ..add(DiagnosticsProperty('askForAuthOnLaunch', askForAuthOnLaunch))
       ..add(DiagnosticsProperty('localPin', localPin))
       ..add(DiagnosticsProperty('credentials', credentials))
-      ..add(DiagnosticsProperty('seerrCredentials', seerrCredentials))
       ..add(DiagnosticsProperty('latestItemsExcludes', latestItemsExcludes))
       ..add(DiagnosticsProperty('searchQueryHistory', searchQueryHistory))
       ..add(DiagnosticsProperty('quickConnectState', quickConnectState))
       ..add(DiagnosticsProperty('libraryFilters', libraryFilters))
       ..add(DiagnosticsProperty('updateNotificationsEnabled', updateNotificationsEnabled))
-      ..add(DiagnosticsProperty('seerrRequestsEnabled', seerrRequestsEnabled))
       ..add(DiagnosticsProperty('includeHiddenViews', includeHiddenViews))
       ..add(DiagnosticsProperty('incognitoMode', incognitoMode))
       ..add(DiagnosticsProperty('policy', policy))
@@ -85,7 +81,7 @@ mixin _$AccountModel implements DiagnosticableTreeMixin {
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'AccountModel(name: $name, id: $id, avatar: $avatar, lastUsed: $lastUsed, authMethod: $authMethod, askForAuthOnLaunch: $askForAuthOnLaunch, localPin: $localPin, credentials: $credentials, seerrCredentials: $seerrCredentials, latestItemsExcludes: $latestItemsExcludes, searchQueryHistory: $searchQueryHistory, quickConnectState: $quickConnectState, libraryFilters: $libraryFilters, updateNotificationsEnabled: $updateNotificationsEnabled, seerrRequestsEnabled: $seerrRequestsEnabled, includeHiddenViews: $includeHiddenViews, incognitoMode: $incognitoMode, policy: $policy, serverConfiguration: $serverConfiguration, userConfiguration: $userConfiguration, hasPassword: $hasPassword, hasConfiguredPassword: $hasConfiguredPassword, userSettings: $userSettings)';
+    return 'AccountModel(name: $name, id: $id, avatar: $avatar, lastUsed: $lastUsed, authMethod: $authMethod, askForAuthOnLaunch: $askForAuthOnLaunch, localPin: $localPin, credentials: $credentials, latestItemsExcludes: $latestItemsExcludes, searchQueryHistory: $searchQueryHistory, quickConnectState: $quickConnectState, libraryFilters: $libraryFilters, updateNotificationsEnabled: $updateNotificationsEnabled, includeHiddenViews: $includeHiddenViews, incognitoMode: $incognitoMode, policy: $policy, serverConfiguration: $serverConfiguration, userConfiguration: $userConfiguration, hasPassword: $hasPassword, hasConfiguredPassword: $hasConfiguredPassword, userSettings: $userSettings)';
   }
 }
 
@@ -102,13 +98,11 @@ abstract mixin class $AccountModelCopyWith<$Res> {
       bool askForAuthOnLaunch,
       String localPin,
       @CredentialsConverter() CredentialsModel credentials,
-      SeerrCredentialsModel? seerrCredentials,
       List<String> latestItemsExcludes,
       List<String> searchQueryHistory,
       bool quickConnectState,
       List<LibraryFiltersModel> libraryFilters,
       bool updateNotificationsEnabled,
-      bool seerrRequestsEnabled,
       bool includeHiddenViews,
       bool? incognitoMode,
       @JsonKey(includeFromJson: false, includeToJson: false) UserPolicy? policy,
@@ -119,7 +113,6 @@ abstract mixin class $AccountModelCopyWith<$Res> {
       UserSettings? userSettings});
 
   $CredentialsModelCopyWith<$Res> get credentials;
-  $SeerrCredentialsModelCopyWith<$Res>? get seerrCredentials;
   $UserSettingsCopyWith<$Res>? get userSettings;
 }
 
@@ -143,13 +136,11 @@ class _$AccountModelCopyWithImpl<$Res> implements $AccountModelCopyWith<$Res> {
     Object? askForAuthOnLaunch = null,
     Object? localPin = null,
     Object? credentials = null,
-    Object? seerrCredentials = freezed,
     Object? latestItemsExcludes = null,
     Object? searchQueryHistory = null,
     Object? quickConnectState = null,
     Object? libraryFilters = null,
     Object? updateNotificationsEnabled = null,
-    Object? seerrRequestsEnabled = null,
     Object? includeHiddenViews = null,
     Object? incognitoMode = freezed,
     Object? policy = freezed,
@@ -192,10 +183,6 @@ class _$AccountModelCopyWithImpl<$Res> implements $AccountModelCopyWith<$Res> {
           ? _self.credentials
           : credentials // ignore: cast_nullable_to_non_nullable
               as CredentialsModel,
-      seerrCredentials: freezed == seerrCredentials
-          ? _self.seerrCredentials
-          : seerrCredentials // ignore: cast_nullable_to_non_nullable
-              as SeerrCredentialsModel?,
       latestItemsExcludes: null == latestItemsExcludes
           ? _self.latestItemsExcludes
           : latestItemsExcludes // ignore: cast_nullable_to_non_nullable
@@ -215,10 +202,6 @@ class _$AccountModelCopyWithImpl<$Res> implements $AccountModelCopyWith<$Res> {
       updateNotificationsEnabled: null == updateNotificationsEnabled
           ? _self.updateNotificationsEnabled
           : updateNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-              as bool,
-      seerrRequestsEnabled: null == seerrRequestsEnabled
-          ? _self.seerrRequestsEnabled
-          : seerrRequestsEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
       includeHiddenViews: null == includeHiddenViews
           ? _self.includeHiddenViews
@@ -262,20 +245,6 @@ class _$AccountModelCopyWithImpl<$Res> implements $AccountModelCopyWith<$Res> {
   $CredentialsModelCopyWith<$Res> get credentials {
     return $CredentialsModelCopyWith<$Res>(_self.credentials, (value) {
       return _then(_self.copyWith(credentials: value));
-    });
-  }
-
-  /// Create a copy of AccountModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $SeerrCredentialsModelCopyWith<$Res>? get seerrCredentials {
-    if (_self.seerrCredentials == null) {
-      return null;
-    }
-
-    return $SeerrCredentialsModelCopyWith<$Res>(_self.seerrCredentials!, (value) {
-      return _then(_self.copyWith(seerrCredentials: value));
     });
   }
 
@@ -396,13 +365,11 @@ extension AccountModelPatterns on AccountModel {
             bool askForAuthOnLaunch,
             String localPin,
             @CredentialsConverter() CredentialsModel credentials,
-            SeerrCredentialsModel? seerrCredentials,
             List<String> latestItemsExcludes,
             List<String> searchQueryHistory,
             bool quickConnectState,
             List<LibraryFiltersModel> libraryFilters,
             bool updateNotificationsEnabled,
-            bool seerrRequestsEnabled,
             bool includeHiddenViews,
             bool? incognitoMode,
             @JsonKey(includeFromJson: false, includeToJson: false) UserPolicy? policy,
@@ -426,13 +393,11 @@ extension AccountModelPatterns on AccountModel {
             _that.askForAuthOnLaunch,
             _that.localPin,
             _that.credentials,
-            _that.seerrCredentials,
             _that.latestItemsExcludes,
             _that.searchQueryHistory,
             _that.quickConnectState,
             _that.libraryFilters,
             _that.updateNotificationsEnabled,
-            _that.seerrRequestsEnabled,
             _that.includeHiddenViews,
             _that.incognitoMode,
             _that.policy,
@@ -470,13 +435,11 @@ extension AccountModelPatterns on AccountModel {
             bool askForAuthOnLaunch,
             String localPin,
             @CredentialsConverter() CredentialsModel credentials,
-            SeerrCredentialsModel? seerrCredentials,
             List<String> latestItemsExcludes,
             List<String> searchQueryHistory,
             bool quickConnectState,
             List<LibraryFiltersModel> libraryFilters,
             bool updateNotificationsEnabled,
-            bool seerrRequestsEnabled,
             bool includeHiddenViews,
             bool? incognitoMode,
             @JsonKey(includeFromJson: false, includeToJson: false) UserPolicy? policy,
@@ -499,13 +462,11 @@ extension AccountModelPatterns on AccountModel {
             _that.askForAuthOnLaunch,
             _that.localPin,
             _that.credentials,
-            _that.seerrCredentials,
             _that.latestItemsExcludes,
             _that.searchQueryHistory,
             _that.quickConnectState,
             _that.libraryFilters,
             _that.updateNotificationsEnabled,
-            _that.seerrRequestsEnabled,
             _that.includeHiddenViews,
             _that.incognitoMode,
             _that.policy,
@@ -542,13 +503,11 @@ extension AccountModelPatterns on AccountModel {
             bool askForAuthOnLaunch,
             String localPin,
             @CredentialsConverter() CredentialsModel credentials,
-            SeerrCredentialsModel? seerrCredentials,
             List<String> latestItemsExcludes,
             List<String> searchQueryHistory,
             bool quickConnectState,
             List<LibraryFiltersModel> libraryFilters,
             bool updateNotificationsEnabled,
-            bool seerrRequestsEnabled,
             bool includeHiddenViews,
             bool? incognitoMode,
             @JsonKey(includeFromJson: false, includeToJson: false) UserPolicy? policy,
@@ -571,13 +530,11 @@ extension AccountModelPatterns on AccountModel {
             _that.askForAuthOnLaunch,
             _that.localPin,
             _that.credentials,
-            _that.seerrCredentials,
             _that.latestItemsExcludes,
             _that.searchQueryHistory,
             _that.quickConnectState,
             _that.libraryFilters,
             _that.updateNotificationsEnabled,
-            _that.seerrRequestsEnabled,
             _that.includeHiddenViews,
             _that.incognitoMode,
             _that.policy,
@@ -604,13 +561,11 @@ class _AccountModel extends AccountModel with DiagnosticableTreeMixin {
       this.askForAuthOnLaunch = false,
       this.localPin = "",
       @CredentialsConverter() required this.credentials,
-      this.seerrCredentials,
       final List<String> latestItemsExcludes = const [],
       final List<String> searchQueryHistory = const [],
       this.quickConnectState = false,
       final List<LibraryFiltersModel> libraryFilters = const [],
       this.updateNotificationsEnabled = false,
-      this.seerrRequestsEnabled = false,
       this.includeHiddenViews = false,
       this.incognitoMode,
       @JsonKey(includeFromJson: false, includeToJson: false) this.policy,
@@ -645,8 +600,6 @@ class _AccountModel extends AccountModel with DiagnosticableTreeMixin {
   @override
   @CredentialsConverter()
   final CredentialsModel credentials;
-  @override
-  final SeerrCredentialsModel? seerrCredentials;
   final List<String> _latestItemsExcludes;
   @override
   @JsonKey()
@@ -680,9 +633,6 @@ class _AccountModel extends AccountModel with DiagnosticableTreeMixin {
   @override
   @JsonKey()
   final bool updateNotificationsEnabled;
-  @override
-  @JsonKey()
-  final bool seerrRequestsEnabled;
   @override
   @JsonKey()
   final bool includeHiddenViews;
@@ -733,13 +683,11 @@ class _AccountModel extends AccountModel with DiagnosticableTreeMixin {
       ..add(DiagnosticsProperty('askForAuthOnLaunch', askForAuthOnLaunch))
       ..add(DiagnosticsProperty('localPin', localPin))
       ..add(DiagnosticsProperty('credentials', credentials))
-      ..add(DiagnosticsProperty('seerrCredentials', seerrCredentials))
       ..add(DiagnosticsProperty('latestItemsExcludes', latestItemsExcludes))
       ..add(DiagnosticsProperty('searchQueryHistory', searchQueryHistory))
       ..add(DiagnosticsProperty('quickConnectState', quickConnectState))
       ..add(DiagnosticsProperty('libraryFilters', libraryFilters))
       ..add(DiagnosticsProperty('updateNotificationsEnabled', updateNotificationsEnabled))
-      ..add(DiagnosticsProperty('seerrRequestsEnabled', seerrRequestsEnabled))
       ..add(DiagnosticsProperty('includeHiddenViews', includeHiddenViews))
       ..add(DiagnosticsProperty('incognitoMode', incognitoMode))
       ..add(DiagnosticsProperty('policy', policy))
@@ -752,7 +700,7 @@ class _AccountModel extends AccountModel with DiagnosticableTreeMixin {
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'AccountModel(name: $name, id: $id, avatar: $avatar, lastUsed: $lastUsed, authMethod: $authMethod, askForAuthOnLaunch: $askForAuthOnLaunch, localPin: $localPin, credentials: $credentials, seerrCredentials: $seerrCredentials, latestItemsExcludes: $latestItemsExcludes, searchQueryHistory: $searchQueryHistory, quickConnectState: $quickConnectState, libraryFilters: $libraryFilters, updateNotificationsEnabled: $updateNotificationsEnabled, seerrRequestsEnabled: $seerrRequestsEnabled, includeHiddenViews: $includeHiddenViews, incognitoMode: $incognitoMode, policy: $policy, serverConfiguration: $serverConfiguration, userConfiguration: $userConfiguration, hasPassword: $hasPassword, hasConfiguredPassword: $hasConfiguredPassword, userSettings: $userSettings)';
+    return 'AccountModel(name: $name, id: $id, avatar: $avatar, lastUsed: $lastUsed, authMethod: $authMethod, askForAuthOnLaunch: $askForAuthOnLaunch, localPin: $localPin, credentials: $credentials, latestItemsExcludes: $latestItemsExcludes, searchQueryHistory: $searchQueryHistory, quickConnectState: $quickConnectState, libraryFilters: $libraryFilters, updateNotificationsEnabled: $updateNotificationsEnabled, includeHiddenViews: $includeHiddenViews, incognitoMode: $incognitoMode, policy: $policy, serverConfiguration: $serverConfiguration, userConfiguration: $userConfiguration, hasPassword: $hasPassword, hasConfiguredPassword: $hasConfiguredPassword, userSettings: $userSettings)';
   }
 }
 
@@ -770,13 +718,11 @@ abstract mixin class _$AccountModelCopyWith<$Res> implements $AccountModelCopyWi
       bool askForAuthOnLaunch,
       String localPin,
       @CredentialsConverter() CredentialsModel credentials,
-      SeerrCredentialsModel? seerrCredentials,
       List<String> latestItemsExcludes,
       List<String> searchQueryHistory,
       bool quickConnectState,
       List<LibraryFiltersModel> libraryFilters,
       bool updateNotificationsEnabled,
-      bool seerrRequestsEnabled,
       bool includeHiddenViews,
       bool? incognitoMode,
       @JsonKey(includeFromJson: false, includeToJson: false) UserPolicy? policy,
@@ -789,7 +735,6 @@ abstract mixin class _$AccountModelCopyWith<$Res> implements $AccountModelCopyWi
   @override
   $CredentialsModelCopyWith<$Res> get credentials;
   @override
-  $SeerrCredentialsModelCopyWith<$Res>? get seerrCredentials;
   @override
   $UserSettingsCopyWith<$Res>? get userSettings;
 }
@@ -814,13 +759,11 @@ class __$AccountModelCopyWithImpl<$Res> implements _$AccountModelCopyWith<$Res> 
     Object? askForAuthOnLaunch = null,
     Object? localPin = null,
     Object? credentials = null,
-    Object? seerrCredentials = freezed,
     Object? latestItemsExcludes = null,
     Object? searchQueryHistory = null,
     Object? quickConnectState = null,
     Object? libraryFilters = null,
     Object? updateNotificationsEnabled = null,
-    Object? seerrRequestsEnabled = null,
     Object? includeHiddenViews = null,
     Object? incognitoMode = freezed,
     Object? policy = freezed,
@@ -863,10 +806,6 @@ class __$AccountModelCopyWithImpl<$Res> implements _$AccountModelCopyWith<$Res> 
           ? _self.credentials
           : credentials // ignore: cast_nullable_to_non_nullable
               as CredentialsModel,
-      seerrCredentials: freezed == seerrCredentials
-          ? _self.seerrCredentials
-          : seerrCredentials // ignore: cast_nullable_to_non_nullable
-              as SeerrCredentialsModel?,
       latestItemsExcludes: null == latestItemsExcludes
           ? _self._latestItemsExcludes
           : latestItemsExcludes // ignore: cast_nullable_to_non_nullable
@@ -886,10 +825,6 @@ class __$AccountModelCopyWithImpl<$Res> implements _$AccountModelCopyWith<$Res> 
       updateNotificationsEnabled: null == updateNotificationsEnabled
           ? _self.updateNotificationsEnabled
           : updateNotificationsEnabled // ignore: cast_nullable_to_non_nullable
-              as bool,
-      seerrRequestsEnabled: null == seerrRequestsEnabled
-          ? _self.seerrRequestsEnabled
-          : seerrRequestsEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
       includeHiddenViews: null == includeHiddenViews
           ? _self.includeHiddenViews
@@ -933,20 +868,6 @@ class __$AccountModelCopyWithImpl<$Res> implements _$AccountModelCopyWith<$Res> 
   $CredentialsModelCopyWith<$Res> get credentials {
     return $CredentialsModelCopyWith<$Res>(_self.credentials, (value) {
       return _then(_self.copyWith(credentials: value));
-    });
-  }
-
-  /// Create a copy of AccountModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $SeerrCredentialsModelCopyWith<$Res>? get seerrCredentials {
-    if (_self.seerrCredentials == null) {
-      return null;
-    }
-
-    return $SeerrCredentialsModelCopyWith<$Res>(_self.seerrCredentials!, (value) {
-      return _then(_self.copyWith(seerrCredentials: value));
     });
   }
 

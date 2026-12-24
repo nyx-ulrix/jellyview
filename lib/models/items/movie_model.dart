@@ -15,7 +15,6 @@ import 'package:fladder/models/items/item_stream_model.dart';
 import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/models/items/overview_model.dart';
 import 'package:fladder/models/items/special_feature_model.dart';
-import 'package:fladder/models/seerr/seerr_dashboard_model.dart';
 import 'package:fladder/screens/details_screens/movie_detail_screen.dart';
 import 'package:fladder/util/humanize_duration.dart';
 
@@ -30,8 +29,6 @@ class MovieModel extends ItemStreamModel with MovieModelMappable {
   final String status;
   final List<ItemBaseModel> related;
   final List<SpecialFeatureModel> specialFeatures;
-  final List<SeerrDashboardPosterModel> seerrRelated;
-  final List<SeerrDashboardPosterModel> seerrRecommended;
   final Map<String, dynamic>? providerIds;
   final List<Chapter> chapters;
   const MovieModel({
@@ -43,8 +40,6 @@ class MovieModel extends ItemStreamModel with MovieModelMappable {
     required this.sortName,
     required this.status,
     this.related = const [],
-    this.seerrRelated = const [],
-    this.seerrRecommended = const [],
     this.providerIds,
     required super.name,
     required super.id,
@@ -120,8 +115,6 @@ class MovieModel extends ItemStreamModel with MovieModelMappable {
         canDelete: item.canDelete,
         canDownload: item.canDownload,
         mediaStreams: MediaStreamsModel(versionStreams: []),
-        seerrRelated: const [],
-        seerrRecommended: const [],
         providerIds: item.providerIds,
       );
     }
@@ -145,8 +138,6 @@ class MovieModel extends ItemStreamModel with MovieModelMappable {
       canDelete: item.canDelete,
       canDownload: item.canDownload,
       mediaStreams: MediaStreamsModel.fromMediaStreamsList(item.mediaSources, ref),
-      seerrRelated: const [],
-      seerrRecommended: const [],
       providerIds: item.providerIds,
     );
   }

@@ -247,7 +247,6 @@
     "quickConnectTitle": "Quick Connect",
     "quickConnectWrongCode": "Kode salah",
     "random": "Acak",
-    "popularity": "Popularitas",
     "reWatch": "Tonton Ulang",
     "recursive": "Rekursif",
     "refresh": "Segarkan",
@@ -255,7 +254,6 @@
     "refreshPopupContentMetadata": "Metadata diperbarui berdasarkan pengaturan dan layanan Internet yang diaktifkan di dashboard.",
     "related": "Terkait",
     "releaseDate": "Tanggal Rilis",
-    "contentRating": "Rating Konten",
     "removeAsFavorite": "Hapus dari Favorit",
     "removeFromCollection": "Hapus dari Koleksi",
     "removeFromPlaylist": "Hapus dari daftar putar",
@@ -267,7 +265,6 @@
     "retrievePublicListOfUsers": "Ambil daftar publik pengguna",
     "retry": "Coba Lagi",
     "runTime": "Durasi",
-    "runtimeMinutesTitle": "Durasi (Menit)",
     "save": "Simpan",
     "saved": "Tersimpan",
     "scanBiometricHint": "Verifikasi identitas Anda",
@@ -316,7 +313,7 @@
     "settingsPlayerVideoHWAccelTitle": "Akselerasi perangkat keras",
     "settingsPosterPinch": "Perbesar/perkecil poster dengan gerakan cubit",
     "settingsPosterSize": "Ukuran Poster",
-    "settingsProfileDesc": "Layar kunci, URL Lokal, Seerr",
+    "settingsProfileDesc": "Layar kunci, URL Lokal",
     "settingsProfileTitle": "Profil",
     "settingsProfileSubtitleLanguage": "Bahasa subtitle yang diutamakan",
     "settingsProfileSubtitleMode": "Mode Subtitle",
@@ -413,7 +410,6 @@
     "defaultFilterForLibrary": "Atur filter default untuk pustaka",
     "updateFilterForLibrary": "Perbarui filter",
     "deleteFilterConfirmation": "Apakah Anda yakin ingin menghapus filter ini?",
-    "deleteRequestConfirmation": "Apakah Anda yakin ingin menghapus permintaan ini?",
     "libraryFiltersLimitReached": "Batas filter tercapai (10), hapus beberapa filter",
     "libraryFiltersRemoveAll": "Hapus semua filter",
     "libraryFiltersRemoveAllConfirm": "Ini akan menghapus semua filter yang disimpan untuk setiap perpustakaan",
@@ -728,85 +724,17 @@
     "selectFolderToAdd": "Pilih folder untuk ditambahkan",
     "systemRootFolder": "Folder root sistem",
     "recentlyAdded": "Baru ditambahkan",
-    "recentRequests": "Permintaan terbaru",
-    "trending": "Sedang tren",
-    "popularMovies": "Film populer",
-    "popularSeries": "Serial populer",
-    "expectedMovies": "Film yang ditunggu",
-    "expectedSeries": "Serial yang ditunggu",
-    "requestConfiguration": "Konfigurasi permintaan",
-    "qualityProfile": "Profil kualitas",
-    "selectProfile": "Pilih profil",
-    "rootFolder": "Folder root",
-    "selectFolder": "Pilih folder",
     "tags": "Tag",
-    "noTags": "Tidak ada tag",
-    "requestAs": "Minta sebagai",
-    "submitRequest": "Kirim permintaan",
-    "noOverviewAvailable": "Tidak ada ikhtisar yang tersedia.",
     "downloading": "mengunduh",
     "request": "Permintaan",
-    "viewRequest": "Lihat permintaan",
-    "email": "Email",
     "username": "Nama Pengguna",
     "ok": "OK",
-    "seerr": "Seerr",
-    "seerrNotConfigured": "Seerr belum dikonfigurasi",
-    "seerrLoadingUser": "Memuat pengguna",
-    "seerrUnknownUser": "Pengguna Seerr tidak dikenal",
-    "seerrServer": "Server Seerr",
-    "seerrAuthenticateLocal": "Autentikasi Seerr (lokal)",
-    "seerrAnimeSeriesNote": "* Seri ini adalah anime.",
-    "seerrAutoApproveNotice": "Permintaan yang Anda ajukan disetujui secara otomatis.",
-    "seerrPermissionDenied": "Anda tidak memiliki izin untuk meminta jenis media ini.",
-    "seerrRequestStatusPending": "Tertunda",
-    "seerrRequestStatusApproved": "Disetujui",
-    "seerrRequestStatusDeclined": "Ditolak",
-    "seerrRequestStatusFailed": "Gagal",
-    "seerrRequestStatusCompleted": "Selesai",
-    "seerrMediaStatusProcessing": "Memproses",
-    "seerrMediaStatusPartiallyAvailable": "Tersedia Sebagian",
-    "seerrMediaStatusAvailable": "Tersedia",
-    "seerrMediaStatusBlacklisted": "Dalam Daftar Hitam",
-    "seerrMediaStatusDeleted": "Dihapus",
-    "seerrAuthApiKey": "Kunci API",
-    "seerrAuthLocal": "Lokal",
-    "seerrAuthJellyfin": "Jellyfin",
-    "seerrUserFetchFailed": "Gagal mengambil data pengguna dari Seerr",
-    "seerrEnterServerUrlFirst": "Masukkan URL server terlebih dahulu",
-    "seerrApiKeySaved": "Kunci API Seerr tersimpan",
-    "seerrLoggedIn": "Masuk ke Seerr",
-    "seerrCustomHeaders": "Header Kustom Seerr",
-    "seerrHeader": "Header",
-    "seerrHeaderValue": "Nilai",
-    "emailUsername": "Email/Nama Pengguna",
-    "discover": "Jelajahi",
     "sponsor": "Sponsor",
     "sponsorMessage": "Jika Anda menikmati menggunakan Fladder, pertimbangkan untuk menjadi sponsor proyek ini guna mendukung pengembangan dan perbaikan yang berkelanjutan. Terima kasih atas dukungan Anda!",
     "min": "min",
     "max": "maks",
-    "manageRequest": "Kelola permintaan",
-    "requestAll": "Minta semua",
-    "openInSeerr": "Buka di Seerr",
-    "openInSonarr": "Buka di Sonarr",
-    "openInRadarr": "Buka di Radarr",
-    "removeFromSonarr": "Hapus dari Sonarr",
-    "removeFromRadarr": "Hapus dari Radarr",
-    "markAllSeasonsAsAvailable": "Tandai semua musim sebagai tersedia",
-    "markAsAvailable": "Tandai sebagai tersedia",
-    "deleteData": "Hapus data",
-    "removeSeriesFromSonarrConfirm": "Hapus seri ini dari Sonarr? Ini akan menghapus semua data TERMASUK file.",
-    "removeMovieFromRadarrConfirm": "Hapus film ini dari Radarr? Ini akan menghapus semua data TERMASUK file.",
-    "removedFromSonarr": "Dihapus dari Sonarr",
-    "removedFromRadarr": "Dihapus dari Radarr",
-    "markAllSeasonsAsAvailableConfirm": "Tandai semua musim sebagai tersedia?",
-    "markAsAvailableConfirm": "Tandai sebagai tersedia?",
-    "markedAsAvailable": "Ditandai sebagai tersedia",
-    "dataDeleted": "Data dihapus",
-    "approve": "Setujui",
     "decline": "Tolak",
     "processing": "Memproses",
-    "seerrDetails": "Detail Seerr",
     "watch": "Tonton",
     "now": "Sekarang",
     "noPrograms": "Tidak ada program yang tersedia",
@@ -1126,36 +1054,6 @@
         "placeholders": {
             "item": {
                 "type": "String"
-            }
-        }
-    },
-    "runtimeRangeMinutes": "{min} - {max} menit",
-    "@runtimeRangeMinutes": {
-        "placeholders": {
-            "min": {
-                "type": "int"
-            },
-            "max": {
-                "type": "int"
-            }
-        }
-    },
-    "minutesShort": "{count} menit",
-    "@minutesShort": {
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "5"
-            }
-        }
-    },
-    "streamingServices": "Penyedia ({count})",
-    "@streamingServices": {
-        "description": "Streaming providers (Netflix,HBO, etc.)",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "2"
             }
         }
     },
@@ -1681,72 +1579,6 @@
             }
         }
     },
-    "requestQuotaStatus": "{remaining} dari {limit} tersisa (direset setiap {days} hari)",
-    "@requestQuotaStatus": {
-        "placeholders": {
-            "remaining": {
-                "type": "int"
-            },
-            "limit": {
-                "type": "int"
-            },
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "requestQuotaLimitReached": "Batas permintaan untuk {mediaType} telah tercapai.",
-    "@requestQuotaLimitReached": {
-        "placeholders": {
-            "mediaType": {
-                "type": "String"
-            }
-        }
-    },
-    "loggedInAs": "Masuk sebagai {displayName}",
-    "@loggedInAs": {
-        "placeholders": {
-            "displayName": {
-                "type": "String"
-            }
-        }
-    },
-    "rootFolderDefaultLabel": "{folder} (Bawaan)",
-    "@rootFolderDefaultLabel": {
-        "placeholders": {
-            "folder": {
-                "type": "String"
-            }
-        }
-    },
-    "seerrConnectedToServer": "Terhubung ke server Seerr: {serverUrl}",
-    "@seerrConnectedToServer": {
-        "placeholders": {
-            "serverUrl": {
-                "type": "String"
-            }
-        }
-    },
-    "deleteSeerrDataConfirm": "Hapus semua file dari Seerr? Tindakan ini tidak dapat dibatalkan.\nJika data masih tersedia di {service}, data tersebut mungkin akan diimpor kembali.",
-    "@deleteSeerrDataConfirm": {
-        "description": "Confirmation message for deleting Seerr data",
-        "placeholders": {
-            "service": {
-                "type": "String",
-                "example": "Sonarr/Radarr"
-            }
-        }
-    },
-    "pendingRequests": "{count, plural, one{{count} permintaan tertunda} other{{count} permintaan tertunda}}",
-    "@pendingRequests": {
-        "description": "pendingRequests",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
     "watchChannel": "Tonton {channel}",
     "@watchChannel": {
         "placeholders": {
@@ -1777,7 +1609,6 @@
         }
     },
     "backgroundColor": "Warna latar belakang",
-    "requestMore": "Ajukan lebih banyak",
     "liveTV": "Siaran langsung TV",
     "liveTvManageTunersEpg": "Kelola perangkat tuner dan penyedia EPG",
     "tunerDevices": "Perangkat Tuner",
@@ -1902,20 +1733,10 @@
     "notifications": "Notifikasi",
     "showNewItemNotificationTitle": "Notifikasi untuk item perpustakaan",
     "notificationChannelDescription": "Notifikasi untuk item yang baru ditambahkan",
-    "seerrRequestNotifications": "Notifikasi untuk permintaan Seerr",
     "notificationNewEpisodes": "Episode baru ditambahkan",
     "notificationNewItems": "{count, plural, one{{count} item baru} other{{count} item baru}}",
     "@notificationNewItems": {
         "description": "Plural for number of new items in a notification",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "notificationNewRequests": "{count, plural, one{{count} permintaan baru} other{{count} permintaan baru}}",
-    "@notificationNewRequests": {
-        "description": "Plural for number of new Seerr requests in a notification",
         "placeholders": {
             "count": {
                 "type": "int"
@@ -1964,15 +1785,6 @@
     "advancedVideoOptionsTitle": "Opsi video lanjutan",
     "advancedVideoOptionsDesc": "Nyalakan HDR, tone mapping, dan penanganan warna lanjutan (tidak stabil di beberapa perangkat)",
     "linkData": "Data link",
-    "requestedSuccessForItem": "Berhasil meminta {itemName}",
-    "@requestedSuccessForItem": {
-        "description": "Message shown when a media item is successfully requested",
-        "placeholders": {
-            "itemName": {
-                "type": "String"
-            }
-        }
-    },
     "passwordNotRequired": "Tidak dibutuhkan, biarkan kosong untuk tidak memasukkan password di link",
     "authLinkButtonToolTip": "Buka dialog otorisasi link",
     "connectWithAuthLink": "Hubungkan dengan link otorisasi",
@@ -2005,8 +1817,6 @@
     "resolutionLabel": "Resolusi",
     "downloadTranscoded": "Unduh versi transkoding",
     "downloadOriginal": "Unduh versi asli",
-    "seerrUrlSchemeWarning": "Tidak dapat mendeteksi skema URL secara otomatis. Menggunakan default https://. Tambahkan awalan http:// jika server Anda tidak menggunakan HTTPS.",
-    "viewTrailer": "Tonton trailer",
     "today": "Hari ini",
     "airsIn": "Tayang dalam {count} {duration}",
     "@airsIn": {
@@ -2067,8 +1877,6 @@
             }
         }
     },
-    "seerrMovies": "Temukan Film",
-    "seerrSeries": "Temukan Serial",
     "addToQueue": "Tambahkan ke antrean",
     "instantMix": "Campuran instan",
     "addedToQueue": "{count, plural, one{Menambahkan {count} lagu ke antrean} other{Menambahkan {count} lagu ke antrean}}",

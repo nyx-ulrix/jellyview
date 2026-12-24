@@ -17,7 +17,6 @@ import 'package:fladder/models/items/item_shared_models.dart' as _i36;
 import 'package:fladder/models/items/photo_queue_source.dart' as _i40;
 import 'package:fladder/models/items/photos_model.dart' as _i39;
 import 'package:fladder/models/library_search/library_search_options.dart' as _i35;
-import 'package:fladder/models/seerr/seerr_dashboard_model.dart' as _i41;
 import 'package:fladder/routes/nested_details_screen.dart' as _i13;
 import 'package:fladder/screens/control_panel/control_active_tasks_page.dart' as _i3;
 import 'package:fladder/screens/control_panel/control_dashboard_page.dart' as _i4;
@@ -37,9 +36,6 @@ import 'package:fladder/screens/live_tv/live_tv_screen.dart' as _i18;
 import 'package:fladder/screens/login/lock_screen.dart' as _i19;
 import 'package:fladder/screens/login/login_screen.dart' as _i20;
 import 'package:fladder/screens/photo_viewer/photo_viewer_screen.dart' as _i21;
-import 'package:fladder/screens/seerr/seerr_details_screen.dart' as _i24;
-import 'package:fladder/screens/seerr/seerr_screen.dart' as _i25;
-import 'package:fladder/screens/seerr/seerr_search_screen.dart' as _i26;
 import 'package:fladder/screens/settings/about_settings_page.dart' as _i1;
 import 'package:fladder/screens/settings/client_settings_page.dart' as _i2;
 import 'package:fladder/screens/settings/player_settings_page.dart' as _i22;
@@ -48,7 +44,6 @@ import 'package:fladder/screens/settings/settings_screen.dart' as _i27;
 import 'package:fladder/screens/settings/settings_selection_screen.dart' as _i28;
 import 'package:fladder/screens/splash_screen.dart' as _i29;
 import 'package:fladder/screens/syncing/synced_screen.dart' as _i30;
-import 'package:fladder/seerr/seerr_models.dart' as _i42;
 import 'package:flutter/foundation.dart' as _i34;
 import 'package:flutter/material.dart' as _i32;
 
@@ -795,157 +790,6 @@ class ProfileSettingsRoute extends _i31.PageRouteInfo<void> {
       return const _i23.ProfileSettingsPage();
     },
   );
-}
-
-/// generated route for
-/// [_i24.SeerrDetailsScreen]
-class SeerrDetailsRoute extends _i31.PageRouteInfo<SeerrDetailsRouteArgs> {
-  SeerrDetailsRoute({
-    required String mediaType,
-    required int tmdbId,
-    _i41.SeerrDashboardPosterModel? poster,
-    _i32.Key? key,
-    List<_i31.PageRouteInfo>? children,
-  }) : super(
-          SeerrDetailsRoute.name,
-          args: SeerrDetailsRouteArgs(
-            mediaType: mediaType,
-            tmdbId: tmdbId,
-            poster: poster,
-            key: key,
-          ),
-          rawPathParams: {'mediaType': mediaType, 'tmdbId': tmdbId},
-          initialChildren: children,
-        );
-
-  static const String name = 'SeerrDetailsRoute';
-
-  static _i31.PageInfo page = _i31.PageInfo(
-    name,
-    builder: (data) {
-      final pathParams = data.inheritedPathParams;
-      final args = data.argsAs<SeerrDetailsRouteArgs>(
-        orElse: () => SeerrDetailsRouteArgs(
-          mediaType: pathParams.getString('mediaType'),
-          tmdbId: pathParams.getInt('tmdbId'),
-        ),
-      );
-      return _i24.SeerrDetailsScreen(
-        mediaType: args.mediaType,
-        tmdbId: args.tmdbId,
-        poster: args.poster,
-        key: args.key,
-      );
-    },
-  );
-}
-
-class SeerrDetailsRouteArgs {
-  const SeerrDetailsRouteArgs({
-    required this.mediaType,
-    required this.tmdbId,
-    this.poster,
-    this.key,
-  });
-
-  final String mediaType;
-
-  final int tmdbId;
-
-  final _i41.SeerrDashboardPosterModel? poster;
-
-  final _i32.Key? key;
-
-  @override
-  String toString() {
-    return 'SeerrDetailsRouteArgs{mediaType: $mediaType, tmdbId: $tmdbId, poster: $poster, key: $key}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! SeerrDetailsRouteArgs) return false;
-    return mediaType == other.mediaType && tmdbId == other.tmdbId && poster == other.poster && key == other.key;
-  }
-
-  @override
-  int get hashCode => mediaType.hashCode ^ tmdbId.hashCode ^ poster.hashCode ^ key.hashCode;
-}
-
-/// generated route for
-/// [_i25.SeerrScreen]
-class SeerrRoute extends _i31.PageRouteInfo<void> {
-  const SeerrRoute({List<_i31.PageRouteInfo>? children}) : super(SeerrRoute.name, initialChildren: children);
-
-  static const String name = 'SeerrRoute';
-
-  static _i31.PageInfo page = _i31.PageInfo(
-    name,
-    builder: (data) {
-      return const _i25.SeerrScreen();
-    },
-  );
-}
-
-/// generated route for
-/// [_i26.SeerrSearchScreen]
-class SeerrSearchRoute extends _i31.PageRouteInfo<SeerrSearchRouteArgs> {
-  SeerrSearchRoute({
-    _i42.SeerrSearchMode? mode,
-    int? yearGte,
-    _i32.Key? key,
-    List<_i31.PageRouteInfo>? children,
-  }) : super(
-          SeerrSearchRoute.name,
-          args: SeerrSearchRouteArgs(mode: mode, yearGte: yearGte, key: key),
-          rawQueryParams: {'mode': mode, 'yearGte': yearGte},
-          initialChildren: children,
-        );
-
-  static const String name = 'SeerrSearchRoute';
-
-  static _i31.PageInfo page = _i31.PageInfo(
-    name,
-    builder: (data) {
-      final queryParams = data.queryParams;
-      final args = data.argsAs<SeerrSearchRouteArgs>(
-        orElse: () => SeerrSearchRouteArgs(
-          mode: queryParams.get('mode'),
-          yearGte: queryParams.optInt('yearGte'),
-        ),
-      );
-      return _i26.SeerrSearchScreen(
-        mode: args.mode,
-        yearGte: args.yearGte,
-        key: args.key,
-      );
-    },
-  );
-}
-
-class SeerrSearchRouteArgs {
-  const SeerrSearchRouteArgs({this.mode, this.yearGte, this.key});
-
-  final _i42.SeerrSearchMode? mode;
-
-  final int? yearGte;
-
-  final _i32.Key? key;
-
-  @override
-  String toString() {
-    return 'SeerrSearchRouteArgs{mode: $mode, yearGte: $yearGte, key: $key}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! SeerrSearchRouteArgs) return false;
-    return mode == other.mode && yearGte == other.yearGte && key == other.key;
-  }
-
-  @override
-  int get hashCode => mode.hashCode ^ yearGte.hashCode ^ key.hashCode;
 }
 
 /// generated route for
