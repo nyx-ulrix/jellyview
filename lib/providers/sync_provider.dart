@@ -69,6 +69,14 @@ final activeDownloadTasksProvider = StateProvider<Set<String>>((ref) => {});
 
 const syncPathKey = "syncPathKey";
 
+/// The folder of one downloaded item. [parent] must be a full path: the player can't open a relative one.
+Directory syncItemDirectory(Directory? parent, String id) {
+  // Jellyfin ids are hex GUIDs; anything else (e.g. "..", "/x") from a hostile server must not escape the folder.
+  if (!RegExp(r'^[0-9a-fA-F-]{8,64}$').hasMatch(id)) throw ArgumentError('Unexpected item id: $id');
+  if (parent == null || !path.isAbsolute(parent.path)) throw StateError('No downloads folder is set');
+  return Directory(path.join(parent.path, id));
+}
+
 class SyncNotifier extends StateNotifier<SyncSettingsModel> {
   SyncNotifier(this.ref, this.mobileDirectory)
       : _db = AppDatabase(ref),
@@ -362,11 +370,12 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       if (saveDirectory == null) {
         String? selectedDirectory =
             await FilePicker.getDirectoryPath(dialogTitle: context.localized.syncSelectDownloadsFolder);
-        if (selectedDirectory?.isEmpty == true && context.mounted) {
-          FladderSnack.show(context.localized.syncNoFolderSetup, context: context);
+        // Closing the folder picker gives null: without a folder, files would land wherever the app was started from.
+        if (selectedDirectory == null || selectedDirectory.isEmpty) {
+          if (context.mounted) FladderSnack.show(context.localized.syncNoFolderSetup, context: context);
           return;
         }
-        ref.read(clientSettingsProvider.notifier).setSyncPath(selectedDirectory);
+        await ref.read(clientSettingsProvider.notifier).setSyncPath(selectedDirectory);
       }
 
       if (context.mounted) {
@@ -995,9 +1004,7 @@ extension SyncNotifierHelpers on SyncNotifier {
   Future<SyncedItem> _syncItemData(SyncedItem? parent, ItemBaseModel item, BaseItemDto response) async {
     final Directory? parentDirectory = parent?.directory;
 
-    // Jellyfin ids are hex GUIDs; anything else (e.g. "..", "/x") from a hostile server must not escape the folder.
-    if (!RegExp(r'^[0-9a-fA-F-]{8,64}$').hasMatch(item.id)) throw ArgumentError('Unexpected item id: ${item.id}');
-    final directory = Directory(path.joinAll([(parentDirectory ?? saveDirectory)?.path ?? "", item.id]));
+    final directory = syncItemDirectory(parentDirectory ?? saveDirectory, item.id);
 
     await directory.create(recursive: true);
 

@@ -38,6 +38,15 @@ void main() {
   final folder = Directory.systemTemp.createTempSync('downloads_test');
   tearDownAll(() => folder.deleteSync(recursive: true));
 
+  test('a download needs a full folder path', () {
+    const id = '0123456789abcdef0123456789abcdef';
+    expect(syncItemDirectory(folder, id).isAbsolute, isTrue);
+    expect(() => syncItemDirectory(null, id), throwsStateError);
+    expect(() => syncItemDirectory(Directory(''), id), throwsStateError);
+    expect(() => syncItemDirectory(Directory(id), id), throwsStateError);
+    expect(() => syncItemDirectory(folder, '..'), throwsArgumentError);
+  });
+
   SyncedItem item(int number) => SyncedItem(
         id: 'ep$number',
         parentId: 'show',
