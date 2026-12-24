@@ -252,17 +252,21 @@ class _AuthLinkDialogState extends State<AuthLinkDialog> {
     }
     final tempDir = await getTemporaryDirectory();
     final file = File('${tempDir.path}/auth_qr.png');
-    await file.writeAsBytes(qrImageBytes.buffer.asUint8List());
-    await SharePlus.instance.share(
-      ShareParams(
-        title: context.localized.generateLoginLink(widget.user.name),
-        uri: Uri.parse(linkUrl),
-        fileNameOverrides: [context.localized.generateLoginLink(widget.user.name)],
-        files: [XFile(file.path, bytes: qrImageBytes.buffer.asUint8List())],
-        previewThumbnail: XFile(file.path, bytes: qrImageBytes.buffer.asUint8List()),
-      ),
-    );
-    await file.delete();
+    // The picture holds the password, so it never stays behind.
+    try {
+      await file.writeAsBytes(qrImageBytes.buffer.asUint8List());
+      await SharePlus.instance.share(
+        ShareParams(
+          title: context.localized.generateLoginLink(widget.user.name),
+          uri: Uri.parse(linkUrl),
+          fileNameOverrides: [context.localized.generateLoginLink(widget.user.name)],
+          files: [XFile(file.path, bytes: qrImageBytes.buffer.asUint8List())],
+          previewThumbnail: XFile(file.path, bytes: qrImageBytes.buffer.asUint8List()),
+        ),
+      );
+    } finally {
+      if (file.existsSync()) await file.delete();
+    }
   }
 
   Future<void> _copyLink() async {

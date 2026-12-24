@@ -1,10 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-
 import 'package:fladder/models/book_model.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/album_model.dart';
@@ -35,7 +38,6 @@ import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/screens/syncing/sync_button.dart';
 import 'package:fladder/src/wallpaper_api.g.dart';
 import 'package:fladder/util/clipboard_helper.dart';
-import 'package:fladder/util/custom_cache_manager.dart';
 import 'package:fladder/util/file_downloader.dart';
 import 'package:fladder/util/item_base_model/play_item_helpers.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -478,20 +480,26 @@ extension ItemBaseModelExtensions on ItemBaseModel {
     ];
   }
 
-  Future<void> setAsWallpaper(PhotoModel photo, WidgetRef ref) async {
-    final file = await CustomCacheManager.instance.getSingleFile(photo.downloadPath(ref));
-    await WallpaperApi().openWallpaperPopup(file.path);
-    await file.delete();
-  }
+  Future<void> setAsWallpaper(PhotoModel photo, WidgetRef ref) =>
+      _withPhotoFile(photo, ref, (file) => WallpaperApi().openWallpaperPopup(file.path));
 
-  Future<void> sharePhoto(PhotoModel photo, WidgetRef ref) async {
-    final file = await CustomCacheManager.instance.getSingleFile(photo.downloadPath(ref));
-    await SharePlus.instance.share(ShareParams(files: [
-      XFile(
-        file.path,
-      ),
-    ]));
-    await file.delete();
+  Future<void> sharePhoto(PhotoModel photo, WidgetRef ref) =>
+      _withPhotoFile(photo, ref, (file) => SharePlus.instance.share(ShareParams(files: [XFile(file.path)])));
+
+  /// The full photo as a temporary file, gone afterwards. Not through the picture cache: that keeps the address, which
+  /// carries the sign-in token.
+  Future<void> _withPhotoFile(PhotoModel photo, WidgetRef ref, Future<void> Function(File file) use) async {
+    final response = await http.get(Uri.parse(photo.downloadPath(ref)));
+    if (response.statusCode != 200) throw Exception('Could not get the photo (${response.statusCode})');
+    final type = RegExp(r'^image/([a-z0-9]{1,5})\b').firstMatch(response.headers['content-type'] ?? '')?.group(1);
+    final folder = await (await getTemporaryDirectory()).createTemp('photo');
+    try {
+      final file = File('${folder.path}/photo.${type ?? 'jpg'}');
+      await file.writeAsBytes(response.bodyBytes);
+      await use(file);
+    } finally {
+      await folder.delete(recursive: true);
+    }
   }
 }
 

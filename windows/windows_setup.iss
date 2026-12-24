@@ -61,10 +61,11 @@ begin
       begin
         if MsgBox('Would you like to delete the application''s data? This action cannot be undone. Synced files will remain unaffected.', mbConfirmation, MB_YESNO) = IDYES then
         begin
-            if DelTree(ExpandConstant('{userappdata}\nyx-ulrix'), True, True, True) = False then
-            begin
-                Log(ExpandConstant('{userappdata}\nyx-ulrix could not be deleted. Skipping...'));
-            end;
+            { settings and sign-in, then the logs and picture cache }
+            if not DelTree(ExpandConstant('{userappdata}\nyx-ulrix\JellyView'), True, True, True) then
+                Log('The settings could not be deleted. Skipping...');
+            if not DelTree(ExpandConstant('{localappdata}\nyx-ulrix\JellyView'), True, True, True) then
+                Log('The logs and cache could not be deleted. Skipping...');
         end;
       end;
   end;
