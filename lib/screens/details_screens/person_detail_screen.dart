@@ -80,8 +80,8 @@ class _PersonDetailScreenState extends ConsumerState<PersonDetailScreen> {
                               .read(userProvider.notifier)
                               .setAsFavorite(!(details?.userData.isFavourite ?? false), details?.id ?? ""),
                           selected: (details?.userData.isFavourite ?? false),
-                          selectedIcon: Icons.favorite_sharp,
-                          icon: Icons.favorite_border_sharp,
+                          selectedIcon: Icons.favorite_rounded,
+                          icon: Icons.favorite_border_rounded,
                         ),
                       ],
                     ),

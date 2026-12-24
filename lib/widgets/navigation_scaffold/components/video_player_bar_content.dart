@@ -10,7 +10,6 @@ import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/shared/player_bar_shared.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
 
 class VideoFloatingPlayerBarContent extends ConsumerWidget {
   const VideoFloatingPlayerBarContent({
@@ -90,9 +89,11 @@ class VideoFloatingPlayerBarContent extends ConsumerWidget {
                       Flexible(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: PlayPauseButton(
-                            playing: playbackState.playing,
+                          child: IconButton(
                             onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
+                            icon: playbackState.playing
+                                ? const Icon(Icons.pause_rounded)
+                                : const Icon(Icons.play_arrow_rounded),
                           ),
                         ),
                       ),

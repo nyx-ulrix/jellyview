@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:square_progress_indicator/square_progress_indicator.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -56,7 +57,7 @@ class _AddToPlaylistState extends ConsumerState<AddToPlaylist> {
                 ),
               IconButton(
                 onPressed: () => ref.read(provider.notifier).setItems(widget.items),
-                icon: const Icon(Icons.refresh_outlined),
+                icon: const Icon(IconsaxPlusLinear.refresh),
               )
             ],
           ),
@@ -91,7 +92,7 @@ class _AddToPlaylistState extends ConsumerState<AddToPlaylist> {
                           setState(() => controller.text = '');
                         }
                       : null,
-                  icon: const Icon(Icons.add_sharp)),
+                  icon: const Icon(Icons.add_rounded)),
             ],
           ),
           if (playListProvider.isLoading && playListProvider.collections.isEmpty) const CircularProgressIndicator(),

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:url_launcher/url_launcher.dart' as launcher;
 
 import 'package:fladder/providers/deluge_provider.dart';
@@ -254,7 +255,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
           content: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconButton(onPressed: n > 1 ? () => setLocal(() => n--) : null, icon: const Icon(Icons.remove_sharp)),
+              IconButton(onPressed: n > 1 ? () => setLocal(() => n--) : null, icon: const Icon(Icons.remove)),
               Text('$n', style: Theme.of(context).textTheme.headlineSmall),
               IconButton(onPressed: n < 30 ? () => setLocal(() => n++) : null, icon: const AppIcon(AppGlyph.plus)),
             ],
@@ -550,7 +551,7 @@ class _ErrorCard extends StatelessWidget {
       child: Row(
         spacing: 12,
         children: [
-          Icon(Icons.cloud_off_outlined, color: theme.colorScheme.onSurfaceVariant),
+          Icon(IconsaxPlusLinear.cloud_cross, color: theme.colorScheme.onSurfaceVariant),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

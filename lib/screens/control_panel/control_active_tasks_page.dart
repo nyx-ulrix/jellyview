@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/providers/control_panel/control_active_tasks_provider.dart';
@@ -47,8 +48,9 @@ class ControlActiveTasksPage extends ConsumerWidget {
                   spacing: 4,
                   children: entry.value.sorted((a, b) => a.name?.compareTo(b.name ?? "") ?? 0).map(
                     (e) {
-                      final timerIcon =
-                          e.triggers?.isNotEmpty == true ? Icons.timer_outlined : Icons.timer_off_outlined;
+                      final timerIcon = e.triggers?.isNotEmpty == true
+                          ? IconsaxPlusLinear.timer_start
+                          : IconsaxPlusLinear.timer_pause;
                       return FocusButton(
                         onTap: dPadMode
                             ? () {
@@ -133,11 +135,11 @@ class ControlActiveTasksPage extends ConsumerWidget {
                                 ExcludeFocusTraversal(
                                   child: switch (e.state) {
                                     TaskState.running => IconButton(
-                                        icon: const Icon(Icons.stop_sharp),
+                                        icon: const Icon(Icons.stop_rounded),
                                         onPressed: () => provider.stopTask(taskId: e.id!),
                                       ),
                                     TaskState.idle => IconButton(
-                                        icon: const Icon(Icons.play_arrow_sharp),
+                                        icon: const Icon(Icons.play_arrow_rounded),
                                         onPressed: () => provider.startTask(taskId: e.id!),
                                       ),
                                     _ => const SizedBox.shrink()
@@ -181,7 +183,7 @@ class _TimerSettings extends ConsumerWidget {
               children: [
                 Text(task.name ?? "", style: Theme.of(context).textTheme.titleLarge),
                 IconButton(
-                  icon: const Icon(Icons.close_sharp),
+                  icon: const Icon(Icons.close_rounded),
                   onPressed: () => Navigator.of(context).pop(),
                 )
               ],
@@ -291,7 +293,7 @@ class _NewTaskTriggerState extends State<_NewTaskTrigger> {
             children: [
               Text(context.localized.newTaskTrigger, style: Theme.of(context).textTheme.titleLarge),
               IconButton(
-                icon: const Icon(Icons.close_sharp),
+                icon: const Icon(Icons.close_rounded),
                 onPressed: () => Navigator.of(context).pop(),
               )
             ],

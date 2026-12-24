@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
@@ -226,7 +227,7 @@ class SideNavigationRail extends ConsumerWidget {
                                       // Always visible: on touch there's no hover to reveal it.
                                       keepVisible: true,
                                       icon: Icon(
-                                        largeBar && expandedSideBar ? Icons.menu_open_outlined : Icons.more_horiz_sharp,
+                                        largeBar && expandedSideBar ? IconsaxPlusLinear.sidebar_left : Icons.more_horiz,
                                         color: Theme.of(context).colorScheme.onSurface.withValues(
                                               alpha: largeBar && expandedSideBar ? 0.65 : 1,
                                             ),
@@ -272,7 +273,7 @@ class SideNavigationRail extends ConsumerWidget {
                                 NavigationButton(
                                   label: context.localized.settings,
                                   selected: currentLocation.contains(const SettingsRoute().routeName),
-                                  selectedIcon: const Icon(Icons.settings_sharp),
+                                  selectedIcon: const Icon(IconsaxPlusBold.setting_3),
                                   horizontal: true,
                                   expanded: shouldExpand,
                                   icon: const SizedBox.shrink(),

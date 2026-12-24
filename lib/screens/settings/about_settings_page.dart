@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/funding_model.dart' as funding;
 import 'package:fladder/screens/crash_screen/crash_screen.dart';
@@ -37,7 +38,7 @@ final socials = [
   const _Socials(
     'Weblate',
     'https://hosted.weblate.org/projects/fladder/',
-    Icons.language_outlined,
+    IconsaxPlusLinear.global,
   ),
 ];
 

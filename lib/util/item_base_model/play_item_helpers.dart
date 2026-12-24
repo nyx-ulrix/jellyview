@@ -906,7 +906,7 @@ class _LoadIndicatorCancelable extends StatelessWidget {
                   } catch (_) {}
                   Navigator.of(context, rootNavigator: true).pop();
                 },
-                icon: const Icon(Icons.close_sharp),
+                icon: const Icon(Icons.close_rounded),
               ),
           ],
         ),

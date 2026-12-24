@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:iconsax_plus/iconsax_plus.dart';
+
 import 'package:fladder/providers/deluge_provider.dart';
 import 'package:fladder/screens/deluge/get_text.dart';
 import 'package:fladder/screens/deluge/get_widgets.dart';
@@ -229,7 +231,7 @@ class _ResultRowState extends State<ResultRow> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 6,
-              children: [Flexible(child: Text(scopes[scope]!)), const Icon(Icons.expand_more_sharp, size: 16)],
+              children: [Flexible(child: Text(scopes[scope]!)), const Icon(IconsaxPlusLinear.arrow_down_1, size: 16)],
             ),
           ),
         ),

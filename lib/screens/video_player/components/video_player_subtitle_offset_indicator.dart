@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -60,7 +61,7 @@ class _VideoPlayerSubtitleOffsetIndicatorState extends ConsumerState<VideoPlayer
                 mainAxisSize: MainAxisSize.min,
                 spacing: 12,
                 children: [
-                  const Icon(Icons.notes_outlined),
+                  const Icon(IconsaxPlusLinear.textalign_left),
                   Text(_subtitleDelayLabel(context, currentOffset)),
                 ],
               ),

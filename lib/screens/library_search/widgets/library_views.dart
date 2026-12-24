@@ -7,6 +7,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:sliver_tools/sliver_tools.dart';
 
@@ -37,9 +38,9 @@ final libraryViewTypeProvider = StateProvider<LibraryViewTypes>((ref) {
 });
 
 enum LibraryViewTypes {
-  grid(icon: Icons.grid_view_outlined),
-  list(icon: Icons.view_list_outlined),
-  masonry(icon: Icons.dashboard_outlined);
+  grid(icon: IconsaxPlusLinear.grid_2),
+  list(icon: IconsaxPlusLinear.grid_6),
+  masonry(icon: IconsaxPlusLinear.grid_3);
 
   const LibraryViewTypes({required this.icon});
 
@@ -87,7 +88,7 @@ class LibraryViews extends ConsumerWidget {
             .select((value) => value.folderOverwrite.included.firstOrNull?.type is BoxSetModel))) ...{
           ItemActionButton(
             label: Text(context.localized.removeFromCollection),
-            icon: const Icon(Icons.bookmark_remove_outlined),
+            icon: const Icon(IconsaxPlusLinear.archive_slash),
             action: () async {
               await libraryProvider.removeFromCollection(items: [item]);
               if (context.mounted) {
@@ -100,7 +101,7 @@ class LibraryViews extends ConsumerWidget {
             .select((value) => value.folderOverwrite.included.firstOrNull?.type is PlaylistModel))) ...{
           ItemActionButton(
             label: Text(context.localized.removeFromPlaylist),
-            icon: const Icon(Icons.bookmark_remove_outlined),
+            icon: const Icon(IconsaxPlusLinear.archive_minus),
             action: () async {
               await libraryProvider.removeFromPlaylist(items: [item]);
               if (context.mounted) {

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:path/path.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
@@ -212,14 +213,14 @@ abstract class SyncedItem with _$SyncedItem {
 
 extension StatusExtension on TaskStatus {
   IconData get icon => switch (this) {
-        TaskStatus.enqueued => Icons.event_outlined,
-        TaskStatus.running => Icons.arrow_downward_outlined,
-        TaskStatus.complete => Icons.check_circle_outlined,
-        TaskStatus.notFound => Icons.error_outlined,
-        TaskStatus.failed => Icons.cancel_outlined,
-        TaskStatus.canceled => Icons.cancel_outlined,
-        TaskStatus.waitingToRetry => Icons.schedule_outlined,
-        TaskStatus.paused => Icons.pause_circle_outlined,
+        TaskStatus.enqueued => IconsaxPlusLinear.calendar_circle,
+        TaskStatus.running => IconsaxPlusLinear.arrow_down_1,
+        TaskStatus.complete => IconsaxPlusLinear.tick_circle,
+        TaskStatus.notFound => IconsaxPlusLinear.warning_2,
+        TaskStatus.failed => IconsaxPlusLinear.tag_cross,
+        TaskStatus.canceled => IconsaxPlusLinear.tag_cross,
+        TaskStatus.waitingToRetry => IconsaxPlusLinear.clock,
+        TaskStatus.paused => IconsaxPlusLinear.pause_circle,
       };
 
   Color color(BuildContext context) {

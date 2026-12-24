@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
@@ -12,8 +13,8 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 
 enum EpisodeDetailsViewType {
-  list(icon: Icons.view_list_sharp),
-  grid(icon: Icons.grid_view_sharp);
+  list(icon: IconsaxPlusBold.grid_6),
+  grid(icon: IconsaxPlusBold.grid_2);
 
   const EpisodeDetailsViewType({required this.icon});
 

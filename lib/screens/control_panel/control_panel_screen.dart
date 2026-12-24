@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/settings/settings_list_tile.dart';
@@ -99,41 +100,41 @@ class _ControlPanelScreenState extends ConsumerState<ControlPanelScreen> {
               subLabel: Text(context.localized.dashboardDesc),
               autoFocus: true,
               selected: containsRoute(const ControlDashboardRoute()),
-              icon: Icons.account_tree_outlined,
+              icon: IconsaxPlusLinear.data_2,
               onTap: () => navigateTo(const ControlDashboardRoute()),
             ),
             SettingsListTile(
               label: Text(context.localized.server),
               subLabel: Text(context.localized.controlPanelServerDesc),
               selected: containsRoute(const ControlServerRoute()),
-              icon: Icons.badge_outlined,
+              icon: IconsaxPlusLinear.barcode,
               onTap: () => navigateTo(const ControlServerRoute()),
             ),
             SettingsListTile(
               label: Text(context.localized.users),
               selected: containsRoute(const ControlUsersRoute()),
-              icon: Icons.person_outlined,
+              icon: IconsaxPlusLinear.user,
               onTap: () => navigateTo(const ControlUsersRoute()),
             ),
             SettingsLabelDivider(label: context.localized.library(2)),
             SettingsListTile(
               label: Text(context.localized.library(2)),
               selected: containsRoute(const ControlLibrariesRoute()),
-              icon: Icons.book_outlined,
+              icon: IconsaxPlusLinear.book,
               onTap: () => navigateTo(const ControlLibrariesRoute()),
             ),
             SettingsListTile(
               label: Text(context.localized.liveTV),
               subLabel: Text(context.localized.liveTvManageTunersEpg),
               selected: containsRoute(const ControlLiveTvRoute()),
-              icon: Icons.play_circle_outlined,
+              icon: IconsaxPlusLinear.video_circle,
               onTap: () => navigateTo(const ControlLiveTvRoute()),
             ),
             SettingsLabelDivider(label: context.localized.advanced),
             SettingsListTile(
               label: Text(context.localized.plannedTasks),
               selected: containsRoute(const ControlActiveTasksRoute()),
-              icon: Icons.timer_outlined,
+              icon: IconsaxPlusLinear.timer_1,
               onTap: () => navigateTo(const ControlActiveTasksRoute()),
             ),
           ],

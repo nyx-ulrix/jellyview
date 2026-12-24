@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/providers/control_panel/control_users_provider.dart';
@@ -57,7 +58,7 @@ class ControlUsersPage extends ConsumerWidget {
                         );
                       },
                       label: Text(context.localized.generateLoginLink(user.name)),
-                      icon: const Icon(Icons.qr_code_sharp),
+                      icon: const Icon(Icons.qr_code),
                     ),
                     ItemActionButton(
                       action: user.id == ref.read(userProvider)?.id
@@ -77,7 +78,7 @@ class ControlUsersPage extends ConsumerWidget {
                               );
                             },
                       label: Text(context.localized.delete),
-                      icon: const Icon(Icons.person_remove_sharp),
+                      icon: const Icon(IconsaxPlusBold.profile_delete),
                     ),
                   ];
                   return FocusButton(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
@@ -36,19 +37,19 @@ enum HomeTabs {
   const HomeTabs();
 
   IconData get icon => switch (this) {
-        HomeTabs.dashboard => Icons.home_outlined,
-        HomeTabs.library => Icons.book_outlined,
-        HomeTabs.favorites => Icons.favorite_border_outlined,
-        HomeTabs.get => Icons.add_circle_outline_sharp,
-        HomeTabs.sync => Icons.download_for_offline_outlined,
+        HomeTabs.dashboard => IconsaxPlusLinear.home_1,
+        HomeTabs.library => IconsaxPlusLinear.book,
+        HomeTabs.favorites => IconsaxPlusLinear.heart,
+        HomeTabs.get => IconsaxPlusLinear.add_circle,
+        HomeTabs.sync => IconsaxPlusLinear.arrow_down_2,
       };
 
   IconData get selectedIcon => switch (this) {
-        HomeTabs.dashboard => Icons.home_sharp,
-        HomeTabs.library => Icons.book_sharp,
-        HomeTabs.favorites => Icons.favorite_sharp,
-        HomeTabs.get => Icons.add_circle_sharp,
-        HomeTabs.sync => Icons.download_for_offline_sharp,
+        HomeTabs.dashboard => IconsaxPlusBold.home_1,
+        HomeTabs.library => IconsaxPlusBold.book,
+        HomeTabs.favorites => IconsaxPlusBold.heart,
+        HomeTabs.get => IconsaxPlusBold.add_circle,
+        HomeTabs.sync => IconsaxPlusBold.arrow_down_2,
       };
 
   PageRouteInfo get route => switch (this) {
@@ -118,7 +119,7 @@ class HomeScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.home_outlined),
+              leading: const Icon(IconsaxPlusLinear.home_1),
               title: Text(sheetContext.localized.dashboard),
               onTap: () {
                 Navigator.of(sheetContext).pop();
@@ -128,7 +129,7 @@ class HomeScreen extends ConsumerWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.music_note_outlined),
+              leading: const Icon(IconsaxPlusLinear.music),
               title: Text(context.localized.musicDashboard),
               onTap: () {
                 Navigator.of(sheetContext).pop();
@@ -165,10 +166,10 @@ class HomeScreen extends ConsumerWidget {
               return DestinationModel(
                 label: context.localized.navigationDashboard,
                 icon: Icon(
-                  isMusicDashboardMode ? Icons.album_outlined : Icons.home_outlined,
+                  isMusicDashboardMode ? IconsaxPlusLinear.music_circle : IconsaxPlusLinear.home_1,
                 ),
                 selectedIcon: Icon(
-                  isMusicDashboardMode ? Icons.album_sharp : Icons.home_sharp,
+                  isMusicDashboardMode ? IconsaxPlusBold.music_circle : IconsaxPlusBold.home_1,
                 ),
                 route: const DashboardRoute(),
                 action: () => e.navigate(context),
@@ -193,7 +194,7 @@ class HomeScreen extends ConsumerWidget {
                   title: context.localized.filter(0),
                   key: Key(e.name.capitalize()),
                   onPressed: () => context.router.navigate(LibrarySearchRoute(favourites: true)),
-                  child: const Icon(Icons.manage_search_outlined),
+                  child: const Icon(IconsaxPlusLinear.heart_search),
                 ),
                 action: () => e.navigate(context),
               );
@@ -244,7 +245,7 @@ class HomeScreen extends ConsumerWidget {
                     title: context.localized.search,
                     key: Key(e.name.capitalize()),
                     onPressed: () => context.router.navigate(LibrarySearchRoute()),
-                    child: const Icon(Icons.search_outlined),
+                    child: const Icon(IconsaxPlusLinear.search_status),
                   ),
                 );
               }

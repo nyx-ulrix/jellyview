@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:auto_route/annotations.dart';
 import 'package:flutter_blurhash/flutter_blurhash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/photo_queue_source.dart';
@@ -268,7 +269,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> with Widg
                       style:
                           IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
                       onPressed: viewer.next,
-                      icon: const Icon(Icons.arrow_right_sharp),
+                      icon: const Icon(IconsaxPlusBold.arrow_right_1),
                     ),
                   ),
                 ),
@@ -291,7 +292,7 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> with Widg
                       style:
                           IconButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
                       onPressed: viewer.previous,
-                      icon: const Icon(Icons.arrow_left_sharp),
+                      icon: const Icon(IconsaxPlusBold.arrow_left),
                     ),
                   ),
                 ),
@@ -340,8 +341,8 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> with Widg
               child: AnimatedVisibilityIcon(
                 key: Key(currentPhoto.id),
                 isFilled: currentPhoto.userData.isFavourite,
-                filledIcon: Icons.favorite_sharp,
-                outlinedIcon: Icons.favorite_border_outlined,
+                filledIcon: IconsaxPlusBold.heart,
+                outlinedIcon: IconsaxPlusLinear.heart,
               ),
             ),
           ),

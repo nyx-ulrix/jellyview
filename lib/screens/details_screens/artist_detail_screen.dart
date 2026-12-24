@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/artist_model.dart';
 import 'package:fladder/models/playback/playback_queue_source.dart';
@@ -105,13 +106,13 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
                       await current.playLatestTracks(detailsContext, ref, shuffleEnabled: false);
                     },
                     selected: true,
-                    icon: Icons.play_arrow_sharp,
+                    icon: IconsaxPlusBold.play,
                   ),
                   SelectableIconButton(
                     onPressed: () async {
                       await current.playLatestTracks(detailsContext, ref, shuffleEnabled: true);
                     },
-                    icon: Icons.shuffle_outlined,
+                    icon: IconsaxPlusLinear.shuffle,
                     label: context.localized.audioPlayerShuffle,
                   ),
                   SelectableIconButton(
@@ -124,7 +125,7 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
                         limit: 200,
                       ),
                     ),
-                    icon: Icons.join_full_outlined,
+                    icon: IconsaxPlusLinear.blend_2,
                     label: context.localized.instantMix,
                   ),
                   SelectableIconButton(
@@ -132,8 +133,8 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
                       await ref.read(userProvider.notifier).setAsFavorite(!isFavourite, artist?.id ?? "");
                     },
                     selected: isFavourite,
-                    selectedIcon: Icons.favorite_sharp,
-                    icon: Icons.favorite_border_outlined,
+                    selectedIcon: IconsaxPlusBold.heart,
+                    icon: IconsaxPlusLinear.heart,
                   ),
                 ],
               ),

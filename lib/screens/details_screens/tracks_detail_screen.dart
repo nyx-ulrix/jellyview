@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/audio_model.dart';
@@ -95,7 +96,7 @@ class _TracksDetailsScreenState extends ConsumerState<TracksDetailsScreen> {
                           Navigator.of(context).pop();
                         },
                   selected: false,
-                  icon: Icons.play_arrow_sharp,
+                  icon: IconsaxPlusBold.play,
                 ),
               ],
             ),

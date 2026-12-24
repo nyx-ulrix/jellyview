@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/theme.dart';
@@ -92,7 +93,7 @@ class _AlphaNumericKeyboardState extends ConsumerState<AlphaNumericKeyboard> {
               child: switch (label) {
                 '⌫' => const Padding(
                     padding: EdgeInsets.all(4),
-                    child: Icon(Icons.backspace_sharp),
+                    child: Icon(Icons.backspace_rounded),
                   ),
                 _ => Text(
                     shift ? label.toUpperCase() : label.toLowerCase(),
@@ -214,15 +215,15 @@ class _AlphaNumericKeyboardState extends ConsumerState<AlphaNumericKeyboard> {
                           child: switch (action) {
                             KeyboardActions.action => Icon(
                                 switch (actionType) {
-                                  TextInputAction.next => Icons.skip_next_sharp,
-                                  TextInputAction.done => Icons.check_sharp,
-                                  TextInputAction.send => Icons.send_sharp,
-                                  _ => Icons.send_sharp,
+                                  TextInputAction.next => IconsaxPlusBold.next,
+                                  TextInputAction.done => Icons.check_rounded,
+                                  TextInputAction.send => IconsaxPlusBold.send_1,
+                                  _ => IconsaxPlusBold.send_1,
                                 },
                                 size: 32,
                               ),
                             _ => switch (action) {
-                                KeyboardActions.shift => const Icon(Icons.keyboard_capslock_sharp, size: 32),
+                                KeyboardActions.shift => const Icon(Icons.keyboard_capslock_rounded, size: 32),
                                 _ => Text(
                                     action.label(context).toUpperCase(),
                                     style:

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/syncing/transcode_download_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
@@ -81,7 +82,7 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
                           ],
                         ),
                       ),
-                      icon: const Icon(Icons.folder_delete_outlined),
+                      icon: const Icon(IconsaxPlusLinear.folder_minus),
                     )
                   : null,
             ),
@@ -139,7 +140,7 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
             ),
           ),
           SettingsListTileEnum(
-            leading: const Icon(Icons.high_quality_outlined),
+            leading: const Icon(IconsaxPlusLinear.video_octagon),
             label: const Text('Download quality'),
             subLabel: const Text('Original keeps the full file. Lower takes less space.'),
             current: clientSettings.transcodeDownloadModel.quality.label,
@@ -154,7 +155,7 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
                 .toList(),
           ),
           SettingsListTile(
-            leading: const Icon(Icons.subtitles_outlined),
+            leading: const Icon(IconsaxPlusLinear.subtitle),
             label: const Text('Include subtitles'),
             subLabel: const Text('Save subtitles with each download'),
             onTap: () => setDownloadSubtitles(ref, !ref.read(downloadSubtitlesProvider)),
@@ -177,7 +178,7 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
             ),
           ),
           SettingsListTile(
-            leading: const Icon(Icons.save_alt_outlined),
+            leading: const Icon(IconsaxPlusLinear.import_1),
             label: const Text("Auto-download next episodes"),
             subLabel: const Text("Keep upcoming episodes of shows you're watching downloaded"),
             onTap: () => ref
@@ -193,14 +194,14 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
           ),
           if (clientSettings.autoDownloadNextEpisodes)
             SettingsListTile(
-              leading: const Icon(Icons.layers_outlined),
+              leading: const Icon(IconsaxPlusLinear.layer),
               label: const Text("Episodes to keep ready"),
               subLabel: const Text("Per show, starting from your next episode"),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.remove_circle_outline_sharp),
+                    icon: const Icon(IconsaxPlusLinear.minus_cirlce),
                     onPressed: clientSettings.autoDownloadEpisodeCount <= 1
                         ? null
                         : () => ref

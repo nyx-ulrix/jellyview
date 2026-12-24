@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/providers/control_panel/control_active_tasks_provider.dart';
@@ -62,7 +63,7 @@ class RefreshGuideButton extends ConsumerWidget {
                   : () {
                       ref.read(controlActiveTasksProvider.notifier).startTask(taskId: refreshGuideTaskId);
                     },
-              icon: Icon(isRunning ? Icons.refresh_sharp : Icons.refresh_outlined),
+              icon: Icon(isRunning ? Icons.refresh_rounded : IconsaxPlusLinear.refresh),
               label: Text(context.localized.refresh),
             ),
           ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fladder/models/account_model.dart';
@@ -26,7 +27,7 @@ class LoginEditUser extends ConsumerWidget {
           if (user.credentials.serverName.isNotEmpty)
             Row(
               children: [
-                const Icon(Icons.dns_sharp),
+                const Icon(Icons.dns_rounded),
                 const SizedBox(width: 8),
                 Text(user.credentials.serverName),
               ],
@@ -34,7 +35,7 @@ class LoginEditUser extends ConsumerWidget {
           if (user.credentials.url.isNotEmpty)
             Row(
               children: [
-                const Icon(Icons.http_sharp),
+                const Icon(Icons.http_rounded),
                 const SizedBox(width: 8),
                 Text(user.credentials.url),
                 if (onTapServer != null) ...{
@@ -44,7 +45,7 @@ class LoginEditUser extends ConsumerWidget {
                       onTapServer?.call(user.credentials.url);
                     },
                     icon: const Icon(
-                      Icons.send_sharp,
+                      Icons.send_rounded,
                     ),
                   )
                 }
@@ -59,7 +60,7 @@ class LoginEditUser extends ConsumerWidget {
           ),
           Row(
             children: [
-              const Icon(Icons.schedule_sharp),
+              const Icon(IconsaxPlusBold.clock),
               const SizedBox(width: 8),
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -90,7 +91,7 @@ class LoginEditUser extends ConsumerWidget {
                     Navigator.of(context).pop();
                   }
                 },
-                icon: const Icon(Icons.remove_sharp),
+                icon: const Icon(Icons.remove_rounded),
                 label: const Text("Remove user"),
               ),
             ),

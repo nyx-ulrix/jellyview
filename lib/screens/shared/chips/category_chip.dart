@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/list_padding.dart';
@@ -39,13 +40,13 @@ class CategoryChip<T> extends StatelessWidget {
     var selection = items.included.isNotEmpty;
     return ExpressiveButton(
       isSelected: selection,
-      icon: selection ? Icon(activeIcon ?? Icons.check_sharp) : null,
+      icon: selection ? Icon(activeIcon ?? IconsaxPlusBold.archive_tick) : null,
       label: Row(
         spacing: 6,
         children: [
           label,
           const Icon(
-            Icons.expand_more_outlined,
+            IconsaxPlusLinear.arrow_down,
             size: 16,
           )
         ],
@@ -79,7 +80,7 @@ class CategoryChip<T> extends StatelessWidget {
                 newEntry = null;
                 onClear!();
               },
-              icon: const Icon(Icons.arrow_back_sharp),
+              icon: const Icon(Icons.arrow_back_rounded),
               label: Text(context.localized.clear),
             )
         ].addInBetween(const SizedBox(width: 6));
@@ -108,7 +109,7 @@ class CategoryChip<T> extends StatelessWidget {
                       newEntry = null;
                       onClear!();
                     },
-                    icon: const Icon(Icons.arrow_back_sharp),
+                    icon: const Icon(Icons.arrow_back_rounded),
                     label: Text(context.localized.clear),
                   )
               ].addInBetween(const SizedBox(width: 6)),

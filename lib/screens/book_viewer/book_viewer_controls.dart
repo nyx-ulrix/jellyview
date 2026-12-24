@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -239,7 +240,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                                             : nextChapter != null
                                                 ? () async => await loadNextBook(nextChapter)
                                                 : null,
-                                        icon: const Icon(Icons.fast_rewind_outlined),
+                                        icon: const Icon(IconsaxPlusLinear.backward),
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -280,7 +281,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                                             : previousChapter != null
                                                 ? () async => await loadNextBook(previousChapter)
                                                 : null,
-                                        icon: const Icon(Icons.fast_forward_outlined),
+                                        icon: const Icon(IconsaxPlusLinear.forward),
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -296,7 +297,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                                       child: IconButton(
                                           onPressed: () => widget.controller
                                               .animateToPage(1, duration: pageAnimDuration, curve: pageAnimCurve),
-                                          icon: const Icon(Icons.fast_rewind_outlined)),
+                                          icon: const Icon(IconsaxPlusLinear.backward)),
                                     ),
                                     IconButton(
                                       onPressed: () {
@@ -317,7 +318,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                                               );
                                             }
                                           : () => FladderSnack.show("No other chapters", context: context),
-                                      icon: const Icon(Icons.bookmark_outlined),
+                                      icon: const Icon(IconsaxPlusLinear.bookmark_2),
                                     )
                                   ],
                                 ),
@@ -334,7 +335,7 @@ class _BookViewerControlsState extends ConsumerState<BookViewerControls> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.menu_book_sharp),
+                                Icon(Icons.menu_book_rounded),
                                 SizedBox(width: 8),
                                 Text("Unable to load book"),
                               ],

@@ -44,7 +44,7 @@ class TunerHostEditDialog extends ConsumerWidget {
             if (!state.isEditMode) ...[
               FilledButton.icon(
                 onPressed: () => _discoverDevices(context, ref),
-                icon: const Icon(Icons.search_sharp),
+                icon: const Icon(Icons.search),
                 label: Text(context.localized.detectDevices),
               ),
               const SizedBox(height: 16),

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/credentials_model.dart';
 import 'package:fladder/providers/discovery_provider.dart';
@@ -48,7 +49,7 @@ class DiscoverServersWidget extends ConsumerWidget {
                 style: context.textTheme.bodyLarge,
               ),
               const Spacer(),
-              const Opacity(opacity: 0.65, child: Icon(Icons.bookmark_outlined, size: 16)),
+              const Opacity(opacity: 0.65, child: Icon(IconsaxPlusLinear.bookmark, size: 16)),
             ],
           ),
           const SizedBox(height: 4),
@@ -71,7 +72,7 @@ class DiscoverServersWidget extends ConsumerWidget {
                 style: context.textTheme.bodyLarge,
               ),
               const Spacer(),
-              const Opacity(opacity: 0.65, child: Icon(Icons.podcasts_sharp, size: 16)),
+              const Opacity(opacity: 0.65, child: Icon(IconsaxPlusBold.airdrop, size: 16)),
             ],
           ),
           const SizedBox(height: 4),
@@ -164,7 +165,7 @@ class _LocalNetworkPermissionButtonState extends State<_LocalNetworkPermissionBu
                   dimension: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Icon(_permissionDenied ? Icons.settings_sharp : Icons.lock_open_sharp),
+              : Icon(_permissionDenied ? Icons.settings : Icons.lock_open),
           label: Text(
             _permissionDenied ? context.localized.openSettings : context.localized.requestPermission,
           ),
@@ -197,7 +198,7 @@ class _ServerInfoCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Icon(
-                    Icons.dns_sharp,
+                    IconsaxPlusBold.driver,
                     color: Theme.of(context).colorScheme.onPrimaryContainer,
                   ),
                 ),
@@ -220,7 +221,7 @@ class _ServerInfoCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.edit_outlined, size: 16)
+              const Icon(IconsaxPlusLinear.edit_2, size: 16)
             ].addInBetween(const SizedBox(width: 12)),
           ),
         ),

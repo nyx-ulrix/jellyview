@@ -6,6 +6,7 @@ import 'package:fladder/providers/arguments_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_helper_desktop.dart'
     if (dart.library.html) 'package:fladder/widgets/full_screen_helpers/full_screen_helper_web.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 final FullScreenHelper fullScreenHelper = FullScreenHelper.instantiate();
 
@@ -24,7 +25,7 @@ class FullScreenButton extends ConsumerWidget {
     return IconButton(
       onPressed: () => fullScreenHelper.toggleFullScreen(ref),
       icon: Icon(
-        fullScreen ? Icons.picture_in_picture_alt_outlined : Icons.open_in_full_outlined,
+        fullScreen ? IconsaxPlusLinear.screenmirroring : IconsaxPlusLinear.maximize_4,
       ),
     );
   }

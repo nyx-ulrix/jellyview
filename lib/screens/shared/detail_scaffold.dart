@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:palette_generator_master/palette_generator_master.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -448,7 +449,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                     message: context.localized.refresh,
                                     child: IconButton(
                                       onPressed: () => context.refreshData(),
-                                      icon: const Icon(Icons.refresh_outlined),
+                                      icon: const Icon(IconsaxPlusLinear.refresh),
                                     ),
                                   ),
                                 if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.single ||
@@ -466,7 +467,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                       message: context.localized.home,
                                       child: IconButton(
                                         onPressed: () => context.navigateTo(const DashboardRoute()),
-                                        icon: const Icon(Icons.home_outlined),
+                                        icon: const Icon(IconsaxPlusLinear.home),
                                       )),
                               ],
                             ),

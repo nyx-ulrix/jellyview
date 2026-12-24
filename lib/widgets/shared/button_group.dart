@@ -37,7 +37,7 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
             child: ExpressiveButton(
               isSelected: isSelected,
               label: option.child,
-              icon: isSelected ? option.selected ?? const Icon(Icons.check_sharp) : option.icon,
+              icon: isSelected ? option.selected ?? const Icon(Icons.check_rounded) : option.icon,
               onPressed: () {
                 final newSet = Set<T>.from(selectedValues);
                 if (multiSelection) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:square_progress_indicator/square_progress_indicator.dart';
 
 import 'package:fladder/models/boxset_model.dart';
@@ -62,7 +63,7 @@ class _AddToCollectionState extends ConsumerState<AddToCollection> {
                 ),
               IconButton(
                 onPressed: () => ref.read(provider.notifier).setItems(widget.items),
-                icon: const Icon(Icons.refresh_outlined),
+                icon: const Icon(IconsaxPlusLinear.refresh),
               )
             ],
           ),
@@ -90,7 +91,7 @@ class _AddToCollectionState extends ConsumerState<AddToCollection> {
                           setState(() => controller.text = '');
                         }
                       : null,
-                  icon: const Icon(Icons.add_sharp)),
+                  icon: const Icon(Icons.add_rounded)),
             ],
           ),
           if (collectionProvider.isLoading && collectionProvider.collections.isEmpty) const CircularProgressIndicator(),

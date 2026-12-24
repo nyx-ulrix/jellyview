@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:overflow_view/overflow_view.dart';
 
 import 'package:fladder/models/items/audio_model.dart';
@@ -16,7 +17,6 @@ import 'package:fladder/widgets/navigation_scaffold/components/shared/player_bar
 import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
 import 'package:fladder/widgets/shared/theme_overwrite.dart';
 import 'package:fladder/wrappers/media_control_wrapper.dart';
 
@@ -174,15 +174,18 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                               ),
                               IconButton(
                                 onPressed: () => ref.read(videoPlayerProvider).skipToPrevious(),
-                                icon: const Icon(Icons.skip_previous_sharp),
+                                icon: const Icon(IconsaxPlusBold.previous),
                               ),
-                              PlayPauseButton(
-                                playing: playbackState.playing,
+                              IconButton(
                                 onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
+                                iconSize: 32,
+                                icon: playbackState.playing
+                                    ? const AppIcon(AppGlyph.pause)
+                                    : const AppIcon(AppGlyph.play),
                               ),
                               IconButton(
                                 onPressed: () => ref.read(videoPlayerProvider).skipToNext(),
-                                icon: const Icon(Icons.skip_next_sharp),
+                                icon: const Icon(IconsaxPlusBold.next),
                               ),
                             ],
                           ),
@@ -205,9 +208,10 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                               ? const AppIcon(AppGlyph.heart)
                               : const AppIcon(AppGlyph.heartOutline),
                         ),
-                        PlayPauseButton(
-                          playing: playbackState.playing,
+                        IconButton(
                           onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
+                          iconSize: 32,
+                          icon: playbackState.playing ? const AppIcon(AppGlyph.pause) : const AppIcon(AppGlyph.play),
                         ),
                       },
                       if (viewSize > ViewSize.phone)
@@ -219,7 +223,7 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                                 onPressed: () =>
                                     ref.read(videoPlayerProvider).setShuffleEnabled(!playbackState.shuffleEnabled),
                                 icon: Icon(
-                                  Icons.shuffle_sharp,
+                                  IconsaxPlusBold.shuffle,
                                   color: playbackState.shuffleEnabled
                                       ? Theme.of(context).colorScheme.primary
                                       : Theme.of(context).colorScheme.onSurface.withAlpha(125),
@@ -230,8 +234,8 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                                     ref.read(videoPlayerProvider).setAudioRepeatMode(playbackState.repeatMode.next),
                                 icon: Icon(
                                   playbackState.repeatMode == AudioRepeatMode.one
-                                      ? Icons.repeat_one_sharp
-                                      : Icons.repeat_sharp,
+                                      ? IconsaxPlusBold.repeate_one
+                                      : IconsaxPlusBold.repeate_music,
                                   color: playbackState.repeatMode == AudioRepeatMode.off
                                       ? Theme.of(context).colorScheme.onSurface.withAlpha(125)
                                       : Theme.of(context).colorScheme.primary,
@@ -246,7 +250,7 @@ class MusicFloatingPlayerBarContent extends ConsumerWidget {
                                     ref.read(videoPlayerProvider).setVolume(volume);
                                   },
                                   icon: Icon(
-                                    playerVolume == 0 ? Icons.volume_off_sharp : Icons.volume_up_sharp,
+                                    playerVolume == 0 ? IconsaxPlusBold.volume_cross : IconsaxPlusBold.volume_high,
                                   ),
                                 ),
                               Flexible(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/screens/shared/animated_fade_size.dart';
@@ -99,7 +100,7 @@ class MediaPlayButton extends ConsumerWidget {
                     child: Container(
                       color: scheme.primaryContainer,
                       padding: const EdgeInsets.all(12),
-                      child: Icon(Icons.replay_sharp, color: scheme.onPrimaryContainer),
+                      child: Icon(IconsaxPlusBold.refresh, color: scheme.onPrimaryContainer),
                     ),
                   ),
               ],

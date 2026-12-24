@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart' as jelly;
 import 'package:fladder/models/library_filter_model.dart';
@@ -153,7 +154,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with SingleTicker
                             ElevatedButton.icon(
                               onPressed: () => showRefreshPopup(context, selectedView.id, selectedView.name),
                               label: Text(context.localized.scanLibrary),
-                              icon: const Icon(Icons.refresh_outlined),
+                              icon: const Icon(IconsaxPlusLinear.refresh),
                             ),
                           ],
                         ),
@@ -286,7 +287,7 @@ class LibraryRow extends ConsumerWidget {
           ),
           ItemActionButton(
             label: Text(context.localized.scanLibrary),
-            icon: const Icon(Icons.refresh_outlined),
+            icon: const Icon(IconsaxPlusLinear.refresh),
             action: () => showRefreshPopup(context, view.id, view.name),
           ),
           ...?viewActions?.call(view),

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/models/boxset_model.dart';
@@ -183,17 +184,17 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
     List<ItemAction> menuActions = [
       ItemActionButton(
         label: Text(context.localized.itemCount(librarySearchResults.totalItemCount)),
-        icon: const Icon(Icons.description_sharp),
+        icon: const Icon(IconsaxPlusBold.document_1),
       ),
       ItemActionButton(
         label: Text(context.localized.forceRefresh),
         action: () => refreshKey.currentState?.show(),
-        icon: const Icon(Icons.refresh_outlined),
+        icon: const Icon(IconsaxPlusLinear.refresh),
       ),
       ItemActionButton(
         label: Text(context.localized.filter(2)),
         action: () => showSavedFilters(context, uniqueKey),
-        icon: const Icon(Icons.tune_outlined),
+        icon: const Icon(IconsaxPlusLinear.filter_edit),
       ),
       ItemActionButton(
         label: Text(context.localized.selectViewType),
@@ -306,7 +307,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
       final shuffleButton = ItemActionButton(
         action: () => playLibrary(true),
         label: Text(context.localized.libraryShuffleAndPlayItems),
-        icon: const Icon(Icons.shuffle_sharp),
+        icon: const Icon(IconsaxPlusBold.shuffle),
       );
 
       final hasSelection = librarySearchResults.selectedPosters.isNotEmpty;
@@ -326,7 +327,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                 ).push(context);
               },
               label: Text(context.localized.openSelected),
-              icon: const Icon(Icons.folder_open_outlined),
+              icon: const Icon(IconsaxPlusLinear.folder_open),
             ),
           ItemActionDivider(),
           ItemActionButton(
@@ -344,9 +345,9 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                           .labelMedium
                           ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
                     ),
-                    child: const Icon(Icons.category_outlined),
+                    child: const Icon(IconsaxPlusLinear.category_2),
                   )
-                : const Icon(Icons.category_outlined),
+                : const Icon(IconsaxPlusLinear.category_2),
           ),
           ItemActionDivider(),
           ItemActionButton(
@@ -357,7 +358,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
           ItemActionButton(
             action: () => libraryProvider.selectAll(false),
             label: Text(context.localized.clearSelection),
-            icon: const Icon(Icons.remove_circle_outline_sharp),
+            icon: const Icon(IconsaxPlusLinear.minus_cirlce),
           ),
           ItemActionDivider(),
           ItemActionButton(
@@ -368,7 +369,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                   }
                 : null,
             label: Text(context.localized.addAsFavorite),
-            icon: const Icon(Icons.favorite_border_outlined),
+            icon: const Icon(IconsaxPlusLinear.heart_add),
           ),
           ItemActionButton(
             action: hasSelection
@@ -378,7 +379,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                   }
                 : null,
             label: Text(context.localized.removeAsFavorite),
-            icon: const Icon(Icons.heart_broken_outlined),
+            icon: const Icon(IconsaxPlusLinear.heart_remove),
           ),
           ItemActionButton(
             action: hasSelection
@@ -414,7 +415,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                       color: Theme.of(context).colorScheme.onPrimary, borderRadius: BorderRadius.circular(6)),
                   child: const Padding(
                     padding: EdgeInsets.all(3.0),
-                    child: Icon(Icons.bookmark_remove_outlined, size: 20),
+                    child: Icon(IconsaxPlusLinear.save_remove, size: 20),
                   ),
                 )),
           if (librarySearchResults.folderOverwrite.included.firstOrNull is PlaylistModel)
@@ -426,7 +427,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                     }
                   : null,
               label: Text(context.localized.removeFromPlaylist),
-              icon: const Icon(Icons.bookmark_remove_outlined),
+              icon: const Icon(IconsaxPlusLinear.save_remove),
             ),
           ItemActionButton(
             action: hasSelection
@@ -437,7 +438,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                 : null,
             label: Text(context.localized.addToCollection),
             icon: const Icon(
-              Icons.bookmark_add_outlined,
+              IconsaxPlusLinear.save_add,
               size: 20,
             ),
           ),
@@ -449,7 +450,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                   }
                 : null,
             label: Text(context.localized.addToPlaylist),
-            icon: const Icon(Icons.bookmark_add_outlined),
+            icon: const Icon(IconsaxPlusLinear.save_add),
           ),
         ];
       } else {
@@ -462,7 +463,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
               libraryProvider.toggleSelectMode();
             },
             label: Text(context.localized.select),
-            icon: const Icon(Icons.category_outlined),
+            icon: const Icon(IconsaxPlusLinear.category_2),
           ),
           ItemActionDivider(),
           ItemActionButton(
@@ -483,7 +484,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
               }
             },
             label: Text(context.localized.sortBy),
-            icon: const Icon(Icons.sort_outlined),
+            icon: const Icon(IconsaxPlusLinear.sort),
           ),
           if (librarySearchResults.hasActiveFilters) ...{
             ItemActionButton(
@@ -491,7 +492,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                 disableFilters(librarySearchResults, libraryProvider);
               },
               label: Text(context.localized.disableFilters),
-              icon: const Icon(Icons.filter_alt_off_outlined),
+              icon: const Icon(IconsaxPlusLinear.filter_remove),
             ),
           },
           if (librarySearchResults.activePosters.isNotEmpty)
@@ -501,7 +502,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
               },
               label: Text(context.localized.selectRandom),
               icon: const Icon(
-                Icons.tune_sharp,
+                IconsaxPlusBold.slider_vertical,
               ),
             ),
         ];
@@ -788,7 +789,7 @@ class LibraryAppBar extends ConsumerWidget {
                               ? PopupMenuButton(
                                   tooltip: context.localized.library(1),
                                   icon: Icon(librarySearchResults.folderOverwrite.included.firstOrNull?.type.icon ??
-                                      Icons.description_outlined),
+                                      IconsaxPlusLinear.document),
                                   itemBuilder: (context) => menuActions.toList().popupMenuItems(useIcons: true),
                                 )
                               : IconButton(
@@ -810,7 +811,7 @@ class LibraryAppBar extends ConsumerWidget {
                                     padding: const EdgeInsets.all(6),
                                     child: Icon(
                                       librarySearchResults.folderOverwrite.included.firstOrNull?.type.icon ??
-                                          Icons.description_outlined,
+                                          IconsaxPlusLinear.document,
                                       color: librarySearchResults
                                                   .folderOverwrite.included.firstOrNull?.userData.isFavourite ==
                                               true
@@ -848,7 +849,7 @@ class LibraryAppBar extends ConsumerWidget {
                               onPressed: () => scrollController.animateTo(0,
                                   duration: const Duration(milliseconds: 500), curve: Curves.easeInOutCubic),
                               icon: const Icon(
-                                Icons.arrow_upward_outlined,
+                                IconsaxPlusLinear.arrow_up,
                               ),
                             ),
                           )

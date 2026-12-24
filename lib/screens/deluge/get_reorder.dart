@@ -286,7 +286,7 @@ class _Grip extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                   border: Border.all(width: 3, color: focus.hasFocus ? colors.onPrimaryContainer : Colors.transparent),
                 ),
-                child: Icon(Icons.drag_indicator_sharp, color: colors.onSurfaceVariant),
+                child: Icon(Icons.drag_indicator_rounded, color: colors.onSurfaceVariant),
               ),
             ),
           ),

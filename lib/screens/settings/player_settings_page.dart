@@ -343,7 +343,7 @@ class _PlayerSettingsPageState extends ConsumerState<PlayerSettingsPage> {
                   Text("Amplify quiet audio beyond 100%", style: Theme.of(context).textTheme.bodyMedium),
                   Row(
                     children: [
-                      const Icon(Icons.volume_up_sharp),
+                      const Icon(Icons.volume_up_rounded),
                       Expanded(
                         child: FladderSlider(
                           min: 1.0,

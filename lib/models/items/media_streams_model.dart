@@ -95,7 +95,7 @@ class MediaStreamsModel {
     return DefaultVideoInformationBox(
       onTap: onTap,
       child: Icon(
-        subStreams.isNotEmpty ? Icons.subtitles_sharp : Icons.subtitles_off_outlined,
+        subStreams.isNotEmpty ? Icons.subtitles_rounded : Icons.subtitles_off_outlined,
       ),
     );
   }

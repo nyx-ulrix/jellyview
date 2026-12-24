@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart' as dto;
 import 'package:fladder/models/item_base_model.dart';
@@ -37,7 +38,6 @@ import 'package:fladder/widgets/shared/clickable_text.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
 import 'package:fladder/widgets/shared/theme_overwrite.dart';
 import 'package:fladder/wrappers/media_control_wrapper.dart';
 
@@ -299,9 +299,9 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                     child: FladderImage(
                       image: artwork,
                       fit: BoxFit.cover,
-                      placeHolder: const Center(child: Icon(Icons.music_note_sharp, size: 20)),
+                      placeHolder: const Center(child: Icon(Icons.music_note_rounded, size: 20)),
                       imageErrorBuilder: (context, error, stack) =>
-                          const Center(child: Icon(Icons.music_note_sharp, size: 20)),
+                          const Center(child: Icon(Icons.music_note_rounded, size: 20)),
                     ),
                   ),
                 ),
@@ -331,7 +331,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                 ),
                 if (canCollapseLyrics)
                   Icon(
-                    Icons.expand_more_sharp,
+                    Icons.expand_more_rounded,
                     color: Theme.of(context).colorScheme.primary,
                   ),
               ],
@@ -412,7 +412,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                 if (canRemove)
                   ItemActionButton(
                     label: Text(context.localized.removeFromQueue),
-                    icon: const Icon(Icons.remove_circle_outline_sharp),
+                    icon: const Icon(IconsaxPlusLinear.minus_cirlce),
                     action: removeItem,
                   ),
                 ItemActionButton(
@@ -442,9 +442,9 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
               child: FladderImage(
                 image: item.images?.primary,
                 fit: BoxFit.cover,
-                placeHolder: const Center(child: Icon(Icons.music_note_sharp, size: 20)),
+                placeHolder: const Center(child: Icon(Icons.music_note_rounded, size: 20)),
                 imageErrorBuilder: (context, error, stack) =>
-                    const Center(child: Icon(Icons.music_note_sharp, size: 20)),
+                    const Center(child: Icon(Icons.music_note_rounded, size: 20)),
               ),
             ),
             title: Text(
@@ -460,7 +460,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            trailing: isCurrent ? Icon(Icons.play_arrow_sharp, color: Theme.of(context).colorScheme.primary) : null,
+            trailing: isCurrent ? Icon(Icons.play_arrow_rounded, color: Theme.of(context).colorScheme.primary) : null,
           ),
         );
       }
@@ -503,7 +503,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                             playSelected: ref.read(videoPlayerProvider.notifier).playAudioQueueItem,
                           );
                         },
-                        icon: const Icon(Icons.view_agenda_outlined),
+                        icon: const Icon(IconsaxPlusLinear.row_vertical),
                       ),
                   ],
                 ),
@@ -530,14 +530,14 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
               child: Column(
                 children: [
                   sectionHeader(
-                    icon: Icons.queue_music_sharp,
+                    icon: IconsaxPlusBold.music_playlist,
                     title: context.localized.upNext,
                     trailing: IconButton(
                       tooltip: context.localized.clear,
                       onPressed: () async {
                         await ref.read(videoPlayerProvider.notifier).clearTemporaryQueue();
                       },
-                      icon: const Icon(Icons.clear_all_sharp),
+                      icon: const Icon(Icons.clear_all_rounded),
                     ),
                   ),
                   ...nextUpItems.map(
@@ -712,7 +712,7 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
                           children: [
                             IconButton(
                               onPressed: () => closeFullScreen(force: true),
-                              icon: const Icon(Icons.expand_more_outlined),
+                              icon: const Icon(IconsaxPlusLinear.arrow_down),
                             ),
                             if (AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer)
                               const VideoVolumeSlider()
@@ -1015,7 +1015,7 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
             Tooltip(
               message: context.localized.audioPlayerShuffle,
               child: IconButton.outlined(
-                icon: const Icon(Icons.shuffle_sharp),
+                icon: const Icon(IconsaxPlusBold.shuffle),
                 isSelected: playback.shuffleEnabled,
                 iconSize: 26,
                 onPressed: () => ref.read(videoPlayerProvider).setShuffleEnabled(!playback.shuffleEnabled),
@@ -1032,16 +1032,16 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
                 children: [
                   IconButton(
                     onPressed: () => ref.read(videoPlayerProvider).skipToPrevious(),
-                    icon: const Icon(Icons.skip_previous_sharp),
+                    icon: const Icon(IconsaxPlusBold.previous),
                   ),
-                  PlayPauseButton(
-                    playing: playback.playing,
-                    size: 60,
+                  IconButton(
                     onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
+                    iconSize: 42,
+                    icon: playback.playing ? const AppIcon(AppGlyph.pause) : const AppIcon(AppGlyph.play),
                   ),
                   IconButton(
                     onPressed: () => ref.read(videoPlayerProvider).skipToNext(),
-                    icon: const Icon(Icons.skip_next_sharp),
+                    icon: const Icon(IconsaxPlusBold.next),
                   ),
                 ],
               ),
@@ -1053,7 +1053,9 @@ class _AudioPlayerControlsState extends ConsumerState<_AudioPlayerControls> {
                         ? context.localized.audioPlayerRepeatOne
                         : context.localized.audioPlayerRepeatAll,
                 child: IconButton.outlined(
-                  icon: Icon(playback.repeatMode == AudioRepeatMode.one ? Icons.repeat_one_sharp : Icons.repeat_sharp),
+                  icon: Icon(playback.repeatMode == AudioRepeatMode.one
+                      ? IconsaxPlusBold.repeate_one
+                      : IconsaxPlusBold.repeate_music),
                   isSelected: playback.repeatMode != AudioRepeatMode.off,
                   iconSize: 26,
                   onPressed: () {

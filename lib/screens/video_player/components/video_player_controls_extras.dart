@@ -28,7 +28,7 @@ class ChapterButton extends ConsumerWidget {
                 ),
           );
         },
-        icon: const Icon(Icons.toc_sharp),
+        icon: const Icon(Icons.toc_rounded),
         label: Text(context.localized.chapter(currentChapters!.length)),
       );
     } else {
@@ -62,7 +62,7 @@ class OpenQueueButton extends ConsumerWidget {
               );
             }
           : null,
-      icon: const Icon(Icons.view_list_sharp),
+      icon: const Icon(Icons.view_list_rounded),
     );
   }
 }
@@ -101,7 +101,7 @@ class SkipSegmentButton extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(context.localized.skipButtonLabel(segment!.type.label(context))),
-                      const Icon(Icons.skip_next_sharp)
+                      const Icon(Icons.skip_next_rounded)
                     ],
                   ),
                 ),

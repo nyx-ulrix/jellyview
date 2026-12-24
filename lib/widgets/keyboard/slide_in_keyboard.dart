@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/screens/shared/animated_fade_size.dart';
 import 'package:fladder/util/focus_provider.dart';
@@ -244,7 +245,7 @@ class _CustomKeyboardViewState extends State<_CustomKeyboardView> {
                   onPressed: () => internalTextField.requestFocus(),
                   tooltip: context.localized.openImeKeyboard,
                   icon: const Icon(
-                    Icons.keyboard_sharp,
+                    IconsaxPlusBold.keyboard_open,
                   ),
                 )
               ],
@@ -319,7 +320,7 @@ class _SearchResults extends StatelessWidget {
                             mainAxisSize: MainAxisSize.max,
                             spacing: 8,
                             children: [
-                              const Icon(Icons.arrow_forward_outlined),
+                              const Icon(IconsaxPlusLinear.arrow_right),
                               Flexible(
                                 child: Text(
                                   result,
@@ -343,7 +344,7 @@ class _SearchResults extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 8,
                 children: [
-                  const Icon(Icons.search_outlined),
+                  const Icon(IconsaxPlusLinear.search_status_1),
                   Text(
                     context.localized.noResults,
                     style: Theme.of(context).textTheme.titleLarge,

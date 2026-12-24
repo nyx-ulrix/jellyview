@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/screens/shared/flat_button.dart';
 
@@ -42,7 +43,7 @@ class StickyHeaderTextState extends ConsumerState<StickyHeaderText> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8).copyWith(bottom: 4),
                 child: Icon(
-                  Icons.chevron_right_outlined,
+                  IconsaxPlusLinear.arrow_right_3,
                   size: 18,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

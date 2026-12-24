@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:iconsax_plus/iconsax_plus.dart';
+
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/screens/shared/passcode_input.dart';
@@ -17,7 +19,7 @@ Future<void> showAuthOptionsDialogue(
     context: context,
     builder: (context) => AlertDialog(
       scrollable: true,
-      icon: const Icon(Icons.lock_sharp),
+      icon: const Icon(IconsaxPlusBold.lock_1),
       title: Text(context.localized.appLockTitle(currentUser.name)),
       actionsOverflowDirection: VerticalDirection.down,
       actions: availableOptions

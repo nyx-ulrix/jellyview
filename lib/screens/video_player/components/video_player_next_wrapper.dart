@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -21,7 +22,7 @@ import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/shared/player_bar_shared.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/progress_floating_button.dart';
 
 class VideoPlayerNextWrapper extends ConsumerStatefulWidget {
@@ -273,13 +274,13 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
                                     IconButton(
                                       onPressed: () => hideNextUp(),
                                       tooltip: context.localized.resumeVideo,
-                                      icon: const Icon(Icons.open_in_full_sharp),
+                                      icon: const Icon(IconsaxPlusBold.maximize_4),
                                     ),
                                     const SizedBox(width: 8),
                                     IconButton(
                                       onPressed: () => closePlayer(),
                                       tooltip: context.localized.closeVideo,
-                                      icon: const Icon(Icons.close_sharp),
+                                      icon: const Icon(Icons.close_rounded),
                                     ),
                                   ],
                                 ),
@@ -441,12 +442,15 @@ class _SimpleControls extends ConsumerWidget {
     return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PlayPauseButton(playing: isPlaying, onPressed: () => player.playOrPause()),
+          IconButton(
+            onPressed: () => player.playOrPause(),
+            icon: AppIcon(isPlaying ? AppGlyph.pause : AppGlyph.play),
+          ),
           if (skip != null)
             IconButton(
               onPressed: skip,
               tooltip: context.localized.playNextVideo,
-              icon: const Icon(Icons.skip_next_sharp),
+              icon: const Icon(IconsaxPlusBold.next),
             )
         ].addInBetween(const SizedBox(width: 4)));
   }

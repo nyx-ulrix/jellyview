@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:iconsax_plus/iconsax_plus.dart';
+
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/list_extensions.dart';
 
@@ -66,7 +68,7 @@ class SortableItemList<T> extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.expand_less_sharp),
+                          icon: const Icon(IconsaxPlusBold.arrow_up_1),
                           onPressed: index > 0
                               ? () {
                                   final updatedList = List<T>.from(items);
@@ -78,7 +80,7 @@ class SortableItemList<T> extends StatelessWidget {
                               : null,
                         ),
                         IconButton(
-                          icon: const Icon(Icons.expand_more_sharp),
+                          icon: const Icon(IconsaxPlusBold.arrow_down),
                           onPressed: index < items.length - 1
                               ? () {
                                   final updatedList = List<T>.from(items);
@@ -93,7 +95,7 @@ class SortableItemList<T> extends StatelessWidget {
                           ReorderableDragStartListener(
                             index: index,
                             enabled: !bigDragHandles,
-                            child: const Icon(Icons.drag_handle_sharp),
+                            child: const Icon(IconsaxPlusBold.settings),
                           ),
                         const SizedBox(width: 16),
                       ],

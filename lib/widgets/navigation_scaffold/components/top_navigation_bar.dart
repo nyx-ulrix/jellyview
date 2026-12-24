@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
@@ -218,7 +219,7 @@ class TopNavigationBar extends ConsumerWidget {
                             NavigationButton(
                               label: context.localized.settings,
                               selected: currentLocation.contains(const SettingsRoute().routeName),
-                              selectedIcon: const Icon(Icons.settings_sharp),
+                              selectedIcon: const Icon(IconsaxPlusBold.setting_3),
                               horizontal: true,
                               expanded: false,
                               icon: const ExcludeFocusTraversal(child: SettingsUserIcon()),

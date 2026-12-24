@@ -71,7 +71,7 @@ class LoginIcon extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           const Icon(
-                            Icons.dns_sharp,
+                            Icons.dns_rounded,
                             size: 14,
                           ),
                           const SizedBox(width: 4),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:reorderable_grid/reorderable_grid.dart';
 
 import 'package:fladder/models/account_model.dart';
@@ -103,7 +104,7 @@ class LoginUserGrid extends ConsumerWidget {
                                 mainAxisSize: MainAxisSize.max,
                                 children: [
                                   const Icon(
-                                    Icons.storage_sharp,
+                                    IconsaxPlusBold.driver_2,
                                     size: 14,
                                   ),
                                   const SizedBox(width: 4),
@@ -130,7 +131,7 @@ class LoginUserGrid extends ConsumerWidget {
                             child: const Padding(
                               padding: EdgeInsets.all(8.0),
                               child: Icon(
-                                Icons.edit_sharp,
+                                IconsaxPlusBold.edit_2,
                                 size: 14,
                               ),
                             ),

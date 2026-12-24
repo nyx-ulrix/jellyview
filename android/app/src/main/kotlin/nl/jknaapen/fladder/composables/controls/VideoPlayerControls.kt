@@ -62,6 +62,8 @@ import io.github.rabehx.iconsax.filled.AudioSquare
 import io.github.rabehx.iconsax.filled.Backward
 import io.github.rabehx.iconsax.filled.Flash
 import io.github.rabehx.iconsax.filled.Forward
+import io.github.rabehx.iconsax.filled.Pause
+import io.github.rabehx.iconsax.filled.Play
 import io.github.rabehx.iconsax.filled.SliderVertical
 import io.github.rabehx.iconsax.filled.Subtitle
 import io.github.rabehx.iconsax.outline.CloseSquare
@@ -483,10 +485,6 @@ fun PlaybackButtons(
                 .focusRequester(bottomControlFocusRequester)
                 .defaultSelected(true),
             enableScaledFocus = true,
-            backgroundColor = MaterialTheme.colorScheme.primary,
-            foreGroundColor = MaterialTheme.colorScheme.onPrimary,
-            backgroundFocusedColor = MaterialTheme.colorScheme.secondary,
-            foreGroundFocusedColor = MaterialTheme.colorScheme.onSecondary,
             onClick = {
                 if (player.isPlaying) {
                     player.pause()
@@ -497,7 +495,7 @@ fun PlaybackButtons(
             },
         ) {
             Icon(
-                if (isPlaying) PauseGlyph else PlayGlyph,
+                if (isPlaying) Iconsax.Filled.Pause else Iconsax.Filled.Play,
                 modifier = Modifier.size(45.dp),
                 contentDescription = if (isPlaying) "Pause" else "Play",
             )

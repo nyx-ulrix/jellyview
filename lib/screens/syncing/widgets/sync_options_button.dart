@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/models/syncing/transcode_download_model.dart';
@@ -55,7 +56,7 @@ class SyncOptionsButton extends ConsumerWidget {
             child: Row(
               spacing: 12,
               children: [
-                const Icon(Icons.arrow_forward_outlined),
+                const Icon(IconsaxPlusLinear.arrow_right),
                 Text(context.localized.showDetails),
               ],
             ),
@@ -67,7 +68,7 @@ class SyncOptionsButton extends ConsumerWidget {
             child: Row(
               spacing: 12,
               children: [
-                const Icon(Icons.sync_outlined),
+                const Icon(IconsaxPlusLinear.refresh_2),
                 Text(context.localized.refreshMetadata),
               ],
             ),
@@ -80,7 +81,7 @@ class SyncOptionsButton extends ConsumerWidget {
               child: Row(
                 spacing: 12,
                 children: [
-                  const Icon(Icons.cloud_done_outlined),
+                  const Icon(IconsaxPlusLinear.cloud_add),
                   Expanded(child: Text(context.localized.syncAllFiles)),
                 ],
               ),

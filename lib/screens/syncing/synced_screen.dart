@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
@@ -118,7 +119,7 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                                 tooltip: 'Details',
                                 onPressed: () =>
                                     openDownloads(context, ref, items.firstWhere((e) => e.id == picked.first)),
-                                icon: const Icon(Icons.info_outlined),
+                                icon: const Icon(IconsaxPlusLinear.info_circle),
                               ),
                             IconButton(
                               tooltip: 'Select all',
@@ -173,7 +174,7 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                     mainAxisSize: MainAxisSize.min,
                     spacing: 12,
                     children: [
-                      Icon(Icons.download_for_offline_outlined, size: 56, color: Theme.of(context).colorScheme.primary),
+                      Icon(IconsaxPlusLinear.arrow_down_2, size: 56, color: Theme.of(context).colorScheme.primary),
                       Text('No downloads yet', style: Theme.of(context).textTheme.titleLarge),
                       Text(
                         'Shows and movies you download play here, even when Tailscale is off.',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/book_model.dart';
 import 'package:fladder/models/items/images_models.dart';
@@ -104,8 +105,8 @@ class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
                               SelectableIconButton(
                                 onPressed: () async => await details.parentModel?.navigateTo(context),
                                 selected: false,
-                                selectedIcon: Icons.book_sharp,
-                                icon: Icons.book_outlined,
+                                selectedIcon: IconsaxPlusBold.book,
+                                icon: IconsaxPlusLinear.book,
                               ),
                             if (details.parentModel != null)
                               SelectableIconButton(
@@ -113,8 +114,8 @@ class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
                                     .read(userProvider.notifier)
                                     .setAsFavorite(!details.parentModel!.userData.isFavourite, details.parentModel!.id),
                                 selected: details.parentModel!.userData.isFavourite,
-                                selectedIcon: Icons.favorite_sharp,
-                                icon: Icons.favorite_border_outlined,
+                                selectedIcon: IconsaxPlusBold.heart,
+                                icon: IconsaxPlusLinear.heart,
                               )
                             else
                               SelectableIconButton(
@@ -122,8 +123,8 @@ class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
                                     .read(userProvider.notifier)
                                     .setAsFavorite(!details.book!.userData.isFavourite, details.book!.id),
                                 selected: details.book!.userData.isFavourite,
-                                selectedIcon: Icons.favorite_sharp,
-                                icon: Icons.favorite_border_outlined,
+                                selectedIcon: IconsaxPlusBold.heart,
+                                icon: IconsaxPlusLinear.heart,
                               ),
 
                             //This one toggles all books in a collection
@@ -137,8 +138,8 @@ class _BookDetailScreenState extends ConsumerState<BookDetailScreen> {
                                           .read(userProvider.notifier)
                                           .markAsPlayed(!details.collectionPlayed, element.id)),
                                   selected: details.collectionPlayed,
-                                  selectedIcon: Icons.check_circle_sharp,
-                                  icon: Icons.check_circle_outline_sharp,
+                                  selectedIcon: Icons.check_circle_rounded,
+                                  icon: Icons.check_circle_outline_rounded,
                                 ),
                               );
                             }),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/models/login_screen_model.dart';
@@ -105,7 +106,7 @@ class _LoginPageState extends ConsumerState<LoginScreen> {
                       key: const Key("edit_user_button"),
                       heroTag: "edit_user_button",
                       backgroundColor: editUsersMode ? Theme.of(context).colorScheme.errorContainer : null,
-                      child: const Icon(Icons.edit_outlined),
+                      child: const Icon(IconsaxPlusLinear.edit_2),
                       onPressed: () => setState(() => editUsersMode = !editUsersMode),
                     ).normal,
                 ],

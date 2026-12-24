@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -112,8 +113,8 @@ class _ItemDetailScreenState extends ConsumerState<EpisodeDetailScreen> {
                             .setAsFavorite(!(episodeDetails.userData.isFavourite), episodeDetails.id);
                       },
                       selected: episodeDetails.userData.isFavourite,
-                      selectedIcon: Icons.favorite_sharp,
-                      icon: Icons.favorite_border_outlined,
+                      selectedIcon: IconsaxPlusBold.heart,
+                      icon: IconsaxPlusLinear.heart,
                     ),
                     SelectableIconButton(
                       onPressed: () async {
@@ -122,8 +123,8 @@ class _ItemDetailScreenState extends ConsumerState<EpisodeDetailScreen> {
                             .markAsPlayed(!(episodeDetails.userData.played), episodeDetails.id);
                       },
                       selected: episodeDetails.userData.played,
-                      selectedIcon: Icons.check_circle_sharp,
-                      icon: Icons.check_circle_outlined,
+                      selectedIcon: IconsaxPlusBold.tick_circle,
+                      icon: IconsaxPlusLinear.tick_circle,
                     ),
                     SelectableIconButton(
                       refreshOnEnd: false,
@@ -140,7 +141,7 @@ class _ItemDetailScreenState extends ConsumerState<EpisodeDetailScreen> {
                         );
                       },
                       selected: false,
-                      icon: Icons.more_horiz_sharp,
+                      icon: Icons.more_horiz,
                     ),
                   ].nonNulls.toList(),
                 ),

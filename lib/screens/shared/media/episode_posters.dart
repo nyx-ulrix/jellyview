@@ -534,14 +534,14 @@ class EpisodePoster extends ConsumerWidget {
                         StatusCard(
                           color: Theme.of(context).colorScheme.primary,
                           child: const Icon(
-                            Icons.favorite_sharp,
+                            Icons.favorite_rounded,
                           ),
                         ),
                       if (episode.userData.played)
                         StatusCard(
                           color: Theme.of(context).colorScheme.secondary,
                           child: const Icon(
-                            Icons.check_sharp,
+                            Icons.check_rounded,
                           ),
                         ),
                     ],

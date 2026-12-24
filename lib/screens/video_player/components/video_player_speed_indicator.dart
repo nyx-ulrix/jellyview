@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -85,10 +86,10 @@ class _VideoPlayerSpeedIndicatorState extends ConsumerState<VideoPlayerSpeedIndi
 
 IconData speedIcon(double value) {
   if (value < 1) {
-    return Icons.bolt_outlined;
+    return IconsaxPlusBroken.flash;
   }
   if (value == 1) {
-    return Icons.flash_off_outlined;
+    return IconsaxPlusLinear.flash_slash;
   }
-  return Icons.bolt_outlined;
+  return IconsaxPlusLinear.flash;
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:iconsax_plus/iconsax_plus.dart';
+
 import 'package:fladder/screens/settings/widgets/settings_label_divider.dart';
 import 'package:fladder/screens/settings/widgets/settings_list_group.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
@@ -59,7 +61,7 @@ class ControlPanelCard extends StatelessWidget {
                     ),
                     if (onTapTitle != null)
                       const Icon(
-                        Icons.chevron_right_outlined,
+                        IconsaxPlusLinear.arrow_right_3,
                         size: 14,
                       )
                   ],

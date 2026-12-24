@@ -222,7 +222,7 @@ class _LiveTvGuideState extends ConsumerState<LiveTvGuide> {
                                                 fit: BoxFit.contain,
                                               ),
                                             )
-                                          : const Icon(Icons.tv_sharp),
+                                          : const Icon(Icons.tv),
                                     ),
                                   ),
                                 ),

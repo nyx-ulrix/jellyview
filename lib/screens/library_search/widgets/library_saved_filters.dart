@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/library_filter_model.dart';
 import 'package:fladder/models/library_filters_model.dart';
@@ -69,7 +70,7 @@ class LibrarySavedFiltersDialogue extends ConsumerWidget {
                 : () {
                     provider.loadModel(filter);
                   },
-            icon: const Icon(Icons.filter_alt_sharp),
+            icon: const Icon(IconsaxPlusBold.filter_add),
           ),
           if (views.length == 1 || folderOverwrite.included.length == 1)
             ItemActionButton(
@@ -79,13 +80,13 @@ class LibrarySavedFiltersDialogue extends ConsumerWidget {
               action: () => filterProvider.saveFilter(filter.copyWith(isFavourite: !filter.isFavourite)),
               icon: Icon(
                 color: filter.isFavourite ? Colors.yellowAccent : null,
-                filter.isFavourite ? Icons.star_sharp : Icons.star_border_outlined,
+                filter.isFavourite ? IconsaxPlusBold.star_1 : IconsaxPlusLinear.star_1,
               ),
             ),
           ItemActionButton(
             label: Text(context.localized.updateFilterForLibrary),
             action: isCurrentFilter ? null : () => provider.updateFilter(filter),
-            icon: const Icon(Icons.refresh_sharp),
+            icon: const Icon(IconsaxPlusBold.refresh),
           ),
         ];
 
@@ -146,7 +147,7 @@ class LibrarySavedFiltersDialogue extends ConsumerWidget {
                               spacing: 8,
                               children: [
                                 Text(context.localized.save),
-                                const Icon(Icons.bookmarks_outlined),
+                                const Icon(IconsaxPlusLinear.save_2),
                               ],
                             ),
                           )
@@ -223,7 +224,7 @@ class FilterListItem extends ConsumerWidget {
             ));
           },
           icon: const Icon(
-            Icons.drag_indicator_sharp,
+            IconsaxPlusBold.menu,
           ),
         ),
         ItemActionButton(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/screens/shared/media/poster_widget.dart';
@@ -329,7 +330,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
                                   curve: Curves.easeInOut);
                             },
                             icon: const Icon(
-                              Icons.chevron_left_outlined,
+                              IconsaxPlusLinear.arrow_left_1,
                               size: 20,
                             )),
                       ),
@@ -338,7 +339,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
                           tooltip: "Scroll to current",
                           onPressed: () => _scrollToPosition(widget.startIndex!),
                           icon: const Icon(
-                            Icons.circle_sharp,
+                            Icons.circle,
                             size: 16,
                           )),
                     if (hasPointer)
@@ -352,7 +353,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
                                   curve: Curves.easeInOut);
                             },
                             icon: const Icon(
-                              Icons.chevron_right_outlined,
+                              IconsaxPlusLinear.arrow_right_3,
                               size: 20,
                             )),
                       ),

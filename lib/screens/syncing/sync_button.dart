@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
@@ -40,7 +41,7 @@ class SyncButton extends ConsumerWidget {
               children: [
                 Icon(
                   status == TaskStatus.notFound
-                      ? (progress > 0 ? Icons.arrow_downward_outlined : Icons.pending_outlined)
+                      ? (progress > 0 ? IconsaxPlusLinear.arrow_down_1 : IconsaxPlusLinear.more_circle)
                       : status.icon,
                   color: status.color(context),
                   size: status == TaskStatus.running && progress > 0 ? 16 : null,

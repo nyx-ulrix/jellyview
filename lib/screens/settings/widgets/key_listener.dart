@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/settings/key_combinations.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
@@ -63,7 +64,7 @@ class KeyCombinationWidget extends StatelessWidget {
                 child: IconButton(
                   onPressed: currentKey == defaultKey || currentKey == null ? null : () => onChanged(defaultKey),
                   iconSize: 24,
-                  icon: const Icon(Icons.cleaning_services_sharp),
+                  icon: const Icon(IconsaxPlusBold.broom),
                 ),
               )
             ],

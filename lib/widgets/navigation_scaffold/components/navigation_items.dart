@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -284,7 +285,7 @@ class FilterNavigationItem extends ConsumerWidget {
     final actions = [
       ItemActionButton(
         label: Text(context.localized.hideInSideBar),
-        icon: const Icon(Icons.visibility_off_outlined),
+        icon: const Icon(IconsaxPlusLinear.eye_slash),
         action: () => ref.read(userProvider.notifier).hideFilterFromSideBar(filter),
       )
     ];
@@ -371,7 +372,7 @@ class ViewNavigationItem extends ConsumerWidget {
     final actions = [
       ItemActionButton(
         label: Text(context.localized.scanLibrary),
-        icon: const Icon(Icons.refresh_outlined),
+        icon: const Icon(IconsaxPlusLinear.refresh),
         action: () => showRefreshPopup(context, view.id, view.name),
       )
     ];

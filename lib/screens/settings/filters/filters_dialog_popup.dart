@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/library_filters_model.dart';
 import 'package:fladder/providers/library_filters_provider.dart';
@@ -71,7 +72,7 @@ class FiltersDialog extends ConsumerWidget {
                                           filter.navigateTo(context);
                                           Navigator.of(context).pop();
                                         },
-                                        icon: const Icon(Icons.folder_open_sharp),
+                                        icon: const Icon(IconsaxPlusBold.folder_open),
                                       ),
                                     ],
                                   );
@@ -101,7 +102,7 @@ class FiltersDialog extends ConsumerWidget {
                                 filter.navigateTo(context);
                                 Navigator.of(context).pop();
                               },
-                              icon: const Icon(Icons.folder_open_sharp),
+                              icon: const Icon(IconsaxPlusBold.folder_open),
                             ),
                           ],
                         ),

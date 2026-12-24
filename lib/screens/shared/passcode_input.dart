@@ -162,7 +162,7 @@ class _PassCodeInputState extends ConsumerState<PassCodeInput> {
         });
       },
       icon: Icon(
-        Icons.clear_sharp,
+        Icons.clear_rounded,
         size: iconSize,
       ),
     );
@@ -172,7 +172,7 @@ class _PassCodeInputState extends ConsumerState<PassCodeInput> {
     return IconButton(
       onPressed: () => backSpace(),
       icon: Icon(
-        Icons.backspace_sharp,
+        Icons.backspace_rounded,
         size: iconSize,
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
@@ -105,8 +106,8 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                               onPressed: () =>
                                                   setState(() => expandedKeys = expandedKeys.toggle(e.key)),
                                               icon: Icon(expanded
-                                                  ? Icons.keyboard_arrow_up_sharp
-                                                  : Icons.keyboard_arrow_down_sharp),
+                                                  ? Icons.keyboard_arrow_up_rounded
+                                                  : Icons.keyboard_arrow_down_rounded),
                                             )
                                           ],
                                         ),
@@ -121,7 +122,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                     onPressed: () => ref.read(editItemProvider.notifier).updateField(
                                                           MapEntry(e.key, list..remove(genre)),
                                                         ),
-                                                    icon: const Icon(Icons.remove_sharp))
+                                                    icon: const Icon(Icons.remove_rounded))
                                               ],
                                             ),
                                           ),
@@ -171,8 +172,8 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                               onPressed: () =>
                                                   setState(() => expandedKeys = expandedKeys.toggle(e.key)),
                                               icon: Icon(expanded
-                                                  ? Icons.keyboard_arrow_up_sharp
-                                                  : Icons.keyboard_arrow_down_sharp),
+                                                  ? Icons.keyboard_arrow_up_rounded
+                                                  : Icons.keyboard_arrow_down_rounded),
                                             )
                                           ],
                                         ),
@@ -219,7 +220,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                         ref.read(editItemProvider.notifier).updateField(
                                                             MapEntry(e.key, listToMap(list..remove(person))));
                                                       },
-                                                      icon: const Icon(Icons.remove_sharp))
+                                                      icon: const Icon(Icons.remove_rounded))
                                                 ],
                                               ),
                                             ),
@@ -274,7 +275,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                     personRole.text = "";
                                                   });
                                                 },
-                                                icon: const Icon(Icons.add_sharp),
+                                                icon: const Icon(Icons.add_rounded),
                                               )
                                             ],
                                           ),
@@ -312,8 +313,8 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                               onPressed: () =>
                                                   setState(() => expandedKeys = expandedKeys.toggle(e.key)),
                                               icon: Icon(expanded
-                                                  ? Icons.keyboard_arrow_up_sharp
-                                                  : Icons.keyboard_arrow_down_sharp),
+                                                  ? Icons.keyboard_arrow_up_rounded
+                                                  : Icons.keyboard_arrow_down_rounded),
                                             )
                                           ],
                                         ),
@@ -328,7 +329,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                   message: "Open in browser",
                                                   child: IconButton(
                                                       onPressed: () => launchUrl(context, externalUrl.url),
-                                                      icon: const Icon(Icons.open_in_browser_sharp)),
+                                                      icon: const Icon(Icons.open_in_browser_rounded)),
                                                 ),
                                                 IconButton(
                                                     onPressed: () {
@@ -340,7 +341,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                                     .toList()),
                                                           );
                                                     },
-                                                    icon: const Icon(Icons.remove_sharp))
+                                                    icon: const Icon(Icons.remove_rounded))
                                               ],
                                             ),
                                           ),
@@ -373,7 +374,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                                 .toList()),
                                                       );
                                                 },
-                                                icon: const Icon(Icons.add_sharp),
+                                                icon: const Icon(Icons.add_rounded),
                                               )
                                             ],
                                           ),
@@ -417,8 +418,8 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                               onPressed: () =>
                                                   setState(() => expandedKeys = expandedKeys.toggle(e.key)),
                                               icon: Icon(expanded
-                                                  ? Icons.keyboard_arrow_up_sharp
-                                                  : Icons.keyboard_arrow_down_sharp),
+                                                  ? Icons.keyboard_arrow_up_rounded
+                                                  : Icons.keyboard_arrow_down_rounded),
                                             )
                                           ],
                                         ),
@@ -431,7 +432,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                                 const Spacer(),
                                                 IconButton(
                                                     onPressed: () => setMapping(list..remove(studio)),
-                                                    icon: const Icon(Icons.remove_sharp))
+                                                    icon: const Icon(Icons.remove_rounded))
                                               ],
                                             ),
                                           ),
@@ -559,7 +560,7 @@ class _EditGeneralState extends ConsumerState<EditFields> {
                                         .read(editItemProvider.notifier)
                                         .updateField(MapEntry(e.key, newDate.toIso8601String()));
                                   },
-                                  icon: const Icon(Icons.calendar_month_outlined))
+                                  icon: const Icon(IconsaxPlusLinear.calendar_2))
                             ],
                           ),
                         DisplayOrder _ => Builder(builder: (context) {

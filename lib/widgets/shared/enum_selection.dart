@@ -63,7 +63,7 @@ class EnumBox<T> extends StatelessWidget {
               const SizedBox(width: 6),
               if (itemList.length > 1)
                 Icon(
-                  Icons.keyboard_arrow_down_sharp,
+                  Icons.keyboard_arrow_down,
                   color: foreGroundColor,
                 )
             ],

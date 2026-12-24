@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/episode_model.dart';
@@ -89,7 +90,7 @@ class _VideoOptionsMobileState extends ConsumerState<VideoOptions> {
                     ],
                   ),
                   const Spacer(),
-                  const Opacity(opacity: 0.1, child: Icon(Icons.info_outline_sharp))
+                  const Opacity(opacity: 0.1, child: Icon(Icons.info_outline_rounded))
                 ],
               ),
             ),
@@ -123,7 +124,7 @@ class _VideoOptionsMobileState extends ConsumerState<VideoOptions> {
                           icon: Opacity(
                             opacity: videoSettings.screenBrightness != null ? 0.5 : 1,
                             child: Icon(
-                              Icons.brightness_auto_sharp,
+                              IconsaxPlusBold.autobrightness,
                               color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
@@ -183,7 +184,7 @@ class _VideoOptionsMobileState extends ConsumerState<VideoOptions> {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(onPressed: () => shift(-250), icon: const Icon(Icons.remove_circle_outline_sharp)),
+                  IconButton(onPressed: () => shift(-250), icon: const Icon(IconsaxPlusLinear.minus_cirlce)),
                   SizedBox(
                     width: 64,
                     child: Text("${(offset.inMilliseconds / 1000).toStringAsFixed(2)}s", textAlign: TextAlign.center),
@@ -291,7 +292,7 @@ class _VideoOptionsMobileState extends ConsumerState<VideoOptions> {
           navTitle(context.localized.playBackSettings, null),
           if (playbackState?.queue.isNotEmpty == true)
             ListTile(
-              leading: const Icon(Icons.video_collection_sharp),
+              leading: const Icon(Icons.video_collection_rounded),
               title: const Text("Show queue"),
               onTap: () {
                 Navigator.of(context).pop();
@@ -465,7 +466,7 @@ Future<void> showSubSelection(BuildContext context) {
                           label: context.localized.subtitleConfiguration,
                         );
                       },
-                      icon: const Icon(Icons.display_settings_sharp))
+                      icon: const Icon(Icons.display_settings_rounded))
               ],
             ),
             children: playbackModel?.subStreams?.mapIndexed(
@@ -585,8 +586,10 @@ Future<void> showPlaybackSpeed(BuildContext context) {
 }
 
 Future<void> showOrientationOptions(BuildContext context, WidgetRef ref) async {
-  Set<DeviceOrientation> orientations =
-      ref.read(videoPlayerSettingsProvider.select((value) => value.playerOrientations)).toSet();
+  Set<DeviceOrientation> orientations = ref
+      .read(videoPlayerSettingsProvider
+          .select((value) => value.playerOrientations))
+      .toSet();
 
   void toggleOrientation(DeviceOrientation orientation) {
     if (orientations.contains(orientation) && orientations.length > 1) {

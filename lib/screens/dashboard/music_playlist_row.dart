@@ -10,10 +10,10 @@ import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
 import 'package:fladder/util/sticky_header_text.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
 
 class MusicPlaylistRow extends ConsumerWidget {
   const MusicPlaylistRow({
@@ -134,7 +134,13 @@ class MusicPlaylistRow extends ConsumerWidget {
                               focusedOverlays: [
                                 Align(
                                   alignment: Alignment.center,
-                                  child: PlayPauseButton(onPressed: () => onPlaylistPlayTap(playlist)),
+                                  child: IconButton(
+                                    onPressed: () => onPlaylistPlayTap(playlist),
+                                    icon: const AppIcon(
+                                      AppGlyph.play,
+                                      size: 28,
+                                    ),
+                                  ),
                                 ),
                               ],
                               child: ClipRRect(

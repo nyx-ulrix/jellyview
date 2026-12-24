@@ -20,7 +20,7 @@ class Ratings extends StatelessWidget {
       children: [
         if (communityRating != null) ...{
           const Icon(
-            Icons.star_sharp,
+            Icons.star_rounded,
             color: Colors.yellow,
           ),
           Text(

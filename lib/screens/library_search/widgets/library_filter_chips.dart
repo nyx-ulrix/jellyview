@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -58,7 +59,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       CategoryChip<FladderItemType>(
         label: Text(context.localized.type(librarySearchResults.filters.types.length)),
         items: librarySearchResults.filters.types.sortByKey((value) => value.label(context.localized)),
-        activeIcon: Icons.filter_alt_sharp,
+        activeIcon: IconsaxPlusBold.filter_tick,
         labelBuilder: (item) => Row(
           children: [
             Icon(item.icon),
@@ -73,7 +74,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
         isSelected: favourites != null,
         icon: switch (favourites) {
           true => const AppIcon(AppGlyph.heart),
-          false => const Icon(Icons.heart_broken_sharp),
+          false => const Icon(IconsaxPlusBold.heart_slash),
           null => null,
         },
         label: Text(context.localized.favorites),
@@ -103,7 +104,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       if (librarySearchResults.filters.genres.isNotEmpty)
         CategoryChip<String>(
           label: Text(context.localized.genre(librarySearchResults.filters.genres.length)),
-          activeIcon: Icons.account_tree_sharp,
+          activeIcon: IconsaxPlusBold.hierarchy_2,
           items: librarySearchResults.filters.genres,
           labelBuilder: (item) => Text(item),
           onSave: (value) => libraryProvider.setGenres(value),
@@ -113,7 +114,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       if (librarySearchResults.filters.years.isNotEmpty)
         ExpressiveButton(
           isSelected: librarySearchResults.yearRange.$1 != null || librarySearchResults.yearRange.$2 != null,
-          icon: const Icon(Icons.event_sharp),
+          icon: const Icon(IconsaxPlusBold.calendar_1),
           label: Text(yearLabel(context, librarySearchResults.yearRange)),
           onPressed: () => openYearDialog(
             context,
@@ -128,7 +129,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       if (librarySearchResults.filters.studios.isNotEmpty)
         CategoryChip<Studio>(
           label: Text(context.localized.studio(librarySearchResults.filters.studios.length)),
-          activeIcon: Icons.podcasts_sharp,
+          activeIcon: IconsaxPlusBold.airdrop,
           items: librarySearchResults.filters.studios,
           labelBuilder: (item) => Text(item.name),
           onSave: (value) => libraryProvider.setStudios(value),
@@ -138,7 +139,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       if (librarySearchResults.filters.tags.isNotEmpty)
         CategoryChip<String>(
           label: Text(context.localized.label(librarySearchResults.filters.tags.length)),
-          activeIcon: Icons.label_sharp,
+          activeIcon: Icons.label_rounded,
           items: librarySearchResults.filters.tags,
           labelBuilder: (item) => Text(item),
           onSave: (value) => libraryProvider.setTags(value),
@@ -147,7 +148,7 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
         ),
       ExpressiveButton(
         isSelected: groupBy != GroupBy.none,
-        icon: groupBy != GroupBy.none ? const Icon(Icons.shopping_basket_sharp) : null,
+        icon: groupBy != GroupBy.none ? const Icon(IconsaxPlusBold.bag_tick) : null,
         label: Text(context.localized.group),
         onPressed: () {
           _openGroupDialogue(context, ref, libraryProvider, uniqueKey);
@@ -163,14 +164,14 @@ class _LibraryFilterChipsState extends ConsumerState<LibraryFilterChips> {
       if (librarySearchResults.filters.types[FladderItemType.series] == true)
         ExpressiveButton(
           isSelected: !hideEmpty,
-          icon: !hideEmpty ? const Icon(Icons.visibility_off_sharp) : null,
+          icon: !hideEmpty ? const Icon(IconsaxPlusBold.ghost) : null,
           label: Text(!hideEmpty ? context.localized.hideEmpty : context.localized.showEmpty),
           onPressed: libraryProvider.toggleEmptyShows,
         ),
       if (librarySearchResults.filters.officialRatings.isNotEmpty)
         CategoryChip<String>(
           label: Text(context.localized.rating(librarySearchResults.filters.officialRatings.length)),
-          activeIcon: Icons.star_rate_sharp,
+          activeIcon: Icons.star_rate_rounded,
           items: librarySearchResults.filters.officialRatings,
           labelBuilder: (item) => Text(item),
           onSave: (value) => libraryProvider.setRatings(value),

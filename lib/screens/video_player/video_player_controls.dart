@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:screen_brightness/screen_brightness.dart';
 import 'package:volume_controller/volume_controller.dart';
 
@@ -48,7 +49,6 @@ import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
 import 'package:fladder/wrappers/pip_manager.dart';
 
 class DesktopControls extends ConsumerStatefulWidget {
@@ -215,7 +215,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                               mainAxisSize: MainAxisSize.min,
                               spacing: 8,
                               children: [
-                                Icon(Icons.download_for_offline_outlined,
+                                Icon(IconsaxPlusLinear.arrow_down_2,
                                     size: 18, color: Theme.of(context).colorScheme.primary),
                                 const Text('Playing from downloads', style: TextStyle(color: Colors.white)),
                               ],
@@ -395,9 +395,12 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                 ? 0
                 : 1,
         duration: const Duration(milliseconds: 250),
-        child: PlayPauseButton(
+        child: IconButton.outlined(
           onPressed: () => ref.read(videoPlayerProvider).play(),
-          size: 88,
+          isSelected: true,
+          iconSize: 65,
+          tooltip: "Resume video",
+          icon: const AppIcon(AppGlyph.play),
         ),
       ),
     );
@@ -411,11 +414,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           gradient: LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        // Dark enough behind the text that it stays readable over a white picture.
-        stops: const [0, 0.7, 1],
         colors: [
-          Colors.black.withValues(alpha: 0.85),
-          Colors.black.withValues(alpha: 0.65),
+          Colors.black.withValues(alpha: 0.8),
           Colors.black.withValues(alpha: 0),
         ],
       )),
@@ -440,7 +440,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     IconButton(
                       tooltip: context.localized.stop,
                       onPressed: () => closePlayer(),
-                      icon: const Icon(Icons.arrow_back_sharp, size: 26),
+                      icon: const Icon(Icons.arrow_back_rounded, size: 26),
                     ),
                     if (currentItem != null)
                       Expanded(
@@ -482,17 +482,14 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
-          // Dark enough behind the text that it stays readable over a white picture.
-          stops: const [0, 0.7, 1],
           colors: [
-            Colors.black.withValues(alpha: 0.85),
-            Colors.black.withValues(alpha: 0.65),
+            Colors.black.withValues(alpha: 0.8),
             Colors.black.withValues(alpha: 0),
           ],
         )),
         child: Padding(
           padding: MediaQuery.paddingOf(context).copyWith(top: 0).add(
-                EdgeInsets.symmetric(horizontal: isPhone ? 8 : 16).copyWith(top: 24, bottom: 12),
+                EdgeInsets.symmetric(horizontal: isPhone ? 8 : 16).copyWith(bottom: 12),
               ),
           child: Column(
             children: [
@@ -528,23 +525,23 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                                 );
                               }
                             },
-                            icon: const Icon(Icons.picture_in_picture_alt_outlined),
+                            icon: const Icon(IconsaxPlusLinear.screenmirroring),
                           ),
                         if (AdaptiveLayout.layoutOf(context) == ViewSize.tablet) ...[
                           IconButton(
                             onPressed: () => showSubSelection(context),
-                            icon: const Icon(Icons.subtitles_outlined),
+                            icon: const Icon(IconsaxPlusLinear.subtitle),
                           ),
                           IconButton(
                             onPressed: () => showAudioSelection(context),
-                            icon: const Icon(Icons.volume_up_outlined),
+                            icon: const Icon(IconsaxPlusLinear.volume_high),
                           ),
                         ],
                         if (AdaptiveLayout.layoutOf(context) >= ViewSize.desktop) ...[
                           Flexible(
                             child: ElevatedButton.icon(
                               onPressed: () => showSubSelection(context),
-                              icon: const Icon(Icons.subtitles_outlined),
+                              icon: const Icon(IconsaxPlusLinear.subtitle),
                               label: Text(
                                 ref.watch(playBackModel.select((value) {
                                       final language = value?.mediaStreams?.currentSubStream?.language;
@@ -558,7 +555,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                           Flexible(
                             child: ElevatedButton.icon(
                               onPressed: () => showAudioSelection(context),
-                              icon: const Icon(Icons.volume_up_outlined),
+                              icon: const Icon(IconsaxPlusLinear.volume_high),
                               label: Text(
                                 ref.watch(playBackModel.select((value) {
                                       final language = value?.mediaStreams?.currentAudioStream?.language;
@@ -577,10 +574,14 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                   ),
                   previousButton,
                   seekBackwardButton(ref),
-                  PlayPauseButton(
-                    playing: playing,
-                    size: isPhone ? 48 : 56,
-                    onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
+                  IconButton(
+                    iconSize: isPhone ? 32 : 38,
+                    onPressed: () {
+                      ref.read(videoPlayerProvider).playOrPause();
+                    },
+                    icon: AppIcon(
+                      playing ? AppGlyph.pause : AppGlyph.play,
+                    ),
                   ),
                   seekForwardButton(ref),
                   nextVideoButton,
@@ -597,7 +598,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                               message: context.localized.qualityOptionsTitle,
                               child: IconButton(
                                 onPressed: () => openQualityOptions(context),
-                                icon: const Icon(Icons.speed_outlined),
+                                icon: const Icon(IconsaxPlusLinear.speedometer),
                               ),
                             ),
                         },
@@ -722,7 +723,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             onPressed: loadPreviousVideo(ref, video: previousVideo),
             iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30,
             icon: const Icon(
-              Icons.skip_previous_sharp,
+              IconsaxPlusLinear.backward,
             ),
           ),
         );
@@ -752,7 +753,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             onPressed: loadNextVideo(ref, video: nextVideo),
             iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30,
             icon: const Icon(
-              Icons.skip_next_sharp,
+              IconsaxPlusLinear.forward,
             ),
           ),
         );
@@ -777,14 +778,14 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         alignment: Alignment.center,
         children: [
           Icon(
-            Icons.replay_sharp,
-            size: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 38 : 46,
+            IconsaxPlusBroken.refresh,
+            size: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 36 : 45,
           ),
           Transform.translate(
-            offset: const Offset(0, 2),
+            offset: const Offset(0, 1),
             child: Text(
-              "$backwardSpeed",
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 10, letterSpacing: 0),
+              "-$backwardSpeed",
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
         ],
@@ -805,15 +806,15 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           Transform.flip(
             flipX: true,
             child: Icon(
-              Icons.replay_sharp,
-              size: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 38 : 46,
+              IconsaxPlusBroken.refresh,
+              size: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 36 : 45,
             ),
           ),
           Transform.translate(
-            offset: const Offset(0, 2),
+            offset: const Offset(0, 1),
             child: Text(
               forwardSpeed.toString(),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 10, letterSpacing: 0),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
         ],

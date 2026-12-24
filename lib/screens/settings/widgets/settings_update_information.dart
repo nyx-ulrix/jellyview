@@ -122,14 +122,14 @@ class _SettingsUpdateInformationState extends ConsumerState<SettingsUpdateInform
       _Phase.checking => const FilledButton(onPressed: null, child: Text('Checking…')),
       _Phase.downloading => const FilledButton(onPressed: null, child: Text('Downloading…')),
       _Phase.ready => FilledButton.icon(
-          onPressed: _install, icon: const Icon(Icons.install_mobile_sharp), label: const Text('Install')),
+          onPressed: _install, icon: const Icon(Icons.install_mobile_rounded), label: const Text('Install')),
       _ when latest != null => FilledButton.icon(
           onPressed: () => _download(latest),
-          icon: const Icon(Icons.download_sharp),
+          icon: const Icon(Icons.download_rounded),
           label: Text(latest.installableDownload == null ? 'Open the release page' : 'Download and install'),
         ),
       _ => FilledButton.tonalIcon(
-          onPressed: _check, icon: const Icon(Icons.refresh_sharp), label: const Text('Check for updates')),
+          onPressed: _check, icon: const Icon(Icons.refresh_rounded), label: const Text('Check for updates')),
     };
 
     return Column(

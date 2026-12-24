@@ -121,7 +121,7 @@ class _SearchBarState extends ConsumerState<SuggestionSearchBar> {
                         isEmpty = true;
                       });
                     },
-                    icon: const Icon(Icons.clear_sharp))
+                    icon: const Icon(Icons.clear))
                 : null,
             border: InputBorder.none,
           ),

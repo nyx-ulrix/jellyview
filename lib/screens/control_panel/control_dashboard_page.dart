@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -163,7 +164,7 @@ class _StoragePaths extends StatelessWidget {
         child: Row(
           spacing: 12,
           children: [
-            const Icon(Icons.inventory_2_sharp),
+            const Icon(IconsaxPlusBold.box),
             Flexible(
               child: Column(
                 spacing: 2,
@@ -346,7 +347,7 @@ class _SystemButtons extends StatelessWidget {
               mainAxisSize: isSinglePage ? MainAxisSize.max : MainAxisSize.min,
               spacing: 8,
               children: [
-                const Icon(Icons.refresh_outlined),
+                const Icon(IconsaxPlusLinear.refresh),
                 Text(context.localized.scanAllLibraries),
               ],
             ),
@@ -374,7 +375,7 @@ class _SystemButtons extends StatelessWidget {
               spacing: 8,
               mainAxisSize: isSinglePage ? MainAxisSize.max : MainAxisSize.min,
               children: [
-                const Icon(Icons.sync_outlined),
+                const Icon(IconsaxPlusLinear.refresh_2),
                 Text(context.localized.restartServer),
               ],
             ),
@@ -402,7 +403,7 @@ class _SystemButtons extends StatelessWidget {
               spacing: 8,
               mainAxisSize: isSinglePage ? MainAxisSize.max : MainAxisSize.min,
               children: [
-                const Icon(Icons.power_sharp),
+                const Icon(Icons.power_rounded),
                 Text(context.localized.shutDownServer),
               ],
             ),

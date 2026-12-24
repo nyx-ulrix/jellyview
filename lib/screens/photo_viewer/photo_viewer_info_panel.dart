@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -99,22 +100,22 @@ class PhotoViewerInfoPanel extends ConsumerWidget {
                         ElevatedIconButtonLabel(
                           label: context.localized.loop,
                           onPressed: () => notifier.update((state) => state.copyWith(repeat: !state.repeat)),
-                          icon: settings.repeat ? Icons.repeat_outlined : Icons.repeat_one_outlined,
+                          icon: settings.repeat ? IconsaxPlusLinear.repeat : IconsaxPlusLinear.repeate_one,
                         ),
                         ElevatedIconButtonLabel(
                           label: context.localized.audio(1),
                           onPressed: () => notifier.update((state) => state.copyWith(mute: !state.mute)),
-                          icon: settings.mute ? Icons.volume_off_outlined : Icons.volume_up_outlined,
+                          icon: settings.mute ? IconsaxPlusLinear.volume_slash : IconsaxPlusLinear.volume_high,
                         ),
                         ElevatedIconButtonLabel(
                           label: context.localized.autoPlay,
                           onPressed: () => notifier.update((state) => state.copyWith(autoPlay: !state.autoPlay)),
-                          icon: settings.autoPlay ? Icons.play_disabled_outlined : Icons.play_arrow_outlined,
+                          icon: settings.autoPlay ? IconsaxPlusLinear.play_remove : IconsaxPlusLinear.play,
                         ),
                         ElevatedIconButtonLabel(
                           label: context.localized.backgroundBlur,
                           onPressed: () => notifier.update((state) => state.copyWith(theaterMode: !state.theaterMode)),
-                          icon: settings.theaterMode ? Icons.filter_alt_off_outlined : Icons.filter_alt_outlined,
+                          icon: settings.theaterMode ? IconsaxPlusLinear.filter_remove : IconsaxPlusLinear.filter,
                         ),
                       ].addInBetween(const SizedBox(width: 16)),
                     ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/providers/directory_browser_provider.dart';
@@ -158,7 +159,7 @@ class DirectorySelectionDialog extends ConsumerWidget {
                       title: Row(
                         spacing: 8,
                         children: [
-                          const Icon(Icons.chevron_left_outlined),
+                          const Icon(IconsaxPlusLinear.arrow_left_1),
                           Text(context.localized.systemRootFolder),
                         ],
                       ),
@@ -169,7 +170,7 @@ class DirectorySelectionDialog extends ConsumerWidget {
                       title: Row(
                         spacing: 8,
                         children: [
-                          const Icon(Icons.chevron_left_outlined),
+                          const Icon(IconsaxPlusLinear.arrow_left_1),
                           Text(parentFolder),
                         ],
                       ),
@@ -190,7 +191,7 @@ class DirectorySelectionDialog extends ConsumerWidget {
                             title: Row(
                               spacing: 8,
                               children: [
-                                const Icon(Icons.chevron_right_outlined),
+                                const Icon(IconsaxPlusLinear.arrow_right_3),
                                 Expanded(child: Text(path)),
                               ],
                             ),

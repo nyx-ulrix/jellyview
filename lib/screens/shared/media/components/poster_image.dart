@@ -25,7 +25,6 @@ import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 import 'package:fladder/widgets/shared/modal_bottom_sheet.dart';
-import 'package:fladder/widgets/shared/play_pause_button.dart';
 import 'package:fladder/widgets/shared/status_card.dart';
 
 class PosterImage extends ConsumerWidget {
@@ -206,7 +205,13 @@ class PosterImage extends ConsumerWidget {
             if (poster.playAble)
               Align(
                 alignment: Alignment.center,
-                child: PlayPauseButton(onPressed: () => playVideo?.call(false)),
+                child: IconButton(
+                  onPressed: () => playVideo?.call(false),
+                  icon: const AppIcon(
+                    AppGlyph.play,
+                    size: 32,
+                  ),
+                ),
               ),
             Align(
               alignment: Alignment.bottomRight,

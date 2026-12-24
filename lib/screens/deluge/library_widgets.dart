@@ -88,7 +88,7 @@ class _LibraryFoldState extends State<LibraryFold> {
               child: ListTile(
                 title: Text(widget.title),
                 subtitle: Text(widget.detail, style: mutedStyle(context)),
-                trailing: Icon(open ? Icons.expand_less_sharp : Icons.expand_more_sharp),
+                trailing: Icon(open ? Icons.expand_less_rounded : Icons.expand_more_rounded),
                 onTap: () => setState(() => open = !open),
               ),
             ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/providers/api_provider.dart';
@@ -126,7 +127,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                 child: IconButton(
                   onPressed: () => provider.goUserSelect(),
                   icon: const Icon(
-                    Icons.arrow_back_outlined,
+                    IconsaxPlusLinear.arrow_left_2,
                   ),
                 ),
               ),
@@ -151,7 +152,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                   child: IconButton(
                     onPressed: () => provider.setServer(serverTextController.text),
                     icon: const Icon(
-                      Icons.refresh_outlined,
+                      IconsaxPlusLinear.refresh,
                     ),
                   ),
                 ),
@@ -179,7 +180,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                   children: [
                     Text(context.localized.connectWithAuthLink),
                     const SizedBox(width: 8),
-                    const Icon(Icons.link_sharp),
+                    const Icon(IconsaxPlusBold.link),
                   ],
                 ),
               ),
@@ -263,7 +264,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                             children: [
                               Text(context.localized.login),
                               const SizedBox(width: 8),
-                              const Icon(Icons.send_sharp),
+                              const Icon(IconsaxPlusBold.send_1),
                             ],
                           ),
                   ),
@@ -291,7 +292,7 @@ class _LoginScreenCredentialsState extends ConsumerState<LoginScreenCredentials>
                         children: [
                           Text(context.localized.quickConnectLoginUsingCode),
                           const SizedBox(width: 8),
-                          const Icon(Icons.qr_code_scanner_sharp),
+                          const Icon(IconsaxPlusBold.scan_barcode),
                         ],
                       ),
                     ),

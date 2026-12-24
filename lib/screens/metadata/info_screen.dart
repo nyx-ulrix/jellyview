@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/information_model.dart';
 import 'package:fladder/models/item_base_model.dart';
@@ -75,10 +76,10 @@ class ItemInfoScreenState extends ConsumerState<ItemInfoScreen> {
                     ),
                     IconButton(
                         onPressed: () => context.copyToClipboard(info.model.toString()),
-                        icon: const Icon(Icons.copy_all_sharp)),
+                        icon: const Icon(Icons.copy_all_rounded)),
                     IconButton(
                       onPressed: () => ref.read(provider.notifier).getItemInformation(widget.item),
-                      icon: const Icon(Icons.refresh_outlined),
+                      icon: const Icon(IconsaxPlusLinear.refresh),
                     ),
                   ],
                 ),
@@ -186,7 +187,7 @@ class ItemInfoScreenState extends ConsumerState<ItemInfoScreen> {
                 ),
                 IconButton(
                     onPressed: () => context.copyToClipboard(InformationModel.mapToString(map)),
-                    icon: const Icon(Icons.copy_all_sharp))
+                    icon: const Icon(Icons.copy_all_rounded))
               ],
             ),
             const SizedBox(height: 6),

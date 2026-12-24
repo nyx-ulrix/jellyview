@@ -128,7 +128,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                     icon: Transform.translate(
                                       offset: const Offset(0, -2),
                                       child: Icon(
-                                        Icons.minimize_sharp,
+                                        Icons.minimize_rounded,
                                         semanticLabel: isMinimized ? 'Restore' : 'Minimize',
                                         color: iconColor,
                                         size: 20,
@@ -161,7 +161,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                       icon: RotatedBox(
                                         quarterTurns: maximized ? 2 : 0,
                                         child: Icon(
-                                          maximized ? Icons.filter_none_sharp : Icons.crop_square_sharp,
+                                          maximized ? Icons.filter_none_rounded : Icons.crop_square_rounded,
                                           semanticLabel: maximized ? 'Restore' : 'Maximize',
                                           color: iconColor,
                                           size: maximized ? 16 : 19,
@@ -189,7 +189,7 @@ class _DefaultTitleBarState extends ConsumerState<DefaultTitleBar> with WindowLi
                                   icon: Transform.translate(
                                     offset: const Offset(0, -2),
                                     child: Icon(
-                                      Icons.close_sharp,
+                                      Icons.close_rounded,
                                       semanticLabel: MaterialLocalizations.of(context).closeButtonLabel,
                                       size: 23,
                                     ),

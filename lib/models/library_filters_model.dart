@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:xid/xid.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.enums.swagger.dart';
@@ -34,13 +35,13 @@ enum FilterSortKey {
   IconData get icon {
     switch (this) {
       case FilterSortKey.dashboard:
-        return Icons.home_sharp;
+        return IconsaxPlusBold.home;
       case FilterSortKey.musicDashboard:
-        return Icons.music_note_sharp;
+        return IconsaxPlusBold.music;
       case FilterSortKey.sideBar:
-        return Icons.menu_sharp;
+        return IconsaxPlusBold.menu_1;
       case FilterSortKey.musicSideBar:
-        return Icons.album_sharp;
+        return IconsaxPlusBold.music_circle;
     }
   }
 
@@ -106,8 +107,8 @@ abstract class LibraryFiltersModel with _$LibraryFiltersModel {
     );
   }
 
-  IconData get icon => Icons.filter_list_outlined;
-  IconData get selectedIcon => Icons.filter_list_sharp;
+  IconData get icon => IconsaxPlusLinear.document_filter;
+  IconData get selectedIcon => IconsaxPlusBold.document_filter;
 
   bool includesLibrary(Set<String> libraryIds) => ids.isEmpty || libraryIds.isEmpty || ids.any(libraryIds.contains);
 

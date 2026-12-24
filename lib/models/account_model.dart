@@ -4,8 +4,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:local_auth/local_auth.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
@@ -264,13 +266,13 @@ enum Authentication {
   IconData get icon {
     switch (this) {
       case Authentication.none:
-        return Icons.arrow_drop_down_sharp;
+        return IconsaxPlusBold.arrow_bottom;
       case Authentication.autoLogin:
-        return Icons.login_outlined;
+        return IconsaxPlusLinear.login_1;
       case Authentication.biometrics:
-        return Icons.fingerprint_outlined;
+        return IconsaxPlusLinear.finger_scan;
       case Authentication.passcode:
-        return Icons.password_outlined;
+        return IconsaxPlusLinear.password_check;
     }
   }
 

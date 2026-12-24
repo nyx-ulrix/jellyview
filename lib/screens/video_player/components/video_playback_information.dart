@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/playback/playback_model.dart';
 import 'package:fladder/providers/session_info_provider.dart';
@@ -73,7 +74,7 @@ class _VideoPlaybackInformation extends ConsumerWidget {
                             ),
                             IconButton(
                               onPressed: () => context.copyToClipboard(playbackModel?.media?.url ?? "No url"),
-                              icon: const Icon(Icons.content_copy_outlined),
+                              icon: const Icon(IconsaxPlusLinear.copy),
                             )
                           ],
                         )

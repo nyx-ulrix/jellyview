@@ -1,8 +1,9 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/items/chapters_model.dart';
@@ -21,10 +22,10 @@ enum PlaybackType {
   tv;
 
   IconData get icon => switch (this) {
-        PlaybackType.offline => Icons.cloud_outlined,
-        PlaybackType.directStream => Icons.arrow_right_outlined,
-        PlaybackType.transcode => Icons.sync_alt_outlined,
-        PlaybackType.tv => Icons.tv_outlined,
+        PlaybackType.offline => IconsaxPlusLinear.cloud,
+        PlaybackType.directStream => IconsaxPlusLinear.arrow_right_1,
+        PlaybackType.transcode => IconsaxPlusLinear.convert,
+        PlaybackType.tv => IconsaxPlusLinear.video_horizontal,
       };
 
   String name(BuildContext context) => switch (this) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
 import 'package:fladder/models/items/album_model.dart';
 import 'package:fladder/models/items/images_models.dart';
@@ -234,7 +235,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                                                   await album.play(detailsContext, ref);
                                                 }
                                               : null,
-                                          icon: Icons.play_arrow_sharp,
+                                          icon: IconsaxPlusBold.play,
                                           selected: true,
                                         ),
                                         SelectableIconButton(
@@ -245,7 +246,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                                                 }
                                               : null,
                                           label: context.localized.audioPlayerShuffle,
-                                          icon: Icons.shuffle_outlined,
+                                          icon: IconsaxPlusLinear.shuffle,
                                         ),
                                         SelectableIconButton(
                                           onPressed: tracks.isNotEmpty
@@ -260,7 +261,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                                                   )
                                               : null,
                                           selected: false,
-                                          icon: Icons.join_full_outlined,
+                                          icon: IconsaxPlusLinear.blend_2,
                                           label: context.localized.instantMix,
                                         ),
                                         SelectableIconButton(
@@ -270,8 +271,8 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                                                 .setAsFavorite(!isFavourite, album?.id ?? "");
                                           },
                                           selected: isFavourite,
-                                          selectedIcon: Icons.favorite_sharp,
-                                          icon: Icons.favorite_border_outlined,
+                                          selectedIcon: IconsaxPlusBold.heart,
+                                          icon: IconsaxPlusLinear.heart,
                                         ),
                                       ],
                                     ),
