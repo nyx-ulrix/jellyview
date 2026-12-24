@@ -299,13 +299,10 @@
     "mouseDragSupport": "Slepen met de muis",
     "musicAlbum": "{count, plural, one{Album} other{Albums}}",
     "name": "Naam",
-    "navigation": "Navigatie",
     "navigationDashboard": "Dashboard",
     "navigationFavorites": "Favorieten",
-    "navigationSync": "Gesynchroniseerd",
     "never": "Nooit",
     "nextUp": "Volgende",
-    "noItemsSynced": "Geen items gesynchroniseerd",
     "noItemsToShow": "Geen items om te tonen",
     "noRating": "Geen beoordeling",
     "noResults": "Geen resultaten",
@@ -383,7 +380,6 @@
             }
         }
     },
-    "reWatch": "Opnieuw bekijken",
     "read": "{item} Lezen",
     "@read": {
         "description": "lezen",
@@ -525,7 +521,6 @@
     "settingsPlayerCustomSubtitlesDesc": "Pas grootte, kleur, positie, omtrek aan",
     "settingsPlayerCustomSubtitlesTitle": "Ondertitels aanpassen",
     "settingsPlayerDesc": "Beeldverhouding, Geavanceerd",
-    "settingsPlayerMobileWarning": "Hardwareversnelling en native libass ondertitels inschakelen op Android kan ervoor zorgen dat sommige ondertitels niet worden weergegeven.",
     "settingsPlayerNativeLibassAccelDesc": "Gebruik videospeler libass ondertitel renderer",
     "settingsPlayerNativeLibassAccelTitle": "Native libass ondertiteling",
     "settingsPlayerTitle": "Speler",
@@ -545,7 +540,6 @@
     "showDetails": "Toon details",
     "showEmpty": "Toon leeg",
     "shuffleGallery": "Galerij shuffle",
-    "shuffleVideos": "Video''s shuffle",
     "somethingWentWrong": "Er is iets misgegaan",
     "somethingWentWrongPasswordCheck": "Er is iets misgegaan, controleer je wachtwoord.",
     "sortBy": "Sorteer op",
@@ -567,22 +561,7 @@
     "subtitles": "Ondertitels",
     "switchUser": "Wissel gebruiker",
     "sync": "Synchroniseren",
-    "syncDeleteItemDesc": "Alle gesynchroniseerde gegevens verwijderen voor {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Pop-upvenster voor synchronisatie van te verwijderen item",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Gesynchroniseerd item verwijderen",
     "syncDeletePopupPermanent": "Deze actie is permanent en verwijdert alle lokaal gesynchroniseerde bestanden",
-    "syncDetails": "Details synchroniseren",
-    "syncOpenParent": "Ouder openen",
-    "syncRemoveDataDesc": "Gesynchroniseerde videogegevens verwijderen? Dit is permanent en je moet de bestanden opnieuw synchroniseren",
-    "syncRemoveDataTitle": "Gesynchroniseerde gegevens verwijderen?",
-    "syncedItems": "Gesynchroniseerde items",
     "tag": "{count, plural, one{Label} other{Labels}}",
     "@tag": {
         "description": "label",
@@ -611,14 +590,6 @@
         }
     },
     "timeOut": "Time-out",
-    "totalSize": "Totale grootte: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Soorten} one{Soort}}",
     "@type": {
         "description": "type",
@@ -670,7 +641,6 @@
     },
     "settingsHomeBannerDescription": "Weergeven als diavoorstelling, carrousel, of de banner verbergen",
     "homeBannerBanner": "Banner",
-    "homeBannerCarousel": "Carrousel",
     "settingsHomeBannerTitle": "Start banner",
     "settingsHomeBannerInformationDesc": "Informatie om weer te geven in de home-banner",
     "settingsHomeBannerInformationTitle": "Bannerinformatie",
@@ -740,7 +710,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Gemaakt door DonutWare",
     "aboutLicenses": "Licenties",
     "addItemsToCollection": "Voeg {itemLength} item(s) toe aan collectie",
     "@addItemsToCollection": {
@@ -790,13 +759,10 @@
             }
         }
     },
-    "libraryFiltersLimitReached": "Filterlimiet bereikt (10) verwijder enkele filters",
     "defaultFilterForLibrary": "Standaardfilter voor bibliotheek",
     "updateFilterForLibrary": "Filter updaten",
     "deleteFilterConfirmation": "Weet je zeker dat je deze filter wilt verwijderen?",
-    "libraryFiltersRemoveAll": "Verwijder alle filters",
     "deviceOrientationPortraitUp": "Portret omhoog",
-    "libraryFiltersRemoveAllConfirm": "Hiermee worden alle opgeslagen filters voor elke bibliotheek verwijderd",
     "playerSettingsOrientationTitle": "Oriëntatie van de speler",
     "playerSettingsOrientationDesc": "Forceer de videospeler in een bepaalde richting",
     "deviceOrientationPortraitDown": "Portret naar beneden",
@@ -834,13 +800,11 @@
     "resumeVideo": "Video hervatten",
     "stop": "Stop",
     "playerSettingsBackendTitle": "Videospeler Backend",
-    "noVideoPlayerOptions": "De geselecteerde backend heeft geen instellingen",
     "playerSettingsBackendDesc": "Kies je mediaspeler backend voor een optimale afspeelervaring",
     "defaultLabel": "Standaard",
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "mdkExperimental": "MDK backend is nog experimenteel",
     "skipButtonLabel": "Skip {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -905,8 +869,6 @@
     "castAndCrew": "Cast en crew",
     "settingsPlayerBufferSizeTitle": "Video buffer grootte",
     "settingsPlayerBufferSizeDesc": "Configureer de buffergrootte voor het afspelen van video's en bepaal de hoeveelheid vooraf geladen data.",
-    "maxConcurrentDownloadsTitle": "Maximum gelijktijdige downloads",
-    "maxConcurrentDownloadsDesc": "Stelt het maximumaantal downloads in dat tegelijkertijd kan worden uitgevoerd. Stel in op 0 om de limiet uit te schakelen.",
     "rememberSubtitleSelections": "Ondertitelspoor instellen op basis van vorig item",
     "rememberSubtitleSelectionsDesc": "Probeer het ondertitelspoor in te stellen op de best overeenkomende optie van de vorige video.",
     "playbackTrackSelection": "Selectie van afspeeltrack",
@@ -939,10 +901,6 @@
     "enableBackgroundPostersTitle": "Achtergrondposters inschakelen",
     "settingsEnableOsMediaControlsDesc": "Afspeelbediening via mediatoetsen en toon de huidige afspeelmedia in het besturingssysteem",
     "enableBackgroundPostersDesc": "Toon willekeurige posters in toepasselijke schermen",
-    "notificationDownloadingDownloading": "Downloads",
-    "notificationDownloadingPaused": "Download gepauzeerd",
-    "notificationDownloadingFinished": "Download klaar",
-    "notificationDownloadingError": "Download fout",
     "syncAllItemsTitle": "Synchroniseer alle items van {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -985,8 +943,6 @@
             }
         }
     },
-    "syncPauseAll": "Alles pauzeren",
-    "syncResumeAll": "Alles hervatten",
     "syncStopAll": "Alles stoppen",
     "syncDeleteAll": "Alle bestanden verwijderen",
     "syncAllFiles": "All bestanden synchronizeren",
@@ -1409,7 +1365,6 @@
     "decline": "Weigeren",
     "processing": "Verwerken",
     "updateNotifications": "Update notificaties",
-    "notificationChannelDescription": "Notificaties voor nieuw toegevoegde items",
     "notificationNewEpisodes": "Nieuwe afleveringen toegevoegd",
     "notificationNewItems": "{count, plural, one{{count} nieuw item} other{{count} nieuwe items}}",
     "@notificationNewItems": {
@@ -1420,8 +1375,6 @@
             }
         }
     },
-    "homeBannerDetailed": "Details",
-    "homeBannerTV": "TV",
     "mediaTypeTV": "{count, plural, one{TV Kanaal} other{TV Kanalen}}",
     "@mediaTypeTV": {
         "description": "TV Channel (plural)",
@@ -1554,13 +1507,11 @@
     "url": "URL",
     "userAgent": "User Agent",
     "userAgentOptional": "User Agent (optioneel)",
-    "maxConcurrentStreams": "Maximaal aantal gelijktijdige streams",
     "addEpgProvider": "Voeg EPG-aanbieder toe",
     "editEpgProvider": "EPG-aanbieder bewerken",
     "xmltvPathUrl": "XMLTV-pad/URL",
     "enableAllTuners": "Inschakelen voor alle tuners",
     "enabledTuners": "Ingeschakelde tuners",
-    "selectTuners": "Selecteer tuners",
     "moviePrefix": "Filmvoorvoegsel",
     "movieCategories": "Filmcategorieën",
     "newsCategories": "Nieuwscategorieën",
@@ -1581,14 +1532,6 @@
     "detectDevices": "Apparaten detecteren",
     "discoveredDevices": "Ontdekte apparaten",
     "noDevicesFound": "Geen apparaten gevonden",
-    "failedToDiscoverDevices": "Apparaten konden niet worden gevonden: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Pad",
     "maxConcurrentStreamsLabel": "Maximaal aantal gelijktijdige streams",
     "noCategories": "Geen categorieën",
@@ -1634,8 +1577,6 @@
         }
     },
     "shareQRCode": "Deel de QR code",
-    "copyLoginLink": "Link kopiëren",
-    "includePassword": "Wachtwoord includeren",
     "invalidAuthLink": "Ongeldige login link",
     "shareLoginLink": "Deel de login link",
     "gestures": "Gebaren",
@@ -1667,19 +1608,10 @@
             }
         }
     },
-    "transcodeInfoTitle": "Transcodeer informatie",
-    "transcodeInfoNoMetadata": "Er zijn geen transcodering metadata beschikbaar.",
-    "transcodeDetailsTitle": "Transcodering Details",
-    "containerLabel": "Container",
-    "videoCodecLabel": "Videocodec",
-    "audioCodecLabel": "Audiocodec",
-    "bitrateLabel": "Bitsnelheid",
     "kbps": "kbps",
-    "resolutionLabel": "Resolutie",
     "toggleSidebar": "Zijbalk schakelen",
     "linkData": "Link gegevens",
     "passwordNotRequired": "Niet verplicht, laat dit veld leeg om het wachtwoord niet in de link op te nemen",
-    "authLinkButtonToolTip": "Open het dialoogvenster voor de authenticatielink",
     "connectWithAuthLink": "Verbinden via authenticatielink",
     "pasteFladderAuthLink": "Plak fladder auth-link fladder://login?authLink=...",
     "connect": "Verbinden",
@@ -1699,8 +1631,6 @@
     "hidePlayedInLatestDescription": "Verberg bekeken content in 'Recent toegevoegde media'",
     "groupedFoldersTitle": "Gegroepeerde bibliotheken",
     "groupedFoldersDescription": "Automatisch content uit de volgende bibliotheken groeperen in weergaven zoals 'Films', 'Muziek' en 'Tv'.",
-    "downloadTranscoded": "Getranscodeerd downloaden",
-    "downloadOriginal": "Origineel downloaden",
     "today": "Vandaag",
     "personAge": "Leeftijd: {age}",
     "@personAge": {
@@ -1744,7 +1674,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "Afspeel opties",
     "audioPlayerRepeatAll": "Herhaal alles",
     "audioPlayerRepeatOff": "Herhalen uit",
     "audioPlayerRepeatOne": "Herhaal een",
@@ -1893,8 +1822,6 @@
             }
         }
     },
-    "playItems": "Items afspelen",
-    "shuffleItems": "Items shuffelen",
     "disc": "Disc {number}",
     "@disc": {
         "description": "disc",
@@ -1908,9 +1835,7 @@
     "incognitoModeGlobal": "Incognito modus (App)",
     "incognitoModeLocal": "Incognito modus (Profile)",
     "incognitoModeDesc": "Incognitomodus schakelt het verzenden van afspeelstatus naar de server uit",
-    "showInSideBar": "In zijbalk tonen",
     "hideInSideBar": "Verbergen uit zijbalk",
-    "showInSideBarDesc": "Toon deze filter in de zijbalk voor snelle toegang",
     "applyFilter": "Filter toepassen",
     "playerSettingsAmbientBlurTitle": "Ambient blur inschakelen",
     "playerSettingsAmbientBlurDesc": "Zet ambient blur in de speler aan. Hierdoor vervaagt de achtergrond achter de speler om afleidingen te verminderen.",

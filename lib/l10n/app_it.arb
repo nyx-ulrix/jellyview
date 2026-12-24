@@ -132,7 +132,6 @@
     "hideEmpty": "Nascondi vuoti",
     "home": "Home",
     "homeBannerSlideshow": "Presentazione",
-    "homeBannerCarousel": "Carosello",
     "identify": "Identifica",
     "immediately": "Immediatamente",
     "incorrectPinTryAgain": "PIN non corretto. Riprova.",
@@ -220,12 +219,9 @@
     "mouseDragSupport": "Trascinare con il mouse",
     "musicAlbum": "{count, plural, one{Album} other{Album}}",
     "name": "Nome",
-    "navigation": "Navigazione",
     "navigationDashboard": "Dashboard",
     "navigationFavorites": "Preferiti",
-    "navigationSync": "Sincronizzato",
     "never": "Mai",
-    "noItemsSynced": "Nessun elemento sincronizzato",
     "noItemsToShow": "Nessun elemento da mostrare",
     "noRating": "Nessuna valutazione",
     "noResults": "Nessun risultato",
@@ -293,7 +289,6 @@
     "quickConnectTitle": "Connessione rapida",
     "quickConnectWrongCode": "Codice errato",
     "random": "Casuale",
-    "reWatch": "Riguarda",
     "read": "Leggi {item}",
     "@read": {
         "description": "read",
@@ -416,7 +411,6 @@
     "settingsPlayerCustomSubtitlesDesc": "Personalizza dimensioni, colore, posizione, contorno",
     "settingsPlayerCustomSubtitlesTitle": "Personalizza i sottotitoli",
     "settingsPlayerDesc": "Proporzioni, Avanzate",
-    "settingsPlayerMobileWarning": "L'attivazione dell'accelerazione hardware e dei sottotitoli nativi libass su Android potrebbe impedire il rendering di alcuni sottotitoli.",
     "settingsPlayerNativeLibassAccelDesc": "Utilizzare il lettore video Libass Subtitle Renderer",
     "settingsPlayerNativeLibassAccelTitle": "Sottotitoli nativi libass",
     "settingsPlayerBufferSizeTitle": "Dimensione del buffer video",
@@ -438,7 +432,6 @@
     "showDetails": "Mostra dettagli",
     "showEmpty": "Mostra vuoti",
     "shuffleGallery": "Mescola galleria",
-    "shuffleVideos": "Mescola i video",
     "somethingWentWrong": "Qualcosa è andato storto",
     "somethingWentWrongPasswordCheck": "Qualcosa è andato storto. Controlla la tua password.",
     "sortBy": "Ordina per",
@@ -450,22 +443,7 @@
     "subtitles": "Sottotitoli",
     "switchUser": "Cambia utente",
     "sync": "Sincronizzazione",
-    "syncDeleteItemDesc": "Eliminare tutti i dati sincronizzati per {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Elimina elemento sincronizzato",
     "syncDeletePopupPermanent": "Questa azione è permanente e rimuoverà tutti i file sincronizzati localmente",
-    "syncDetails": "Dettagli sincronizzazione",
-    "syncOpenParent": "Apri superiore",
-    "syncRemoveDataDesc": "Vuoi eliminare i dati video sincronizzati? Questa operazione è permanente e dovrai risincronizzare i file",
-    "syncRemoveDataTitle": "Rimuovere i dati sincronizzati?",
-    "syncedItems": "Elementi sincronizzati",
     "theme": "Tema",
     "themeColor": "Colore del tema",
     "themeModeDark": "Scuro",
@@ -484,14 +462,6 @@
         }
     },
     "timeOut": "Tempo scaduto",
-    "totalSize": "Dimensione totale: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "unPlayed": "Non riprodotto",
     "unableToConnectHost": "Impossibile connettersi all'host",
     "unableToReverseAction": "Questa azione non può essere annullata. Rimuoverà tutte le impostazioni.",
@@ -607,7 +577,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Creato da DonutWare",
     "aboutSocials": "Socials",
     "aboutLicenses": "Licenze",
     "subtitle": "Sottotitolo",
@@ -639,9 +608,6 @@
         }
     },
     "deleteFilterConfirmation": "Sei sicuro di voler eliminare questo filtro?",
-    "libraryFiltersLimitReached": "Limite filtro raggiunto (10) rimuovi alcuni filtri",
-    "libraryFiltersRemoveAll": "Rimuovi tutti i filtri",
-    "libraryFiltersRemoveAllConfirm": "Questo eliminerà tutti i filtri salvati per ogni libreria",
     "playerSettingsOrientationTitle": "Orientamento del riproduttore",
     "playerSettingsOrientationDesc": "Forzare il lettore video in determinati orientamenti",
     "deviceOrientationPortraitUp": "Ritratto in alto",
@@ -674,8 +640,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "Il backend selezionato non ha opzioni",
-    "mdkExperimental": "L'MDK è ancora in fase sperimentale",
     "skipButtonLabel": "Salta {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -729,8 +693,6 @@
     "loading": "Caricamento in corso",
     "exitFladderTitle": "Esci da Fladder",
     "castAndCrew": "Cast e troupe",
-    "maxConcurrentDownloadsTitle": "Numero massimo di download contemporanei",
-    "maxConcurrentDownloadsDesc": "Imposta il numero massimo di download che possono essere eseguiti contemporaneamente. Imposta su 0 per disabilitare il limite.",
     "playbackTrackSelection": "Selezione della traccia di riproduzione",
     "rememberSubtitleSelections": "Imposta la traccia dei sottotitoli in base all'elemento precedente",
     "rememberAudioSelections": "Imposta la traccia audio in base all'elemento precedente",
@@ -894,9 +856,6 @@
     },
     "television": "Televisione",
     "exitFladderDesc": "Sei sicuro di voler chiudere Fladder?",
-    "notificationDownloadingDownloading": "Scaricamento",
-    "notificationDownloadingPaused": "Scaricamento in pausa",
-    "notificationDownloadingFinished": "Scaricamento completato",
     "syncAllItemsTitle": "Sincronizza tutti gli elementi da {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -915,7 +874,6 @@
             }
         }
     },
-    "syncResumeAll": "Riprendi tutti",
     "syncDeleteAll": "Cancella tutti i file",
     "syncAllFiles": "Sincronizza tutti i file",
     "playPause": "Riproduci/Pausa",
@@ -1021,7 +979,6 @@
             }
         }
     },
-    "notificationDownloadingError": "Errore di scaricamento",
     "tag": "{count, plural, one{Etichetta} other{Etichette}}",
     "@tag": {
         "description": "tag",
@@ -1045,7 +1002,6 @@
             }
         }
     },
-    "syncPauseAll": "Pausa tutti",
     "syncStopAll": "Ferma tutti",
     "usePostersForLibraryIconsTitle": "Usa i poster come icone nella libreria",
     "usePostersForLibraryIconsDesc": "Usa i poster al posto delle icone nella libreria",
@@ -1060,8 +1016,6 @@
     "errorTakingScreenshot": "Si è verificato un errore durante l'acquisizione dello screenshot",
     "enableDoubleTapSeekTitle": "Doppio tap per avanzare/indietreggiare/play/pausa",
     "enableDoubleTapSeekDesc": "Doppio tap a sinistra/destra dello schermo per avanzare/indietreggiare. Doppio tap al centro per play/pausa",
-    "homeBannerDetailed": "Dettagliato",
-    "homeBannerTV": "TV",
     "assignLibraries": "Assegna librerie",
     "enableAccessAllLibraries": "Abilita accesso a tutte le librerie",
     "currentPassword": "Password attuale",
@@ -1552,13 +1506,11 @@
     "friendlyName": "Nome descrittivo",
     "userAgent": "User Agent",
     "userAgentOptional": "User Agent (opzionale)",
-    "maxConcurrentStreams": "Numero massimo di stream simultanei",
     "addEpgProvider": "Aggiungi fornitore EPG",
     "editEpgProvider": "Modifica fornitore EPG",
     "xmltvPathUrl": "Percorso/URL XMLTV",
     "enableAllTuners": "Abilita per tutti i sintonizzatori",
     "enabledTuners": "Sintonizzatori abilitati",
-    "selectTuners": "Seleziona sintonizzatori",
     "moviePrefix": "Prefisso film",
     "movieCategories": "Categorie film",
     "newsCategories": "Categorie news",
@@ -1579,14 +1531,6 @@
     "detectDevices": "Rileva dispositivi",
     "discoveredDevices": "Dispositivi rilevati",
     "noDevicesFound": "Nessun dispositivo trovato",
-    "failedToDiscoverDevices": "Impossibile rilevare i dispositivi: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Percorso",
     "maxConcurrentStreamsLabel": "Numero massimo di stream simultanei",
     "noCategories": "Nessuna categoria",
@@ -1597,7 +1541,6 @@
     "kidsCategoriesSubLabel": "Categorie da assegnare ai canali che corrispondono al prefisso bambini",
     "notifications": "Notifiche",
     "showNewItemNotificationTitle": "Notifiche per elementi della libreria",
-    "notificationChannelDescription": "Notifiche per gli elementi aggiunti di recente",
     "notificationNewEpisodes": "Nuovi episodi aggiunti",
     "notificationNewItems": "{count, plural, one{{count} nuovo elemento} other{{count} nuovi elementi}}",
     "@notificationNewItems": {
@@ -1636,7 +1579,6 @@
     "connect": "Connetti",
     "linkData": "Dati del link",
     "passwordNotRequired": "Non richiesta, lascia vuoto per non includere la password nel link",
-    "authLinkButtonToolTip": "Apri finestra link di autenticazione",
     "connectWithAuthLink": "Connetti con link di autenticazione",
     "pasteFladderAuthLink": "Incolla link di autenticazione fladder://login?authLink=...",
     "authLinkDesc": "Chiedi all’amministratore del server di fornirti il link di autenticazione. Il link contiene informazioni di autenticazione, quindi tienilo al sicuro.",
@@ -1651,8 +1593,6 @@
     },
     "shareLoginLink": "Condividi link di accesso",
     "shareQRCode": "Condividi codice QR",
-    "copyLoginLink": "Copia link",
-    "includePassword": "Includi password",
     "invalidAuthLink": "Link di accesso non valido",
     "advancedVideoOptionsTitle": "Opzioni video avanzate",
     "advancedVideoOptionsDesc": "Abilita HDR, tone mapping e gestione avanzata del colore (instabile su alcuni dispositivi)",
@@ -1671,17 +1611,7 @@
     "hidePlayedInLatestDescription": "Media'Nascondi contenuti già visti da \"Media aggiunti di recente\"",
     "groupedFoldersTitle": "Librerie raggruppate",
     "groupedFoldersDescription": "Raggruppa automaticamente i contenuti dalle seguenti librerie in viste come \"Film\", \"Musica\" e \"Serie TV\".",
-    "downloadOriginal": "Scarica originale",
-    "transcodeInfoTitle": "Info transcodifica",
-    "transcodeInfoNoMetadata": "Nessun metadato di transcodifica disponibile.",
-    "transcodeDetailsTitle": "Dettagli transcodifica",
-    "containerLabel": "Contenitore",
-    "videoCodecLabel": "Codec video",
-    "audioCodecLabel": "Codec audio",
-    "bitrateLabel": "Bitrate",
     "kbps": "kbps",
-    "resolutionLabel": "Risoluzione",
-    "downloadTranscoded": "Scarica transcodificato",
     "today": "Oggi",
     "airsIn": "In onda tra {count} {duration}",
     "@airsIn": {
@@ -1739,7 +1669,6 @@
         }
     },
     "addToQueue": "Aggiungi alla coda",
-    "audioPlayerPlaybackOptionsTitle": "Opzioni di riproduzione",
     "showArtist": "Mostra artista",
     "playMusic": "Riproduci Musica",
     "syncPlaylistKeepTracks": "Mantieni tracce",

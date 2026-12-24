@@ -191,7 +191,6 @@
     "hideEmpty": "Amagar buits",
     "home": "Inici",
     "homeBannerSlideshow": "Presentació",
-    "homeBannerCarousel": "Carroussel",
     "identify": "Identificar",
     "immediately": "Immediatament",
     "incorrectPinTryAgain": "Pin incorrecte. Provar de nou.",
@@ -309,12 +308,9 @@
     "mouseDragSupport": "Arrastrar utilitzant el ratolí",
     "musicAlbum": "Album",
     "name": "Nom",
-    "navigation": "Navegació",
     "navigationDashboard": "Tauler",
     "navigationFavorites": "Preferits",
-    "navigationSync": "Sincronitzat",
     "never": "Mai",
-    "noItemsSynced": "Cap element sincronitzat",
     "noItemsToShow": "Cap element per mostrar",
     "noRating": "Cap valoració",
     "noResults": "Cap resultat",
@@ -392,7 +388,6 @@
             }
         }
     },
-    "reWatch": "Tornar a veure",
     "read": "Llegir {item}",
     "@read": {
         "description": "read",
@@ -536,7 +531,6 @@
     "settingsPlayerCustomSubtitlesDesc": "Personalitzar mida, color, posició, vora",
     "settingsPlayerCustomSubtitlesTitle": "Personalitzar subtítols",
     "settingsPlayerDesc": "Ràtio d'aspecte, Avançat",
-    "settingsPlayerMobileWarning": "Activar l'acceleració per hardware i subtítols natius libass a Android pot provocar que no es renderitizin alguns subtítols.",
     "settingsPlayerNativeLibassAccelDesc": "Utilitzar renderitzador de subtítols libass del reproductor",
     "settingsPlayerNativeLibassAccelTitle": "Subtítols libass natius",
     "settingsPlayerBufferSizeTitle": "Mida del buffer de video",
@@ -558,7 +552,6 @@
     "showDetails": "Mostra detalls",
     "showEmpty": "Mostra buit",
     "shuffleGallery": "Mescla la Galeria",
-    "shuffleVideos": "Mescla els vídeos",
     "somethingWentWrong": "Alguna cosa ha anat malament",
     "somethingWentWrongPasswordCheck": "Alguna cosa ha anat malament. Comprovi la seva contrasenya.",
     "sortBy": "Ordenar per",
@@ -576,27 +569,12 @@
         }
     },
     "subtitleConfigurator": "Configurador de subtítols",
-    "syncDetails": "Detalls de sincronitzat",
     "settingsShowScaleSlider": "Mostrar diapositives mida poster",
     "subtitleConfiguratorPlaceHolder": "Això és un text marcador de posició, no hi ha res a veure aquí.",
     "subtitles": "Subtítols",
     "switchUser": "Canviar d'usuari",
     "sync": "Sincronitzar",
-    "syncDeleteItemDesc": "Esborrar totes les dades sincronitzades de {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Esborrar element sincronitzat",
     "syncDeletePopupPermanent": "Aquesta acció es permanent i esborrarà tots els arxius sincronitzats localment",
-    "syncOpenParent": "Obrir superior",
-    "syncRemoveDataDesc": "Esborrar dades de vídeos sincronitzats? Aquesta acció serà permanent i haureu de resincronitzar els arxius",
-    "syncRemoveDataTitle": "Esborrar dades sincronitzades?",
-    "syncedItems": "Elements sincronitzats",
     "tag": "{count, plural, one{Etiqueta} other{Etiquetes}}",
     "@tag": {
         "description": "tag",
@@ -625,14 +603,6 @@
         }
     },
     "timeOut": "Temps d'espera",
-    "totalSize": "Mida total: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Tipus} one{Tipu}}",
     "@type": {
         "description": "type",
@@ -779,7 +749,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Creat per DonutWare",
     "aboutSocials": "Socials",
     "aboutLicenses": "Llicència",
     "subtitle": "Subtítol",
@@ -811,9 +780,6 @@
         }
     },
     "deleteFilterConfirmation": "Esta segur de voler esborrar aquest filtre?",
-    "libraryFiltersLimitReached": "S'ha arribat al límit de filtres (10) esborri algun(s) filtre(s)",
-    "libraryFiltersRemoveAll": "Esborrar tots els filtres",
-    "libraryFiltersRemoveAllConfirm": "Això esborrarà tots els filtres guardats per totes les biblioteques",
     "playerSettingsOrientationTitle": "Orientació del reproductor",
     "playerSettingsOrientationDesc": "Forçar el reproductor de vídeo a orientacions determinades",
     "deviceOrientationPortraitUp": "Retrat (vertical)",
@@ -846,8 +812,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "El backend seleccionat no té opcions",
-    "mdkExperimental": "MDK encara es troba en fase experimental",
     "skipButtonLabel": "Salta {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -911,8 +875,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "Màxim de descàrregues concurrents",
-    "maxConcurrentDownloadsDesc": "Fixar el màxim de descàrregues simultànies possibles. Un valor de 0 desactiva el limit.",
     "playbackTrackSelection": "Selecció de la pista de reproducció",
     "rememberSubtitleSelections": "Fixar la pista de subtítols basat en l'element anterior",
     "rememberAudioSelections": "Fixar la pista d'àudio basat en l'element anterior",
@@ -943,10 +905,6 @@
     "newUpdateFoundOnGithub": "S'ha trobat una actualització a Github",
     "enableBackgroundPostersTitle": "Habilitar pòsters de fons",
     "enableBackgroundPostersDesc": "Mostra pòsters aleatoris en pantalles on apliqui",
-    "notificationDownloadingDownloading": "Baixant",
-    "notificationDownloadingPaused": "Baixada pausada",
-    "notificationDownloadingFinished": "Baixada finalitzada",
-    "notificationDownloadingError": "Error en la baixada",
     "syncAllItemsTitle": "Sincronitzar tots els elements de {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -989,8 +947,6 @@
             }
         }
     },
-    "syncPauseAll": "Pausar tot",
-    "syncResumeAll": "Rependre tot",
     "syncStopAll": "Parar tot",
     "syncDeleteAll": "Esborrar tots els arxius",
     "syncAllFiles": "Sincronitzar tots els arxius",
@@ -1091,10 +1047,7 @@
     },
     "shareLoginLink": "Compartir enllaç d'inici de sessió",
     "shareQRCode": "Compartir codi QR",
-    "copyLoginLink": "Copiar enllaç",
-    "includePassword": "Incloure contrasenya",
     "invalidAuthLink": "Enllaç d'inici de sessió no valid",
-    "homeBannerDetailed": "Detallat",
     "addToQueue": "Afegir a la cua",
     "instantMix": "Mix instantani",
     "addedToQueue": "{count, plural, one{Afegida {count} pista a la cua} other{Afegides {count} pistes a la cua}}",
@@ -1105,7 +1058,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "Opcions de reproducció",
     "audioPlayerRepeatAll": "Repeteix tot",
     "audioPlayerRepeatOff": "Repeticio desactivada",
     "audioPlayerRepeatOne": "Repetir una",

@@ -306,12 +306,9 @@
     "mouseDragSupport": "Egér használata elhúzásra",
     "musicAlbum": "{count, plural, one{Album} other{Albumok}}",
     "name": "Név",
-    "navigation": "Navigáció",
     "navigationDashboard": "Gyorspanel",
     "navigationFavorites": "Kedvencek",
-    "navigationSync": "Szinkronizálva",
     "never": "Soha",
-    "noItemsSynced": "Nincsenek szinkronizált elemek",
     "noItemsToShow": "Nincsenek mutatható elemek",
     "noRating": "Nincs értékelés",
     "noResults": "Nincs találat",
@@ -387,7 +384,6 @@
             }
         }
     },
-    "reWatch": "Újranézés",
     "read": "{item} elolvasása",
     "@read": {
         "description": "read",
@@ -418,7 +414,6 @@
         }
     },
     "home": "Kezdőlap",
-    "homeBannerCarousel": "Galéria",
     "mediaTypeBoxset": "{count, plural, one{Gyűjtemény} other{Gyűjtemények}}",
     "@mediaTypeBoxset": {
         "description": "Boxset (plural)",
@@ -546,7 +541,6 @@
     "settingsPlayerCustomSubtitlesDesc": "A méret, szín, pozíció és körvonal testre szabása",
     "settingsPlayerCustomSubtitlesTitle": "A feliratok személyre szabása",
     "settingsPlayerDesc": "Képarány, haladó",
-    "settingsPlayerMobileWarning": "Néhány felirat nem fog megjelenni, ha Androidon a hardveres gyorsítás vagy a natív libass feliratok bekapcsolásra kerülnek.",
     "settingsPlayerNativeLibassAccelDesc": "A videó lejátszó libass felirat megjelenítőjének használata",
     "settingsPlayerNativeLibassAccelTitle": "Natív libass feliratok",
     "settingsPlayerBufferSizeTitle": "Videó puffer mérete",
@@ -573,7 +567,6 @@
     "showAlbum": "Album megjelenítése",
     "showDetails": "Részletek megjelenítése",
     "showEmpty": "Üres megjelenítése",
-    "shuffleVideos": "Videók keverése",
     "somethingWentWrong": "Valami nem sikerült",
     "somethingWentWrongPasswordCheck": "Valami nem sikerült. Ellenőrizze a jelszavát.",
     "sortBy": "Rendezés",
@@ -595,22 +588,7 @@
     "subtitles": "Feliratok",
     "switchUser": "Felhasználó váltása",
     "sync": "Szinkronizálás",
-    "syncDeleteItemDesc": "A {item} összes szinkonizált adatát törli?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Szinkonizált elem törlése",
     "syncDeletePopupPermanent": "A törlés végleges és minden helyben szinkronizált fájlt eltávolít",
-    "syncDetails": "Szinkonizálás részletei",
-    "syncOpenParent": "Szülő megnyitása",
-    "syncRemoveDataDesc": "Töli a szinkronizált videó adatokat? Ez végleges és újra kell szinkronizálnia a fájlokat",
-    "syncRemoveDataTitle": "Eltávolítja a szinkronizált adatokat?",
-    "syncedItems": "Szinkronizált elemek",
     "tag": "{count, plural, one{Jelölő} other{Jelölők}}",
     "@tag": {
         "description": "tag",
@@ -639,14 +617,6 @@
         }
     },
     "timeOut": "Időtúllépés",
-    "totalSize": "Teljes méret: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Típusok} one{Típus}}",
     "@type": {
         "description": "type",

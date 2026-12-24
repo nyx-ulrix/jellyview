@@ -268,8 +268,6 @@
     "@home": {},
     "homeBannerSlideshow": "Prezentare",
     "@homeBannerSlideshow": {},
-    "homeBannerCarousel": "Carusel",
-    "@homeBannerCarousel": {},
     "identify": "Identificați",
     "@identify": {},
     "immediately": "Imediat",
@@ -424,18 +422,12 @@
     "@musicAlbum": {},
     "name": "Nume",
     "@name": {},
-    "navigation": "Navigare",
-    "@navigation": {},
     "navigationDashboard": "Tablou de bord",
     "@navigationDashboard": {},
     "navigationFavorites": "Favorite",
     "@navigationFavorites": {},
-    "navigationSync": "Sincronizat",
-    "@navigationSync": {},
     "never": "Niciodată",
     "@never": {},
-    "noItemsSynced": "Niciun articol sincronizat",
-    "@noItemsSynced": {},
     "noItemsToShow": "Niciun articol de afișat",
     "@noItemsToShow": {},
     "noRating": "Fără evaluare",
@@ -546,8 +538,6 @@
             }
         }
     },
-    "reWatch": "Revizionați",
-    "@reWatch": {},
     "read": "Citiți {item}",
     "@read": {
         "description": "read",
@@ -744,8 +734,6 @@
     "@settingsPlayerCustomSubtitlesTitle": {},
     "settingsPlayerDesc": "Aspect-ratio, Avansat",
     "@settingsPlayerDesc": {},
-    "settingsPlayerMobileWarning": "Pornind accelerarea hardware și subtitrările native libass pe Android pot cauza unele subtitrări să nu fie redate.",
-    "@settingsPlayerMobileWarning": {},
     "settingsPlayerNativeLibassAccelDesc": "Utilizați redarea subtitrărilor libass în player-ul video",
     "@settingsPlayerNativeLibassAccelDesc": {},
     "settingsPlayerNativeLibassAccelTitle": "Subtitrări native libass",
@@ -788,8 +776,6 @@
     "@showEmpty": {},
     "shuffleGallery": "Amestecați galeria",
     "@shuffleGallery": {},
-    "shuffleVideos": "Amestecați videoclipurile",
-    "@shuffleVideos": {},
     "somethingWentWrong": "Ceva nu a funcționat",
     "@somethingWentWrong": {},
     "somethingWentWrongPasswordCheck": "Ceva nu a funcționat. Verificați-vă parola.",
@@ -822,27 +808,6 @@
     "@switchUser": {},
     "sync": "Sincronizați",
     "@sync": {},
-    "syncDeleteItemDesc": "Ștergeți toate datele sincronizate pentru {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Ștergeți articolul sincronizat",
-    "@syncDeleteItemTitle": {},
-    "syncDetails": "Sincronizați detaliile",
-    "@syncDetails": {},
-    "syncOpenParent": "Deschideți părintele",
-    "@syncOpenParent": {},
-    "syncRemoveDataDesc": "Ștergeți datele videoclipurilor sincronizate? Această acțiune este permanentă și va trebui să resincronizați fișierele",
-    "@syncRemoveDataDesc": {},
-    "syncRemoveDataTitle": "Eliminați datele sincronizate?",
-    "@syncRemoveDataTitle": {},
-    "syncedItems": "Articole sincronizate",
-    "@syncedItems": {},
     "tag": "{count, plural, one{Etichetă} other{Etichete}}",
     "@tag": {
         "description": "tag",
@@ -877,14 +842,6 @@
     },
     "timeOut": "Time-out",
     "@timeOut": {},
-    "totalSize": "Mărime totală:{size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Tipuri} one{Tip}}",
     "@type": {
         "description": "type",
@@ -1067,8 +1024,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Creat de DonutWare",
-    "@aboutCreatedBy": {},
     "aboutSocials": "Rețele sociale",
     "@aboutSocials": {},
     "aboutLicenses": "Licențe",
@@ -1122,12 +1077,6 @@
     },
     "deleteFilterConfirmation": "Sunteți sigur că vreți să ștergeți acest filtru?",
     "@deleteFilterConfirmation": {},
-    "libraryFiltersLimitReached": "Limita de filtre a fost atinsă (10) eliminați filtre",
-    "@libraryFiltersLimitReached": {},
-    "libraryFiltersRemoveAll": "Eliminați toate filtrele",
-    "@libraryFiltersRemoveAll": {},
-    "libraryFiltersRemoveAllConfirm": "Această acțiune va șterge toate filtrele salvate pentru toate bibliotecile",
-    "@libraryFiltersRemoveAllConfirm": {},
     "playerSettingsOrientationTitle": "Orientarea player-ului",
     "@playerSettingsOrientationTitle": {},
     "playerSettingsOrientationDesc": "Forțați player-ul video în orientări anume",
@@ -1186,10 +1135,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "Backendul selectat nu are nicio opțiune",
-    "@noVideoPlayerOptions": {},
-    "mdkExperimental": "MDK este încă într-un stadiu experimental",
-    "@mdkExperimental": {},
     "skipButtonLabel": "Sari {segment}",
     "@skipButtonLabel": {
         "placeholders": {

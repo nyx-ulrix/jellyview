@@ -69,8 +69,6 @@
       }
     }
   },
-  "audioPlayerPlaybackOptionsTitle": "Playback options",
-  "@audioPlayerPlaybackOptionsTitle": {},
   "audioPlayerRepeatAll": "Repeat all",
   "@audioPlayerRepeatAll": {},
   "audioPlayerRepeatOff": "Repeat off",
@@ -139,10 +137,6 @@
   "@shareLoginLink": {},
   "shareQRCode": "Share QR code",
   "@shareQRCode": {},
-  "copyLoginLink": "Copy link",
-  "@copyLoginLink": {},
-  "includePassword": "Include password",
-  "@includePassword": {},
   "invalidAuthLink": "Invalid login link",
   "@invalidAuthLink": {},
   "code": "Code",
@@ -346,11 +340,6 @@
   "@home": {},
   "homeBannerSlideshow": "Slideshow",
   "@homeBannerSlideshow": {},
-  "homeBannerCarousel": "Carousel",
-  "@homeBannerCarousel": {},
-  "homeBannerDetailed": "Detailed",
-  "@homeBannerDetailed": {},
-  "homeBannerTV": "TV",
   "identify": "Identify",
   "@identify": {},
   "immediately": "Immediately",
@@ -641,20 +630,14 @@
   },
   "name": "Name",
   "@name": {},
-  "navigation": "Navigation",
-  "@navigation": {},
   "sideBar": "Sidebar",
   "musicSideBar": "Music sidebar",
   "navigationDashboard": "Dashboard",
   "@navigationDashboard": {},
   "navigationFavorites": "Favorites",
   "@navigationFavorites": {},
-  "navigationSync": "Synced",
-  "@navigationSync": {},
   "never": "Never",
   "@never": {},
-  "noItemsSynced": "No items synced",
-  "@noItemsSynced": {},
   "noItemsToShow": "No items to show",
   "@noItemsToShow": {},
   "noRating": "No rating",
@@ -763,8 +746,6 @@
       }
     }
   },
-  "reWatch": "Re-watch",
-  "@reWatch": {},
   "read": "Read {item}",
   "@read": {
     "description": "read",
@@ -960,8 +941,6 @@
   "@settingsPlayerCustomSubtitlesTitle": {},
   "settingsPlayerDesc": "Aspect-ratio, Advanced",
   "@settingsPlayerDesc": {},
-  "settingsPlayerMobileWarning": "Turning on hardware acceleration and native libass subtitles on Android might cause some subtitles to not render.",
-  "@settingsPlayerMobileWarning": {},
   "settingsPlayerNativeLibassAccelDesc": "Use video player libass subtitle renderer",
   "@settingsPlayerNativeLibassAccelDesc": {},
   "settingsPlayerNativeLibassAccelTitle": "Native libass subtitles",
@@ -1021,8 +1000,6 @@
   "@showDetails": {},
   "showEmpty": "Show empty",
   "@showEmpty": {},
-  "shuffleVideos": "Shuffle videos",
-  "@shuffleVideos": {},
   "somethingWentWrong": "Something went wrong",
   "@somethingWentWrong": {},
   "somethingWentWrongPasswordCheck": "Something went wrong. Check your password.",
@@ -1055,17 +1032,6 @@
   "@switchUser": {},
   "sync": "Sync",
   "@sync": {},
-  "syncDeleteItemDesc": "Delete all synced data for {item}?",
-  "@syncDeleteItemDesc": {
-    "description": "Sync delete item pop-up window",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
-  "syncDeleteItemTitle": "Delete synced item",
-  "@syncDeleteItemTitle": {},
   "syncDeletePopupPermanent": "This action is permanent and will remove all locally synced files",
   "@syncDeletePopupPermanent": {},
   "syncPlaylistDeleteTitle": "Delete synced playlist",
@@ -1076,16 +1042,6 @@
   "@syncPlaylistKeepTracks": {},
   "syncPlaylistRemoveTracks": "Remove tracks",
   "@syncPlaylistRemoveTracks": {},
-  "syncDetails": "Sync details",
-  "@syncDetails": {},
-  "syncOpenParent": "Open parent",
-  "@syncOpenParent": {},
-  "syncRemoveDataDesc": "Delete synced video data? This is permanent and you will need to re-sync the files",
-  "@syncRemoveDataDesc": {},
-  "syncRemoveDataTitle": "Remove synced data?",
-  "@syncRemoveDataTitle": {},
-  "syncedItems": "Synced items",
-  "@syncedItems": {},
   "tag": "{count, plural, one{Tag} other{Tags}}",
   "@tag": {
     "description": "tag",
@@ -1120,14 +1076,6 @@
   },
   "timeOut": "Time-out",
   "@timeOut": {},
-  "totalSize": "Total size: {size}",
-  "@totalSize": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "type": "{count, plural, other{Types} one{Type}}",
   "@type": {
     "description": "type",
@@ -1336,8 +1284,6 @@
       }
     }
   },
-  "aboutCreatedBy": "Created by DonutWare",
-  "@aboutCreatedBy": {},
   "aboutSocials": "Socials",
   "@aboutSocials": {},
   "aboutLicenses": "Licenses",
@@ -1375,9 +1321,6 @@
     }
   },
   "deleteFilterConfirmation": "Are you sure you want to delete this filter?",
-  "libraryFiltersLimitReached": "Filter limit reached (10) remove some filters",
-  "libraryFiltersRemoveAll": "Remove all filters",
-  "libraryFiltersRemoveAllConfirm": "This will delete all saved filters for every library",
   "playerSettingsOrientationTitle": "Player orientation",
   "playerSettingsOrientationDesc": "Force the video player into certain orientations",
   "deviceOrientationPortraitUp": "Portrait Up",
@@ -1422,8 +1365,6 @@
   "@defaultLabel": {
     "description": "To indicate a default value, default media player backend"
   },
-  "noVideoPlayerOptions": "The selected backend has no options",
-  "mdkExperimental": "MDK is still in a experimental stage",
   "skipButtonLabel": "Skip {segment}",
   "@skipButtonLabel": {
     "placeholders": {
@@ -1502,8 +1443,6 @@
       }
     }
   },
-  "maxConcurrentDownloadsTitle": "Max concurrent downloads",
-  "maxConcurrentDownloadsDesc": "Sets the maximum number of downloads that can run at the same time. Set to 0 to disable the limit.",
   "playbackTrackSelection": "Playback track selection",
   "@playbackTrackSelection": {},
   "rememberSubtitleSelections": "Set subtitle track based on previous item",
@@ -1540,10 +1479,6 @@
   "newUpdateFoundOnGithub": "Found a new update on Github",
   "enableBackgroundPostersTitle": "Enable background posters",
   "enableBackgroundPostersDesc": "Show random posters in applicable screens",
-  "notificationDownloadingDownloading": "Downloading",
-  "notificationDownloadingPaused": "Download paused",
-  "notificationDownloadingFinished": "Download finished",
-  "notificationDownloadingError": "Download error",
   "syncAllItemsTitle": "Sync all items from {itemName}?",
   "@syncAllItemsTitle": {
     "description": "syncAllItemsFrom",
@@ -1586,8 +1521,6 @@
       }
     }
   },
-  "syncPauseAll": "Pause all",
-  "syncResumeAll": "Resume all",
   "syncStopAll": "Stop all",
   "syncDeleteAll": "Delete all files",
   "syncAllFiles": "Sync all files",
@@ -2187,24 +2120,8 @@
   "@username": {},
   "ok": "OK",
   "@ok": {},
-  "transcodeInfoTitle": "Transcode Info",
-  "@transcodeInfoTitle": {},
-  "transcodeInfoNoMetadata": "No transcoding metadata is available.",
-  "@transcodeInfoNoMetadata": {},
-  "transcodeDetailsTitle": "Transcode Details",
-  "@transcodeDetailsTitle": {},
-  "containerLabel": "Container",
-  "@containerLabel": {},
-  "videoCodecLabel": "Video codec",
-  "@videoCodecLabel": {},
-  "audioCodecLabel": "Audio codec",
-  "@audioCodecLabel": {},
-  "bitrateLabel": "Bitrate",
-  "@bitrateLabel": {},
   "kbps": "kbps",
   "@kbps": {},
-  "resolutionLabel": "Resolution",
-  "@resolutionLabel": {},
   "sponsor": "Sponsor",
   "sponsorMessage": "If you enjoy using Fladder, consider sponsoring the project to support ongoing development and improvements. Thank you for your support!",
   "min": "min",
@@ -2371,8 +2288,6 @@
   "@userAgent": {},
   "userAgentOptional": "User Agent (optional)",
   "@userAgentOptional": {},
-  "maxConcurrentStreams": "Max Concurrent Streams",
-  "@maxConcurrentStreams": {},
   "addEpgProvider": "Add EPG Provider",
   "@addEpgProvider": {},
   "editEpgProvider": "Edit EPG Provider",
@@ -2383,8 +2298,6 @@
   "@enableAllTuners": {},
   "enabledTuners": "Enabled tuners",
   "@enabledTuners": {},
-  "selectTuners": "Select tuners",
-  "@selectTuners": {},
   "moviePrefix": "Movie prefix",
   "@moviePrefix": {},
   "movieCategories": "Movie categories",
@@ -2425,14 +2338,6 @@
   "@discoveredDevices": {},
   "noDevicesFound": "No devices found",
   "@noDevicesFound": {},
-  "failedToDiscoverDevices": "Failed to discover devices: {error}",
-  "@failedToDiscoverDevices": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "path": "Path",
   "@path": {},
   "maxConcurrentStreamsLabel": "Max Concurrent Streams",
@@ -2446,8 +2351,6 @@
   "enableNewTVLayoutDesc": "Show larger TV style banners on the dashboard. This will become the default layout in a future release.",
   "notifications": "Notifications",
   "showNewItemNotificationTitle": "Notifications for library items",
-  "notificationChannelDescription": "Notifications for newly added items",
-  "@notificationChannelDescription": {},
   "notificationNewEpisodes": "New episodes added",
   "@notificationNewEpisodes": {},
   "notificationNewItems": "{count, plural, one{{count} new item} other{{count} new items}}",
@@ -2487,7 +2390,6 @@
   "toggleSidebar": "Toggle sidebar",
   "linkData": "Link data",
   "passwordNotRequired": "Not required, leave empty to not include password in the link",
-  "authLinkButtonToolTip": "Open auth link dialog",
   "connectWithAuthLink": "Connect with auth link",
   "pasteFladderAuthLink": "Paste fladder auth link fladder://login?authLink=...",
   "connect": "Connect",
@@ -2513,8 +2415,6 @@
   "@groupedFoldersTitle": {},
   "groupedFoldersDescription": "Automatically group content from the following libraries into views such as 'Movies', 'Music' and 'TV'.",
   "@groupedFoldersDescription": {},
-  "downloadTranscoded": "Download transcoded",
-  "downloadOriginal": "Download original",
   "personBirthday": "Birthday: {date}",
   "@personBirthday": {
     "description": "Birthday label with formatted date",
@@ -2558,8 +2458,6 @@
       }
     }
   },
-  "playItems": "Play items",
-  "shuffleItems": "Shuffle items",
   "disc": "Disc {number}",
   "@disc": {
     "description": "disc",
@@ -2573,10 +2471,7 @@
   "incognitoModeGlobal": "Incognito mode (App)",
   "incognitoModeLocal": "Incognito mode (Profile)",
   "incognitoModeDesc": "Incognito mode disables sending playback status to the server",
-  "showInSideBar": "Show in sidebar",
-  "showOnDashboard": "Show on dashboard",
   "hideInSideBar": "Hide from sidebar",
-  "showInSideBarDesc": "Show this filter in the sidebar for quick access",
   "applyFilter": "Apply filter",
   "playerSettingsAmbientBlurTitle": "Enable ambient blur",
   "playerSettingsAmbientBlurDesc": "Enable ambient blur in the player. This will blur the background behind the player to reduce distractions.",

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide ConnectionState;
 
+import 'package:collection/collection.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -103,8 +104,9 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
     final calculatedBottomViewPadding =
         showPlayerBar ? floatingPlayerHeight(context) + bottomViewPadding : bottomViewPadding;
 
+    // By route, not by position: tabs can be hidden (Get without a server).
     final currentTab =
-        HomeTabs.values.elementAtOrNull(currentIndex.clamp(0, HomeTabs.values.length - 1)) ?? HomeTabs.dashboard;
+        HomeTabs.values.firstWhereOrNull((tab) => tab.route.routeName == currentLocation) ?? HomeTabs.dashboard;
 
     final fullScreenChildRoute = fullScreenRoutes.contains(context.router.current.name);
 

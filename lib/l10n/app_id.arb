@@ -83,9 +83,6 @@
     "hideEmpty": "Sembunyikan yang kosong",
     "home": "Beranda",
     "homeBannerSlideshow": "Tayangan Slide",
-    "homeBannerCarousel": "Korsel",
-    "homeBannerDetailed": "Detail",
-    "homeBannerTV": "TV",
     "identify": "Identifikasi",
     "immediately": "Segera",
     "incorrectPinTryAgain": "PIN salah. Coba lagi.",
@@ -212,12 +209,9 @@
     "moreOptions": "Opsi lainnya",
     "mouseDragSupport": "Seret menggunakan mouse",
     "name": "Nama",
-    "navigation": "Navigasi",
     "navigationDashboard": "Dasbor",
     "navigationFavorites": "Favorit",
-    "navigationSync": "Sinkronisasi",
     "never": "Tidak Pernah",
-    "noItemsSynced": "Tidak ada item yang tersinkronisasi",
     "noItemsToShow": "Tidak ada item untuk ditampilkan",
     "noRating": "Tidak Ada Rating",
     "noResults": "Tidak Ada Hasil",
@@ -247,7 +241,6 @@
     "quickConnectTitle": "Quick Connect",
     "quickConnectWrongCode": "Kode salah",
     "random": "Acak",
-    "reWatch": "Tonton Ulang",
     "recursive": "Rekursif",
     "refresh": "Segarkan",
     "refreshMetadata": "Segarkan metadata",
@@ -303,7 +296,6 @@
     "settingsPlayerCustomSubtitlesDesc": "Sesuaikan tampilan subtitle",
     "settingsPlayerCustomSubtitlesTitle": "Sesuaikan subtitle",
     "settingsPlayerDesc": "Rasio aspek, Lanjutan",
-    "settingsPlayerMobileWarning": "Mengaktifkan percepatan perangkat keras dan subtitle libass native di Android mungkin menyebabkan beberapa subtitle tidak muncul.",
     "settingsPlayerNativeLibassAccelDesc": "Gunakan perender subtitle libass pada pemutar video",
     "settingsPlayerNativeLibassAccelTitle": "Subtitle libass native",
     "settingsPlayerBufferSizeTitle": "Ukuran buffer video",
@@ -330,7 +322,6 @@
     "showAlbum": "Tampilkan Album",
     "showDetails": "Tampilkan Detail",
     "showEmpty": "Tampilkan Kosong",
-    "shuffleVideos": "Acak Video",
     "somethingWentWrong": "Terjadi kesalahan",
     "somethingWentWrongPasswordCheck": "Terjadi kesalahan. Periksa kata sandi Anda.",
     "sortBy": "Urutkan Berdasarkan",
@@ -342,13 +333,7 @@
     "subtitles": "Subtitle",
     "switchUser": "Ganti pengguna",
     "sync": "Sinkronisasi",
-    "syncDeleteItemTitle": "Hapus item yang disinkronkan",
     "syncDeletePopupPermanent": "Tindakan ini bersifat permanen dan akan menghapus semua file yang disinkronkan secara lokal",
-    "syncDetails": "Detail sinkronisasi",
-    "syncOpenParent": "Buka Induk",
-    "syncRemoveDataDesc": "Hapus data video yang disinkronkan? Ini bersifat permanen dan Anda perlu menyinkronkan ulang file",
-    "syncRemoveDataTitle": "Hapus data yang disinkronkan?",
-    "syncedItems": "Item tersinkronisasi",
     "theme": "Tema",
     "themeColor": "Warna Tema",
     "themeModeDark": "Gelap",
@@ -387,7 +372,6 @@
     "syncSelectDownloadsFolder": "Pilih folder unduhan",
     "syncNoFolderSetup": "Belum ada folder yang diatur",
     "syncRemoveUnableToDeleteItem": "Gagal menghapus item yang disinkronkan, terjadi kesalahan",
-    "aboutCreatedBy": "Dibuat oleh DonutWare",
     "aboutSocials": "Media Sosial",
     "aboutLicenses": "Lisensi",
     "subtitle": "Subtitle",
@@ -410,9 +394,6 @@
     "defaultFilterForLibrary": "Atur filter default untuk pustaka",
     "updateFilterForLibrary": "Perbarui filter",
     "deleteFilterConfirmation": "Apakah Anda yakin ingin menghapus filter ini?",
-    "libraryFiltersLimitReached": "Batas filter tercapai (10), hapus beberapa filter",
-    "libraryFiltersRemoveAll": "Hapus semua filter",
-    "libraryFiltersRemoveAllConfirm": "Ini akan menghapus semua filter yang disimpan untuk setiap perpustakaan",
     "playerSettingsOrientationTitle": "Orientasi Pemutar",
     "playerSettingsOrientationDesc": "Atur orientasi layar pemutar",
     "deviceOrientationPortraitUp": "Potret Atas",
@@ -445,8 +426,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "Backend yang dipilih tidak memiliki opsi",
-    "mdkExperimental": "MDK masih dalam tahap eksperimental",
     "mediaSegmentUnknown": "Tidak Diketahui",
     "mediaSegmentCommercial": "Iklan",
     "mediaSegmentPreview": "Pratinjau",
@@ -487,8 +466,6 @@
     "exitFladderTitle": "Keluar dari Fladder",
     "exitFladderDesc": "Apakah Anda yakin ingin menutup Fladder?",
     "castAndCrew": "Pemeran dan Kru",
-    "maxConcurrentDownloadsTitle": "Jumlah maksimum unduhan bersamaan",
-    "maxConcurrentDownloadsDesc": "Menetapkan jumlah maksimum unduhan yang dapat dijalankan secara bersamaan. Atur ke 0 untuk menonaktifkan batasan.",
     "playbackTrackSelection": "Pemilihan trek pemutaran",
     "rememberSubtitleSelections": "Atur trek subtitle berdasarkan item sebelumnya",
     "rememberAudioSelections": "Atur trek audio berdasarkan item sebelumnya",
@@ -512,12 +489,6 @@
     "newUpdateFoundOnGithub": "Pembaruan baru ditemukan di GitHub",
     "enableBackgroundPostersTitle": "Aktifkan poster latar belakang",
     "enableBackgroundPostersDesc": "Tampilkan poster sebagai latar belakang",
-    "notificationDownloadingDownloading": "Mengunduh",
-    "notificationDownloadingPaused": "Unduhan dijeda",
-    "notificationDownloadingFinished": "Unduhan selesai",
-    "notificationDownloadingError": "Kesalahan unduhan",
-    "syncPauseAll": "Jeda semua",
-    "syncResumeAll": "Lanjutkan semua",
     "syncStopAll": "Hentikan semua",
     "syncDeleteAll": "Hapus semua",
     "syncAllFiles": "Sinkronkan semua file",
@@ -1121,15 +1092,6 @@
             }
         }
     },
-    "syncDeleteItemDesc": "Hapus semua data yang disinkronkan untuk {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "tag": "{count, plural, one{Tag} other{Tag}}",
     "@tag": {
         "description": "tag",
@@ -1148,14 +1110,6 @@
                 "type": "String"
             },
             "seconds": {
-                "type": "String"
-            }
-        }
-    },
-    "totalSize": "Ukuran total: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
                 "type": "String"
             }
         }
@@ -1687,13 +1641,11 @@
     "url": "URL",
     "userAgent": "Agen Pengguna",
     "userAgentOptional": "Agen Pengguna (opsional)",
-    "maxConcurrentStreams": "Jumlah Maksimum Streaming Bersamaan",
     "addEpgProvider": "Tambah Penyedia EPG",
     "editEpgProvider": "Edit Penyedia EPG",
     "xmltvPathUrl": "Path/URL XMLTV",
     "enableAllTuners": "Aktifkan untuk semua tuner",
     "enabledTuners": "Tuner yang aktif",
-    "selectTuners": "Pilih tuner",
     "moviePrefix": "Awalan Film",
     "movieCategories": "Kategori Film",
     "newsCategories": "Kategori Berita",
@@ -1714,14 +1666,6 @@
     "allowHWTranscoding": "Izinkan transcoding perangkat keras",
     "discoveredDevices": "Perangkat yang Ditemukan",
     "noDevicesFound": "Tidak Perangkat yang Ditemukan",
-    "failedToDiscoverDevices": "Gagal menemukan perangkat: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Path",
     "maxConcurrentStreamsLabel": "Jumlah Maksimum Streaming Bersamaan",
     "noCategories": "Tidak ada kategori",
@@ -1732,7 +1676,6 @@
     "kidsCategoriesSubLabel": "Kategori yang akan diterapkan pada saluran yang cocok dengan awalan anak-anak",
     "notifications": "Notifikasi",
     "showNewItemNotificationTitle": "Notifikasi untuk item perpustakaan",
-    "notificationChannelDescription": "Notifikasi untuk item yang baru ditambahkan",
     "notificationNewEpisodes": "Episode baru ditambahkan",
     "notificationNewItems": "{count, plural, one{{count} item baru} other{{count} item baru}}",
     "@notificationNewItems": {
@@ -1779,14 +1722,11 @@
     },
     "shareLoginLink": "Bagikan link login",
     "shareQRCode": "Bagikan kode QR",
-    "copyLoginLink": "Salin link",
-    "includePassword": "Masukkan kata sandi",
     "invalidAuthLink": "Link login invalid",
     "advancedVideoOptionsTitle": "Opsi video lanjutan",
     "advancedVideoOptionsDesc": "Nyalakan HDR, tone mapping, dan penanganan warna lanjutan (tidak stabil di beberapa perangkat)",
     "linkData": "Data link",
     "passwordNotRequired": "Tidak dibutuhkan, biarkan kosong untuk tidak memasukkan password di link",
-    "authLinkButtonToolTip": "Buka dialog otorisasi link",
     "connectWithAuthLink": "Hubungkan dengan link otorisasi",
     "pasteFladderAuthLink": "Tempel link otorisasi fladder fladder://login?authLink=...",
     "connect": "Hubungkan",
@@ -1806,17 +1746,7 @@
     "hidePlayedInLatestDescription": "Sembunyikan yang sudah ditonton dari \"Media yang Baru Ditambahkan\"",
     "groupedFoldersTitle": "Perpustakaan Terkelompok",
     "groupedFoldersDescription": "Secara otomatis mengelompokkan konten dari perpustakaan berikut ke dalam tampilan seperti ‘Film’, ‘Musik’, dan ‘TV’.",
-    "transcodeInfoTitle": "Info transkoding",
-    "transcodeInfoNoMetadata": "Metadata transkoding tidak tersedia.",
-    "transcodeDetailsTitle": "Detail transkoding",
-    "containerLabel": "Kontainer",
-    "videoCodecLabel": "Kodek video",
-    "audioCodecLabel": "Kodek audio",
-    "bitrateLabel": "Bitrate",
     "kbps": "kbps",
-    "resolutionLabel": "Resolusi",
-    "downloadTranscoded": "Unduh versi transkoding",
-    "downloadOriginal": "Unduh versi asli",
     "today": "Hari ini",
     "airsIn": "Tayang dalam {count} {duration}",
     "@airsIn": {
@@ -1887,7 +1817,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "Opsi pemutaran",
     "audioPlayerRepeatAll": "Ulangi semua",
     "audioPlayerRepeatOff": "Ulangi nonaktif",
     "audioPlayerRepeatOne": "Ulangi satu",
@@ -2016,8 +1945,6 @@
             }
         }
     },
-    "playItems": "Putar item",
-    "shuffleItems": "Acak item",
     "disc": "Disk {number}",
     "@disc": {
         "description": "disc",
@@ -2051,9 +1978,7 @@
     "incognitoModeGlobal": "Mode Samaran (Aplikasi)",
     "incognitoModeLocal": "Mode Samaran (Profil)",
     "incognitoModeDesc": "Mode Samaran menonaktifkan pengiriman status pemutaran ke server",
-    "showInSideBar": "Tampilkan di bilah sisi",
     "hideInSideBar": "Sembunyikan dari bilah sisi",
-    "showInSideBarDesc": "Tampilkan filter ini di bilah sisi untuk akses cepat",
     "applyFilter": "Terapkan filter",
     "playerSettingsAmbientBlurTitle": "Aktifkan blur ambient",
     "playerSettingsAmbientBlurDesc": "Aktifkan blur ambient di pemutar. Ini akan memburamkan latar belakang di belakang pemutar untuk mengurangi gangguan.",

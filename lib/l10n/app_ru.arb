@@ -129,9 +129,7 @@
             }
         }
     },
-    "noItemsSynced": "Ни один элемент не синхронизирован",
     "heightOffset": "Смещение по высоте",
-    "homeBannerCarousel": "Карусель",
     "libraryFetchNoItemsFound": "Не найдено ни одного элемента. Попробуйте разные настройки.",
     "list": "Список",
     "metaDataSavedFor": "Метаданные сохранены для {item}",
@@ -153,7 +151,6 @@
             }
         }
     },
-    "navigationSync": "Синхронизированное",
     "parentalRating": "Родительский рейтинг",
     "openWebLink": "Открыть веб-ссылку",
     "retry": "Повторить",
@@ -286,7 +283,6 @@
     "mouseDragSupport": "Перетаскивание с помощью мыши",
     "musicAlbum": "{count, plural, one{Альбом} other{Альбомы}}",
     "name": "Название",
-    "navigation": "Навигация",
     "navigationDashboard": "Главная",
     "navigationFavorites": "Избранное",
     "never": "Никогда",
@@ -340,7 +336,6 @@
             }
         }
     },
-    "reWatch": "Пересмотреть",
     "read": "Читать {item}",
     "@read": {
         "description": "read",
@@ -459,7 +454,6 @@
     "settingsHomeNextUpTitle": "Следующие постеры",
     "settingsPlayerCustomSubtitlesDesc": "Настроить размер, цвет, положение, контур",
     "settingsPlayerDesc": "Соотношение сторон, Дополнительно",
-    "settingsPlayerMobileWarning": "Включение аппаратного ускорения и нативных субтитров libass на Android может привести к тому, что некоторые субтитры не будут отображаться.",
     "settingsPlayerNativeLibassAccelDesc": "Использование видеоплеера libass для отображения субтитров",
     "settingsPlayerNativeLibassAccelTitle": "Наивные субтитры libass",
     "settingsPlayerBufferSizeDesc": "Настроить размер буфера для воспроизведения видео, определяющий объем данных, загружаемых в кэш.",
@@ -475,7 +469,6 @@
     "showDetails": "Показать детали",
     "showEmpty": "Показать пустое",
     "shuffleGallery": "Перемешать галереи",
-    "shuffleVideos": "Перемешать видео",
     "somethingWentWrong": "Что-то пошло не так",
     "sortBy": "Сортировать по",
     "sortOrder": "Порядок сортировки",
@@ -580,9 +573,7 @@
     "subtitleConfigurator": "Конфигуратор субтитров",
     "pathEditSelect": "Выберите место загрузки",
     "saved": "Сохранено",
-    "maxConcurrentDownloadsTitle": "Максимальное количество одновременных загрузок",
     "exitFladderTitle": "Выйти из Fladder",
-    "maxConcurrentDownloadsDesc": "Устанавливает максимальное количество загрузок, которые могут выполняться одновременно. Установите значение 0, чтобы отключить ограничение.",
     "rememberAudioSelections": "Установка звуковой дорожки на основе предыдущего элемента",
     "similarToRecentlyPlayed": "Похожие на недавно просмотренные",
     "similarToLikedItem": "Похожие на понравившиеся",
@@ -598,9 +589,6 @@
     "autoCheckForUpdates": "Периодически проверять наличие обновлений",
     "newUpdateFoundOnGithub": "На Github появилось новое обновление",
     "syncDeletePopupPermanent": "Это действие является постоянным и удаляет все локально синхронизированные файлы",
-    "syncDetails": "Детали синхронизации",
-    "syncOpenParent": "Открытый родительский элемент",
-    "syncedItems": "Синхронизированные элементы",
     "tag": "{count, plural, one{Тег} two{Тега} other{Тегов}}",
     "@tag": {
         "description": "tag",
@@ -626,14 +614,6 @@
         }
     },
     "timeOut": "Тайм-аут",
-    "totalSize": "Общий размер: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Типов} two{Типа} one{Тип}}",
     "@type": {
         "description": "type",
@@ -709,7 +689,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Создано DonutWare",
     "aboutSocials": "Социальные сети",
     "aboutLicenses": "Лицензии",
     "subtitleConfiguration": "Настройка субтитров",
@@ -729,9 +708,6 @@
             }
         }
     },
-    "libraryFiltersLimitReached": "Достигнут предел фильтрации (10) Удалите некоторые фильтры",
-    "libraryFiltersRemoveAll": "Удалить все фильтры",
-    "libraryFiltersRemoveAllConfirm": "Это приведет к удалению всех сохраненных фильтров для каждой библиотеки",
     "deviceOrientationPortraitDown": "Портретная ориентация вниз",
     "schemeSettingsFidelity": "Точность",
     "schemeSettingsVibrant": "Яркий",
@@ -806,7 +782,6 @@
     "segmentActionSkip": "Пропустить",
     "loading": "Загрузка",
     "castAndCrew": "Кастинг и съемочная группа",
-    "syncRemoveDataDesc": "Удалить синхронизированные видеоданные? Это необратимо, и вам придется заново синхронизировать файлы",
     "videoScalingFitWidth": "Заполнить по ширине",
     "subtitle": "Субтитры",
     "deviceOrientationPortraitUp": "Портретная ориентация вверх",
@@ -839,20 +814,9 @@
             }
         }
     },
-    "syncDeleteItemDesc": "Удалить все синхронизированные данные для {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
     "playBackSettings": "Настройки воспроизведения",
-    "syncRemoveDataTitle": "Удалить синхронизированные данные?",
     "video": "{count, plural, one{Видео} other{Видео}}",
     "syncStatusCanceled": "Отменено",
-    "syncDeleteItemTitle": "Удалить синхронизированный элемент",
     "schemeSettingsTonalSpot": "Тональное пятно",
     "videoScalingFillScreenTitle": "Заполнить экран",
     "unPlayed": "Не воспроизведено",
@@ -908,8 +872,6 @@
     "playerSettingsOrientationDesc": "Принудительно установить ориентацию для видеоплеера",
     "autoNextOffSmartTitle": "Умный",
     "updateFilterForLibrary": "Обновить фильтр",
-    "noVideoPlayerOptions": "Выбранный бэкэнд не имеет опций",
-    "mdkExperimental": "MDK все еще находится на экспериментальной стадии",
     "playbackType": "Тип воспроизведения",
     "internetStreamingQualityDesc": "Максимальное качество потокового вещания через интернет (мобильный)",
     "homeStreamingQualityDesc": "Максимальное качество потокового вещания при подключении в домашней сети",
@@ -943,10 +905,6 @@
     "enableBackgroundPostersTitle": "Включить фоновые постеры",
     "enableBackgroundPostersDesc": "Показывать случайные постеры на соответствующих экранах",
     "settingsEnableOsMediaControlsDesc": "Позволяет управлять воспроизведением с помощью медиа-клавиш и показывать текущее воспроизводимое медиа в ОС",
-    "notificationDownloadingDownloading": "Загрузка",
-    "notificationDownloadingPaused": "Загрузка приостановлена",
-    "notificationDownloadingFinished": "Загрузка завершена",
-    "notificationDownloadingError": "Ошибка загрузки",
     "syncAllItemsTitle": "Синхронизировать все элементы из {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -989,8 +947,6 @@
             }
         }
     },
-    "syncPauseAll": "Приостановить все",
-    "syncResumeAll": "Продолжить всё",
     "syncStopAll": "Оставить всё",
     "syncDeleteAll": "Удалить все файлы",
     "syncAllFiles": "Синхронизировать все файлы",
@@ -1144,11 +1100,7 @@
     },
     "shareLoginLink": "Поделиться ссылкой для входа",
     "shareQRCode": "Поделиться QR-кодом",
-    "copyLoginLink": "Копировать ссылку",
-    "includePassword": "Включить пароль",
     "invalidAuthLink": "Неверная ссылка для входа",
-    "homeBannerDetailed": "Подробный",
-    "homeBannerTV": "ТВ",
     "mediaTypeTV": "{count, plural, one{ТВ Канал} other{ТВ Каналы}}",
     "@mediaTypeTV": {
         "description": "TV Channel (plural)",
@@ -1461,15 +1413,7 @@
     "request": "Запрос",
     "username": "Имя пользователя",
     "ok": "Хорошо",
-    "transcodeInfoTitle": "Параметры транскодирования",
-    "transcodeInfoNoMetadata": "Метаданные транскодирования недоступны.",
-    "transcodeDetailsTitle": "Детали транскодирования",
-    "containerLabel": "Контейнер",
-    "videoCodecLabel": "Видеокодек",
-    "audioCodecLabel": "Аудиокодек",
-    "bitrateLabel": "Битрейт",
     "kbps": "кбит/c",
-    "resolutionLabel": "Разрешение",
     "sponsor": "Спонсор",
     "sponsorMessage": "Если вам нравится Fladder, поддержите проект - это поможет его развитию. Спасибо!",
     "min": "мин.",
@@ -1589,13 +1533,11 @@
     "url": "URL",
     "userAgent": "User Agent",
     "userAgentOptional": "User Agent (опционально)",
-    "maxConcurrentStreams": "Максимальное количество параллельных потоков",
     "addEpgProvider": "Добавить провайдера телепрограммы (EPG)",
     "editEpgProvider": "Редактировать провайдера телепрограммы (EPG)",
     "xmltvPathUrl": "XMLTV Путь/URL",
     "enableAllTuners": "Включить для всех тюнеров",
     "enabledTuners": "Включенные тюнеры",
-    "selectTuners": "Выберите тюнеры",
     "moviePrefix": "Префикс фильма",
     "movieCategories": "Фильмовые категории",
     "newsCategories": "Новостные категории",
@@ -1616,14 +1558,6 @@
     "detectDevices": "Обнаружить устройства",
     "discoveredDevices": "Обнаруженные устройства",
     "noDevicesFound": "Устройства не найдены",
-    "failedToDiscoverDevices": "Не удалось обнаружить устройства: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "Путь",
     "maxConcurrentStreamsLabel": "Максимальное количество параллельных потоков",
     "noCategories": "Нет категорий",
@@ -1635,7 +1569,6 @@
     "enableNewTVLayoutDesc": "Показывать увеличенные баннеры в стиле ТВ в панели управления. В будущих версиях эта компоновка станет стандартной.",
     "notifications": "Уведомления",
     "showNewItemNotificationTitle": "Уведомления об элементах медиатеки",
-    "notificationChannelDescription": "Уведомления о новых элементах",
     "notificationNewEpisodes": "Добавлены новые эпизоды",
     "notificationNewItems": "{count, plural, one{{count} новый элемент} few{{count} новых элемента} many{{count} новых элементов} other{{count} новых элементов}}",
     "@notificationNewItems": {
@@ -1686,15 +1619,12 @@
         }
     },
     "libraryOrderTitle": "Порядок элементов домашнего экрана",
-    "authLinkButtonToolTip": "Открыть диалог входа по ссылке",
     "authLinkDesc": "Попросите у администратора сервера ссылку для входа. Она содержит конфиденциальные данные, не передавайте её никому.",
     "libraryOrderDescription": "Перетащите, чтобы изменить порядок медиатек на главном экране. Для скрытых медиатек недавно добавленные элементы отображаться не будут.",
     "hidePlayedInLatestTitle": "Скрыть просмотренный контент",
     "hidePlayedInLatestDescription": "Скрыть просмотренный контент из 'Недавно добавлено'",
     "groupedFoldersTitle": "Группировка медиатек",
     "groupedFoldersDescription": "Автоматически группировать содержимое из следующих медиатек в разделы, такие как \"Фильмы\", \"Музыка\" и \"Сериалы\".",
-    "downloadTranscoded": "Загрузить с транскодированием",
-    "downloadOriginal": "Загрузить в исходном качестве",
     "today": "Сегодня",
     "gestures": "Жесты",
     "enableEdgeGesturesTitle": "Включить жесты по краям экрана",
@@ -1823,7 +1753,6 @@
     "musicDashboard": "Обзор музыки",
     "quiet": "Тихо",
     "loud": "Громко",
-    "audioPlayerPlaybackOptionsTitle": "Параметры воспроизведения",
     "audioPlayerRepeatAll": "Повторить все",
     "syncPlaylistDeleteTitle": "Удалить синхронизированный плейлист",
     "playerSettingsReplayGainLevelTitle": "Уровень ReplayGain",

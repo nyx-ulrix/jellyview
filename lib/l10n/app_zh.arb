@@ -299,13 +299,10 @@
     "mouseDragSupport": "使用鼠标拖动",
     "musicAlbum": "{count, plural, one{专辑} other{专辑}}",
     "name": "名称",
-    "navigation": "导航",
     "navigationDashboard": "控制台",
     "navigationFavorites": "收藏夹",
-    "navigationSync": "已同步",
     "never": "从不",
     "nextUp": "接下来",
-    "noItemsSynced": "没有已同步的项目",
     "noItemsToShow": "没有可显示的项目",
     "noRating": "无评分",
     "noResults": "没有结果",
@@ -383,7 +380,6 @@
             }
         }
     },
-    "reWatch": "重新观看",
     "read": "阅读 {item}",
     "@read": {
         "description": "阅读",
@@ -525,7 +521,6 @@
     "settingsPlayerCustomSubtitlesDesc": "自定义大小、颜色、位置和轮廓",
     "settingsPlayerCustomSubtitlesTitle": "自定义字幕",
     "settingsPlayerDesc": "纵横比，高级",
-    "settingsPlayerMobileWarning": "在 Android 上启用硬件加速和本地 libass 字幕可能会导致某些字幕无法渲染。",
     "settingsPlayerNativeLibassAccelDesc": "使用视频播放器 libass 字幕渲染器",
     "settingsPlayerNativeLibassAccelTitle": "本地 libass 字幕",
     "settingsPlayerTitle": "播放器",
@@ -545,7 +540,6 @@
     "showDetails": "显示详情",
     "showEmpty": "显示空项",
     "shuffleGallery": "随机播放图库",
-    "shuffleVideos": "随机播放视频",
     "somethingWentWrong": "出了点问题",
     "somethingWentWrongPasswordCheck": "出了点问题。请检查您的密码。",
     "sortBy": "排序方式",
@@ -567,22 +561,7 @@
     "subtitles": "字幕",
     "switchUser": "切换用户",
     "sync": "同步",
-    "syncDeleteItemDesc": "为 {item} 删除所有已同步的数据？",
-    "@syncDeleteItemDesc": {
-        "description": "同步删除项目弹出窗口",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "删除已同步的项目",
     "syncDeletePopupPermanent": "此操作是永久性的，将删除所有已在本地同步的文件",
-    "syncDetails": "同步详情",
-    "syncOpenParent": "打开父级",
-    "syncRemoveDataDesc": "删除已同步的视频数据？这是永久性的，您需要重新同步文件",
-    "syncRemoveDataTitle": "删除已同步的数据？",
-    "syncedItems": "已同步的项目",
     "tag": "{count, plural, one{标签} other{标签}}",
     "@tag": {
         "description": "标签",
@@ -611,14 +590,6 @@
         }
     },
     "timeOut": "超时",
-    "totalSize": "总大小：{size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{类型} one{类型}}",
     "@type": {
         "description": "类型",
@@ -737,7 +708,6 @@
         }
     },
     "settingsHomeBannerDescription": "显示为幻灯片、轮播或隐藏横幅",
-    "homeBannerCarousel": "轮播",
     "settingsHomeBannerTitle": "主页横幅",
     "addItemsToPlaylist": "将 {itemLength} 个项目添加到播放列表",
     "@addItemsToPlaylist": {
@@ -755,7 +725,6 @@
             }
         }
     },
-    "aboutCreatedBy": "由 DonutWare 创建",
     "addedToPlaylist": "已添加到 {playlistName} 播放列表",
     "@addedToPlaylist": {
         "placeholders": {
@@ -793,9 +762,6 @@
     "unableToPlayBooksOnWeb": "目前书籍在网页上不受支持",
     "updateFilterForLibrary": "更新筛选器",
     "deleteFilterConfirmation": "您确实要删除该筛选器吗？",
-    "libraryFiltersLimitReached": "已达到筛选器限制 (10) 删除一些筛选器",
-    "libraryFiltersRemoveAll": "删除所有筛选器",
-    "libraryFiltersRemoveAllConfirm": "这将删除每个媒体库的所有已保存的筛选器",
     "playerSettingsOrientationDesc": "设置视频播放器为特定方向",
     "deviceOrientationLandscapeLeft": "水平向左",
     "deviceOrientationLandscapeRight": "水平向右",
@@ -836,8 +802,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "所选的后端没有设置项",
-    "mdkExperimental": "MDK 仍处于实验阶段",
     "playerSettingsBackendTitle": "媒体播放器后端",
     "playerSettingsBackendDesc": "选择您喜好的媒体播放器以获得最佳播放体验",
     "skipButtonLabel": "跳过 {segment}",
@@ -904,8 +868,6 @@
     },
     "settingsPlayerBufferSizeDesc": "配置视频播放的缓冲区大小，确定加载到缓存中的数据量。",
     "settingsPlayerBufferSizeTitle": "视频缓冲区大小",
-    "maxConcurrentDownloadsTitle": "最大并发下载",
-    "maxConcurrentDownloadsDesc": "设置可同时运行的最大下载数量。设置为 0 则禁用限制。",
     "playbackTrackSelection": "播放曲目选择",
     "rememberAudioSelections": "根据上一项设置音轨",
     "rememberAudioSelectionsDesc": "尝试将音轨设置为与上一个视频最接近的匹配。",
@@ -938,10 +900,6 @@
     "settingsEnableOsMediaControlsDesc": "允许使用媒体键控制播放并在操作系统中显示当前正在播放的媒体",
     "enableBackgroundPostersTitle": "启用背景海报",
     "enableBackgroundPostersDesc": "在适用的屏幕上显示随机海报",
-    "notificationDownloadingDownloading": "下载",
-    "notificationDownloadingPaused": "下载已暂停",
-    "notificationDownloadingFinished": "下载完成",
-    "notificationDownloadingError": "下载错误",
     "syncAllItemsTitle": "同步来自 {itemName} 的所有项目吗？",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -984,8 +942,6 @@
             }
         }
     },
-    "syncPauseAll": "全部暂停",
-    "syncResumeAll": "全部恢复",
     "syncStopAll": "全部停止",
     "syncDeleteAll": "删除所有文件",
     "syncAllFiles": "同步所有文件",
@@ -1462,8 +1418,6 @@
             }
         }
     },
-    "homeBannerDetailed": "详情",
-    "homeBannerTV": "电视",
     "showLess": "显示更少",
     "activeTvChannels": "活动的电视频道",
     "enableNewTVLayout": "启用新的电视布局",
@@ -1553,13 +1507,11 @@
     "url": "URL",
     "userAgent": "用户代理",
     "userAgentOptional": "用户代理（可选）",
-    "maxConcurrentStreams": "最大并发流",
     "addEpgProvider": "添加电子节目指南提供商",
     "editEpgProvider": "编辑电子节目指南提供商",
     "xmltvPathUrl": "XMLTV 路径/URL",
     "enableAllTuners": "对所有调谐器启用",
     "enabledTuners": "启用调谐器",
-    "selectTuners": "选择调谐器",
     "moviePrefix": "电影前缀",
     "movieCategories": "电影类别",
     "newsCategories": "新闻类别",
@@ -1580,14 +1532,6 @@
     "detectDevices": "检测设备",
     "discoveredDevices": "已发现的设备",
     "noDevicesFound": "未找到设备",
-    "failedToDiscoverDevices": "设备发现失败: {error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "路径",
     "maxConcurrentStreamsLabel": "最大并发流",
     "noCategories": "无类别",
@@ -1598,7 +1542,6 @@
     "kidsCategoriesSubLabel": "要分配给与儿童前缀匹配的频道的类别",
     "notifications": "通知",
     "showNewItemNotificationTitle": "媒体库项目通知",
-    "notificationChannelDescription": "新增项目的通知",
     "notificationNewEpisodes": "新增剧集",
     "notificationNewItems": "{count, plural, one{{count} 新项目} other{{count} 新项目}}",
     "@notificationNewItems": {
@@ -1645,14 +1588,11 @@
     },
     "shareLoginLink": "分享登录链接",
     "shareQRCode": "分享二维码",
-    "copyLoginLink": "复制链接",
-    "includePassword": "包含密码",
     "invalidAuthLink": "登录链接无效",
     "advancedVideoOptionsTitle": "高级视频选项",
     "advancedVideoOptionsDesc": "启用 HDR、色调映射和高级色彩处理（在某些设备上可能不稳定）",
     "linkData": "链接数据",
     "passwordNotRequired": "并非必填项，留空则链接中不包含密码",
-    "authLinkButtonToolTip": "打开身份验证链接对话框",
     "connectWithAuthLink": "使用身份验证链接",
     "pasteFladderAuthLink": "粘贴 fladder 身份验证链接 fladder://login?authLink=...",
     "connect": "连接",
@@ -1672,17 +1612,7 @@
     "hidePlayedInLatestDescription": "从“最近添加的媒体”中隐藏已观看的内容",
     "groupedFoldersTitle": "分组媒体库",
     "groupedFoldersDescription": "自动将以下媒体库中的内容分组到“电影”、“音乐”和“电视节目”等视图中。",
-    "transcodeInfoTitle": "转码信息",
-    "transcodeInfoNoMetadata": "没有可用的转码元数据。",
-    "transcodeDetailsTitle": "转码详情",
-    "containerLabel": "容器",
-    "videoCodecLabel": "视频编解码器",
-    "audioCodecLabel": "音频编解码器",
-    "bitrateLabel": "比特率",
     "kbps": "kbps",
-    "resolutionLabel": "分辨率",
-    "downloadTranscoded": "下载转码后的版本",
-    "downloadOriginal": "下载原始版本",
     "airsIn": "播出时长 {count} {duration}",
     "@airsIn": {
         "description": "airsIn",
@@ -1752,7 +1682,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "播放选项",
     "audioPlayerRepeatOne": "重复一次",
     "audioPlayerRepeatAll": "重复所有",
     "audioPlayerRepeatOff": "关闭重复",
@@ -1882,8 +1811,6 @@
             }
         }
     },
-    "playItems": "播放项目",
-    "shuffleItems": "随机排列项目",
     "disc": "光盘 {number}",
     "@disc": {
         "description": "disc",
@@ -1908,9 +1835,7 @@
     "incognito": "隐身",
     "incognitoModeGlobal": "隐身模式（应用）",
     "incognitoModeLocal": "隐身模式（个人资料）",
-    "showInSideBar": "在侧边栏中显示",
     "hideInSideBar": "在侧边栏中隐藏",
-    "showInSideBarDesc": "在侧边栏中显示此筛选器以便快速访问",
     "applyFilter": "应用筛选器",
     "playerSettingsAmbientBlurTitle": "启用环境光模糊",
     "playerSettingsAmbientBlurDesc": "启用播放器中的环境光模糊效果。这将模糊播放器后的背景，以减少干扰。",
@@ -1967,7 +1892,6 @@
     "openSettings": "打开设置",
     "sideBar": "侧边栏",
     "musicSideBar": "音乐侧边栏",
-    "showOnDashboard": "在控制台上显示",
     "libraryFilters": "媒体库筛选器",
     "editYourLibraryFilters": "编辑您的媒体库筛选条件",
     "libraryFiltersTitle": "媒体库筛选器",

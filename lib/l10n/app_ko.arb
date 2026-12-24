@@ -283,11 +283,8 @@
     "moreOptions": "추가 옵션",
     "mouseDragSupport": "마우스로 드래그",
     "musicAlbum": "{count, plural, one{앨범} other{앨범}}",
-    "navigation": "탐색",
     "navigationDashboard": "대시보드",
-    "navigationSync": "동기화됨",
     "never": "없음",
-    "noItemsSynced": "동기화된 항목이 없어요",
     "noItemsToShow": "표시할 항목이 없어요",
     "noRating": "평가가 없어요",
     "noResults": "결과가 없어요",
@@ -325,7 +322,6 @@
     "outlineSize": "윤곽선 크기",
     "replaceAllImages": "모든 이미지 교체",
     "hideEmpty": "빈 항목 숨기기",
-    "homeBannerCarousel": "캐러셀",
     "masonry": "격자형",
     "normal": "보통",
     "notPartOfAlbum": "앨범에 포함되지 않음",
@@ -391,7 +387,6 @@
             }
         }
     },
-    "reWatch": "다시 보기",
     "read": "{item} 읽기",
     "@read": {
         "description": "read",
@@ -524,8 +519,6 @@
     "settingsPlayerBufferSizeDesc": "동영상 재생 시 버퍼 크기를 설정하여 캐시에 불러올 데이터의 양을 결정합니다.",
     "settingsPlayerVideoHWAccelDesc": "GPU로 비디오 렌더링 하기 (권장)",
     "settingsPlayerVideoHWAccelTitle": "하드웨어 가속",
-    "shuffleVideos": "무작위 영상 재생",
-    "syncRemoveDataDesc": "동기화된 비디오 데이터를 할까요? 이 작업은 되돌릴 수 없고, 파일을 다시 동기화해야 해요",
     "video": "{count, plural, one{비디오} other{비디오}}",
     "blurred": "블러 처리",
     "exit": "종료",
@@ -550,8 +543,6 @@
     "syncAllFiles": "모든 파일 동기화",
     "syncDeleteAll": "모든 파일 삭제",
     "syncStopAll": "모두 중지",
-    "syncResumeAll": "모두 재개",
-    "syncPauseAll": "모두 일시정지",
     "syncDeleteAllItemsDesc": "'{itemName}'에서 동기화된 모든 항목을 삭제해요. \n이 작업은 되돌릴 수 없고, ({itemCount})개의 파일을 다시 동기화해야 해요.",
     "@syncDeleteAllItemsDesc": {
         "description": "syncDeleteAllitemsFromDesc",
@@ -594,10 +585,6 @@
             }
         }
     },
-    "notificationDownloadingError": "다운로드 오류",
-    "notificationDownloadingFinished": "다운로드 완료",
-    "notificationDownloadingPaused": "다운로드 일시중지",
-    "notificationDownloadingDownloading": "다운로드 중",
     "enableBackgroundPostersDesc": "화면에서 랜덤 포스터 표시하기",
     "enableBackgroundPostersTitle": "배경 포스터 활성화",
     "newUpdateFoundOnGithub": "GitHub에서 새 업데이트를 찾았어요",
@@ -626,8 +613,6 @@
     "rememberAudioSelections": "이전 항목을 기준으로 오디오 트랙을 설정해요",
     "rememberSubtitleSelections": "이전 항목을 기준으로 자막 트랙을 설정해요",
     "playbackTrackSelection": "재생 트랙 설정",
-    "maxConcurrentDownloadsDesc": "동시에 실행할 수 있는 최대 다운로드 개수를 지정해요. 0으로 설정하면 제한 없이 다운로드할 수 있어요.",
-    "maxConcurrentDownloadsTitle": "최대 동시 다운로드 수",
     "castAndCrew": "출연진 및 제작진",
     "exitFladderTitle": "Fladder 종료",
     "loading": "로딩 중",
@@ -681,8 +666,6 @@
             }
         }
     },
-    "mdkExperimental": "MDK는 아직 실험 단계에 있어요",
-    "noVideoPlayerOptions": "선택한 백엔드에는 옵션이 없어요",
     "defaultLabel": "기본값",
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
@@ -715,9 +698,6 @@
     "deviceOrientationPortraitUp": "세로 모드 (위쪽)",
     "playerSettingsOrientationDesc": "비디오 플레이어를 특정 화면 방향으로 강제 고정해요",
     "playerSettingsOrientationTitle": "플레이어 방향",
-    "libraryFiltersRemoveAllConfirm": "이 작업을 실행하면 모든 라이브러리에 저장된 필터가 삭제돼요",
-    "libraryFiltersRemoveAll": "모든 필터 제거",
-    "libraryFiltersLimitReached": "필터 한도(10개)에 도달했습니다. 일부 필터를 제거하세요",
     "deleteFilterConfirmation": "이 필터를 삭제하시겠습니까?",
     "removeFilterForLibrary": "{filter}를 제거하시겠습니까?",
     "@removeFilterForLibrary": {
@@ -761,7 +741,6 @@
             }
         }
     },
-    "audioPlayerPlaybackOptionsTitle": "재생 옵션",
     "audioPlayerRepeatAll": "전체 반복",
     "controlPanel": "제어판",
     "controlPanelDesc": "서버, 활동, 사용자, 라이브러리",
@@ -772,7 +751,6 @@
     "settingsPlayerCustomSubtitlesDesc": "크기, 색상, 위치, 외곽선 사용자 지정",
     "settingsPlayerCustomSubtitlesTitle": "자막 사용자 지정",
     "settingsPlayerDesc": "화면 비율, 고급 설정",
-    "settingsPlayerMobileWarning": "Android에서 하드웨어 가속과 네이티브 libass 자막을 활성화하면 일부 자막이 표시되지 않을 수 있습니다.",
     "settingsPlayerNativeLibassAccelTitle": "네이티브 libass 자막",
     "settingsPlayerPlayPauseFadeTitle": "재생/일시정지 시 음량 페이드",
     "settingsPlayerPlayPauseFadeDesc": "재생하거나 일시정지할 때 음량을 서서히 높이거나 낮춥니다",
@@ -805,8 +783,6 @@
     },
     "shareLoginLink": "로그인 링크 공유",
     "shareQRCode": "QR 코드 공유",
-    "copyLoginLink": "링크 복사",
-    "includePassword": "비밀번호 포함",
     "invalidAuthLink": "유효하지 않은 로그인 링크",
     "gestures": "제스처",
     "dashboardRecentlyAddedItems": "최근 추가된 {name}",
@@ -818,8 +794,6 @@
             }
         }
     },
-    "homeBannerDetailed": "상세 정보",
-    "homeBannerTV": "TV",
     "mediaTypeArtists": "{count, plural, one{아티스트} other{아티스트}}",
     "@mediaTypeArtists": {
         "description": "Artist (plural)",
@@ -991,23 +965,9 @@
     "subtitles": "자막",
     "switchUser": "사용자 전환",
     "sync": "동기화",
-    "syncDeleteItemDesc": "{item}의 동기화된 데이터를 모두 삭제하시겠습니까?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "동기화된 항목 삭제",
     "syncPlaylistDeleteTitle": "동기화된 재생목록 삭제",
     "syncPlaylistKeepTracks": "트랙 유지",
     "syncPlaylistRemoveTracks": "트랙 삭제",
-    "syncDetails": "동기화 상세 정보",
-    "syncOpenParent": "상위 항목 열기",
-    "syncRemoveDataTitle": "동기화된 데이터를 삭제하시겠습니까?",
-    "syncedItems": "동기화된 항목",
     "tag": "{count, plural, one{태그} other{태그}}",
     "@tag": {
         "description": "tag",
@@ -1036,14 +996,6 @@
         }
     },
     "timeOut": "제한 시간 초과",
-    "totalSize": "전체 크기: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{유형} one{유형}}",
     "@type": {
         "description": "type",
@@ -1205,7 +1157,6 @@
             }
         }
     },
-    "aboutCreatedBy": "DonutWare에서 제작함",
     "aboutSocials": "소셜 미디어",
     "aboutLicenses": "라이선스",
     "subtitle": "자막",
@@ -1281,7 +1232,6 @@
         }
     },
     "enableSpeedBoostTitle": "속도 향상 활성화",
-    "showInSideBarDesc": "빠른 접근을 위해 이 필터를 사이드바에 표시",
     "itemColorsDesc": "항목의 기본 색상을 상세 페이지 테마로 사용",
     "deleteEpgProviderConfirm": "이 제공업체를 삭제하시겠습니까?",
     "switchChannelDesc": "{channelName}에서 \"{programName}\"을(를) 시청하시겠습니까?",

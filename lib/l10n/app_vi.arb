@@ -268,8 +268,6 @@
     "@home": {},
     "homeBannerSlideshow": "Trình chiếu",
     "@homeBannerSlideshow": {},
-    "homeBannerCarousel": "Thanh cuộn",
-    "@homeBannerCarousel": {},
     "identify": "Nhận diện",
     "@identify": {},
     "immediately": "Lập tức",
@@ -426,18 +424,12 @@
     "@musicAlbum": {},
     "name": "Tên",
     "@name": {},
-    "navigation": "Điều hướng",
-    "@navigation": {},
     "navigationDashboard": "Tổng quan",
     "@navigationDashboard": {},
     "navigationFavorites": "Yêu thích",
     "@navigationFavorites": {},
-    "navigationSync": "Đã đồng bộ",
-    "@navigationSync": {},
     "never": "Chưa bao giờ",
     "@never": {},
-    "noItemsSynced": "Chưa có mục nào được đồng bộ",
-    "@noItemsSynced": {},
     "noItemsToShow": "Không có mục nào để hiển thị",
     "@noItemsToShow": {},
     "noRating": "Không có đánh giá",
@@ -546,8 +538,6 @@
             }
         }
     },
-    "reWatch": "Xem lại",
-    "@reWatch": {},
     "read": "Đọc {item}",
     "@read": {
         "description": "read",
@@ -742,8 +732,6 @@
     "@settingsPlayerCustomSubtitlesTitle": {},
     "settingsPlayerDesc": "Tỷ lệ khung hình, Nâng cao",
     "@settingsPlayerDesc": {},
-    "settingsPlayerMobileWarning": "Khi bật tăng tốc phần cứng và phụ đề libass gốc trên Android, một số phụ đề có thể không hiển thị đúng.",
-    "@settingsPlayerMobileWarning": {},
     "settingsPlayerNativeLibassAccelDesc": "Dùng bộ kết xuất phụ đề libass",
     "@settingsPlayerNativeLibassAccelDesc": {},
     "settingsPlayerNativeLibassAccelTitle": "Phụ đề libass gốc được tích hợp",
@@ -786,8 +774,6 @@
     "@showEmpty": {},
     "shuffleGallery": "Xáo trộn thư viện",
     "@shuffleGallery": {},
-    "shuffleVideos": "Xáo trộn video",
-    "@shuffleVideos": {},
     "somethingWentWrong": "Đã xảy ra lỗi",
     "@somethingWentWrong": {},
     "somethingWentWrongPasswordCheck": "Đã xảy ra lỗi. Kiểm tra mật khẩu của bạn.",
@@ -820,29 +806,8 @@
     "@switchUser": {},
     "sync": "Đồng bộ",
     "@sync": {},
-    "syncDeleteItemDesc": "Xoá tất cả dữ liệu đã đồng bộ về {item}?",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "Xoá mục đã đồng bộ",
-    "@syncDeleteItemTitle": {},
     "syncDeletePopupPermanent": "Thao tác này sẽ xóa vĩnh viễn tất cả tệp đã đồng bộ cục bộ",
     "@syncDeletePopupPermanent": {},
-    "syncDetails": "Chi tiết đồng bộ",
-    "@syncDetails": {},
-    "syncOpenParent": "Mở mục cha",
-    "@syncOpenParent": {},
-    "syncRemoveDataDesc": "Xóa dữ liệu video đã đồng bộ? Thao tác này sẽ xoá dữ liệu vĩnh viễn, bạn sẽ phải đồng bộ lại tệp",
-    "@syncRemoveDataDesc": {},
-    "syncRemoveDataTitle": "Xoá dữ liệu đã đồng bộ?",
-    "@syncRemoveDataTitle": {},
-    "syncedItems": "Các mục đã đồng bộ",
-    "@syncedItems": {},
     "tag": "{count, plural, one{Thẻ} other{Thẻ}}",
     "@tag": {
         "description": "tag",
@@ -877,14 +842,6 @@
     },
     "timeOut": "Thời gian chờ",
     "@timeOut": {},
-    "totalSize": "Tổng kích thước: {size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{Loại} one{Loại}}",
     "@type": {
         "description": "type",
@@ -1067,8 +1024,6 @@
             }
         }
     },
-    "aboutCreatedBy": "Được tạo bởi DonutWare",
-    "@aboutCreatedBy": {},
     "aboutSocials": "Mạng xã hội",
     "@aboutSocials": {},
     "aboutLicenses": "Giấy phép",
@@ -1122,12 +1077,6 @@
     },
     "deleteFilterConfirmation": "Bạn có chắc chắn muốn xoá bộ lọc này không?",
     "@deleteFilterConfirmation": {},
-    "libraryFiltersLimitReached": "Đã đạt đến giới hạn số lượng bộ lọc (10), vui lòng xoá bớt bộ lọc",
-    "@libraryFiltersLimitReached": {},
-    "libraryFiltersRemoveAll": "Xoá tất cả bộ lọc",
-    "@libraryFiltersRemoveAll": {},
-    "libraryFiltersRemoveAllConfirm": "Thao tác này sẽ xóa tất cả bộ lọc đã lưu cho mọi thư viện",
-    "@libraryFiltersRemoveAllConfirm": {},
     "playerSettingsOrientationTitle": "Hướng màn hình của trình phát",
     "@playerSettingsOrientationTitle": {},
     "playerSettingsOrientationDesc": "Buộc trình phát video dùng hướng màn hình cụ thể",
@@ -1188,10 +1137,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "Nền tảng đã chọn không có tùy chọn nào",
-    "@noVideoPlayerOptions": {},
-    "mdkExperimental": "MDK vẫn đang ở giai đoạn thử nghiệm",
-    "@mdkExperimental": {},
     "skipButtonLabel": "Bỏ qua {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -1292,10 +1237,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "Số lượt tải đồng thời tối đa",
-    "@maxConcurrentDownloadsTitle": {},
-    "maxConcurrentDownloadsDesc": "Đặt số lượt tải tối đa có thể chạy cùng lúc. Đặt 0 để bỏ giới hạn.",
-    "@maxConcurrentDownloadsDesc": {},
     "playbackTrackSelection": "Chọn bản phát lại",
     "@playbackTrackSelection": {},
     "rememberSubtitleSelections": "Đặt phụ đề dựa trên mục trước đó",
@@ -1348,14 +1289,6 @@
     "@enableBackgroundPostersTitle": {},
     "enableBackgroundPostersDesc": "Hiển thị áp phích ngẫu nhiên trong các màn hình có thể áp dụng",
     "@enableBackgroundPostersDesc": {},
-    "notificationDownloadingDownloading": "Đang tải",
-    "@notificationDownloadingDownloading": {},
-    "notificationDownloadingPaused": "Đã tạm dừng tải xuống",
-    "@notificationDownloadingPaused": {},
-    "notificationDownloadingFinished": "Đã tải xuống",
-    "@notificationDownloadingFinished": {},
-    "notificationDownloadingError": "Lỗi tải xuống",
-    "@notificationDownloadingError": {},
     "syncAllItemsTitle": "Đồng bộ tất cả mục từ {itemName}?",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -1398,10 +1331,6 @@
             }
         }
     },
-    "syncPauseAll": "Tạm dừng tất cả",
-    "@syncPauseAll": {},
-    "syncResumeAll": "Tiếp tục tất cả",
-    "@syncResumeAll": {},
     "syncStopAll": "Dừng tất cả",
     "@syncStopAll": {},
     "syncDeleteAll": "Xoá tất cả tệp tin",

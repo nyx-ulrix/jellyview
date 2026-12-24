@@ -191,7 +191,6 @@
     "hideEmpty": "隱藏空項目",
     "home": "首頁",
     "homeBannerSlideshow": "幻燈片",
-    "homeBannerCarousel": "輪播",
     "identify": "識別",
     "immediately": "立即",
     "incorrectPinTryAgain": "PIN 碼不正確，請重試。",
@@ -309,12 +308,9 @@
     "mouseDragSupport": "使用滑鼠拖曳",
     "musicAlbum": "{count, plural, one{專輯} other{專輯}}",
     "name": "名稱",
-    "navigation": "導覽",
     "navigationDashboard": "儀表板",
     "navigationFavorites": "我的最愛",
-    "navigationSync": "已同步",
     "never": "永不",
-    "noItemsSynced": "沒有已同步的項目",
     "noItemsToShow": "沒有可顯示的項目",
     "noRating": "無評分",
     "noResults": "沒有結果",
@@ -392,7 +388,6 @@
             }
         }
     },
-    "reWatch": "重新觀看",
     "read": "閱讀 {item}",
     "@read": {
         "description": "read",
@@ -537,7 +532,6 @@
     "settingsPlayerCustomSubtitlesDesc": "自訂大小、顏色、位置和外框",
     "settingsPlayerCustomSubtitlesTitle": "自訂字幕",
     "settingsPlayerDesc": "長寬比、進階",
-    "settingsPlayerMobileWarning": "在 Android 上啟用硬體加速和本機 libass 字幕可能會導致某些字幕無法呈現。",
     "settingsPlayerNativeLibassAccelDesc": "使用影片播放器的 libass 字幕渲染器",
     "settingsPlayerNativeLibassAccelTitle": "本機 libass 字幕",
     "settingsPlayerBufferSizeTitle": "影片緩衝區大小",
@@ -559,7 +553,6 @@
     "showDetails": "顯示詳細資訊",
     "showEmpty": "顯示空項目",
     "shuffleGallery": "隨機播放圖庫",
-    "shuffleVideos": "隨機播放影片",
     "somethingWentWrong": "發生了一些問題",
     "somethingWentWrongPasswordCheck": "發生了一些問題，請檢查您的密碼。",
     "sortBy": "排序依據",
@@ -581,22 +574,7 @@
     "subtitles": "字幕",
     "switchUser": "切換使用者",
     "sync": "同步",
-    "syncDeleteItemDesc": "要為 {item} 刪除所有已同步的資料嗎？",
-    "@syncDeleteItemDesc": {
-        "description": "Sync delete item pop-up window",
-        "placeholders": {
-            "item": {
-                "type": "String"
-            }
-        }
-    },
-    "syncDeleteItemTitle": "刪除已同步的項目",
     "syncDeletePopupPermanent": "此操作為永久性，將會刪除所有已在本機同步的檔案",
-    "syncDetails": "同步詳細資訊",
-    "syncOpenParent": "開啟上層",
-    "syncRemoveDataDesc": "刪除已同步的影片資料？此操作為永久性，您需要重新同步檔案",
-    "syncRemoveDataTitle": "刪除已同步的資料？",
-    "syncedItems": "已同步的項目",
     "tag": "{count, plural, one{標籤} other{標籤}}",
     "@tag": {
         "description": "tag",
@@ -625,14 +603,6 @@
         }
     },
     "timeOut": "逾時",
-    "totalSize": "總大小：{size}",
-    "@totalSize": {
-        "placeholders": {
-            "size": {
-                "type": "String"
-            }
-        }
-    },
     "type": "{count, plural, other{類型} one{類型}}",
     "@type": {
         "description": "type",
@@ -779,7 +749,6 @@
             }
         }
     },
-    "aboutCreatedBy": "由 DonutWare 建立",
     "aboutSocials": "社群",
     "aboutLicenses": "授權",
     "subtitle": "字幕",
@@ -811,9 +780,6 @@
         }
     },
     "deleteFilterConfirmation": "您確定要刪除該篩選器嗎？",
-    "libraryFiltersLimitReached": "已達到篩選器數量上限 (10)，請刪除一些篩選器",
-    "libraryFiltersRemoveAll": "刪除所有篩選器",
-    "libraryFiltersRemoveAllConfirm": "這將會刪除每個媒體庫中所有已儲存的篩選器",
     "playerSettingsOrientationTitle": "播放器方向",
     "playerSettingsOrientationDesc": "將影片播放器設定為特定方向",
     "deviceOrientationPortraitUp": "縱向向上",
@@ -846,8 +812,6 @@
     "@defaultLabel": {
         "description": "To indicate a default value, default video player backend"
     },
-    "noVideoPlayerOptions": "所選的後端沒有設定項",
-    "mdkExperimental": "MDK 仍處於實驗階段",
     "skipButtonLabel": "跳過 {segment}",
     "@skipButtonLabel": {
         "placeholders": {
@@ -911,8 +875,6 @@
             }
         }
     },
-    "maxConcurrentDownloadsTitle": "最大同時下載數",
-    "maxConcurrentDownloadsDesc": "設定可同時執行的最大下載數量。設定為 0 則停用限制。",
     "playbackTrackSelection": "播放軌道選擇",
     "rememberSubtitleSelections": "根據上一個項目設定字幕軌",
     "rememberAudioSelections": "根據上一個項目設定音軌",
@@ -943,10 +905,6 @@
     "newUpdateFoundOnGithub": "在 Github 上發現新的更新",
     "enableBackgroundPostersTitle": "啟用背景海報",
     "enableBackgroundPostersDesc": "在適用的畫面上顯示隨機海報",
-    "notificationDownloadingDownloading": "下載中",
-    "notificationDownloadingPaused": "下載已暫停",
-    "notificationDownloadingFinished": "下載完成",
-    "notificationDownloadingError": "下載錯誤",
     "syncAllItemsTitle": "要同步來自 {itemName} 的所有項目嗎？",
     "@syncAllItemsTitle": {
         "description": "syncAllItemsFrom",
@@ -989,8 +947,6 @@
             }
         }
     },
-    "syncPauseAll": "全部暫停",
-    "syncResumeAll": "全部繼續",
     "syncStopAll": "全部停止",
     "syncDeleteAll": "刪除所有檔案",
     "syncAllFiles": "同步所有檔案",
@@ -1415,8 +1371,6 @@
     "max": "最大",
     "decline": "拒絕",
     "processing": "處理中",
-    "homeBannerDetailed": "詳請",
-    "homeBannerTV": "電視",
     "mediaTypeTV": "{count, plural, one{電視頻道} other{電視頻道}}",
     "@mediaTypeTV": {
         "description": "TV Channel (plural)",
@@ -1549,13 +1503,11 @@
     "url": "URL",
     "userAgent": "使用者代理",
     "userAgentOptional": "使用者代理 (選填)",
-    "maxConcurrentStreams": "最大同時串流數",
     "addEpgProvider": "新增電子節目表供應商",
     "editEpgProvider": "編輯電子節目表供應商",
     "xmltvPathUrl": "XMLTV 路徑/URL",
     "enableAllTuners": "對所有調諧器啟用",
     "enabledTuners": "啟用的調諧器",
-    "selectTuners": "選擇調諧器",
     "moviePrefix": "電影前綴",
     "movieCategories": "電影類別",
     "newsCategories": "新聞類別",
@@ -1576,14 +1528,6 @@
     "detectDevices": "偵測裝置",
     "discoveredDevices": "已發現的裝置",
     "noDevicesFound": "未找到任何裝置",
-    "failedToDiscoverDevices": "無法發現裝置：{error}",
-    "@failedToDiscoverDevices": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
     "path": "路徑",
     "maxConcurrentStreamsLabel": "最大同時串流數",
     "noCategories": "無類別",
@@ -1595,7 +1539,6 @@
     "enableNewTVLayoutDesc": "在儀表板上顯示較大的電視風格橫幅。此將成為未來版本的預設版面。",
     "notifications": "通知",
     "showNewItemNotificationTitle": "媒體庫項目通知",
-    "notificationChannelDescription": "新增項目通知",
     "notificationNewEpisodes": "新增劇集",
     "notificationNewItems": "{count, plural, one{{count} 新項目} other{{count} 新項目}}",
     "@notificationNewItems": {
@@ -1642,14 +1585,11 @@
     },
     "shareLoginLink": "分享登入連結",
     "shareQRCode": "分享 QR 碼",
-    "copyLoginLink": "複製連結",
-    "includePassword": "包含密碼",
     "invalidAuthLink": "登入連結無效",
     "advancedVideoOptionsTitle": "進階視訊選項",
     "advancedVideoOptionsDesc": "啟用 HDR、色調映射與進階色彩處理（部分裝置可能不穩定）",
     "linkData": "連結資料",
     "passwordNotRequired": "非必填，留空表示連結中不包含密碼",
-    "authLinkButtonToolTip": "開啟身份驗證連結對話框",
     "connectWithAuthLink": "使用身份驗證連結連線",
     "pasteFladderAuthLink": "請貼上 Fladder 驗證連結：fladder://login?authLink=...",
     "connect": "連線",
