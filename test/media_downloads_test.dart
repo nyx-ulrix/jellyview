@@ -125,6 +125,15 @@ void main() {
     expect(folder.listSync().length, 1, reason: 'no leftovers next to the finished file');
   });
 
+  test('a file bigger than the write buffer drops in the middle of one and still ends up whole', () async {
+    server.bytes = List.generate(700001, (i) => (i * 31) % 251);
+    server.cutAt = 400003;
+    await start('a');
+    await until(() => status('a') == TaskStatus.complete);
+    expect(server.ranges, [null, 'bytes=400003-']);
+    expect(file('a').readAsBytesSync(), server.bytes);
+  });
+
   test('a file replaced on the server starts over instead of being joined', () async {
     server.cutAt = 90000;
     await start('a');
