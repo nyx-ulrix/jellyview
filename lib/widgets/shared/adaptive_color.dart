@@ -42,6 +42,12 @@ class AdaptiveColorState extends ConsumerState<AdaptiveColor> with WidgetsBindin
     }
   }
 
+  /// The system's colours only show without a theme of the app's own: with one they are just kept for later, because a
+  /// rebuild here makes a new theme and restyles every widget in the app.
+  void _keep(VoidCallback change) {
+    ref.read(clientSettingsProvider).themeColor == null ? setState(change) : change();
+  }
+
   Future<void> _fetchColors() async {
     try {
       final corePalette = await DynamicColorPlugin.getCorePalette();
@@ -50,7 +56,7 @@ class AdaptiveColorState extends ConsumerState<AdaptiveColor> with WidgetsBindin
         final dark = corePalette.toColorScheme(brightness: Brightness.dark);
         if (light == _light && dark == _dark) return;
         if (mounted) {
-          setState(() {
+          _keep(() {
             _light = light;
             _dark = dark;
           });
@@ -65,10 +71,9 @@ class AdaptiveColorState extends ConsumerState<AdaptiveColor> with WidgetsBindin
       final accentColor = await DynamicColorPlugin.getAccentColor();
       if (accentColor != null && accentColor == _accent) return;
       if (accentColor != null && mounted) {
-        setState(() {
+        _keep(() {
           _accent = accentColor;
-          _light = ColorScheme.fromSeed(seedColor: accentColor, brightness: Brightness.light);
-          _dark = ColorScheme.fromSeed(seedColor: accentColor, brightness: Brightness.dark);
+          _light = _dark = null;
         });
         return;
       }
@@ -83,15 +88,18 @@ class AdaptiveColorState extends ConsumerState<AdaptiveColor> with WidgetsBindin
     final themeColor = ref.watch(clientSettingsProvider.select((value) => value.themeColor));
     final schemeVariant = ref.watch(clientSettingsProvider.select((value) => value.schemeVariant));
 
-    final fallbackLight = FladderTheme.defaultScheme(Brightness.light);
-    final fallbackDark = FladderTheme.defaultScheme(Brightness.dark);
+    final accent = _accent;
+    if (themeColor == null && accent != null) {
+      _light ??= ColorScheme.fromSeed(seedColor: accent, brightness: Brightness.light);
+      _dark ??= ColorScheme.fromSeed(seedColor: accent, brightness: Brightness.dark);
+    }
 
     final baseLightTheme = themeColor == null
-        ? FladderTheme.theme(_light ?? fallbackLight, schemeVariant)
+        ? FladderTheme.theme(_light ?? FladderTheme.defaultScheme(Brightness.light), schemeVariant)
         : FladderTheme.theme(themeColor.schemeLight, schemeVariant);
 
     final baseDarkTheme = themeColor == null
-        ? FladderTheme.theme(_dark ?? fallbackDark, schemeVariant)
+        ? FladderTheme.theme(_dark ?? FladderTheme.defaultScheme(Brightness.dark), schemeVariant)
         : FladderTheme.theme(themeColor.schemeDark, schemeVariant);
 
     // Apply fonts
