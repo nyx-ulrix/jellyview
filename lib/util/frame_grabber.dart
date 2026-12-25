@@ -57,7 +57,7 @@ class FrameGrabber {
       'sid': 'no',
       'cache': 'no',
       'hr-seek': 'no',
-      'network-timeout': '15',
+      'network-timeout': '45',
       'vid': 'auto',
     }.entries) {
       await native.setProperty(entry.key, entry.value);
@@ -68,7 +68,7 @@ class FrameGrabber {
       width = int.tryParse(await native.getProperty('video-params/dw') as String) ?? 0;
       height = int.tryParse(await native.getProperty('video-params/dh') as String) ?? 0;
       return width > 0 && height > 0;
-    });
+    }, seconds: 45);
     if (!known || _disposed) return false;
     // mpv's own filter: the Android build has no lavfi scaler.
     await native.setProperty('vf', 'format=convert=yes:w=320:h=${(160 * height / width).round() * 2}');
@@ -84,9 +84,9 @@ class FrameGrabber {
     return player.screenshot();
   }
 
-  Future<bool> _until(Future<bool> Function() done) async {
+  Future<bool> _until(Future<bool> Function() done, {int seconds = 15}) async {
     final watch = Stopwatch()..start();
-    while (!_disposed && watch.elapsed < const Duration(seconds: 15)) {
+    while (!_disposed && watch.elapsed < Duration(seconds: seconds)) {
       if (await done()) return true;
       await Future.delayed(const Duration(milliseconds: 20));
     }

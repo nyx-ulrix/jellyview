@@ -56,6 +56,7 @@ class LibMPV extends BasePlayer {
   DateTime _firstLoadAttempt = DateTime.now();
   final Duration _maxRetryDuration = const Duration(minutes: 1);
   final Duration _currentRetryDuration = const Duration(seconds: 5);
+  static const Duration _slowLoadAllowance = Duration(seconds: 25);
   Completer<void>? _loadCompleter;
   final List<StreamSubscription> _playerStreamSubs = [];
   double _preferredVolume = 100;
@@ -337,18 +338,25 @@ class LibMPV extends BasePlayer {
     _retryTimer = null;
     if (_player == null) return;
 
-    _retryTimer = RestartableTimer(
+    DateTime opened = DateTime.now();
+    late final RestartableTimer timer;
+    timer = _retryTimer = RestartableTimer(
       _currentRetryDuration,
       () async {
         await Future.delayed(const Duration(milliseconds: 150));
+        final stillOpening = await _stillOpening();
+        if (_retryTimer != timer) return;
         if (DateTime.now().isAfter(_firstLoadAttempt.add(_maxRetryDuration))) {
           log("Max retry duration reached, stopping retries.");
           _retryTimer?.cancel();
           _retryTimer = null;
+        } else if (stillOpening && DateTime.now().difference(opened) < _slowLoadAllowance) {
+          timer.reset();
         } else {
           log("Retrying to load video $url");
+          opened = DateTime.now();
           await _player?.open(media, play: play);
-          _retryTimer?.reset();
+          if (_retryTimer == timer) timer.reset();
         }
       },
     );
@@ -443,6 +451,13 @@ class LibMPV extends BasePlayer {
         log('Unable to set loudnorm fallback filter. $fallbackError\n$fallbackStackTrace');
       }
     }
+  }
+
+  /// Opening again while a load is under way throws it away, so on a slow connection it would never finish.
+  Future<bool> _stillOpening() async {
+    final platform = _player?.platform;
+    if (platform is! mpv.NativePlayer) return false;
+    return await (platform as dynamic).getProperty('idle-active') == 'no';
   }
 
   void _finishedLoading() {

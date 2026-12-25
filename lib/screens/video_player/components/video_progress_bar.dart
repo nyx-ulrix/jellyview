@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -48,6 +49,20 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   double _chapterPosition = 0.0;
   final double chapterCardWidth = 200;
   bool _previewWanted = false;
+  Timer? _holding;
+
+  /// The controls stay while a finger rests on the bar.
+  void _hold(bool holding) {
+    _holding?.cancel();
+    _holding = holding ? Timer.periodic(const Duration(seconds: 1), (_) => widget.timerReset()) : null;
+  }
+
+  @override
+  void dispose() {
+    _hold(false);
+    super.dispose();
+  }
+
   Duration currentDuration = Duration.zero;
 
   @override
@@ -86,6 +101,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                     },
                     child: Listener(
                       onPointerDown: (event) {
+                        _hold(true);
                         setState(() {
                           onDragStart = true;
                           _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
@@ -94,7 +110,12 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                       onPointerMove: (event) {
                         _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
                       },
+                      onPointerCancel: (_) {
+                        _hold(false);
+                        setState(() => onDragStart = false);
+                      },
                       onPointerUp: (_) {
+                        _hold(false);
                         setState(() {
                           onDragStart = false;
                         });
@@ -272,7 +293,8 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   Widget chapterCard(BuildContext context, BoxConstraints constraints, bool visible) {
     final currentStream = ref.watch(playBackModel);
     final chapterName = (currentStream?.chapters ?? []).getChapterFromDuration(currentDuration)?.name ?? '';
-    _previewWanted |= visible;
+    // Opened once the video plays, since opening it on a slow connection takes seconds.
+    _previewWanted |= visible || widget.position > Duration.zero;
     return Positioned(
       left: _chapterPosition.clamp(0, math.max(0, constraints.maxWidth - chapterCardWidth)),
       bottom: constraints.maxHeight + 8,
@@ -281,9 +303,8 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
         child: AnimatedOpacity(
           opacity: visible ? 1 : 0,
           duration: const Duration(milliseconds: 250),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 4,
+          child: Stack(
+            alignment: Alignment.bottomCenter,
             children: [
               if (_previewWanted)
                 ConstrainedBox(
@@ -293,14 +314,17 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                     child: _framePreview(currentStream),
                   ),
                 ),
-              Text(
-                [if (chapterName.isNotEmpty) chapterName.capitalize(), currentDuration.readAbleDuration].join('  '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  shadows: const [Shadow(blurRadius: 6), Shadow(blurRadius: 2)],
+              Padding(
+                padding: const EdgeInsets.all(6),
+                child: Text(
+                  [if (chapterName.isNotEmpty) chapterName.capitalize(), currentDuration.readAbleDuration].join('  '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    shadows: const [Shadow(blurRadius: 6), Shadow(blurRadius: 2)],
+                  ),
                 ),
               ),
             ],

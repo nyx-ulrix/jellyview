@@ -43,6 +43,6 @@ class _FramePreviewState extends State<FramePreview> {
 
   @override
   Widget build(BuildContext context) => _frame == null
-      ? const AspectRatio(aspectRatio: 16 / 9, child: ColoredBox(color: Colors.black54))
+      ? const AspectRatio(aspectRatio: 16 / 9, child: ColoredBox(color: Colors.black))
       : Image.memory(_frame!, gaplessPlayback: true, fit: BoxFit.contain);
 }
