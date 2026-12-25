@@ -159,7 +159,8 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
 
     final adaptiveLayout = AdaptiveLayout.of(context);
 
-    final mediaQuery = MediaQuery.of(context);
+    // Read here, not further in: the Scaffold below changes it.
+    final pagePadding = MediaQuery.paddingOf(context);
 
     final useBlurredBackground = ref.watch(clientSettingsProvider.select(
       (value) => value.backgroundImage == BackgroundType.blurred && value.enableBlurEffects,
@@ -542,11 +543,8 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
       }
     }
 
-    return MediaQuery(
-      data: mediaQuery.copyWith(
-        padding: mediaQuery.padding.copyWith(top: mediaQuery.padding.top + adaptiveLayout.topBarHeight),
-        viewPadding: mediaQuery.viewPadding.copyWith(top: mediaQuery.viewPadding.top + adaptiveLayout.topBarHeight),
-      ),
+    return _TopBarInset(
+      height: adaptiveLayout.topBarHeight,
       child: PopScope(
         key: uniqueKey,
         canPop: !librarySearchResults.selecteMode,
@@ -686,8 +684,8 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                         if (postersList.isNotEmpty)
                           SliverPadding(
                             padding: EdgeInsets.only(
-                              left: mediaQuery.padding.left,
-                              right: mediaQuery.padding.right,
+                              left: pagePadding.left,
+                              right: pagePadding.right,
                             ).add(
                               EdgeInsetsDirectional.only(start: adaptiveLayout.sideBarWidth),
                             ),
@@ -704,8 +702,8 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                             ),
                           ),
                         SliverPadding(
-                            padding: EdgeInsets.only(
-                                bottom: MediaQuery.sizeOf(context).height * 0.20 + mediaQuery.padding.bottom))
+                            padding:
+                                EdgeInsets.only(bottom: MediaQuery.sizeOf(context).height * 0.20 + pagePadding.bottom))
                       ],
                     );
                   },
@@ -715,6 +713,25 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// On its own so that only this is built again while a keyboard slides or a window is resized, not the page and its posters.
+class _TopBarInset extends StatelessWidget {
+  final double height;
+  final Widget child;
+  const _TopBarInset({required this.height, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final mediaQuery = MediaQuery.of(context);
+    return MediaQuery(
+      data: mediaQuery.copyWith(
+        padding: mediaQuery.padding.copyWith(top: mediaQuery.padding.top + height),
+        viewPadding: mediaQuery.viewPadding.copyWith(top: mediaQuery.viewPadding.top + height),
+      ),
+      child: child,
     );
   }
 }

@@ -343,7 +343,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
                           tooltip: MaterialLocalizations.of(context).previousPageTooltip,
                           onPressed: () {
                             _scrollController.animateTo(
-                                _scrollController.offset + -(MediaQuery.of(context).size.width / 1.75),
+                                _scrollController.offset + -(MediaQuery.sizeOf(context).width / 1.75),
                                 duration: const Duration(milliseconds: 250),
                                 curve: Curves.easeInOut);
                           },
@@ -359,7 +359,7 @@ class _HorizontalListState extends ConsumerState<HorizontalList> {
                           tooltip: MaterialLocalizations.of(context).nextPageTooltip,
                           onPressed: () {
                             _scrollController.animateTo(
-                                _scrollController.offset + (MediaQuery.of(context).size.width / 1.75),
+                                _scrollController.offset + (MediaQuery.sizeOf(context).width / 1.75),
                                 duration: const Duration(milliseconds: 250),
                                 curve: Curves.easeInOut);
                           },

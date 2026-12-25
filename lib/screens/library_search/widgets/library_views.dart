@@ -120,7 +120,7 @@ class LibraryViews extends ConsumerWidget {
     switch (ref.watch(libraryViewTypeProvider)) {
       case LibraryViewTypes.grid:
         Widget createGrid(List<ItemBaseModel> items) {
-          final width = MediaQuery.of(context).size.width;
+          final width = MediaQuery.sizeOf(context).width;
           final cellWidth = (width / posterSize).floorToDouble();
           final crossAxisCount = ((width / cellWidth).floor()).clamp(2, 10);
           return GridFocusTraveler(
