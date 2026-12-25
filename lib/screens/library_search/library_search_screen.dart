@@ -649,10 +649,10 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                                       gradient: LinearGradient(
                                         begin: Alignment.topCenter,
                                         end: Alignment.bottomCenter,
-                                        stops: const [0, 0.85, 1],
+                                        stops: const [0, 0.9, 1],
                                         colors: [
                                           Theme.of(context).colorScheme.surface,
-                                          Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+                                          Theme.of(context).colorScheme.surface.withValues(alpha: 0.97),
                                           Theme.of(context).colorScheme.surface.withValues(alpha: 0),
                                         ],
                                       ),

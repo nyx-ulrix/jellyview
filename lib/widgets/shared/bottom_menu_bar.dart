@@ -129,8 +129,8 @@ class _BarFade extends BoxDecoration {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            stops: const [0, 0.3, 1],
-            colors: [surface.withValues(alpha: 0), surface.withValues(alpha: 0.9), surface],
+            stops: const [0, 0.2, 1],
+            colors: [surface.withValues(alpha: 0), surface.withValues(alpha: 0.95), surface],
           ),
         );
 
