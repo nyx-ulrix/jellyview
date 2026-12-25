@@ -112,11 +112,13 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
           }
         },
       ),
-      ItemActionButton(
-        label: Text(context.localized.stop),
-        action: () async => ref.read(videoPlayerProvider).stop(),
-        icon: const AppIcon(AppGlyph.stop),
-      ),
+      // The video bar has its own close button.
+      if (item is AudioModel)
+        ItemActionButton(
+          label: Text(context.localized.stop),
+          action: () async => ref.read(videoPlayerProvider).stop(),
+          icon: const AppIcon(AppGlyph.stop),
+        ),
     ];
 
     return Padding(

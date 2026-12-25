@@ -192,7 +192,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             canPop: false,
             onPopInvokedWithResult: (didPop, result) {
               if (!didPop) {
-                closePlayer();
+                leavePlayer();
               }
             },
             child: MouseRegion(
@@ -444,10 +444,10 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                   mainAxisSize: MainAxisSize.max,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // Back arrow, top left: leaves the player.
+                    // Back arrow, top left: shrinks the video to the mini viewer, which has the close button.
                     IconButton(
-                      tooltip: context.localized.stop,
-                      onPressed: () => closePlayer(),
+                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                      onPressed: leavePlayer,
                       icon: const Icon(Icons.arrow_back_rounded, size: 26),
                     ),
                     if (currentItem != null)
@@ -933,6 +933,16 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     ));
   }
 
+  /// Going back keeps the video running in the mini viewer; with nothing to show there, it closes.
+  void leavePlayer() {
+    final playback = ref.read(mediaPlaybackProvider);
+    if (playback.errorPlaying || playback.state == VideoPlayerState.disposed) {
+      closePlayer();
+    } else {
+      minimizePlayer(context);
+    }
+  }
+
   void minimizePlayer(BuildContext context) {
     clearOverlaySettings();
     ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
@@ -1237,7 +1247,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         return true;
       case VideoHotKeys.exit:
         if (ModalRoute.of(context)?.isCurrent == true) {
-          closePlayer();
+          leavePlayer();
           return true;
         }
         return false;

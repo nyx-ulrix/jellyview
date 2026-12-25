@@ -60,187 +60,191 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
         final sliderHeight = SliderTheme.of(context).trackHeight ?? (constraints.maxHeight / 3);
         final bufferWidth = calculateFractionWidth(constraints, widget.buffer);
         final bufferFraction = relativeFraction / (bufferWidth / constraints.maxWidth);
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Align(
-              alignment: Alignment.center,
-              child: MouseRegion(
-                opaque: !widget.buffering,
-                onHover: (event) {
-                  setState(() {
-                    onHoverStart = true;
-                    _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
-                  });
-                },
-                onExit: (event) {
-                  setState(() {
-                    onHoverStart = false;
-                  });
-                },
-                child: Listener(
-                  onPointerDown: (event) {
-                    setState(() {
-                      onDragStart = true;
-                      _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
-                    });
-                  },
-                  onPointerMove: (event) {
-                    _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
-                  },
-                  onPointerUp: (_) {
-                    setState(() {
-                      onDragStart = false;
-                    });
-                  },
-                  child: Opacity(
-                    opacity: widget.buffering ? 0 : 1.0,
-                    child: FladderSlider(
-                      min: 0.0,
-                      max: widget.duration.inMilliseconds.toDouble(),
-                      animation: Duration.zero,
-                      thumbWidth: 10.0,
-                      showThumb: false,
-                      value: (position.inMilliseconds).toDouble().clamp(
-                            0,
-                            widget.duration.inMilliseconds.toDouble(),
-                          ),
-                      onChangeEnd: (e) async {
-                        currentDuration = Duration(milliseconds: e.toInt());
-                        widget.onPositionChanged.call(Duration(milliseconds: e.toInt()));
-                        await Future.delayed(const Duration(milliseconds: 250));
-                        if (widget.wasPlaying) {
-                          player.play();
-                        }
-                        widget.timerReset.call();
+        // Until the length is known, any tap would mean 0:00 and lose the place to resume from.
+        return IgnorePointer(
+            ignoring: widget.duration == Duration.zero,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Align(
+                  alignment: Alignment.center,
+                  child: MouseRegion(
+                    opaque: !widget.buffering,
+                    onHover: (event) {
+                      setState(() {
+                        onHoverStart = true;
+                        _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
+                      });
+                    },
+                    onExit: (event) {
+                      setState(() {
+                        onHoverStart = false;
+                      });
+                    },
+                    child: Listener(
+                      onPointerDown: (event) {
                         setState(() {
-                          onHoverStart = false;
+                          onDragStart = true;
+                          _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
                         });
                       },
-                      onChangeStart: (value) {
+                      onPointerMove: (event) {
+                        _updateSliderPosition(event.localPosition.dx, constraints.maxWidth);
+                      },
+                      onPointerUp: (_) {
                         setState(() {
-                          onHoverStart = true;
+                          onDragStart = false;
                         });
-                        widget.wasPlayingChanged.call(player.lastState?.playing ?? false);
-                        player.pause();
                       },
-                      onChanged: (e) {
-                        currentDuration = Duration(milliseconds: e.toInt());
-                        widget.timerReset.call();
-                      },
+                      child: Opacity(
+                        opacity: widget.buffering ? 0 : 1.0,
+                        child: FladderSlider(
+                          min: 0.0,
+                          max: widget.duration.inMilliseconds.toDouble(),
+                          animation: Duration.zero,
+                          thumbWidth: 10.0,
+                          showThumb: false,
+                          value: (position.inMilliseconds).toDouble().clamp(
+                                0,
+                                widget.duration.inMilliseconds.toDouble(),
+                              ),
+                          onChangeEnd: (e) async {
+                            currentDuration = Duration(milliseconds: e.toInt());
+                            widget.onPositionChanged.call(Duration(milliseconds: e.toInt()));
+                            await Future.delayed(const Duration(milliseconds: 250));
+                            if (widget.wasPlaying) {
+                              player.play();
+                            }
+                            widget.timerReset.call();
+                            setState(() {
+                              onHoverStart = false;
+                            });
+                          },
+                          onChangeStart: (value) {
+                            setState(() {
+                              onHoverStart = true;
+                            });
+                            widget.wasPlayingChanged.call(player.lastState?.playing ?? false);
+                            player.pause();
+                          },
+                          onChanged: (e) {
+                            currentDuration = Duration(milliseconds: e.toInt());
+                            widget.timerReset.call();
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            IgnorePointer(
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  ...?mediaSegments?.segments.map(
-                    (segment) => Positioned(
-                      left: calculateStartOffset(constraints, segment.start),
-                      right: calculateRightOffset(constraints, segment.end),
-                      bottom: 0,
-                      child: Container(
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: segment.type.color,
-                          borderRadius: BorderRadius.circular(
-                            100,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (!widget.buffering) ...{
-                    //VideoBufferBar
-                    Positioned(
-                      left: 0,
-                      child: SizedBox(
-                        width: (constraints.maxWidth / (widget.duration.inMilliseconds / widget.buffer.inMilliseconds))
-                            .clamp(1, constraints.maxWidth),
-                        height: sliderHeight,
-                        child: GappedContainerShape(
-                          // Buffered part: quiet grey, so the only pink is how far you've watched.
-                          activeColor: Colors.white.withValues(alpha: 0.3),
-                          inActiveColor: Colors.white.withValues(alpha: 0.3),
-                          thumbPosition: bufferFraction,
-                        ),
-                      ),
-                    ),
-                  } else
-                    Align(
-                      alignment: Alignment.center,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(100),
-                        child: LinearProgressIndicator(
-                          backgroundColor: Colors.transparent,
-                          minHeight: sliderHeight,
-                        ),
-                      ),
-                    ),
-                  if (chapters.isNotEmpty && !widget.buffering) ...{
-                    ...chapters.map(
-                      (chapter) {
-                        final offset = constraints.maxWidth /
-                            (widget.duration.inMilliseconds / chapter.startPosition.inMilliseconds)
-                                .clamp(1, constraints.maxWidth);
-                        final activePosition = chapter.startPosition < widget.position;
-                        if (chapter.startPosition.inSeconds == 0) return null;
-                        return Positioned(
-                          left: offset,
-                          child: IgnorePointer(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: activePosition
-                                    ? Theme.of(context).colorScheme.onPrimary
-                                    : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                IgnorePointer(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      ...?mediaSegments?.segments.map(
+                        (segment) => Positioned(
+                          left: calculateStartOffset(constraints, segment.start),
+                          right: calculateRightOffset(constraints, segment.end),
+                          bottom: 0,
+                          child: Container(
+                            height: 6,
+                            decoration: BoxDecoration(
+                              color: segment.type.color,
+                              borderRadius: BorderRadius.circular(
+                                100,
                               ),
-                              height: constraints.maxHeight,
-                              width: sliderHeight - (activePosition ? 2 : 4),
                             ),
                           ),
-                        );
-                      },
-                    ).nonNulls,
-                  },
-                ],
-              ),
-            ),
-            if (!widget.buffering) ...[
-              chapterCard(context, position, isVisible),
-              Positioned(
-                left: (constraints.maxWidth / (widget.duration.inMilliseconds / position.inMilliseconds))
-                    .clamp(1, constraints.maxWidth),
-                child: Transform.translate(
-                  offset: Offset(-(constraints.maxHeight / 2), 0),
-                  child: IgnorePointer(
-                    child: SizedBox(
-                      height: constraints.maxHeight,
-                      width: constraints.maxHeight,
-                      child: Center(
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 125),
-                          height: isVisible ? sliderHeight * 3.5 : sliderHeight,
-                          width: sliderHeight,
+                        ),
+                      ),
+                      if (!widget.buffering) ...{
+                        //VideoBufferBar
+                        Positioned(
+                          left: 0,
+                          child: SizedBox(
+                            width:
+                                (constraints.maxWidth / (widget.duration.inMilliseconds / widget.buffer.inMilliseconds))
+                                    .clamp(1, constraints.maxWidth),
+                            height: sliderHeight,
+                            child: GappedContainerShape(
+                              // Buffered part: quiet grey, so the only pink is how far you've watched.
+                              activeColor: Colors.white.withValues(alpha: 0.3),
+                              inActiveColor: Colors.white.withValues(alpha: 0.3),
+                              thumbPosition: bufferFraction,
+                            ),
+                          ),
+                        ),
+                      } else
+                        Align(
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: isVisible
-                                ? Theme.of(context).colorScheme.onSurface
-                                : Theme.of(context).colorScheme.primary,
-                            borderRadius: BorderRadius.circular(8),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: LinearProgressIndicator(
+                              backgroundColor: Colors.transparent,
+                              minHeight: sliderHeight,
+                            ),
+                          ),
+                        ),
+                      if (chapters.isNotEmpty && !widget.buffering) ...{
+                        ...chapters.map(
+                          (chapter) {
+                            final offset = constraints.maxWidth /
+                                (widget.duration.inMilliseconds / chapter.startPosition.inMilliseconds)
+                                    .clamp(1, constraints.maxWidth);
+                            final activePosition = chapter.startPosition < widget.position;
+                            if (chapter.startPosition.inSeconds == 0) return null;
+                            return Positioned(
+                              left: offset,
+                              child: IgnorePointer(
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: activePosition
+                                        ? Theme.of(context).colorScheme.onPrimary
+                                        : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                                  ),
+                                  height: constraints.maxHeight,
+                                  width: sliderHeight - (activePosition ? 2 : 4),
+                                ),
+                              ),
+                            );
+                          },
+                        ).nonNulls,
+                      },
+                    ],
+                  ),
+                ),
+                if (!widget.buffering) ...[
+                  chapterCard(context, position, isVisible),
+                  Positioned(
+                    left: (constraints.maxWidth / (widget.duration.inMilliseconds / position.inMilliseconds))
+                        .clamp(1, constraints.maxWidth),
+                    child: Transform.translate(
+                      offset: Offset(-(constraints.maxHeight / 2), 0),
+                      child: IgnorePointer(
+                        child: SizedBox(
+                          height: constraints.maxHeight,
+                          width: constraints.maxHeight,
+                          child: Center(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 125),
+                              height: isVisible ? sliderHeight * 3.5 : sliderHeight,
+                              width: sliderHeight,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: isVisible
+                                    ? Theme.of(context).colorScheme.onSurface
+                                    : Theme.of(context).colorScheme.primary,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
-            ],
-          ],
-        );
+                ],
+              ],
+            ));
       },
     );
   }

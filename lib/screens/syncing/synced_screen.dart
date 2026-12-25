@@ -196,34 +196,36 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                   ] else ...[
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: 12,
-                          children: [
-                            Icon(IconsaxPlusLinear.arrow_down_2,
-                                size: 56, color: Theme.of(context).colorScheme.primary),
-                            Text('No downloads yet', style: Theme.of(context).textTheme.titleLarge),
-                            Text(
-                              'Shows and movies you download play here, even when Tailscale is off.',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                      child: Padding(
+                          padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.paddingOf(context).bottom),
+                          child: Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 12,
+                              children: [
+                                Icon(IconsaxPlusLinear.arrow_down_2,
+                                    size: 56, color: Theme.of(context).colorScheme.primary),
+                                Text('No downloads yet', style: Theme.of(context).textTheme.titleLarge),
+                                Text(
+                                  'Shows and movies you download play here, even when Tailscale is off.',
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                                ),
+                                const SizedBox(height: 4),
+                                FilledButton.icon(
+                                  onPressed: () => context.router.navigate(const LibraryRoute()),
+                                  icon: const AppIcon(AppGlyph.search),
+                                  label: const Text('Find something to download'),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 4),
-                            FilledButton.icon(
-                              onPressed: () => context.router.navigate(const LibraryRoute()),
-                              icon: const AppIcon(AppGlyph.search),
-                              label: const Text('Find something to download'),
-                            ),
-                          ],
-                        ),
-                      ),
+                          )),
                     )
                   ],
-                  const DefaultSliverBottomPadding(),
+                  if (items.isNotEmpty) const DefaultSliverBottomPadding(),
                 ],
               ),
             )),

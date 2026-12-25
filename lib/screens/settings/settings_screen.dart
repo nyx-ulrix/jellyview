@@ -43,6 +43,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return AutoTabsRouter(
       builder: (context, content) {
         checkForNullIndex(context);
+        final noRail = AdaptiveLayout.of(context).sideBarWidth == 0;
         return PopScope(
           canPop: context.tabsRouter.activeIndex == 0 || AdaptiveLayout.layoutModeOf(context) == LayoutMode.dual,
           onPopInvokedWithResult: (didPop, result) {
@@ -64,22 +65,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                   ),
                 )
-              : Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(flex: 2, child: _leftPane(context)),
-                    Expanded(
-                      flex: 3,
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: MediaQuery.paddingOf(context).left,
+              : SafeArea(
+                  // Without the sidebar, nothing else keeps the two panes out of the camera cutout.
+                  top: false,
+                  bottom: false,
+                  left: noRail,
+                  right: noRail,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(flex: 2, child: _leftPane(context)),
+                      Expanded(
+                        flex: 3,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            left: noRail ? 0 : MediaQuery.paddingOf(context).left,
+                          ),
+                          child: content,
                         ),
-                        child: content,
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  )),
         );
       },
     );

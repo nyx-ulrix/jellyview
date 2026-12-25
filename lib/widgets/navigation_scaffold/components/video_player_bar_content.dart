@@ -9,6 +9,7 @@ import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/widgets/navigation_scaffold/components/shared/player_bar_shared.dart';
+import 'package:fladder/widgets/shared/app_icon.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
 class VideoFloatingPlayerBarContent extends ConsumerWidget {
@@ -37,6 +38,7 @@ class VideoFloatingPlayerBarContent extends ConsumerWidget {
           playing: state.playing,
         )));
     final player = ref.read(videoPlayerProvider);
+    final narrow = constraints.maxWidth <= 500;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -45,7 +47,7 @@ class VideoFloatingPlayerBarContent extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.all(6),
             child: Row(
-              spacing: 12,
+              spacing: narrow ? 8 : 12,
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -69,49 +71,59 @@ class VideoFloatingPlayerBarContent extends ConsumerWidget {
                   ),
                 ),
                 Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      if (constraints.maxWidth > 500)
-                        Consumer(
-                          builder: (context, ref, _) {
-                            final pos = ref.watch(mediaPlaybackProvider.select((s) => s.position));
-                            return Flexible(
-                              child: Text(
-                                "${pos.readAbleDuration} / ${playbackState.duration.readAbleDuration}",
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color: Theme.of(context).colorScheme.onSurface.withAlpha(125),
-                                    ),
+                  // On a phone the title needs the room more than the buttons do.
+                  flex: narrow ? 0 : 1,
+                  child: SizedBox(
+                      width: narrow ? (constraints.maxWidth < 340 ? 44 : 88) : null,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          if (!narrow)
+                            Consumer(
+                              builder: (context, ref, _) {
+                                final pos = ref.watch(mediaPlaybackProvider.select((s) => s.position));
+                                return Flexible(
+                                  child: Text(
+                                    "${pos.readAbleDuration} / ${playbackState.duration.readAbleDuration}",
+                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                          color: Theme.of(context).colorScheme.onSurface.withAlpha(125),
+                                        ),
+                                  ),
+                                );
+                              },
+                            ),
+                          Flexible(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: narrow ? 0 : 12),
+                              child: IconButton(
+                                onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
+                                icon: playbackState.playing
+                                    ? const Icon(Icons.pause_rounded)
+                                    : const Icon(Icons.play_arrow_rounded),
                               ),
-                            );
-                          },
-                        ),
-                      Flexible(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: IconButton(
-                            onPressed: () => ref.read(videoPlayerProvider).playOrPause(),
-                            icon: playbackState.playing
-                                ? const Icon(Icons.pause_rounded)
-                                : const Icon(Icons.play_arrow_rounded),
+                            ),
                           ),
-                        ),
-                      ),
-                      Flexible(
-                        child: OverflowView.flexible(
-                          builder: (context, remainingItemCount) => PopupMenuButton(
-                            iconColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45),
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context) => itemActions
-                                .sublist(itemActions.length - remainingItemCount)
-                                .map((e) => e.toPopupMenuItem(useIcons: true))
-                                .toList(),
-                          ),
-                          children: itemActions.map((e) => e.toButton()).toList(),
-                        ),
-                      ),
-                    ],
-                  ),
+                          if (constraints.maxWidth >= 340)
+                            Flexible(
+                              child: OverflowView.flexible(
+                                builder: (context, remainingItemCount) => PopupMenuButton(
+                                  iconColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45),
+                                  padding: EdgeInsets.zero,
+                                  itemBuilder: (context) => itemActions
+                                      .sublist(itemActions.length - remainingItemCount)
+                                      .map((e) => e.toPopupMenuItem(useIcons: true))
+                                      .toList(),
+                                ),
+                                children: itemActions.map((e) => e.toButton()).toList(),
+                              ),
+                            ),
+                        ],
+                      )),
+                ),
+                IconButton(
+                  tooltip: context.localized.close,
+                  onPressed: () => ref.read(videoPlayerProvider).stop(),
+                  icon: const AppIcon(AppGlyph.close),
                 ),
               ],
             ),
