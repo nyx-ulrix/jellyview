@@ -43,7 +43,7 @@ class _Api extends JellyApi {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('the downloads list follows its shows and their files, not every write to an episode', () async {
+  test('the downloads list follows its shows, their files and their episodes', () async {
     final folder = Directory.systemTemp.createTempSync('downloads_list_test');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'), (_) async => folder.path);
@@ -78,11 +78,13 @@ void main() {
     await settle();
     expect(names(), ['show']);
 
+    // A row on the downloads screen reads its episodes again only when its show is a new object.
     var changes = 0;
     container.listen(syncProvider.select((value) => value.items), (_, __) => changes++);
-    await downloads.updateItem(episode.copyWith(userData: const UserData(played: true)));
+    await downloads.updateItem(item('episode 2', parent: 'show'));
     await settle();
-    expect(changes, 0, reason: 'an episode was written, the shows are the same');
+    expect(changes, greaterThan(0));
+    expect((await downloads.getNestedChildren(container.read(syncProvider).items.single)).length, 2);
 
     // Same row, new details on disk.
     show.dataFile.writeAsStringSync(jsonEncode({'Id': 'show', 'Name': 'renamed', 'Type': 'Series'}));

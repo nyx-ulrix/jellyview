@@ -170,24 +170,14 @@ abstract class SyncedItem with _$SyncedItem {
   /// parsing their files each time stalled the interface.
   static final _parsedFiles = <String, (String, BaseItemDto)>{};
 
-  /// Changes when data.json or overlay.json in [folder] is written; null without a data.json.
-  static String? filesVersion(String? folder) => _version(
-        File(joinAll(["$folder", "data.json"])).statSync(),
-        File(joinAll(["$folder", "overlay.json"])).statSync(),
-      );
-
-  static String? _version(FileStat data, FileStat overlay) => data.type == FileSystemEntityType.notFound
-      ? null
-      : '${data.modified.microsecondsSinceEpoch}|${data.size}|'
-          '${overlay.modified.microsecondsSinceEpoch}|${overlay.size}';
-
   /// data.json with overlay.json applied; null without a data.json.
   BaseItemDto? _parsedData() {
     final dataFile = this.dataFile;
+    final data = dataFile.statSync();
+    if (data.type == FileSystemEntityType.notFound) return null;
     final overlayFile = this.overlayFile;
     final overlayStat = overlayFile.statSync();
-    final version = _version(dataFile.statSync(), overlayStat);
-    if (version == null) return null;
+    final version = '${data.modified}|${data.size}|${overlayStat.modified}|${overlayStat.size}';
     final cached = _parsedFiles[dataFile.path];
     if (cached != null && cached.$1 == version) return cached.$2;
     var itemDto = BaseItemDto.fromJson(jsonDecode(dataFile.readAsStringSync()));

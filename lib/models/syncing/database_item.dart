@@ -90,10 +90,11 @@ class AppDatabase extends _$AppDatabase {
           .distinct()
           .map((row) => row == null ? null : databaseConverter(row));
 
-  /// Items watched offline whose state the server doesn't have yet.
+  /// Items watched offline whose state the server doesn't have yet. Asked for after every write, so without their
+  /// [SyncedItem.itemModel], which has to be read from their files.
   Selectable<SyncedItem> get getUnsyncedItems =>
       (select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.unSyncedData.equals(true)))
-          .map(databaseConverter);
+          .map(_itemFromRow);
 
   /// The media file of every item (id -> path), without reading the items' own files.
   Future<Map<String, String>> getMediaPaths() async {
@@ -123,12 +124,10 @@ class AppDatabase extends _$AppDatabase {
       .map(databaseConverter);
 
   /// Only the shows, movies and albums themselves: reading every episode as well is slow with many downloads.
-  Selectable<SyncedItem> get getRootItems => getRootRows.map(databaseConverter);
-
-  /// [getRootItems] as they are stored, so they can be compared before their files are read.
-  Selectable<DatabaseItem> get getRootRows =>
-      (select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.parentId.isNull()))
-        ..orderBy([(t) => OrderingTerm(expression: t.sortName)]);
+  Selectable<SyncedItem> get getRootItems =>
+      ((select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.parentId.isNull()))
+            ..orderBy([(t) => OrderingTerm(expression: t.sortName)]))
+          .map(databaseConverter);
 
   /// The folder of every item (id -> path), without reading the items' own files.
   Future<Map<String, String>> getFolders() async {
@@ -202,7 +201,14 @@ class AppDatabase extends _$AppDatabase {
   }
 
   SyncedItem databaseConverter(DatabaseItem dataItem) {
-    final syncedItem = SyncedItem(
+    final syncedItem = _itemFromRow(dataItem);
+    return syncedItem.copyWith(
+      itemModel: syncedItem.createItemModel(ref),
+    );
+  }
+
+  SyncedItem _itemFromRow(DatabaseItem dataItem) {
+    return SyncedItem(
       id: dataItem.id,
       userId: dataItem.userId,
       parentId: dataItem.parentId,
@@ -224,10 +230,6 @@ class AppDatabase extends _$AppDatabase {
           : [],
       userData: dataItem.userData != null ? UserData.fromJson(jsonDecode(dataItem.userData!)) : null,
       unSyncedData: dataItem.unSyncedData,
-    );
-
-    return syncedItem.copyWith(
-      itemModel: syncedItem.createItemModel(ref),
     );
   }
 

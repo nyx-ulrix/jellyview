@@ -529,8 +529,9 @@ class MediaDownloads {
     } finally {
       job.receiving = false;
       try {
-        // After a drop too: the next try goes on from what is in the file.
-        if (held > 0) await file.writeFrom(buffer, 0, held);
+        // After a drop too: the next try goes on from what is in the file. Not after a cancel: the same file may
+        // already be downloading again.
+        if (held > 0 && !job.cancelled.isCompleted) await file.writeFrom(buffer, 0, held);
       } finally {
         await file.close(); // Windows can't rename or delete a file that is still open
       }
