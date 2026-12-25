@@ -139,9 +139,6 @@ void main() {
     expect(find.text('05:01'), findsOneWidget);
     await hideBars(tester);
     final hidden = await rebuilds(tester, () async => playTo(const Duration(minutes: 5, seconds: 20)));
-    printOnFailure('shown $shown, hidden $hidden');
-    // ignore: avoid_print
-    print('REBUILDS tick shown=$shown hidden=$hidden $names');
     expect(shown, greaterThan(0));
     expect(hidden, 0);
 
@@ -191,9 +188,7 @@ void main() {
     await mouse.addPointer(location: bar.centerLeft + const Offset(100, 0));
     await mouse.moveBy(const Offset(10, 0));
     await tester.pump(const Duration(seconds: 1));
-    final moved = await rebuilds(tester, () => mouse.moveBy(const Offset(10, 0)));
-    // ignore: avoid_print
-    print('REBUILDS pointer move=$moved');
+    await rebuilds(tester, () => mouse.moveBy(const Offset(10, 0)));
     expect(names.where((name) => name == 'Positioned').length, lessThan(10));
     await mouse.removePointer();
     await leave(tester);
@@ -212,23 +207,11 @@ void main() {
     playTo(const Duration(minutes: 29, seconds: 40));
     await tester.pump();
     expect(nextUp, isTrue);
+    playTo(const Duration(minutes: 29, seconds: 41));
+    await tester.pump();
     container.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
     await tester.pump();
     expect(nextUp, isFalse);
-    await leave(tester);
-  });
-
-  testWidgets('BENCH next-up wrapper, position updates', (tester) async {
-    await show(tester, VideoPlayerNextWrapper(video: const SizedBox(), controlsBuilder: (_) => const SizedBox()));
-    var second = 0;
-    for (var block = 0; block < 4; block++) {
-      final watch = Stopwatch()..start();
-      for (var i = 0; i < 1000; i++) {
-        playTo(Duration(minutes: 5, milliseconds: second++));
-      }
-      // ignore: avoid_print
-      print('BENCH block $block: ${watch.elapsedMicroseconds / 1000} us per update');
-    }
     await leave(tester);
   });
 }

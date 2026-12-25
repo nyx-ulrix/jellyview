@@ -80,7 +80,8 @@ internal fun BoxScope.SegmentSkipOverlay(
         skippedSegments.add(segmentId)
     }
 
-    LaunchedEffect(activeSegment, position, skipMap) {
+    // Tried again every second, but only inside a segment.
+    LaunchedEffect(activeSegment, if (activeSegment != null) position else 0L, skipMap) {
         if (skipMap.isEmpty()) return@LaunchedEffect
         if (activeSegment != null && currentSegmentId != null) {
             if (skip == SegmentSkip.SKIP || (skip == SegmentSkip.SKIP_ONCE && !skippedSegments.contains(

@@ -44,9 +44,11 @@ fun FilmstripTrickPlayOverlay(
         return
     }
 
-    val uniqueThumbnails = remember(currentPosition, trickPlayModel, thumbnailsToShowOnEachSide) {
-        val currentFrameIndex = (currentPosition.inWholeMilliseconds / trickPlayModel.interval)
-            .toInt()
+    // Many drag moves fall on the same frame.
+    val frameIndex = (currentPosition.inWholeMilliseconds / trickPlayModel.interval).toInt()
+
+    val uniqueThumbnails = remember(frameIndex, trickPlayModel, thumbnailsToShowOnEachSide) {
+        val currentFrameIndex = frameIndex
             .coerceIn(0, (trickPlayModel.thumbnailCount - 1).toInt())
 
         val currentFrame = trickPlayModel.getThumbnailDetailsForIndex(currentFrameIndex)
@@ -100,9 +102,7 @@ fun FilmstripTrickPlayOverlay(
         previousFrames.reversed() + currentFrame + nextFrames
     }
 
-    val currentFrameData = trickPlayModel.getThumbnailDetailsForIndex(
-        (currentPosition.inWholeMilliseconds / trickPlayModel.interval).toInt()
-    )
+    val currentFrameData = trickPlayModel.getThumbnailDetailsForIndex(frameIndex)
 
     Row(
         modifier = modifier,
