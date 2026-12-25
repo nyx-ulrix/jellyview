@@ -6,6 +6,7 @@
 
 ![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)
+[![Built with Claude](https://img.shields.io/badge/built%20with-Claude-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20arm64%20%7C%20Windows%20x64-3DDC84)
 ![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
 
