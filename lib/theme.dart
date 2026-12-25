@@ -93,7 +93,7 @@ class FladderTheme {
           color: colorScheme?.onPrimaryContainer,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         elevation: 3,
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.zero,
@@ -182,7 +182,7 @@ class FladderTheme {
             : BorderSide(color: (scheme?.onSurface ?? Colors.white).withValues(alpha: 0.35))),
         constraints: const BoxConstraints(minHeight: 44),
       ),
-      listTileTheme: ListTileThemeData(
+      listTileTheme: const ListTileThemeData(
         shape: defaultShape,
       ),
       dividerTheme: DividerThemeData(
