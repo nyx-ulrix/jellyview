@@ -10,6 +10,8 @@ import 'package:fladder/models/items/chapters_model.dart';
 import 'package:fladder/models/items/media_segments_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/playback/direct_playback_model.dart';
+import 'package:fladder/models/playback/offline_playback_model.dart';
+import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
@@ -179,6 +181,21 @@ void main() {
     debugOnRebuildDirtyWidget = null;
     expect(controls, 0);
     await leave(tester);
+  });
+
+  test('a downloaded video gives the seek bar the same chapter list each time', () {
+    final model = OfflinePlaybackModel(
+      item: episode(1),
+      media: null,
+      syncedItem: SyncedItem(
+        id: 'ep1',
+        userId: 'user',
+        path: 'downloads',
+        fChapters: [Chapter(name: 'One', imageUrl: 'one.jpg', startPosition: Duration.zero)],
+      ),
+    );
+    expect(model.chapters, hasLength(1));
+    expect(identical(model.chapters, model.chapters), isTrue);
   });
 
   testWidgets('moving the pointer along the bar leaves the chapter dots alone', (tester) async {
