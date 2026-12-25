@@ -82,10 +82,15 @@ class LibraryViews extends ConsumerWidget {
 
     final sortingOptions = ref.watch(librarySearchProvider(key!).select((value) => value.filters.sortingOption));
 
+    // Watched once here, not per item: every watch in an item builder stays subscribed until the next build.
+    final (inBoxSet, inPlaylist) = ref.watch(librarySearchProvider(key!).select((value) {
+      final type = value.folderOverwrite.included.firstOrNull?.type;
+      return (type is BoxSetModel, type is PlaylistModel);
+    }));
+
     List<ItemAction> otherActions(ItemBaseModel item) {
       return [
-        if (ref.watch(librarySearchProvider(key!)
-            .select((value) => value.folderOverwrite.included.firstOrNull?.type is BoxSetModel))) ...{
+        if (inBoxSet) ...{
           ItemActionButton(
             label: Text(context.localized.removeFromCollection),
             icon: const Icon(IconsaxPlusLinear.archive_slash),
@@ -97,8 +102,7 @@ class LibraryViews extends ConsumerWidget {
             },
           )
         },
-        if (ref.watch(librarySearchProvider(key!)
-            .select((value) => value.folderOverwrite.included.firstOrNull?.type is PlaylistModel))) ...{
+        if (inPlaylist) ...{
           ItemActionButton(
             label: Text(context.localized.removeFromPlaylist),
             icon: const Icon(IconsaxPlusLinear.archive_minus),
@@ -331,9 +335,10 @@ class LibraryViews extends ConsumerWidget {
   Map<String, List<ItemBaseModel>> groupItemsBy(BuildContext context, List<ItemBaseModel> list, GroupBy groupOption) {
     switch (groupOption) {
       case GroupBy.dateAdded:
+        final format = DateFormat.yMMMMd(context.localized.localeName);
         return groupBy(
             items,
-            (poster) => DateFormat.yMMMMd(context.localized.localeName).format(DateTime(
+            (poster) => format.format(DateTime(
                 poster.overview.dateAdded!.year, poster.overview.dateAdded!.month, poster.overview.dateAdded!.day)));
       case GroupBy.releaseDate:
         return groupBy(list, (poster) => poster.overview.yearAired?.toString() ?? context.localized.unknown);
@@ -399,15 +404,16 @@ Map<String, List<ItemBaseModel>> groupByList(BuildContext context, List<ItemBase
   }
 
   List<String> sortedTags = tagsCount.keys.toList()..sort((a, b) => tagsCount[a]!.compareTo(tagsCount[b]!));
+  final rank = {for (var i = 0; i < sortedTags.length; i++) sortedTags[i]: i};
 
   Map<String, List<ItemBaseModel>> groupedItems = {};
 
   for (var item in items) {
     List<String> itemTags = (tags ? item.overview.tags : item.overview.genres);
-    itemTags.sort((a, b) => sortedTags.indexOf(a).compareTo(sortedTags.indexOf(b)));
+    itemTags.sort((a, b) => rank[a]!.compareTo(rank[b]!));
     String key = itemTags.take(2).join(', ');
     key = key.isNotEmpty ? key : context.localized.none;
-    groupedItems[key] = [...(groupedItems[key] ?? []), item];
+    (groupedItems[key] ??= []).add(item);
   }
 
   return groupedItems;
