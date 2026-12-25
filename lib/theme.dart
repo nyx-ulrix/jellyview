@@ -176,7 +176,7 @@ class FladderTheme {
       searchBarTheme: SearchBarThemeData(
         elevation: const WidgetStatePropertyAll(0),
         backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-        shape: const WidgetStatePropertyAll(buttonShape),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
         side: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.focused)
             ? BorderSide(width: 2, color: scheme?.onSurface ?? Colors.white)
             : BorderSide(color: (scheme?.onSurface ?? Colors.white).withValues(alpha: 0.35))),

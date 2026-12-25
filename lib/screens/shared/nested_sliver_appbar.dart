@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:fladder/theme.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/widgets/shared/app_icon.dart';
 
@@ -40,13 +39,7 @@ class NestedSliverAppBar extends ConsumerWidget {
             padding: const EdgeInsets.all(14),
             child: SizedBox(
               height: 40,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 12,
-                children: [
-                  SearchPill(route: route),
-                ],
-              ),
+              child: SearchPill(route: route),
             ),
           ),
         ),
@@ -93,20 +86,14 @@ class HomeTopBar extends StatelessWidget {
         padding: MediaQuery.paddingOf(context).copyWith(bottom: 0).add(const EdgeInsets.all(14)),
         child: SizedBox(
           height: 40,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [
-              const SearchPill(),
-            ],
-          ),
+          child: const SearchPill(),
         ),
       ),
     );
   }
 }
 
-/// Small outlined search box at the top of the main pages; tapping it opens search.
+/// Outlined search box in the middle of the top bar, half as wide as it; tapping it opens search.
 class SearchPill extends StatelessWidget {
   final PageRouteInfo? route;
   const SearchPill({this.route, super.key});
@@ -116,21 +103,30 @@ class SearchPill extends StatelessWidget {
     // Drawn straight on the picture, so a soft dark edge keeps it readable on bright ones.
     final color = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85);
     const shadows = [Shadow(color: Colors.black54, blurRadius: 4)];
-    return Material(
-      color: Colors.transparent,
-      shape: FladderTheme.buttonShape.copyWith(side: BorderSide(color: color.withValues(alpha: 0.55))),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.router.push(route ?? LibrarySearchRoute()),
-        child: Padding(
-          padding: const EdgeInsets.only(left: 12, right: 20),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 8,
-            children: [
-              AppIcon(AppGlyph.search, size: 18, color: color, shadows: shadows),
-              Text('Search', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color, shadows: shadows)),
-            ],
+    return FractionallySizedBox(
+      widthFactor: 0.5,
+      child: Material(
+        color: Colors.transparent,
+        shape: StadiumBorder(side: BorderSide(color: color.withValues(alpha: 0.55))),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.router.push(route ?? LibrarySearchRoute()),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              spacing: 8,
+              children: [
+                AppIcon(AppGlyph.search, size: 18, color: color, shadows: shadows),
+                Flexible(
+                  child: Text(
+                    'Search',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color, shadows: shadows),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
