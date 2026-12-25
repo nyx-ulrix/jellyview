@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,6 +96,35 @@ void main() {
 
     expect(await tap(Duration.zero), isEmpty);
     expect((await tap(const Duration(minutes: 80))).single.inMinutes, closeTo(40, 2));
+  });
+
+  testWidgets('hovering the seek bar shows the time there, inside the bar, at both ends', (tester) async {
+    await tester.pumpWidget(app(SizedBox(
+      width: 600,
+      height: 50,
+      child: VideoProgressBar(
+        wasPlayingChanged: (_) {},
+        wasPlaying: false,
+        timerReset: () {},
+        onPositionChanged: (_) {},
+        duration: const Duration(minutes: 60),
+        position: Duration.zero,
+        buffering: false,
+        buffer: Duration.zero,
+      ),
+    )));
+    final bar = tester.getRect(find.byType(VideoProgressBar));
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    for (final (x, minute) in [(3.0, '0:'), (300.0, '30:'), (597.0, '59:')]) {
+      await mouse.moveTo(bar.centerLeft + Offset(x, 0));
+      await tester.pumpAndSettle();
+      final time = tester.getRect(find.textContaining(minute));
+      expect(time.left, greaterThanOrEqualTo(bar.left));
+      expect(time.right, lessThanOrEqualTo(bar.right));
+      expect(time.bottom, lessThanOrEqualTo(bar.top));
+    }
+    await mouse.removePointer();
   });
 
   for (final width in [304.0, 407.0, 900.0]) {

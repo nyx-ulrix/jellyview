@@ -129,7 +129,5 @@ class _TrickPlayPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return false;
-  }
+  bool shouldRepaint(_TrickPlayPainter oldDelegate) => oldDelegate.image != image || oldDelegate.offset != offset;
 }

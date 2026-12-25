@@ -1,14 +1,17 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/models/items/chapters_model.dart';
 import 'package:fladder/models/items/media_segments_model.dart';
+import 'package:fladder/models/playback/playback_model.dart';
+import 'package:fladder/models/playback/tv_playback_model.dart';
 import 'package:fladder/providers/video_player_provider.dart';
+import 'package:fladder/screens/video_player/components/frame_preview.dart';
 import 'package:fladder/util/duration_extensions.dart';
-import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/widgets/gapped_container_shape.dart';
 import 'package:fladder/widgets/shared/fladder_slider.dart';
@@ -43,8 +46,8 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   bool onHoverStart = false;
   bool onDragStart = false;
   double _chapterPosition = 0.0;
-  double imageBottomOffset = 0.0;
-  double chapterCardWidth = 250;
+  final double chapterCardWidth = 200;
+  bool _previewWanted = false;
   Duration currentDuration = Duration.zero;
 
   @override
@@ -214,7 +217,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                   ),
                 ),
                 if (!widget.buffering) ...[
-                  chapterCard(context, position, isVisible),
+                  chapterCard(context, constraints, isVisible),
                   Positioned(
                     left: (constraints.maxWidth / (widget.duration.inMilliseconds / position.inMilliseconds))
                         .clamp(1, constraints.maxWidth),
@@ -266,118 +269,58 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
     return constraints.maxWidth - endOffset;
   }
 
-  Widget chapterCard(BuildContext context, Duration duration, bool visible) {
-    const double height = 350;
-    final currentStream = ref.watch(playBackModel.select((value) => value));
-    final chapter = (currentStream?.chapters ?? []).getChapterFromDuration(currentDuration);
-    final trickPlay = currentStream?.trickPlay;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final calculatedPosition = _chapterPosition;
-    final offsetDifference = _chapterPosition - calculatedPosition;
+  Widget chapterCard(BuildContext context, BoxConstraints constraints, bool visible) {
+    final currentStream = ref.watch(playBackModel);
+    final chapterName = (currentStream?.chapters ?? []).getChapterFromDuration(currentDuration)?.name ?? '';
+    _previewWanted |= visible;
     return Positioned(
-      left: calculatedPosition.clamp(-10, screenWidth - (chapterCardWidth + 45)),
+      left: _chapterPosition.clamp(0, math.max(0, constraints.maxWidth - chapterCardWidth)),
+      bottom: constraints.maxHeight + 8,
+      width: chapterCardWidth,
       child: IgnorePointer(
         child: AnimatedOpacity(
           opacity: visible ? 1 : 0,
           duration: const Duration(milliseconds: 250),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: height, maxWidth: chapterCardWidth),
-            child: Transform.translate(
-              offset: const Offset(0, -height - 10),
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: AnimatedSize(
-                    duration: const Duration(milliseconds: 250),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxHeight: 250),
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.all(Radius.circular(8)),
-                              child: trickPlay == null || trickPlay.images.isEmpty
-                                  ? chapter != null
-                                      ? Image(
-                                          image: chapter.imageProvider,
-                                          fit: BoxFit.contain,
-                                        )
-                                      : const SizedBox.shrink()
-                                  : AspectRatio(
-                                      aspectRatio: trickPlay.width.toDouble() / trickPlay.height.toDouble(),
-                                      child: TrickPlayImage(
-                                        trickPlay,
-                                        position: currentDuration,
-                                      ),
-                                    ),
-                            ),
-                          ),
-                        ),
-                        Stack(
-                          alignment: Alignment.bottomCenter,
-                          children: [
-                            Transform.translate(
-                              offset: Offset(offsetDifference, 10),
-                              child: Transform.rotate(
-                                angle: -math.pi / 4,
-                                child: Container(
-                                  height: 30,
-                                  width: 30,
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).colorScheme.surface,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.surface,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    if (chapter?.name.isNotEmpty ?? false)
-                                      Flexible(
-                                        child: Text(
-                                          chapter?.name.capitalize() ?? "",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleSmall
-                                              ?.copyWith(fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                    Text(
-                                      currentDuration.readAbleDuration,
-                                      textAlign: TextAlign.center,
-                                      style:
-                                          Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ].addPadding(const EdgeInsets.symmetric(vertical: 4)),
-                    ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 4,
+            children: [
+              if (_previewWanted)
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 160),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: _framePreview(currentStream),
                   ),
                 ),
+              Text(
+                [if (chapterName.isNotEmpty) chapterName.capitalize(), currentDuration.readAbleDuration].join('  '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  shadows: const [Shadow(blurRadius: 6), Shadow(blurRadius: 2)],
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  Widget _framePreview(PlaybackModel? stream) {
+    final trickPlay = stream?.trickPlay;
+    if (trickPlay != null && trickPlay.images.isNotEmpty) {
+      return AspectRatio(
+        aspectRatio: trickPlay.width / trickPlay.height,
+        child: TrickPlayImage(trickPlay, position: currentDuration),
+      );
+    }
+    final url = stream?.media?.url;
+    if (kIsWeb || url == null || stream is TvPlaybackModel) return const SizedBox.shrink();
+    return FramePreview(key: ValueKey(url), url: url, position: currentDuration);
   }
 
   void _updateSliderPosition(double xPosition, double maxWidth) {
