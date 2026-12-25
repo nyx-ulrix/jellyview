@@ -100,13 +100,10 @@ abstract class SyncedItem with _$SyncedItem {
   }
 
   BaseItemDto? get data {
-    if (!dataFile.existsSync()) return null;
-    BaseItemDto dto = BaseItemDto.fromJson(jsonDecode(dataFile.readAsStringSync()));
-    if (overlayFile.existsSync()) {
-      final overlay = jsonDecode(overlayFile.readAsStringSync()) as Map<String, dynamic>;
-      dto = _applyOverlay(dto, overlay);
-    }
-    return dto.copyWith(userData: UserData.toDto(userData), path: videoFile.existsSync() ? videoFile.path : '');
+    final dto = _parsedData();
+    if (dto == null) return null;
+    final video = videoFile;
+    return dto.copyWith(userData: UserData.toDto(userData), path: video.existsSync() ? video.path : '');
   }
 
   static BaseItemDto _applyOverlay(BaseItemDto dto, Map<String, dynamic> overlay) {
@@ -173,23 +170,38 @@ abstract class SyncedItem with _$SyncedItem {
   /// parsing their files each time stalled the interface.
   static final _parsedFiles = <String, (String, BaseItemDto)>{};
 
-  ItemBaseModel? createItemModel(Ref ref) {
-    final data = dataFile.statSync();
-    if (data.type == FileSystemEntityType.notFound) return null;
+  /// Changes when data.json or overlay.json in [folder] is written; null without a data.json.
+  static String? filesVersion(String? folder) => _version(
+        File(joinAll(["$folder", "data.json"])).statSync(),
+        File(joinAll(["$folder", "overlay.json"])).statSync(),
+      );
+
+  static String? _version(FileStat data, FileStat overlay) => data.type == FileSystemEntityType.notFound
+      ? null
+      : '${data.modified.microsecondsSinceEpoch}|${data.size}|'
+          '${overlay.modified.microsecondsSinceEpoch}|${overlay.size}';
+
+  /// data.json with overlay.json applied; null without a data.json.
+  BaseItemDto? _parsedData() {
+    final dataFile = this.dataFile;
+    final overlayFile = this.overlayFile;
     final overlayStat = overlayFile.statSync();
-    final version = '${data.modified}|${data.size}|${overlayStat.modified}|${overlayStat.size}';
+    final version = _version(dataFile.statSync(), overlayStat);
+    if (version == null) return null;
     final cached = _parsedFiles[dataFile.path];
-    BaseItemDto itemDto;
-    if (cached != null && cached.$1 == version) {
-      itemDto = cached.$2;
-    } else {
-      itemDto = BaseItemDto.fromJson(jsonDecode(dataFile.readAsStringSync()));
-      if (overlayStat.type != FileSystemEntityType.notFound) {
-        final overlay = jsonDecode(overlayFile.readAsStringSync()) as Map<String, dynamic>;
-        itemDto = _applyOverlay(itemDto, overlay);
-      }
-      _parsedFiles[dataFile.path] = (version, itemDto);
+    if (cached != null && cached.$1 == version) return cached.$2;
+    var itemDto = BaseItemDto.fromJson(jsonDecode(dataFile.readAsStringSync()));
+    if (overlayStat.type != FileSystemEntityType.notFound) {
+      final overlay = jsonDecode(overlayFile.readAsStringSync()) as Map<String, dynamic>;
+      itemDto = _applyOverlay(itemDto, overlay);
     }
+    _parsedFiles[dataFile.path] = (version, itemDto);
+    return itemDto;
+  }
+
+  ItemBaseModel? createItemModel(Ref ref) {
+    final itemDto = _parsedData();
+    if (itemDto == null) return null;
     final itemModel = ItemBaseModel.fromBaseDto(itemDto, ref);
     if (itemModel is PhotoModel) {
       final hasLocalFile = videoFile.existsSync();

@@ -96,10 +96,18 @@ class AppDatabase extends _$AppDatabase {
           .map(databaseConverter);
 
   /// The media file of every item (id -> path), without reading the items' own files.
-  Future<Map<String, String>> getMediaPaths() async => {
-        for (final row in await (select(databaseItems)..where((tbl) => tbl.userId.equals(userId))).get())
-          if (row.path != null && (row.videoFileName ?? '').isNotEmpty) row.id: p.join(row.path!, row.videoFileName!),
-      };
+  Future<Map<String, String>> getMediaPaths() async {
+    final query = selectOnly(databaseItems)
+      ..addColumns([databaseItems.id, databaseItems.path, databaseItems.videoFileName])
+      ..where(databaseItems.userId.equals(userId));
+    final paths = <String, String>{};
+    for (final row in await query.get()) {
+      final path = row.read(databaseItems.path);
+      final name = row.read(databaseItems.videoFileName) ?? '';
+      if (path != null && name.isNotEmpty) paths[row.read(databaseItems.id)!] = p.join(path, name);
+    }
+    return paths;
+  }
 
   Selectable<SyncedItem> getParent(String id) =>
       (select(databaseItems)..where((tbl) => tbl.parentId.equals(id) & tbl.userId.equals(userId)))
@@ -115,10 +123,20 @@ class AppDatabase extends _$AppDatabase {
       .map(databaseConverter);
 
   /// Only the shows, movies and albums themselves: reading every episode as well is slow with many downloads.
-  Selectable<SyncedItem> get getRootItems =>
-      ((select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.parentId.isNull()))
-            ..orderBy([(t) => OrderingTerm(expression: t.sortName)]))
-          .map(databaseConverter);
+  Selectable<SyncedItem> get getRootItems => getRootRows.map(databaseConverter);
+
+  /// [getRootItems] as they are stored, so they can be compared before their files are read.
+  Selectable<DatabaseItem> get getRootRows =>
+      (select(databaseItems)..where((tbl) => tbl.userId.equals(userId) & tbl.parentId.isNull()))
+        ..orderBy([(t) => OrderingTerm(expression: t.sortName)]);
+
+  /// The folder of every item (id -> path), without reading the items' own files.
+  Future<Map<String, String>> getFolders() async {
+    final query = selectOnly(databaseItems)
+      ..addColumns([databaseItems.id, databaseItems.path])
+      ..where(databaseItems.userId.equals(userId));
+    return {for (final row in await query.get()) row.read(databaseItems.id)!: row.read(databaseItems.path) ?? ''};
+  }
 
   Selectable<SyncedItem> getChildren(String parentId) =>
       ((select(databaseItems)..where((tbl) => (tbl.parentId.equals(parentId) & tbl.userId.equals(userId))))
@@ -128,8 +146,11 @@ class AppDatabase extends _$AppDatabase {
   /// Work begun under another account is dropped: saved under this one, removing it here would delete their files.
   Future<int> insertItem(SyncedItem item) async {
     if (item.userId != userId) return 0;
-    final itemExists = await getItem(item.id).getSingleOrNull();
-    if (itemExists != null) {
+    // Only whether it is there: reading the item itself would parse its files too.
+    final exists = selectOnly(databaseItems)
+      ..addColumns([databaseItems.id])
+      ..where(databaseItems.id.equals(item.id) & databaseItems.userId.equals(userId));
+    if (await exists.getSingleOrNull() != null) {
       return (update(databaseItems)..where((tbl) => tbl.id.equals(item.id) & tbl.userId.equals(userId)))
           .write(toDataBaseItem(item));
     } else {
@@ -152,9 +173,11 @@ class AppDatabase extends _$AppDatabase {
     });
   }
 
-  Future<void> deleteAllItems(List<SyncedItem> items) async {
+  Future<void> deleteAllItems(List<SyncedItem> items) => deleteIds(items.map((e) => e.id));
+
+  Future<void> deleteIds(Iterable<String> ids) async {
     await batch((batch) {
-      batch.deleteWhere(databaseItems, (tbl) => tbl.id.isIn(items.map((e) => e.id)) & tbl.userId.equals(userId));
+      batch.deleteWhere(databaseItems, (tbl) => tbl.id.isIn(ids) & tbl.userId.equals(userId));
     });
   }
 

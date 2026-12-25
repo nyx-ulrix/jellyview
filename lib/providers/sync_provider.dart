@@ -77,6 +77,8 @@ Directory syncItemDirectory(Directory? parent, String id) {
   return Directory(path.join(parent.path, id));
 }
 
+typedef _RootsVersion = ({List<DatabaseItem> rows, List<String?> files, String? server, Object? config});
+
 class SyncNotifier extends StateNotifier<SyncSettingsModel> {
   SyncNotifier(this.ref, this.mobileDirectory)
       : _db = AppDatabase(ref),
@@ -91,10 +93,14 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
   bool updatingSyncStatus = false;
 
-  StreamSubscription<List<SyncedItem>>? _subscription;
+  StreamSubscription<List<DatabaseItem>>? _subscription;
+
+  /// What the list was last made from; null once anything else has changed the list.
+  _RootsVersion? _shown;
 
   @override
   set state(SyncSettingsModel value) {
+    _shown = null;
     super.state = value;
     updateSyncStates();
   }
@@ -156,16 +162,39 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
     await cleanUpEmptyDatabaseEntries();
 
-    final queryStream = _db.getRootItems.watch();
-    final initItems = await _db.getRootItems.get();
-
-    state = state.copyWith(items: initItems);
+    final queryStream = _db.getRootRows.watch();
+    _showRoots(_rootsVersion(await _db.getRootRows.get()));
     ref.read(mediaDownloadsProvider).showInterrupted(await _db.getMediaPaths());
 
-    _subscription = queryStream.listen((items) {
-      state = state.copyWith(items: items);
+    _subscription = queryStream.listen((rows) {
+      // Any write to the table asks again, also one to an episode; reading the shows' files and redrawing the list
+      // is only for when something they are made from changed.
+      final now = _rootsVersion(rows);
+      final shown = _shown;
+      if (shown != null && _sameRoots(shown, now)) {
+        updateSyncStates();
+      } else {
+        _showRoots(now);
+      }
     });
   }
+
+  void _showRoots(_RootsVersion roots) {
+    state = state.copyWith(items: roots.rows.map(_db.databaseConverter).toList());
+    _shown = roots;
+  }
+
+  /// Everything the items in the list are made from: their rows, their files, the server address and the account's
+  /// track preferences.
+  _RootsVersion _rootsVersion(List<DatabaseItem> rows) => (
+        rows: rows,
+        files: [for (final row in rows) SyncedItem.filesVersion(row.path)],
+        server: ref.read(serverUrlProvider),
+        config: ref.read(userProvider)?.userConfiguration,
+      );
+
+  static bool _sameRoots(_RootsVersion a, _RootsVersion b) =>
+      a.server == b.server && a.config == b.config && listEquals(a.files, b.files) && listEquals(a.rows, b.rows);
 
   Future<void> cleanupTemporaryFiles() async {
     // Leftover temp files from the old download engine; downloads now write straight to their final file.
@@ -966,10 +995,13 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     try {
       if (kIsWeb) return;
       if (!mainDirectory.existsSync()) return;
-      final entries = await _db.getAllItems.get();
-      final missingEntries = entries.where((entry) => !entry.directory.existsSync()).toList();
-      if (missingEntries.isEmpty) return;
-      await _db.deleteAllItems(missingEntries);
+      final folders = await _db.getFolders();
+      final missing = [
+        for (final MapEntry(key: id, value: folder) in folders.entries)
+          if (!Directory(folder).existsSync()) id,
+      ];
+      if (missing.isEmpty) return;
+      await _db.deleteIds(missing);
     } catch (e) {
       log('Error cleaning up empty database entries: ${e.toString()}');
     }

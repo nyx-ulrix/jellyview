@@ -133,11 +133,11 @@ class JellyService {
   }) async {
     final isOffline = ref.read(offlineStateProvider);
     if (isOffline) {
-      final syncedItem = await ref.read(syncProvider.notifier).getSyncedItem(itemId);
-      return syncedItem?.data != null
+      final data = (await ref.read(syncProvider.notifier).getSyncedItem(itemId))?.data;
+      return data != null
           ? Response<BaseItemDto>(
               http.Response("", 202),
-              syncedItem?.data,
+              data,
             )
           : Response<BaseItemDto>(
               http.Response("", 404),
@@ -151,11 +151,11 @@ class JellyService {
         itemId: itemId,
       );
     } catch (e) {
-      final syncedItem = await ref.read(syncProvider.notifier).getSyncedItem(itemId);
-      return syncedItem?.data != null
+      final data = (await ref.read(syncProvider.notifier).getSyncedItem(itemId))?.data;
+      return data != null
           ? Response<BaseItemDto>(
               http.Response("", 202),
-              syncedItem?.data,
+              data,
             )
           : Response<BaseItemDto>(
               http.Response("", 404),
