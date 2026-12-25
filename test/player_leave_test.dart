@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fladder/l10n/generated/app_localizations.dart';
+import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/screens/video_player/components/video_progress_bar.dart';
 import 'package:fladder/theme.dart';
@@ -21,6 +22,9 @@ class _SilentNotifier extends VideoPlayerNotifier {
 
 class _NoPlayer extends MediaControlsWrapper {
   _NoPlayer({required super.ref});
+
+  @override
+  bool get hasPlayer => true;
 
   @override
   Future<void> play() async {}
@@ -53,6 +57,19 @@ void main() {
           ),
         ),
       );
+
+  test('the 0:00 a loading player reports does not replace the place to resume from', () async {
+    final container = ProviderContainer(overrides: [videoPlayerProvider.overrideWith(_SilentNotifier.new)]);
+    addTearDown(container.dispose);
+    final player = container.read(videoPlayerProvider.notifier);
+    Duration place() => container.read(mediaPlaybackProvider).position;
+    container.read(mediaPlaybackProvider.notifier).update(
+        (s) => s.copyWith(state: VideoPlayerState.fullScreen, playing: true, position: const Duration(minutes: 18)));
+    await player.updatePosition(Duration.zero);
+    expect(place(), const Duration(minutes: 18));
+    await player.updatePosition(const Duration(minutes: 19));
+    expect(place(), const Duration(minutes: 19));
+  });
 
   testWidgets('tapping the seek bar before the length is known keeps the place', (tester) async {
     Future<List<Duration>> tap(Duration duration) async {

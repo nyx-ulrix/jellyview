@@ -109,6 +109,8 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
   }
 
   Future<void> updatePosition(Duration event) async {
+    // Players say 0:00 until the video is loaded: passing that on erased the saved place.
+    if (event == Duration.zero) return;
     if (!state.hasPlayer) return;
     if (playbackState.playing == false) return;
     final currentState = playbackState;

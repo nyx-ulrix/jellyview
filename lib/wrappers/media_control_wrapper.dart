@@ -615,7 +615,9 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
       );
     }
 
-    final position = _player?.lastState.position;
+    // Closed while still loading: the player is at 0:00, the video is where it was going to start.
+    final playerPosition = _player?.lastState.position ?? Duration.zero;
+    final position = playerPosition > Duration.zero ? playerPosition : ref.read(mediaPlaybackProvider).position;
     final totalDuration = _player?.lastState.duration;
     _player?.stop();
 
@@ -627,7 +629,7 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
 
     ref.read(windowTitleProvider.notifier).setPlayTitle(null);
 
-    stopReported = _reportStopped(playbackModel, position ?? Duration.zero, totalDuration, wait: !keepMediaSession);
+    stopReported = _reportStopped(playbackModel, position, totalDuration, wait: !keepMediaSession);
 
     if (_isAudioQueueMode) {
       _isAudioQueueMode = false;

@@ -15,10 +15,12 @@ class _Video extends DirectPlaybackModel {
   _Video(int number) : super(item: episode(number), media: null, queue: const []);
 
   bool reported = false;
+  Duration? stoppedAt;
 
   @override
   Future<PlaybackModel?> playbackStopped(Duration position, Duration? totalDuration, Ref ref) async {
     reported = true;
+    stoppedAt = position;
     return null;
   }
 }
@@ -57,6 +59,14 @@ void main() {
     expect(first.reported, isTrue);
     expect(container.read(playBackModel), same(second));
     expect(container.read(mediaPlaybackProvider).position, const Duration(minutes: 5));
+  });
+
+  test('closing a video that is still loading keeps the place it was resuming from', () async {
+    final video = _Video(1);
+    container.read(playBackModel.notifier).state = video;
+    container.read(mediaPlaybackProvider.notifier).update((s) => s.copyWith(position: const Duration(minutes: 18)));
+    await container.read(_wrapper).stop();
+    expect(video.stoppedAt, const Duration(minutes: 18));
   });
 
   test('the next video does not wait for the report', () async {

@@ -326,10 +326,12 @@ class LibMPV extends BasePlayer {
     _loadCompleter = Completer<void>();
     _firstLoadAttempt = DateTime.now();
 
-    await setStartPosition(startPosition);
+    // The start goes with the media: the 'start' property is cleared when a slow load is opened again below, which
+    // then began at 0:00.
+    final media = mpv.Media(url, start: startPosition);
     await _applyStallPolicy(url);
 
-    await _player?.open(mpv.Media(url), play: play);
+    await _player?.open(media, play: play);
 
     _retryTimer?.cancel();
     _retryTimer = null;
@@ -345,8 +347,7 @@ class LibMPV extends BasePlayer {
           _retryTimer = null;
         } else {
           log("Retrying to load video $url");
-          await setStartPosition(startPosition);
-          await _player?.open(mpv.Media(url), play: play);
+          await _player?.open(media, play: play);
           _retryTimer?.reset();
         }
       },
@@ -441,15 +442,6 @@ class LibMPV extends BasePlayer {
       } catch (fallbackError, fallbackStackTrace) {
         log('Unable to set loudnorm fallback filter. $fallbackError\n$fallbackStackTrace');
       }
-    }
-  }
-
-  Future<void> setStartPosition(Duration position) async {
-    if (_player?.platform is mpv.NativePlayer) {
-      await (_player?.platform as dynamic).setProperty(
-        'start',
-        '${position.inMilliseconds / 1000}',
-      );
     }
   }
 
