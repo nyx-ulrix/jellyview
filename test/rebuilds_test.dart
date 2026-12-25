@@ -23,14 +23,14 @@ import 'next_episode_at_end_test.dart' show episode;
 Widget shell(SharedPreferences prefs, RootStackRouter router) => ProviderScope(
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       child: AdaptiveLayout(
-        data: AdaptiveLayoutModel(
+        data: const AdaptiveLayoutModel(
           viewSize: ViewSize.phone,
           layoutMode: LayoutMode.single,
           inputDevice: InputDevice.touch,
           platform: TargetPlatform.android,
           isDesktop: false,
-          posterDefaults: const PosterDefaults(size: 350, ratio: 0.55),
-          controller: const {},
+          posterDefaults: PosterDefaults(size: 350, ratio: 0.55),
+          controller: {},
           sideBarWidth: 0,
           topBarHeight: 0,
           statusBarHeight: 0,
