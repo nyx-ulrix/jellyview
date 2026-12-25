@@ -39,7 +39,8 @@ class FavouritesNotifier extends StateNotifier<FavouritesModel> {
 
   void _handleWebSocketEvent(JellyfinWebSocketEvent event) {
     if (!_fetched) return;
-    final favouriteIds = [...state.favourites.values.expand((items) => items), ...state.people].map((item) => item.id);
+    final favouriteIds =
+        [...state.favourites.values.expand((items) => items), ...state.people].map((item) => item.id).toSet();
     final affected = switch (event) {
       JellyfinUserDataChanged() => event.isForUser(ref.read(userProvider)?.id) &&
           event.userDataByItemId.entries.any((entry) => entry.value.isFavourite != favouriteIds.contains(entry.key)),

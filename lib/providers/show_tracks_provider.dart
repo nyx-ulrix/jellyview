@@ -19,9 +19,17 @@ class ShowTracks {
 
   static const storageKey = 'showTracks';
 
+  /// The last text read and what it says: this is asked for every episode of a list. Not to be changed in place.
+  static (String, Map<String, dynamic>)? _parsed;
+
   Map<String, dynamic> _load() {
     final raw = ref.read(sharedPreferencesProvider).getString(storageKey);
-    return raw == null ? {} : jsonDecode(raw) as Map<String, dynamic>;
+    if (raw == null) return const {};
+    final parsed = _parsed;
+    if (parsed != null && parsed.$1 == raw) return parsed.$2;
+    final all = jsonDecode(raw) as Map<String, dynamic>;
+    _parsed = (raw, all);
+    return all;
   }
 
   ({TrackChoice? audio, TrackChoice? subtitle}) forShow(String? seriesId) {
@@ -40,7 +48,7 @@ class ShowTracks {
   void save(ItemBaseModel item, {AudioStreamModel? audio, SubStreamModel? subtitle}) {
     final seriesId = item is EpisodeModel ? item.parentId : null;
     if (seriesId == null || (audio == null && subtitle == null)) return;
-    final all = _load();
+    final all = {..._load()};
     all[seriesId] = {
       ...?(all[seriesId] as Map<String, dynamic>?),
       // Muting one episode shouldn't mute the show.

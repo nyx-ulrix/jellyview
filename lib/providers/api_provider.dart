@@ -229,13 +229,23 @@ Uri? tryParseServerBaseUri(String? url) {
 
 Uri? serverBaseUri(Ref ref) => tryParseServerBaseUri(ref.read(serverUrlProvider));
 
+/// The last server address [buildServerUriFromBase] read, with its non-empty path segments.
+(String, Uri?, List<String>)? _lastBase;
+
 Uri? buildServerUriFromBase(
   String baseUrl, {
   List<String> pathSegments = const [],
   String? relativeUrl,
   Map<String, String?>? queryParameters,
 }) {
-  final base = tryParseServerBaseUri(baseUrl);
+  // Every picture of every item builds its address here, all on the same server.
+  var last = _lastBase;
+  if (last == null || last.$1 != baseUrl) {
+    final parsed = tryParseServerBaseUri(baseUrl);
+    last = _lastBase =
+        (baseUrl, parsed, parsed?.pathSegments.where((s) => s.isNotEmpty).toList(growable: false) ?? const []);
+  }
+  final (_, base, baseSegments) = last;
   if (base == null) return null;
 
   Uri? relative;
@@ -247,7 +257,6 @@ Uri? buildServerUriFromBase(
     return relative;
   }
 
-  final baseSegments = base.pathSegments.where((s) => s.isNotEmpty).toList(growable: false);
   final relSegments = (relative?.pathSegments ?? const <String>[]).where((s) => s.isNotEmpty).toList(growable: false);
   final extraSegments = pathSegments.where((s) => s.isNotEmpty).toList(growable: false);
 
