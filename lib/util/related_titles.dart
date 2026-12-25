@@ -22,7 +22,8 @@ List<String> sameSeriesIds(String id, List<TitleEntry> library) {
       .where((e) =>
           e.id != id &&
           ((item.collection != null && e.collection == item.collection) ||
-              (stem.isNotEmpty && titleStem(e.name) == stem)))
+              // A stem is always the start of its title: that rules out nearly all of them before the slow pattern.
+              (stem.isNotEmpty && e.name.toLowerCase().trimLeft().startsWith(stem) && titleStem(e.name) == stem)))
       .toList()
     ..sort((a, b) => (a.premiere ?? DateTime(0)).compareTo(b.premiere ?? DateTime(0)));
   return matches.map((e) => e.id).toList();
