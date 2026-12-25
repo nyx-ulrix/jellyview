@@ -30,7 +30,7 @@ class ChapterButton extends ConsumerWidget {
           );
         },
         icon: const Icon(Icons.toc_rounded),
-        label: Text(context.localized.chapter(currentChapters!.length)),
+        label: Text(context.localized.chapter(currentChapters!.length), maxLines: 1, overflow: TextOverflow.ellipsis),
       );
     } else {
       return const SizedBox.shrink();

@@ -44,10 +44,13 @@ class _LiveTvScreenState extends ConsumerState<LiveTvScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const BackButton(),
-                        Text(
-                          "TV Guide",
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
+                        Flexible(
+                            child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  "TV Guide",
+                                  style: Theme.of(context).textTheme.displaySmall,
+                                ))),
                         const SizedBox(width: 48),
                       ],
                     ),

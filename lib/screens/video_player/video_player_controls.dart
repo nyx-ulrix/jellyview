@@ -483,7 +483,10 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     return Consumer(builder: (context, ref, child) {
       final playing = ref.watch(mediaPlaybackProvider.select((state) => state.playing));
       final bitRateOptions = ref.watch(playBackModel.select((value) => value?.bitRateOptions));
-      final isPhone = AdaptiveLayout.viewSizeOf(context) == ViewSize.phone;
+      final size = MediaQuery.sizeOf(context);
+      // Narrower, the full row of buttons runs into the middle ones.
+      final isPhone = size.width < 720;
+      final short = size.height < 420;
       return Container(
         key: _bottomControlsKey,
         decoration: BoxDecoration(
@@ -500,7 +503,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         )),
         child: Padding(
           padding: MediaQuery.paddingOf(context).copyWith(top: 0).add(
-                EdgeInsets.symmetric(horizontal: isPhone ? 4 : 16).copyWith(top: 36, bottom: 12),
+                EdgeInsets.symmetric(horizontal: isPhone ? 4 : 16)
+                    .copyWith(top: short ? 8 : 36, bottom: short ? 0 : 12),
               ),
           child: Column(
             children: [
@@ -542,7 +546,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                             },
                             icon: const Icon(IconsaxPlusLinear.screenmirroring),
                           ),
-                        if (AdaptiveLayout.layoutOf(context) == ViewSize.tablet) ...[
+                        if (!isPhone && AdaptiveLayout.layoutOf(context) == ViewSize.tablet) ...[
                           IconButton(
                             tooltip: context.localized.subtitles,
                             onPressed: () => showSubSelection(context),
@@ -602,33 +606,36 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                   ),
                   seekForwardButton(ref),
                   nextVideoButton,
-                  Flexible(
-                    flex: 2,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        const Spacer(),
-                        if (AdaptiveLayout.viewSizeOf(context) >= ViewSize.tablet &&
-                            ref.read(videoPlayerProvider).hasPlayer) ...{
-                          if (bitRateOptions?.isNotEmpty == true)
-                            Tooltip(
-                              message: context.localized.qualityOptionsTitle,
-                              child: IconButton(
-                                onPressed: () => openQualityOptions(context),
-                                icon: const Icon(IconsaxPlusLinear.speedometer),
+                  if (size.width >= 360)
+                    Flexible(
+                      flex: 2,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          const Spacer(),
+                          if (!isPhone &&
+                              AdaptiveLayout.viewSizeOf(context) >= ViewSize.tablet &&
+                              ref.read(videoPlayerProvider).hasPlayer) ...{
+                            if (bitRateOptions?.isNotEmpty == true)
+                              Tooltip(
+                                message: context.localized.qualityOptionsTitle,
+                                child: IconButton(
+                                  onPressed: () => openQualityOptions(context),
+                                  icon: const Icon(IconsaxPlusLinear.speedometer),
+                                ),
                               ),
-                            ),
-                        },
-                        if ((initInputDevice == InputDevice.pointer || AdaptiveLayout.of(context).isDesktop) &&
-                            AdaptiveLayout.viewSizeOf(context) > ViewSize.phone) ...[
-                          VideoVolumeSlider(
-                            onChanged: () => resetTimer(),
-                          ),
-                          const FullScreenButton(),
-                        ]
-                      ].addInBetween(const SizedBox(width: 8)),
+                          },
+                          if ((initInputDevice == InputDevice.pointer || AdaptiveLayout.of(context).isDesktop) &&
+                              AdaptiveLayout.viewSizeOf(context) > ViewSize.phone) ...[
+                            if (!isPhone)
+                              VideoVolumeSlider(
+                                onChanged: () => resetTimer(),
+                              ),
+                            const FullScreenButton(),
+                          ]
+                        ].addInBetween(const SizedBox(width: 8)),
+                      ),
                     ),
-                  ),
                 ].addInBetween(SizedBox(width: isPhone ? 0 : 6)),
               ),
             ],
@@ -717,7 +724,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                   mediaPlayback.position.readAbleDuration,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                const ChapterButton(),
+                const Flexible(child: ChapterButton()),
                 Text(
                   "-${(mediaPlayback.duration - mediaPlayback.position).readAbleDuration}",
                   style: Theme.of(context).textTheme.bodyMedium,

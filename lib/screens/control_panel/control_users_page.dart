@@ -137,6 +137,7 @@ class ControlUsersPage extends ConsumerWidget {
       BuildContext context, WidgetRef ref, Offset globalPos, List<ItemAction> otherActions) async {
     final position = RelativeRect.fromLTRB(globalPos.dx, globalPos.dy, globalPos.dx, globalPos.dy);
     await showMenu(
+      useRootNavigator: true,
       context: context,
       position: position,
       items: otherActions.popupMenuItems(useIcons: true),

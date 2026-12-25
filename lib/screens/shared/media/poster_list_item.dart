@@ -82,6 +82,7 @@ class PosterListItem extends ConsumerWidget {
                 RelativeRect position =
                     RelativeRect.fromLTRB(localPosition.dx, localPosition.dy, localPosition.dx, localPosition.dy);
                 await showMenu(
+                  useRootNavigator: true,
                   context: context,
                   position: position,
                   items: poster
@@ -196,6 +197,7 @@ class PosterListItem extends ConsumerWidget {
                         Tooltip(
                           message: context.localized.options,
                           child: PopupMenuButton(
+                            useRootNavigator: true,
                             tooltip: context.localized.options,
                             icon: const AppIcon(
                               AppGlyph.more,

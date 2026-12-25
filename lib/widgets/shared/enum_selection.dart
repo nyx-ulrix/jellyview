@@ -116,6 +116,7 @@ class EnumBox<T> extends StatelessWidget {
                   : null,
             )
           : PopupMenuButton(
+              useRootNavigator: true,
               tooltip: '',
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               enabled: hasMultipleItems,

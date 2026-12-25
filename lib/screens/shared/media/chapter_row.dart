@@ -43,6 +43,7 @@ class ChapterRow extends ConsumerWidget {
             RelativeRect position =
                 RelativeRect.fromLTRB(localPosition.dx, localPosition.dy, localPosition.dx, localPosition.dy);
             await showMenu(
+              useRootNavigator: true,
               context: context,
               position: position,
               items: generateActions().popupMenuItems(),
@@ -110,6 +111,7 @@ class ChapterRow extends ConsumerWidget {
                 alignment: Alignment.bottomRight,
                 child: ExcludeFocus(
                   child: PopupMenuButton(
+                    useRootNavigator: true,
                     tooltip: context.localized.options,
                     icon: const AppIcon(
                       AppGlyph.more,

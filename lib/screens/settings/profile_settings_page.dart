@@ -391,7 +391,7 @@ class _UserSettingsPageState extends ConsumerState<ProfileSettingsPage> with Wid
                 crossAxisAlignment: CrossAxisAlignment.center,
                 spacing: 8,
                 children: [
-                  Text(context.localized.incognitoModeLocal),
+                  Flexible(child: Text(context.localized.incognitoModeLocal)),
                 ],
               ),
               value: user?.incognitoMode ?? false,

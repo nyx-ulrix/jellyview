@@ -542,7 +542,11 @@ class EpisodePoster extends ConsumerWidget {
                 Offset localPosition = details.globalPosition;
                 RelativeRect position =
                     RelativeRect.fromLTRB(localPosition.dx, localPosition.dy, localPosition.dx, localPosition.dy);
-                await showMenu(context: context, position: position, items: actions().popupMenuItems(useIcons: true));
+                await showMenu(
+                    useRootNavigator: true,
+                    context: context,
+                    position: position,
+                    items: actions().popupMenuItems(useIcons: true));
               },
               child: heroTag == null ? image : Hero(tag: heroTag!, child: image),
               overlays: [
@@ -611,6 +615,7 @@ class EpisodePoster extends ConsumerWidget {
                     child: Align(
                       alignment: Alignment.bottomRight,
                       child: PopupMenuButton(
+                        useRootNavigator: true,
                         tooltip: context.localized.options,
                         icon: const AppIcon(
                           AppGlyph.more,

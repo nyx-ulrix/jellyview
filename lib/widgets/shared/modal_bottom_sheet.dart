@@ -12,6 +12,7 @@ Future<void> showItemContextMenu(
     BuildContext context, WidgetRef ref, Offset globalPos, List<ItemAction> actions) async {
   final position = RelativeRect.fromLTRB(globalPos.dx, globalPos.dy, globalPos.dx, globalPos.dy);
   await showMenu(
+    useRootNavigator: true,
     context: context,
     position: position,
     items: actions.popupMenuItems(useIcons: true),

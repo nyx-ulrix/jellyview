@@ -181,7 +181,7 @@ class _TimerSettings extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(task.name ?? "", style: Theme.of(context).textTheme.titleLarge),
+                Expanded(child: Text(task.name ?? "", style: Theme.of(context).textTheme.titleLarge)),
                 IconButton(
                   icon: const Icon(Icons.close_rounded),
                   onPressed: () => Navigator.of(context).pop(),
@@ -291,7 +291,7 @@ class _NewTaskTriggerState extends State<_NewTaskTrigger> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(context.localized.newTaskTrigger, style: Theme.of(context).textTheme.titleLarge),
+              Expanded(child: Text(context.localized.newTaskTrigger, style: Theme.of(context).textTheme.titleLarge)),
               IconButton(
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () => Navigator.of(context).pop(),

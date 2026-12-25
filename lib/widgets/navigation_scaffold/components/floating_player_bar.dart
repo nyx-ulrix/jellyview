@@ -121,8 +121,8 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
 
     return Padding(
       padding: MediaQuery.paddingOf(context).copyWith(
-        left: isDesktop ? 0 : 8,
-        right: isDesktop ? 0 : 8,
+        left: isDesktop ? 0 : 8 + MediaQuery.paddingOf(context).left,
+        right: isDesktop ? 0 : 8 + MediaQuery.paddingOf(context).right,
         top: 0,
         bottom: isDesktop ? 0 : MediaQuery.paddingOf(context).bottom,
       ),

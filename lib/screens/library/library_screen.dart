@@ -302,6 +302,7 @@ class LibraryRow extends ConsumerWidget {
                 RelativeRect position =
                     RelativeRect.fromLTRB(localPosition.dx, localPosition.dy, localPosition.dx, localPosition.dy);
                 await showMenu(
+                  useRootNavigator: true,
                   context: context,
                   position: position,
                   items: combinedViewActions.popupMenuItems(useIcons: true),

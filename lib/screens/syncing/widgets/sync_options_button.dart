@@ -29,6 +29,7 @@ class SyncOptionsButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return PopupMenuButton(
+      useRootNavigator: true,
       itemBuilder: (context) {
         final unSyncedChildren = children.where((element) {
           final hasDownload = ref.read(syncDownloadStatusProvider(element, const []));

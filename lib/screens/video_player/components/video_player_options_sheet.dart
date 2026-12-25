@@ -162,8 +162,8 @@ class _VideoOptionsMobileState extends ConsumerState<VideoOptions> {
                           onChanged: (value) => ref.read(videoPlayerSettingsProvider.notifier).setAudioBoost(value),
                         ),
                       ),
-                      SizedBox(
-                        width: 48,
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minWidth: 48),
                         child: Text("${(videoSettings.audioBoost * 100).round()}%", textAlign: TextAlign.end),
                       ),
                     ],
@@ -605,7 +605,7 @@ Future<void> showOrientationOptions(BuildContext context, WidgetRef ref) async {
       return StatefulBuilder(builder: (context, state) {
         return SimpleDialog(
           contentPadding: const EdgeInsets.only(top: 8, bottom: 24),
-          title: Row(children: [Text(context.localized.playerSettingsOrientationTitle)]),
+          title: Text(context.localized.playerSettingsOrientationTitle),
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12).copyWith(top: 6),

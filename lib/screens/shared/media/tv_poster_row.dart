@@ -330,6 +330,7 @@ class _TVPosterItem extends ConsumerWidget {
   Future<void> _showContextMenu(BuildContext context, WidgetRef ref, Offset globalPos) async {
     final position = RelativeRect.fromLTRB(globalPos.dx, globalPos.dy, globalPos.dx, globalPos.dy);
     await showMenu(
+      useRootNavigator: true,
       context: context,
       position: position,
       items: poster

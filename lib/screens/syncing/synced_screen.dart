@@ -135,8 +135,11 @@ class _SyncedScreenState extends ConsumerState<SyncedScreen> {
                                     onPressed: () => setState(picked.clear),
                                     icon: const AppIcon(AppGlyph.close),
                                   ),
-                                  Text('${picked.length} selected', style: Theme.of(context).textTheme.titleLarge),
-                                  const Spacer(),
+                                  Expanded(
+                                      child: Text('${picked.length} selected',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: Theme.of(context).textTheme.titleLarge)),
                                   if (picked.length == 1)
                                     IconButton(
                                       tooltip: 'Details',

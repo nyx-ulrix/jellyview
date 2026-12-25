@@ -44,7 +44,8 @@ class _RefreshPopupDialogState extends ConsumerState<RefreshPopupDialog> {
         child: ConstrainedBox(
           constraints: BoxConstraints(
               maxWidth: AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer ? 700 : double.infinity),
-          child: Column(
+          child: SingleChildScrollView(
+              child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
@@ -132,7 +133,7 @@ class _RefreshPopupDialogState extends ConsumerState<RefreshPopupDialog> {
                 ),
               )
             ],
-          ),
+          )),
         ),
       ),
     );

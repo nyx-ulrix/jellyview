@@ -68,6 +68,7 @@ class MusicPlaylistRow extends ConsumerWidget {
     Future<void> showContextMenu(BuildContext context, WidgetRef ref, Offset globalPos, ItemBaseModel playlist) async {
       final position = RelativeRect.fromLTRB(globalPos.dx, globalPos.dy, globalPos.dx, globalPos.dy);
       await showMenu(
+        useRootNavigator: true,
         context: context,
         position: position,
         items: playlist

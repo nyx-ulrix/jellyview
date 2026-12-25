@@ -63,7 +63,7 @@ class _NavigationBodyState extends ConsumerState<NavigationBody> {
     );
 
     Widget paddedChild() => MediaQuery(
-          data: semiNestedPadding(widget.parentContext, hasOverlay),
+          data: semiNestedPadding(widget.parentContext, hasOverlay && !usesBottomNav(context)),
           child: widget.child,
         );
 
@@ -121,7 +121,7 @@ class _NavigationBodyState extends ConsumerState<NavigationBody> {
                 : paddingOf.left,
         end: isRTL ? paddingOf.left : paddingOf.right,
         top: paddingOf.top,
-        bottom: paddingOf.bottom,
+        bottom: MediaQuery.paddingOf(this.context).bottom,
       ).resolve(Directionality.of(context)),
     );
   }

@@ -72,7 +72,7 @@ List<Widget> buildClientSettingsTheme(BuildContext context, WidgetRef ref) {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(type?.name ?? context.localized.dynamicText),
+              Expanded(child: Text(type?.name ?? context.localized.dynamicText)),
             ],
           ),
         ),

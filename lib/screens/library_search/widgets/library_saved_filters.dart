@@ -285,6 +285,7 @@ class FilterListItem extends ConsumerWidget {
             ),
             if (smallSize)
               PopupMenuButton(
+                useRootNavigator: true,
                 icon: const AppIcon(AppGlyph.more),
                 itemBuilder: (context) => filterActions(filter).map((e) => e.toPopupMenuItem(useIcons: true)).toList(),
               )

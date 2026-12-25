@@ -138,6 +138,7 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                             final poster = currentItem;
 
                             await showMenu(
+                              useRootNavigator: true,
                               context: context,
                               position: position,
                               items: poster.generateActions(context, ref).popupMenuItems(useIcons: true),
@@ -170,7 +171,8 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
                 Expanded(
                   child: Padding(
                     // The picture runs under the side bar, the words don't.
-                    padding: const EdgeInsets.all(16) + AdaptiveLayout.adaptivePadding(context, horizontalPadding: 0),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 96, 16) +
+                        AdaptiveLayout.adaptivePadding(context, horizontalPadding: 0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.start,

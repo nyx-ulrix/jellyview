@@ -413,6 +413,7 @@ class _TrackListItemState extends ConsumerState<_TrackListItem> {
   Future<void> _showContextMenu(Offset globalPosition) async {
     final position = RelativeRect.fromLTRB(globalPosition.dx, globalPosition.dy, globalPosition.dx, globalPosition.dy);
     await showMenu(
+      useRootNavigator: true,
       context: context,
       position: position,
       items: widget.actions.popupMenuItems(useIcons: true),
@@ -626,6 +627,7 @@ class _TrackListItemState extends ConsumerState<_TrackListItem> {
                         SizedBox(
                           width: _TrackColumn.action.width,
                           child: PopupMenuButton(
+                            useRootNavigator: true,
                             itemBuilder: (context) => widget.actions.popupMenuItems(useIcons: true),
                           ),
                         ),

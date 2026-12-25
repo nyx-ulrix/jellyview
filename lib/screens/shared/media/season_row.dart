@@ -104,6 +104,7 @@ class SeasonPoster extends ConsumerWidget {
                   RelativeRect position =
                       RelativeRect.fromLTRB(localPosition.dx, localPosition.dy, localPosition.dx, localPosition.dy);
                   await showMenu(
+                      useRootNavigator: true,
                       context: context,
                       position: position,
                       items: season.generateActions(context, ref).popupMenuItems(useIcons: true));
@@ -186,6 +187,7 @@ class SeasonPoster extends ConsumerWidget {
                       child: Align(
                         alignment: Alignment.bottomRight,
                         child: PopupMenuButton(
+                          useRootNavigator: true,
                           tooltip: context.localized.options,
                           icon: const AppIcon(AppGlyph.more, color: Colors.white),
                           itemBuilder: (context) => season.generateActions(context, ref).popupMenuItems(useIcons: true),

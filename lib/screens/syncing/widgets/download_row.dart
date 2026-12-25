@@ -232,9 +232,13 @@ Future<void> showDownloadOptions(BuildContext context, WidgetRef ref, SyncedItem
   final task = stream.task;
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     builder: (sheetContext) => SafeArea(
-      child: Column(
+      child: SingleChildScrollView(
+          child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
@@ -284,7 +288,7 @@ Future<void> showDownloadOptions(BuildContext context, WidgetRef ref, SyncedItem
             },
           ),
         ],
-      ),
+      )),
     ),
   );
 }

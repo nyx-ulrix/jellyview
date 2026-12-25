@@ -25,7 +25,7 @@ class NestedBottomAppBar extends ConsumerWidget {
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        padding: MediaQuery.paddingOf(context).copyWith(top: 0),
         child: child,
       ),
     );

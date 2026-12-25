@@ -103,7 +103,7 @@ class SettingsScaffold extends ConsumerWidget {
                       itemCount: items.length,
                     ),
                   ),
-                  const SliverToBoxAdapter(child: SizedBox(height: kBottomNavigationBarHeight + 40)),
+                  SliverToBoxAdapter(child: SizedBox(height: kBottomNavigationBarHeight + 40 + padding.bottom)),
                 ],
               ),
             ),

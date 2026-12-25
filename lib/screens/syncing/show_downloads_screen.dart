@@ -110,7 +110,7 @@ class ShowDownloadsScreen extends ConsumerWidget {
               ),
               body: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 24) + MediaQuery.paddingOf(context).copyWith(top: 0),
                 children: [
                   if (files.length > 1 || size > 0)
                     Padding(

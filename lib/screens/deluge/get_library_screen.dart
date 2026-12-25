@@ -278,49 +278,53 @@ class _GetLibraryScreenState extends ConsumerState<GetLibraryScreen> {
             padding: EdgeInsetsDirectional.only(start: AdaptiveLayout.maybeOf(context)?.data.sideBarWidth ?? 0),
             child: Scaffold(
               appBar: AppBar(title: const Text('Manage library')),
-              body: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: load,
-                      child: CustomScrollView(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        slivers: [
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                            sliver: SliverToBoxAdapter(child: header(all, items, wide)),
+              body: SafeArea(
+                  top: false,
+                  bottom: false,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: RefreshIndicator(
+                          onRefresh: load,
+                          child: CustomScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            slivers: [
+                              SliverPadding(
+                                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                                sliver: SliverToBoxAdapter(child: header(all, items, wide)),
+                              ),
+                              SliverList.builder(
+                                itemCount: items.length,
+                                itemBuilder: (context, i) => _LibraryRow(
+                                    key: ValueKey('$kind:${items[i]['id']}'),
+                                    item: items[i],
+                                    isShow: showsTab,
+                                    state: this),
+                              ),
+                              SliverPadding(
+                                  padding: EdgeInsets.only(bottom: 32 + MediaQuery.paddingOf(context).bottom)),
+                            ],
                           ),
-                          SliverList.builder(
-                            itemCount: items.length,
-                            itemBuilder: (context, i) => _LibraryRow(
-                                key: ValueKey('$kind:${items[i]['id']}'),
-                                item: items[i],
-                                isShow: showsTab,
-                                state: this),
-                          ),
-                          const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (wide)
-                    SizedBox(
-                      width: 320,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.fromLTRB(8, 8, 24, 24),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text('On the drive', style: Theme.of(context).textTheme.titleLarge),
-                            Text(driveTotal, style: mutedStyle(context)),
-                            ...driveRows(),
-                          ],
                         ),
                       ),
-                    ),
-                ],
-              ),
+                      if (wide)
+                        SizedBox(
+                          width: 320,
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(8, 8, 24, 24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text('On the drive', style: Theme.of(context).textTheme.titleLarge),
+                                Text(driveTotal, style: mutedStyle(context)),
+                                ...driveRows(),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  )),
             ),
           ),
         ),
@@ -703,6 +707,7 @@ class _LibraryRow extends StatelessWidget {
     final tracked = item['monitored'] == true;
     final danger = Theme.of(context).colorScheme.error;
     return PopupMenuButton<String>(
+      useRootNavigator: true,
       tooltip: 'More for ${item['title']}',
       icon: const AppIcon(AppGlyph.more),
       onSelected: (action) => state.menu(item, action),

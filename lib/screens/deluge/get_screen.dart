@@ -318,6 +318,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
           }
 
           return AlertDialog(
+            scrollable: true,
             title: const Text('Media server address'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -403,6 +404,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
         if (pause != null && (pause!['paused'] == true || (pause!['unfinished'] ?? 0) > 0))
           IconButton(tooltip: pauseLabel, onPressed: togglePause, icon: pauseIcon),
         PopupMenuButton<String>(
+          useRootNavigator: true,
           tooltip: 'More',
           icon: const AppIcon(AppGlyph.more),
           onSelected: (choice) => switch (choice) {

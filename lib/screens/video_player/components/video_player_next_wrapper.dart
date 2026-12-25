@@ -271,6 +271,8 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
                                         children: [
                                           Flexible(
                                               child: Text(currentItem.title,
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
                                                   style: Theme.of(context).textTheme.displaySmall)),
                                           if (currentItem.label(context.localized) != null)
                                             Flexible(

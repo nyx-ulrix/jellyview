@@ -97,7 +97,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
     dominantColor = widget.dominantColor;
     if (dominantColor == null && ref.read(clientSettingsProvider).deriveColorsFromItem) {
       dominantColor = _colors[_colorImage?.colorKey];
-  }
+    }
   }
 
   ImageData? get _colorImage => widget.item?.getPosters?.primary ?? widget.item?.getPosters?.logo;
@@ -324,7 +324,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                   scrollCacheExtent: ScrollCacheExtent.pixels(size.height),
                   slivers: [
                     ..._slivers(widget.content(context, contentPadding)),
-                    const SliverToBoxAdapter(child: SizedBox(height: 64)),
+                    SliverToBoxAdapter(child: SizedBox(height: 64 + safeArea.bottom)),
                   ],
                 ),
               ),
@@ -428,6 +428,7 @@ class _DetailScaffoldState extends ConsumerState<DetailScaffold> {
                                       final newActions = widget.actions?.call(context);
                                       if (AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer) {
                                         return PopupMenuButton(
+                                          useRootNavigator: true,
                                           tooltip: context.localized.moreOptions,
                                           enabled: newActions?.isNotEmpty == true,
                                           icon: Icon(

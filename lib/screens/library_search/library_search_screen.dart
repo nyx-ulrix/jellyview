@@ -703,7 +703,9 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                               child: Text(context.localized.noItemsToShow),
                             ),
                           ),
-                        SliverPadding(padding: EdgeInsets.only(bottom: MediaQuery.sizeOf(context).height * 0.20))
+                        SliverPadding(
+                            padding: EdgeInsets.only(
+                                bottom: MediaQuery.sizeOf(context).height * 0.20 + mediaQuery.padding.bottom))
                       ],
                     );
                   },
@@ -804,6 +806,7 @@ class LibraryAppBar extends ConsumerWidget {
                               context.localized.library(1),
                           child: AdaptiveLayout.inputDeviceOf(context) == InputDevice.pointer
                               ? PopupMenuButton(
+                                  useRootNavigator: true,
                                   tooltip: context.localized.library(1),
                                   icon: Icon(librarySearchResults.folderOverwrite.included.firstOrNull?.type.icon ??
                                       IconsaxPlusLinear.document),

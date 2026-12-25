@@ -29,7 +29,7 @@ void showFullScreenItemQueue(
   ItemBaseModel? currentItem,
 }) {
   showDialog(
-    useSafeArea: false,
+    useSafeArea: true,
     useRootNavigator: true,
     context: context,
     builder: (context) {
