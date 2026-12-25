@@ -79,9 +79,7 @@ extension PlaylistModelPlayback on PlaylistModel? {
     final result = await op.valueOrCancellation(null);
 
     if (!op.isCanceled) {
-      try {
-        Navigator.of(context, rootNavigator: true).pop();
-      } catch (_) {}
+      _closeLoadingIndicator();
     }
 
     if (op.isCanceled || result == null) {
@@ -171,9 +169,7 @@ Future<void> _playPlaylistMusic(BuildContext context, WidgetRef ref, String play
   final result = await op.valueOrCancellation(null);
 
   if (!op.isCanceled) {
-    try {
-      Navigator.of(context, rootNavigator: true).pop();
-    } catch (_) {}
+    _closeLoadingIndicator();
   }
 
   if (op.isCanceled || result == null) {
@@ -210,9 +206,7 @@ Future<void> _playPlaylistVideos(BuildContext context, WidgetRef ref, String pla
   final result = await op.valueOrCancellation(null);
 
   if (!op.isCanceled) {
-    try {
-      Navigator.of(context, rootNavigator: true).pop();
-    } catch (_) {}
+    _closeLoadingIndicator();
   }
 
   if (op.isCanceled || result == null) {
@@ -247,9 +241,7 @@ Future<void> _playPlaylistGallery(BuildContext context, WidgetRef ref, String pl
   final photos = await op.valueOrCancellation(null);
 
   if (!op.isCanceled) {
-    try {
-      Navigator.of(context, rootNavigator: true).pop();
-    } catch (_) {}
+    _closeLoadingIndicator();
   }
 
   if (op.isCanceled || photos == null || photos.isEmpty) {

@@ -31,7 +31,6 @@ import 'package:fladder/screens/library_search/widgets/library_play_options_.dar
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
-import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/list_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -97,11 +96,7 @@ extension PhotoAlbumExtension on PhotoAlbumModel? {
     final getChildItems = await op.valueOrCancellation(null);
     if (op.isCanceled || getChildItems == null) {
       if (!op.isCanceled) {
-        try {
-          Navigator.of(context, rootNavigator: true).pop();
-        } catch (e) {
-          log('Error closing loading dialog: $e');
-        }
+        _closeLoadingIndicator();
         FladderSnack.show(context.localized.unableToPlayMedia, context: context);
       }
       return;
@@ -109,11 +104,7 @@ extension PhotoAlbumExtension on PhotoAlbumModel? {
 
     final photos = getChildItems.body?.items.whereType<PhotoModel>() ?? [];
 
-    try {
-      Navigator.of(context, rootNavigator: true).pop();
-    } catch (e) {
-      log('Error closing loading dialog: $e');
-    }
+    _closeLoadingIndicator();
 
     if (photos.isEmpty) {
       return;
@@ -154,11 +145,7 @@ extension ChannelModelExtension on ChannelModel? {
 
     if (op.isCanceled || model == null) {
       if (!op.isCanceled) {
-        try {
-          Navigator.of(context, rootNavigator: true).pop();
-        } catch (e) {
-          log('Error closing loading dialog: $e');
-        }
+        _closeLoadingIndicator();
         FladderSnack.show(context.localized.unableToPlayMedia, context: context);
       }
       return;
@@ -642,11 +629,7 @@ extension ItemBaseModelExtensions on ItemBaseModel? {
     final model = await op.valueOrCancellation(null);
     if (op.isCanceled || model == null) {
       if (!op.isCanceled) {
-        try {
-          Navigator.of(context, rootNavigator: true).pop();
-        } catch (e) {
-          log('Error closing loading dialog: $e');
-        }
+        _closeLoadingIndicator();
         if (!showPlaybackOption) {
           FladderSnack.show(context.localized.unableToPlayMedia, context: context);
         }
@@ -697,11 +680,7 @@ extension ItemBaseModelsBooleans on List<ItemBaseModel> {
     final result = await op.valueOrCancellation(null);
     if (op.isCanceled || result == null) {
       if (!op.isCanceled) {
-        try {
-          Navigator.of(context, rootNavigator: true).pop();
-        } catch (e) {
-          log('Error closing loading dialog: $e');
-        }
+        _closeLoadingIndicator();
         FladderSnack.show(context.localized.unableToPlayMedia, context: context);
       }
       return;
@@ -758,11 +737,7 @@ extension ItemBaseModelsBooleans on List<ItemBaseModel> {
     final result = await op.valueOrCancellation(null);
     if (op.isCanceled || result == null) {
       if (!op.isCanceled) {
-        try {
-          Navigator.of(context, rootNavigator: true).pop();
-        } catch (e) {
-          log('Error closing loading dialog: $e');
-        }
+        _closeLoadingIndicator();
         FladderSnack.show(context.localized.unableToPlayMedia, context: context);
       }
       return;
@@ -772,11 +747,7 @@ extension ItemBaseModelsBooleans on List<ItemBaseModel> {
     final List<ItemBaseModel> expandedList = result.$2;
 
     if (model == null || expandedList.isEmpty) {
-      try {
-        Navigator.of(context, rootNavigator: true).pop();
-      } catch (e) {
-        log('Error closing loading dialog: $e');
-      }
+      _closeLoadingIndicator();
       FladderSnack.show(context.localized.unableToPlayMedia, context: context);
       return;
     }
@@ -785,9 +756,7 @@ extension ItemBaseModelsBooleans on List<ItemBaseModel> {
         expandedList.indexWhere((element) => element.id == model.item.id).clamp(0, expandedList.length - 1);
     final actualStartPosition = await model.startDuration() ?? Duration.zero;
 
-    try {
-      Navigator.of(context, rootNavigator: true).pop();
-    } catch (_) {}
+    _closeLoadingIndicator();
 
     await ref.read(videoPlayerProvider.notifier).loadAudioPlaybackItem(
           model,
@@ -802,13 +771,31 @@ extension ItemBaseModelsBooleans on List<ItemBaseModel> {
   }
 }
 
-Future<void> _showLoadingIndicator(BuildContext context, ItemBaseModel? item, CancelableOperation op) async {
-  return showDialog(
-    barrierDismissible: false,
-    useRootNavigator: true,
+DialogRoute<void>? _loadingIndicator;
+
+Future<void> _showLoadingIndicator(BuildContext context, ItemBaseModel? item, CancelableOperation op) {
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final indicator = DialogRoute<void>(
     context: context,
+    themes: InheritedTheme.capture(from: context, to: navigator.context),
+    barrierDismissible: false,
     builder: (context) => _LoadIndicatorCancelable(op: op, item: item),
   );
+  _loadingIndicator = indicator;
+  return navigator.push(indicator);
+}
+
+/// Closes the box itself, never what is under it: a plain pop after Back had closed it removed the app's own page and
+/// left a black screen.
+void _closeLoadingIndicator() {
+  final indicator = _loadingIndicator;
+  _loadingIndicator = null;
+  if (indicator == null || !indicator.isActive) return;
+  if (indicator.isCurrent) {
+    indicator.navigator?.pop();
+  } else {
+    indicator.navigator?.removeRoute(indicator);
+  }
 }
 
 class _LoadIndicatorCancelable extends StatelessWidget {
@@ -816,10 +803,25 @@ class _LoadIndicatorCancelable extends StatelessWidget {
   final CancelableOperation op;
   const _LoadIndicatorCancelable({required this.op, this.item});
 
+  void _cancel(BuildContext context) {
+    op.cancel();
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final radius = const BorderRadius.all(Radius.circular(4));
 
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _cancel(context);
+      },
+      child: _box(context, radius),
+    );
+  }
+
+  Widget _box(BuildContext context, BorderRadius radius) {
     return Dialog(
       constraints: const BoxConstraints(
         maxWidth: 450,
@@ -900,12 +902,7 @@ class _LoadIndicatorCancelable extends StatelessWidget {
             if (AdaptiveLayout.inputDeviceOf(context) != InputDevice.dPad)
               IconButton(
                 tooltip: context.localized.close,
-                onPressed: () {
-                  try {
-                    op.cancel();
-                  } catch (_) {}
-                  Navigator.of(context, rootNavigator: true).pop();
-                },
+                onPressed: () => _cancel(context),
                 icon: const Icon(Icons.close_rounded),
               ),
           ],
@@ -926,11 +923,7 @@ Future<void> _playVideo(
 }) async {
   if (current == null) {
     if (context.mounted) {
-      try {
-        Navigator.of(context, rootNavigator: true).pop();
-      } catch (e) {
-        log('Error closing loading dialog: $e');
-      }
+      _closeLoadingIndicator();
       FladderSnack.show(context.localized.unableToPlayMedia, context: context);
     }
     return;
@@ -940,18 +933,22 @@ Future<void> _playVideo(
 
   final actualStartPosition = startPosition ?? await current.startDuration() ?? Duration.zero;
 
+  final indicator = _loadingIndicator;
+  final container = ProviderScope.containerOf(context, listen: false);
   final loadedCorrectly = await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(
         current,
         actualStartPosition,
       );
 
+  // Back or the close button while the video was being opened: it stays closed.
+  if (indicator != null && !indicator.isActive) {
+    if (identical(container.read(playBackModel), current)) await container.read(videoPlayerProvider).stop();
+    return;
+  }
+
   if (!loadedCorrectly) {
     if (context.mounted) {
-      try {
-        Navigator.of(context, rootNavigator: true).pop();
-      } catch (e) {
-        log('Error closing loading dialog: $e');
-      }
+      _closeLoadingIndicator();
       FladderSnack.show(context.localized.errorOpeningMedia, context: context);
     }
     return;
@@ -959,9 +956,7 @@ Future<void> _playVideo(
 
   if (cancelOperation?.isCanceled ?? false) return;
 
-  try {
-    Navigator.of(context, rootNavigator: true).pop();
-  } catch (_) {}
+  _closeLoadingIndicator();
 
   if (cancelOperation?.isCanceled ?? false) return;
 
