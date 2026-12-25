@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -85,12 +87,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   //We have to navigate to the first screen after switching layouts && index == 0 otherwise the dual-layout is empty
   void checkForNullIndex(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final currentIndex = context.tabsRouter.activeIndex;
-      if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.dual && currentIndex == 0) {
-        context.tabsRouter.setActiveIndex(1);
-      }
-    });
+    // A microtask, not the callback itself: switching inside it lets a build run with the old index first, which
+    // throws the new page away and leaves the right side empty.
+    WidgetsBinding.instance.addPostFrameCallback((_) => scheduleMicrotask(() {
+          if (!context.mounted) return;
+          final currentIndex = context.tabsRouter.activeIndex;
+          if (AdaptiveLayout.layoutModeOf(context) == LayoutMode.dual && currentIndex == 0) {
+            context.tabsRouter.setActiveIndex(1);
+          }
+        }));
   }
 
   IconData get deviceIcon {

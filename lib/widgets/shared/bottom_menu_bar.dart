@@ -54,67 +54,86 @@ class BottomMenuBar extends ConsumerWidget {
           )
         : null;
 
-    return Padding(
-      padding: const EdgeInsets.all(16).add(AdaptiveLayout.adaptivePadding(context)).add(
-            EdgeInsets.only(bottom: calculatedBottomViewPadding),
-          ),
-      child: IntrinsicHeight(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: alignment,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 6,
-          children: [
-            Flexible(
-              child: AnimatedOpacity(
-                duration: const Duration(milliseconds: 300),
-                opacity: !combined && !(extended || sticky) ? 0.0 : 1.0,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: sticky ? theme.colorScheme.primaryContainer : theme.colorScheme.surface,
-                    borderRadius: FladderTheme.largeShape.borderRadius,
-                    border: Border.all(
-                      color: theme.colorScheme.primary.withAlpha(sticky ? 255 : 0),
-                      width: 2,
+    return DecoratedBox(
+      decoration: _BarFade(theme.colorScheme.surface),
+      child: Padding(
+        padding: const EdgeInsets.all(16).add(AdaptiveLayout.adaptivePadding(context)).add(
+              EdgeInsets.only(bottom: calculatedBottomViewPadding),
+            ),
+        child: IntrinsicHeight(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: alignment,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 6,
+            children: [
+              Flexible(
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 300),
+                  opacity: !combined && !(extended || sticky) ? 0.0 : 1.0,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: sticky ? theme.colorScheme.primaryContainer : null,
+                      borderRadius: FladderTheme.largeShape.borderRadius,
+                      border: Border.all(
+                        color: theme.colorScheme.primary.withAlpha(sticky ? 255 : 0),
+                        width: 2,
+                      ),
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: AnimatedFadeSize(
-                            duration: const Duration(milliseconds: 250),
-                            alignment: Alignment.centerRight,
-                            child: extended || sticky
-                                ? Row(
-                                    children: [...actions.reversed.map((e) => e.toButton())],
-                                  )
-                                : const SizedBox.shrink(key: ValueKey('empty')),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: AnimatedFadeSize(
+                              duration: const Duration(milliseconds: 250),
+                              alignment: Alignment.centerRight,
+                              child: extended || sticky
+                                  ? Row(
+                                      children: [...actions.reversed.map((e) => e.toButton())],
+                                    )
+                                  : const SizedBox.shrink(key: ValueKey('empty')),
+                            ),
                           ),
                         ),
-                      ),
-                      if (actionButton != null && combined)
-                        SizedBox.square(
-                          dimension: 48,
-                          child: actionButton,
-                        ),
-                    ],
+                        if (actionButton != null && combined)
+                          SizedBox.square(
+                            dimension: 48,
+                            child: actionButton,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            if (actionButton != null && !combined)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4.0),
-                child: actionButton,
-              ),
-          ],
+              if (actionButton != null && !combined)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4.0),
+                  child: actionButton,
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// The see-through fade behind the bar. Taps beside the buttons go to the page under it.
+class _BarFade extends BoxDecoration {
+  _BarFade(Color surface)
+      : super(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: const [0, 0.3, 1],
+            colors: [surface.withValues(alpha: 0), surface.withValues(alpha: 0.9), surface],
+          ),
+        );
+
+  @override
+  bool hitTest(Size size, Offset position, {TextDirection? textDirection}) => false;
 }

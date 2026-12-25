@@ -105,26 +105,31 @@ class CustomTooltipState extends State<CustomTooltip> {
     return MouseRegion(
       onEnter: (_) => _showTooltip(),
       onExit: (_) => _hideTooltip(),
-      child: Stack(
-        children: [
-          // Reached with the keyboard or a remote, it names itself too.
-          Focus(
-            canRequestFocus: false,
-            skipTraversal: true,
-            onFocusChange: (focused) => focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional
-                ? _showTooltip()
-                : _hideTooltip(),
-            child: widget.child,
-          ),
-          Positioned(
-            left: -1000,
-            top: -1000,
-            child: Container(
-              key: _tooltipKey,
-              child: widget.tooltipContent,
+      // Pressed: its page opens, and the name would sit on top of it until the mouse moved away.
+      child: Listener(
+        onPointerDown: (_) => _hideTooltip(),
+        child: Stack(
+          children: [
+            // Reached with the keyboard or a remote, it names itself too.
+            Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onFocusChange: (focused) =>
+                  focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional
+                      ? _showTooltip()
+                      : _hideTooltip(),
+              child: widget.child,
             ),
-          ),
-        ],
+            Positioned(
+              left: -1000,
+              top: -1000,
+              child: Container(
+                key: _tooltipKey,
+                child: widget.tooltipContent,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

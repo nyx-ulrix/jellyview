@@ -16,11 +16,11 @@ class NestedBottomAppBar extends ConsumerWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          stops: const [0, 0.35, 1],
+          stops: const [0, 0.2, 1],
           colors: [
             scheme.surface.withValues(alpha: 0),
-            scheme.surface.withValues(alpha: 0.75),
-            scheme.surface.withValues(alpha: 0.95),
+            scheme.surface.withValues(alpha: 0.92),
+            scheme.surface.withValues(alpha: 1),
           ],
         ),
       ),

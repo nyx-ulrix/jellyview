@@ -643,13 +643,11 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
       builder: (context, ref, child) {
         final playbackModel = ref.watch(playBackModel);
         final item = playbackModel?.item;
-        final List<String?> details = [
-          item?.label(context.localized),
-          context.localized.endsAt(DateTime.now().add(Duration(
-            milliseconds: (mediaPlayback.duration.inMilliseconds - mediaPlayback.position.inMilliseconds) ~/
-                ref.read(playbackRateProvider),
-          )))
-        ];
+        final endsAt = context.localized.endsAt(DateTime.now().add(Duration(
+          milliseconds: (mediaPlayback.duration.inMilliseconds - mediaPlayback.position.inMilliseconds) ~/
+              ref.read(playbackRateProvider),
+        )));
+        final titleStyle = Theme.of(context).textTheme.titleMedium;
         return Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -658,13 +656,21 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    details.nonNulls.join(' - '),
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-                    maxLines: 2,
+                  // The time drops to its own line when the title leaves no room for it.
+                  child: Wrap(
+                    spacing: 12,
+                    children: [
+                      if (item?.label(context.localized) case final label?)
+                        Text(
+                          label,
+                          style: titleStyle?.copyWith(fontWeight: FontWeight.bold),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      Text(endsAt, style: titleStyle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ],
                   ),
                 ),
-                const Spacer(),
                 if (playbackModel != null)
                   InkWell(
                     onTap: () => showVideoPlaybackInformation(context),

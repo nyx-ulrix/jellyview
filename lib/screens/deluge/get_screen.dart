@@ -497,11 +497,9 @@ class _GetScreenState extends ConsumerState<GetScreen> {
             slivers: [
               const DefaultSliverTopBadding(),
               SliverPadding(
-                // On phones DefaultSliverTopBadding adds nothing, so clear the status bar here.
+                // Above the tab bar DefaultSliverTopBadding adds nothing, so clear the status bar here.
                 padding: padding.copyWith(
-                    top: 16 +
-                        (AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? MediaQuery.paddingOf(context).top : 0),
-                    bottom: 16),
+                    top: 16 + (usesBottomNav(context) ? MediaQuery.paddingOf(context).top : 0), bottom: 16),
                 sliver: SliverToBoxAdapter(child: header),
               ),
               SliverPadding(

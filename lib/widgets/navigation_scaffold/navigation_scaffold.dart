@@ -140,13 +140,6 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
         extendBodyBehindAppBar: true,
         resizeToAvoidBottomInset: false,
         extendBody: true,
-        // Phones and tablets search from the pill at the top; no round button at the bottom.
-        floatingActionButton: !showAudioFullScreen &&
-                !usesBottomNav(scaffoldContext) &&
-                AdaptiveLayout.layoutModeOf(scaffoldContext) == LayoutMode.single &&
-                isHomeScreen
-            ? widget.destinations.elementAtOrNull(currentIndex)?.floatingActionButton?.normal
-            : null,
         // Phones and tablets: no side menu at all; everything is in the bottom bar.
         drawer: drawer != null && !usesBottomNav(scaffoldContext) ? DrawerBackGesture(child: drawer) : null,
         // Wider than Android's own edge-back zone, so a swipe in from the left opens the menu.
@@ -227,6 +220,28 @@ class _NavigationScaffoldState extends ConsumerState<NavigationScaffold> {
                   ),
                   if (drawer != null && AdaptiveLayout.inputDeviceOf(scaffoldContext) == InputDevice.touch)
                     const DrawerEdgeBlocker(),
+                  // Keeps the clock and battery readable over whatever scrolls behind them.
+                  if (!isDesktop && !fullScreenChildRoute)
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: viewPaddingOf.top,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Theme.of(context).colorScheme.surface.withValues(alpha: 0.85),
+                                Theme.of(context).colorScheme.surface.withValues(alpha: 0),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
               )
             : null,

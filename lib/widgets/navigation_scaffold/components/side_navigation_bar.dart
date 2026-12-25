@@ -169,12 +169,11 @@ class SideNavigationRail extends ConsumerWidget {
                                     icon: Icon(Icons.more_horiz, color: Theme.of(context).colorScheme.onSurface),
                                     onPressed: () => scaffoldKey.currentState?.openDrawer(),
                                   ),
-                                )
-                              else
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                                  child: actionButton(context).normal,
                                 ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                                child: actionButton(context).normal,
+                              ),
                               // Short windows (a phone on its side): plain buttons in a scrolling rail.
                               if (shortRail)
                                 SideNavigationButtons(

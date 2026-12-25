@@ -19,6 +19,7 @@ import 'package:fladder/models/playback/transcode_playback_model.dart';
 import 'package:fladder/models/settings/subtitle_settings_model.dart';
 import 'package:fladder/models/settings/video_player_settings.dart';
 import 'package:fladder/providers/settings/subtitle_settings_provider.dart';
+import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/screens/video_player/video_player.dart' as video_screen;
 import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/subtitle_position_calculator.dart';
@@ -741,7 +742,6 @@ class _VideoSubtitlesState extends ConsumerState<_VideoSubtitles> {
     });
     widget.overlayText.addListener(_onTrackKind);
     widget.bitmapSub.addListener(_onTrackKind);
-    _liftBurnedInSubs();
   }
 
   /// Track switched between overlay/libass/bitmap: redraw now and re-apply the lift.
@@ -759,16 +759,18 @@ class _VideoSubtitlesState extends ConsumerState<_VideoSubtitles> {
     final platform = widget.controller.player.platform;
     if (!(platform?.configuration.libass ?? false)) return;
     final lift = widget.showOverlay && !widget.overlayText.value && !widget.bitmapSub.value;
-    final pos = lift ? 85.0 : 100.0;
+    final video = widget.controller.player.state;
+    final pos = lift
+        ? SubtitlePositionCalculator.burnedInPosition(
+            screen: MediaQuery.sizeOf(context),
+            aspectRatio: (video.width ?? 16) / (video.height ?? 9),
+            fit: ref.read(videoPlayerSettingsProvider).videoFit,
+            menuHeight: _cachedMenuHeight ?? 0,
+          )
+        : 100.0;
     if (pos == _subPos) return;
     _subPos = pos;
     (platform as dynamic).setProperty('sub-pos', pos.toStringAsFixed(0));
-  }
-
-  @override
-  void didUpdateWidget(covariant _VideoSubtitles oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _liftBurnedInSubs();
   }
 
   @override
@@ -781,6 +783,7 @@ class _VideoSubtitlesState extends ConsumerState<_VideoSubtitles> {
 
   @override
   Widget build(BuildContext context) {
+    MediaQuery.sizeOf(context); // a resized window moves the controls: measure and lift again
     _measureMenuHeight();
 
     final settings = ref.watch(subtitleSettingsProvider);
@@ -815,7 +818,7 @@ class _VideoSubtitlesState extends ConsumerState<_VideoSubtitles> {
 
   void _measureMenuHeight() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || widget.controlsKey == null) return;
+      if (!mounted) return;
 
       final RenderBox? renderBox = widget.controlsKey?.currentContext?.findRenderObject() as RenderBox?;
       final newHeight = renderBox?.size.height;
@@ -825,6 +828,7 @@ class _VideoSubtitlesState extends ConsumerState<_VideoSubtitles> {
           _cachedMenuHeight = newHeight;
         });
       }
+      _liftBurnedInSubs();
     });
   }
 }

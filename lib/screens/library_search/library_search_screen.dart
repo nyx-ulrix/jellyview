@@ -561,7 +561,9 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
             extendBody: true,
             backgroundColor: Colors.transparent,
             extendBodyBehindAppBar: true,
-            bottomNavigationBar: AdaptiveLayout.inputDeviceOf(context) != InputDevice.dPad
+            // Wider windows have these in the header, clear of the posters; selecting brings the full bar.
+            bottomNavigationBar: AdaptiveLayout.inputDeviceOf(context) != InputDevice.dPad &&
+                    (librarySearchResults.selecteMode || AdaptiveLayout.viewSizeOf(context) == ViewSize.phone)
                 ? HideOnScroll(
                     controller: scrollController,
                     visibleBuilder: (visible) => BottomMenuBar(
@@ -641,16 +643,31 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
                                 AnimatedSlide(
                                   duration: const Duration(milliseconds: 250),
                                   offset: visible || floatingAppBar ? Offset.zero : const Offset(0, -1),
-                                  child: LibraryAppBar(
-                                    toolbarHeight: toolbarHeight,
-                                    menuActions: menuActions,
-                                    librarySearchResults: librarySearchResults,
-                                    quickActions: generateQuickActions(true),
-                                    isEmptySearchScreen: isEmptySearchScreen,
-                                    refreshKey: refreshKey,
-                                    uniqueKey: uniqueKey,
-                                    libraryProvider: libraryProvider,
-                                    scrollController: scrollController,
+                                  child: DecoratedBox(
+                                    // Posters fade out behind the search bar and filters instead of showing between them.
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        stops: const [0, 0.85, 1],
+                                        colors: [
+                                          Theme.of(context).colorScheme.surface,
+                                          Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+                                          Theme.of(context).colorScheme.surface.withValues(alpha: 0),
+                                        ],
+                                      ),
+                                    ),
+                                    child: LibraryAppBar(
+                                      toolbarHeight: toolbarHeight,
+                                      menuActions: menuActions,
+                                      librarySearchResults: librarySearchResults,
+                                      quickActions: generateQuickActions(true),
+                                      isEmptySearchScreen: isEmptySearchScreen,
+                                      refreshKey: refreshKey,
+                                      uniqueKey: uniqueKey,
+                                      libraryProvider: libraryProvider,
+                                      scrollController: scrollController,
+                                    ),
                                   ),
                                 )
                               ],
@@ -868,6 +885,16 @@ class LibraryAppBar extends ConsumerWidget {
                   ),
                 ),
               ),
+              if (AdaptiveLayout.inputDeviceOf(context) != InputDevice.dPad &&
+                  AdaptiveLayout.viewSizeOf(context) != ViewSize.phone &&
+                  !librarySearchResults.selecteMode)
+                Padding(
+                  padding: EdgeInsets.only(right: AdaptiveLayout.adaptivePadding(context).right),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: quickActions.whereType<ItemActionButton>().map((e) => e.toButton()).toList(),
+                  ),
+                ),
             ],
           ),
           if (AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad)
