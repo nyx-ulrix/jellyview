@@ -93,7 +93,7 @@ class HomeTopBar extends StatelessWidget {
   }
 }
 
-/// Outlined search box in the middle of the top bar, half as wide as it; tapping it opens search.
+/// Outlined search box in the top bar, full width on an upright phone and half elsewhere; tapping it opens search.
 class SearchPill extends StatelessWidget {
   final PageRouteInfo? route;
   const SearchPill({this.route, super.key});
@@ -104,7 +104,7 @@ class SearchPill extends StatelessWidget {
     final color = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85);
     const shadows = [Shadow(color: Colors.black54, blurRadius: 4)];
     return FractionallySizedBox(
-      widthFactor: 0.5,
+      widthFactor: MediaQuery.sizeOf(context).width < 600 ? 1 : 0.5,
       child: Material(
         color: Colors.transparent,
         shape: StadiumBorder(side: BorderSide(color: color.withValues(alpha: 0.55))),
