@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
@@ -69,9 +71,20 @@ class HomeTopBar extends StatelessWidget {
       animation: controller,
       builder: (context, child) {
         final offset = controller.hasClients ? controller.offset : 0.0;
+        final scrolled = (offset / 300).clamp(0.0, 0.92);
         return DecoratedBox(
           decoration: BoxDecoration(
-            color: surfaceColor.withValues(alpha: (offset / 300).clamp(0.0, 0.92)),
+            // Dark behind the search box even at the top, so it can be read on a bright picture.
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: const [0, 0.65, 1],
+              colors: [
+                surfaceColor.withValues(alpha: math.max(scrolled, 0.65)),
+                surfaceColor.withValues(alpha: math.max(scrolled, 0.45)),
+                surfaceColor.withValues(alpha: scrolled),
+              ],
+            ),
           ),
           child: child,
         );
@@ -105,7 +118,7 @@ class SearchPill extends StatelessWidget {
     const shadows = [Shadow(color: Colors.black54, blurRadius: 4)];
     return Material(
       color: Colors.transparent,
-      shape: FladderTheme.buttonShape.copyWith(side: BorderSide(color: color.withValues(alpha: 0.4))),
+      shape: FladderTheme.buttonShape.copyWith(side: BorderSide(color: color.withValues(alpha: 0.55))),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.router.push(route ?? LibrarySearchRoute()),
