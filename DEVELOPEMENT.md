@@ -1,5 +1,9 @@
 # 🚀 Fladder Dev Setup
 
+> **Note:** This is Fladder's set-up guide, kept from upstream. For this fork, start
+> with [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+
 ## 🔧 Requirements
 
 Ensure the following tools are installed:

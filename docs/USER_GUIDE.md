@@ -1,0 +1,91 @@
+# User guide
+
+## Install and sign in
+
+1. Get the latest version from [Releases](../../../releases): the `.apk` for
+   Android, or the `Setup.exe` for Windows.
+2. Open it. Allow installs when Android asks. If Windows warns you, choose **More
+   info**, then **Run anyway**; the installer is not code-signed.
+3. Enter your Jellyfin server address and sign in.
+
+You need your own Jellyfin server. JellyView does not provide any media.
+
+## Watch
+
+Home shows a banner and rows such as Continue watching and Next up.
+
+| Gesture in the player | Action |
+|---|---|
+| Swipe up or down at the edges | Brightness and volume |
+| Swipe across | Seek; the full width is 90 seconds |
+| Press and hold | 2x speed |
+| Back arrow | Leave the player |
+
+The next episode starts by itself. Intros, recaps and credits skip themselves
+after 5 seconds; touch the screen to keep watching. Hover over or drag the seek bar
+to see the picture at that point.
+
+Pick another audio or subtitle language in one episode and the rest of the show
+uses it, on all your devices.
+
+Each gesture can be turned off in the player settings. Audio boost is there too.
+Subtitle delay is in the player's subtitle controls and changes in steps of
+250 ms.
+
+**Subtitles.** Set a preferred language, such as "eng" or "English". JellyView
+picks the matching track and avoids "forced" ones when a full track exists.
+
+## Download
+
+- Tap the button beside an episode. A spinning ring means it is preparing, a
+  filling ring shows progress, and a tick means it is ready.
+- On a show page you can download the unwatched episodes of a season.
+- Long-press to select several episodes or downloads.
+- Tap a filling ring to cancel that download.
+- On Android you can close the app and downloads continue, with one notification.
+  On Windows, keep the app open.
+
+Options in **Settings → Downloads**:
+
+| Option | Default |
+|---|---|
+| Delete watched episodes automatically | Off |
+| Download the next episodes automatically | Off |
+| How many episodes to keep | 2 |
+| Include subtitles | On |
+
+When the server cannot be reached, the app opens Downloads so you can keep
+watching.
+
+## Get tab
+
+This tab needs the companion media-stack dashboard. If your Jellyfin server uses
+a Tailscale name, JellyView works out the dashboard address and shows the tab. You
+can change the address with the settings icon in the tab.
+
+To use the tab away from home without Tailscale, enter your own server's public
+address under **Away, without Tailscale**. It must start with `https://`, and your
+Jellyfin sign-in is sent to it.
+
+- **Search** for a title, pick the episodes and quality, then choose **Get**.
+- **Queue:** pause, reorder or cancel downloads, or choose another copy.
+- **Coming up:** episodes that air soon.
+- **Manage library:** track shows, change quality, find subtitles or delete.
+  Deleting removes the files from the server's drive and cannot be undone.
+
+Shows you like in Jellyfin are tracked automatically by the dashboard. The app
+sends it your Jellyfin sign-in token for this, so use only a dashboard you
+control.
+
+## Settings
+
+- **Customize** changes colours, poster size and subtitles with a live preview.
+- **Show advanced settings** reveals codec, buffer and layout options.
+- Settings follow your Jellyfin account to your other devices. The download
+  folder, automatic downloads, volume and hardware options stay on each device.
+
+## Update
+
+When a new release is available, JellyView asks when you open it. Choose
+**Download and install**; your settings and downloads are kept. You can also
+check in **Settings → About**.
