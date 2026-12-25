@@ -384,8 +384,6 @@ class _GetScreenState extends ConsumerState<GetScreen> {
             focusNode: searchFocus,
             hintText: 'Movie or show name',
             leading: const AppIcon(AppGlyph.search),
-            elevation: const WidgetStatePropertyAll(0),
-            shape: WidgetStatePropertyAll(FladderTheme.smallShape),
             textInputAction: TextInputAction.search,
             onChanged: onTyping,
             onSubmitted: runSearch,

@@ -37,19 +37,19 @@ class NestedSliverAppBar extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: SizedBox(
-              height: 50,
+              height: 40,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 12,
                 children: [
-                  Expanded(child: SearchPill(route: route)),
+                  SearchPill(route: route),
                 ],
               ),
             ),
           ),
         ),
       ),
-      toolbarHeight: 80,
+      toolbarHeight: 68,
       floating: true,
     );
   }
@@ -79,12 +79,12 @@ class HomeTopBar extends StatelessWidget {
       child: Padding(
         padding: MediaQuery.paddingOf(context).copyWith(bottom: 0).add(const EdgeInsets.all(14)),
         child: SizedBox(
-          height: 50,
+          height: 40,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12,
             children: [
-              const Expanded(child: SearchPill()),
+              const SearchPill(),
             ],
           ),
         ),
@@ -93,27 +93,30 @@ class HomeTopBar extends StatelessWidget {
   }
 }
 
-/// Search bar at the top of the main pages; tapping it opens search.
+/// Small outlined search box at the top of the main pages; tapping it opens search.
 class SearchPill extends StatelessWidget {
   final PageRouteInfo? route;
   const SearchPill({this.route, super.key});
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    // Drawn straight on the picture, so a soft dark edge keeps it readable on bright ones.
+    final color = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85);
+    const shadows = [Shadow(color: Colors.black54, blurRadius: 4)];
     return Material(
-      color: scheme.surfaceContainerHighest.withValues(alpha: 0.75),
-      shape: FladderTheme.buttonShape,
+      color: Colors.transparent,
+      shape: FladderTheme.buttonShape.copyWith(side: BorderSide(color: color.withValues(alpha: 0.4))),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.router.push(route ?? LibrarySearchRoute()),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.only(left: 12, right: 20),
           child: Row(
-            spacing: 10,
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
             children: [
-              AppIcon(AppGlyph.search, size: 20, color: scheme.onSurfaceVariant),
-              Text('Search', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant)),
+              AppIcon(AppGlyph.search, size: 18, color: color, shadows: shadows),
+              Text('Search', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color, shadows: shadows)),
             ],
           ),
         ),

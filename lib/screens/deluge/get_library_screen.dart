@@ -362,11 +362,6 @@ class _GetLibraryScreenState extends ConsumerState<GetLibraryScreen> {
           focusNode: searchFocus,
           hintText: 'Search your library',
           leading: const AppIcon(AppGlyph.search),
-          elevation: const WidgetStatePropertyAll(0),
-          shape: WidgetStatePropertyAll(FladderTheme.smallShape),
-          side: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.focused)
-              ? BorderSide(width: 2, color: theme.colorScheme.onSurface)
-              : BorderSide.none),
           onChanged: (_) => setState(() {}),
           trailing: [
             if (search.text.isNotEmpty)
