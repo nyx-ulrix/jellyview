@@ -654,6 +654,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           milliseconds: (mediaPlayback.duration.inMilliseconds - mediaPlayback.position.inMilliseconds) ~/
               ref.read(playbackRateProvider),
         )));
+        // No length yet: no time left or end time to show.
+        final lengthKnown = mediaPlayback.duration > Duration.zero;
         final titleStyle = Theme.of(context).textTheme.titleMedium;
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -674,7 +676,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      Text(endsAt, style: titleStyle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      if (lengthKnown) Text(endsAt, style: titleStyle, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
                   ),
                 ),
@@ -726,7 +728,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                 ),
                 const Flexible(child: ChapterButton()),
                 Text(
-                  "-${(mediaPlayback.duration - mediaPlayback.position).readAbleDuration}",
+                  lengthKnown ? "-${(mediaPlayback.duration - mediaPlayback.position).readAbleDuration}" : "",
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
