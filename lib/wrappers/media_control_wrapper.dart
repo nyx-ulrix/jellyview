@@ -288,7 +288,8 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     subscriptions.add(_player!.stateStream.listen(_updateStateStream));
   }
 
-  Future<void> _updateStateStream(PlayerState value) async {
+  /// Runs for every frame mpv shows, so the usual case (nothing to tell the system) creates no objects.
+  void _updateStateStream(PlayerState value) {
     if (_isStopped) return;
 
     if (value.completed && _isAudioQueueMode && !_audioQueueTransitioning && !_audioQueueCompletionPending) {
@@ -315,7 +316,9 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
         shown.playing == keepForegroundAlive &&
         shown.processingState == processingState &&
         (value.position - shown.updatePosition).abs() < const Duration(seconds: 1)) {
-      return _applyWakelock(_shouldKeepScreenOn(keepForegroundAlive));
+      final keepScreenOn = _shouldKeepScreenOn(keepForegroundAlive);
+      if (keepScreenOn != _wakelockEnabled) unawaited(_applyWakelock(keepScreenOn));
+      return;
     }
 
     playbackState.add(shown.copyWith(
@@ -328,7 +331,7 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     smtc?.setPosition(value.position);
     smtc?.setPlaybackStatus(keepForegroundAlive ? PlaybackStatus.playing : PlaybackStatus.paused);
 
-    return unawaited(_applyWakelock(_shouldKeepScreenOn(keepForegroundAlive)));
+    unawaited(_applyWakelock(_shouldKeepScreenOn(keepForegroundAlive)));
   }
 
   /// Always continues with the next episode, even with the next-up screen off or dismissed.
@@ -434,10 +437,7 @@ class MediaControlsWrapper extends BaseAudioHandler implements VideoPlayerContro
     return loadPreviousVideo();
   }
 
-  bool _shouldKeepScreenOn(bool playing) {
-    final item = ref.read(playBackModel.select((value) => value?.item));
-    return playing && item is! AudioModel;
-  }
+  bool _shouldKeepScreenOn(bool playing) => playing && ref.read(playBackModel)?.item is! AudioModel;
 
   /// [force] re-applies even when the cached state already matches, since
   /// Android silently clears the keep-screen-on flag while we still think it's set.

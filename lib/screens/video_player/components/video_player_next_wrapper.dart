@@ -72,8 +72,8 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
   }
 
   void determineShow(MediaPlaybackModel model) {
-    final playerState = ref.watch(mediaPlaybackProvider.select((value) => value.state));
-    if (playerState != VideoPlayerState.fullScreen) {
+    // Runs on every position update. A ref.watch here would add one more subscription each time.
+    if (model.state != VideoPlayerState.fullScreen) {
       showOverwrite = false;
       show = false;
       return;
@@ -155,6 +155,8 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
     final nextUp = ref.watch(playBackModel.select((value) => value?.nextVideo));
     final currentItem = ref.watch(playBackModel.select((value) => value?.item));
     final portraitMode = MediaQuery.sizeOf(context).width < MediaQuery.sizeOf(context).height;
+    // determineShow leaves the redraw to this when the player is no longer full screen.
+    ref.watch(mediaPlaybackProvider.select((value) => value.state));
 
     double padding = show ? 16 : 0;
 

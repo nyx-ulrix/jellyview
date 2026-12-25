@@ -40,6 +40,7 @@ import 'package:fladder/screens/video_player/components/video_player_subtitle_of
 import 'package:fladder/screens/video_player/components/video_player_volume_indicator.dart';
 import 'package:fladder/screens/video_player/components/video_progress_bar.dart';
 import 'package:fladder/screens/video_player/components/video_volume_slider.dart';
+import 'package:fladder/screens/video_player/video_shortcuts.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/auto_skip_countdown.dart';
 import 'package:fladder/util/duration_extensions.dart';
@@ -74,6 +75,26 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   final fadeDuration = const Duration(milliseconds: 350);
   bool showOverlay = true;
+
+  /// The bars have finished fading out.
+  bool _barsHidden = false;
+  MediaPlaybackModel? _barPlayback;
+
+  /// What the bottom bar shows. While nobody sees it, it isn't redrawn every second: only for what can change its
+  /// height, on which the skip button rests, and for the video starting, which opens the frame preview.
+  MediaPlaybackModel _playbackForBar(MediaPlaybackModel next) {
+    final shown = _barPlayback;
+    if (_barsHidden &&
+        shown != null &&
+        shown.duration == next.duration &&
+        shown.buffering == next.buffering &&
+        shown.position.inMinutes == next.position.inMinutes &&
+        (shown.position > Duration.zero) == (next.position > Duration.zero)) {
+      return shown;
+    }
+    return _barPlayback = next;
+  }
+
   bool wasPlaying = false;
   SystemUiMode? _currentSystemUiMode;
 
@@ -178,7 +199,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         onPointerSignal: setVolume,
         child: InputHandler(
           autoFocus: true,
-          keyMap: ref.watch(videoPlayerSettingsProvider.select((value) => value.currentShortcuts)),
+          keyMap: videoShortcuts(ref),
           keyMapResult: _onKey,
           onKeyEvent: isDesktop && speedBoostEnabled
               ? (node, event) {
@@ -316,6 +337,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
       child: AnimatedOpacity(
         duration: fadeDuration,
         opacity: showOverlay ? 1 : 0,
+        onEnd: () => _barsHidden = !showOverlay,
         child: GestureDetector(
           onTap: initInputDevice == InputDevice.pointer ? null : () => toggleOverlay(),
           child: child,
@@ -329,11 +351,13 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
       builder: (context, ref, child) {
         final itemId = ref.watch(playBackModel.select((value) => value?.item.id));
         final mediaSegments = ref.watch(playBackModel.select((value) => value?.mediaSegments));
-        final position = ref.watch(mediaPlaybackProvider.select((value) => value.position));
+        // Outside a segment the button is hidden, wherever the video is: no redraw every second.
+        final position = ref.watch(mediaPlaybackProvider
+            .select((value) => mediaSegments?.atPosition(value.position) == null ? null : value.position));
         final skippedSegments = ref.watch(mediaPlaybackProvider.select((value) => value.skippedSegments));
         final playing = ref.watch(mediaPlaybackProvider.select((value) => value.playing));
-        final segment = mediaSegments?.atPosition(position);
-        final visibility = segment?.visibility(position, force: showOverlay) ?? SegmentVisibility.hidden;
+        final segment = position == null ? null : mediaSegments?.atPosition(position);
+        final visibility = segment?.visibility(position!, force: showOverlay) ?? SegmentVisibility.hidden;
         final skipType =
             ref.watch(videoPlayerSettingsProvider.select((value) => value.segmentSkipSettings[segment?.type]));
 
@@ -512,8 +536,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Consumer(
                   builder: (context, ref, child) {
-                    final mediaPlayback = ref.watch(mediaPlaybackProvider);
-                    return progressBar(mediaPlayback);
+                    return progressBar(ref.watch(mediaPlaybackProvider.select(_playbackForBar)));
                   },
                 ),
               ),
@@ -917,6 +940,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   void toggleOverlay({bool? value}) {
     if (showOverlay == (value ?? !showOverlay)) return;
+    _barsHidden = false;
     setState(() => showOverlay = (value ?? !showOverlay));
     resetTimer();
 
