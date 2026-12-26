@@ -40,8 +40,8 @@ final localConnectionAvailableProvider = StateProvider<bool>((ref) => false);
 
 /// Which server address (local or remote) requests and downloads use, and whether the server can be reached.
 ///
-/// Routes are compared only when a download or playback starts ([pickRoute]) or after something failed
-/// ([recheckRoute]); never at app start or in the background. Leaving Wi-Fi/Ethernet drops the local route (it can't be
+/// The local server is used from app start if it answers ([_tryLocal]). Routes are compared only when a download or
+/// playback starts ([pickRoute]) or after something failed ([recheckRoute]); never in the background. Leaving Wi-Fi/Ethernet drops the local route (it can't be
 /// reached from there); joining one looks once whether the local server answers, so a queue moves back to it.
 @Riverpod(keepAlive: true)
 class ConnectivityStatus extends _$ConnectivityStatus {
@@ -53,13 +53,14 @@ class ConnectivityStatus extends _$ConnectivityStatus {
 
   @override
   ConnectionState build() {
-    // A new Local URL is tried at the next download or playback.
+    // Signing in, or a new Local URL.
     ref.listen(
       userProvider.select((value) => value?.credentials.localUrl),
       (previous, next) {
         if (previous != next) {
           _lastPick = null;
           _setLocal(false);
+          _tryLocal();
         }
       },
     );
@@ -73,6 +74,7 @@ class ConnectivityStatus extends _$ConnectivityStatus {
     });
 
     Future(checkConnectivity);
+    _tryLocal();
 
     return ConnectionState.mobile;
   }
@@ -177,6 +179,18 @@ class ConnectivityStatus extends _$ConnectivityStatus {
       if (_probeId == id) _resolveProbe();
     }
   }
+
+  /// Uses the local server if it answers as this server within a second. Requests wait for it ([waitForProbe]), so the
+  /// first page already takes the right route.
+  Future<void> _tryLocal() => _runProbe((id) async {
+        final user = ref.read(userProvider);
+        final localUrl = normalizeUrl(user?.credentials.localUrl ?? '');
+        if (user == null || localUrl.isEmpty) return;
+        if (!_onLan(await Connectivity().checkConnectivity())) return;
+        if (await checkLocalNetworkPermission() != LocalNetworkPermissionStatus.granted) return;
+        final info = await fetchSystemInfoDynamic(localUrl).timeout(const Duration(seconds: 1), onTimeout: () => null);
+        if (_probeId == id && info?.id == user.credentials.serverId) _setLocal(true);
+      });
 
   Future<void> _probeReachability(int id, ConnectionState candidateState) async {
     final user = ref.read(userProvider);

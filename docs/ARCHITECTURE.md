@@ -59,6 +59,8 @@ sequenceDiagram
   notification that continues with the app closed. On Windows the same rules run
   in Dart while the app is open.
 - Three files run at once on the local route and one on the remote route.
+- On Wi-Fi the app asks the home address for its server id when it opens, for one
+  second at most, and uses it from the first page if the id matches.
 - A dropped connection is retried and resumes where it stopped.
 - Tapping the ring cancels that one download. Work that was still being prepared
   stops too, so a cancelled title does not come back.
