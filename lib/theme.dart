@@ -36,9 +36,9 @@ ColorScheme _insertAdditionalColours(ColorScheme scheme) => scheme.copyWith(
 class FladderTheme {
   /// Labelled buttons, chips and toggles: square with slightly softened corners, never pills.
   static const buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(6)));
-  static RoundedRectangleBorder get smallShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
-  static RoundedRectangleBorder get defaultShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
-  static RoundedRectangleBorder get largeShape => RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+  static const smallShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8)));
+  static const defaultShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8)));
+  static const largeShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8)));
 
   /// Panels that lie over a page (sheets): see-through, denser where the text starts.
   static BoxDecoration panel(ColorScheme scheme, {AlignmentGeometry from = Alignment.topCenter}) => BoxDecoration(
@@ -93,7 +93,7 @@ class FladderTheme {
           color: colorScheme?.onPrimaryContainer,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         elevation: 3,
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.zero,
@@ -182,7 +182,7 @@ class FladderTheme {
             : BorderSide(color: (scheme?.onSurface ?? Colors.white).withValues(alpha: 0.35))),
         constraints: const BoxConstraints(minHeight: 44),
       ),
-      listTileTheme: ListTileThemeData(
+      listTileTheme: const ListTileThemeData(
         shape: defaultShape,
       ),
       dividerTheme: DividerThemeData(

@@ -95,7 +95,7 @@ class ProgressOverlay extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 3).copyWith(bottom: 3).add(padding),
           child: Card(
             color: Colors.transparent,
-            elevation: 3,
+            elevation: 0,
             shadowColor: Colors.transparent,
             child: LinearProgressIndicator(
               minHeight: height,

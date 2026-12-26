@@ -129,7 +129,7 @@ class _MusicDashboardScreenState extends ConsumerState<MusicDashboardScreen> {
       body: PullToRefresh(
         refreshKey: _refreshIndicatorKey,
         contextRefresh: false,
-        displacement: 80 + MediaQuery.of(context).viewPadding.top,
+        displacement: 80 + MediaQuery.viewPaddingOf(context).top,
         onRefresh: () async => await _refreshHome(),
         child: (context) => PinchPosterZoom(
           scaleDifference: (difference) => ref.read(clientSettingsProvider.notifier).addPosterSize(difference),
