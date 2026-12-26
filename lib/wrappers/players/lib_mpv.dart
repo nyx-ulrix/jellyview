@@ -189,7 +189,8 @@ class LibMPV extends BasePlayer {
       player.stream.buffering.listen((value) => setState(lastState.update(buffering: value))),
       // Every frame has a position: a few a second are enough for everything that follows it.
       player.stream.position
-          .where((value) => (value - lastState.position).abs() >= const Duration(milliseconds: 200))
+          .where((value) =>
+              value == Duration.zero || (value - lastState.position).abs() >= const Duration(milliseconds: 200))
           .listen((value) => setState(lastState.update(position: value))),
       player.stream.duration.listen((value) => setState(lastState.update(duration: value))),
       player.stream.volume.listen((value) {
