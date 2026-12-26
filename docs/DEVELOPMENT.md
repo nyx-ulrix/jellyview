@@ -77,7 +77,7 @@ key. The Windows installer is not signed.
 ### Publishing
 
 1. Raise `version` in `pubspec.yaml`, including the number after `+`.
-2. Push a tag such as `v0.0.3-beta`.
+2. Push a tag such as `v0.0.4-beta`.
    [GitHub Actions](../.github/workflows/windows-release.yml) builds the Windows
    installer and adds it to a pre-release with that name.
 3. Build the APK on the computer that holds the signing key and add it to the same
