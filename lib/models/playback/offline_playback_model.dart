@@ -35,8 +35,11 @@ class OfflinePlaybackModel extends PlaybackModel {
   final SyncedItem syncedItem;
   final List<SyncedItem> syncedQueue;
 
+  /// Kept: the downloaded item builds a new list each time it is asked, and the seek bar asks on every pointer move.
+  late final List<Chapter> _chapters = syncedItem.chapters;
+
   @override
-  List<Chapter>? get chapters => syncedItem.chapters;
+  List<Chapter>? get chapters => _chapters;
 
   @override
   Future<Duration>? startDuration() async => isAudioPlayback ? Duration.zero : item.userData.playBackPosition;

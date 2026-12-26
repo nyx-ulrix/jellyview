@@ -1,5 +1,6 @@
 package nl.jknaapen.fladder.composables.controls
 
+import Chapter
 import MediaSegment
 import MediaSegmentType
 import TVGuideModel
@@ -12,6 +13,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -419,20 +421,10 @@ internal fun RowScope.SimpleProgressBar(
 
     var internalTempPosition by remember { mutableLongStateOf(0L) }
 
-    val progress by remember(
-        scrubbingTimeLine,
-        tempPosition,
-        effectivePosition,
-        effectiveDuration
-    ) {
-        derivedStateOf {
-            if (effectiveDuration <= 0L) return@derivedStateOf 0f
-            if (scrubbingTimeLine) {
-                tempPosition.toFloat() / effectiveDuration.toFloat()
-            } else {
-                effectivePosition.toFloat() / effectiveDuration.toFloat()
-            }
-        }
+    val progress = when {
+        effectiveDuration <= 0L -> 0f
+        scrubbingTimeLine -> tempPosition.toFloat() / effectiveDuration.toFloat()
+        else -> effectivePosition.toFloat() / effectiveDuration.toFloat()
     }
 
     Box(
@@ -511,84 +503,14 @@ internal fun RowScope.SimpleProgressBar(
                     )
             )
 
-            val density = LocalDensity.current
-
-            val mediaSegments = playbackData?.segments
-            if (width > 0 && effectiveDuration.toDuration(DurationUnit.MILLISECONDS) > Duration.ZERO) {
-                mediaSegments?.forEach { segment ->
-                    val segStartMs = max(
-                        0.0,
-                        segment.start.toDuration(DurationUnit.MILLISECONDS)
-                            .toDouble(DurationUnit.MILLISECONDS)
-                    )
-                    val segEndMs = max(
-                        segStartMs,
-                        segment.end.toDuration(DurationUnit.MILLISECONDS)
-                            .toDouble(DurationUnit.MILLISECONDS)
-                    )
-                    val durMs = effectiveDuration.toDouble().coerceAtLeast(1.0)
-
-                    if (segStartMs >= durMs) return@forEach
-
-                    val startPx = (width * (segStartMs / durMs)).toFloat()
-                    val segPx =
-                        (width * ((segEndMs - segStartMs) / durMs)).toFloat().coerceAtLeast(1f)
-
-                    val segDp = with(density) { segPx.toDp() }
-                    Box(
-                        modifier = Modifier
-                            .focusable(enabled = false)
-                            .graphicsLayer {
-                                translationX = startPx
-                                translationY = 14.dp.toPx()
-                            }
-                            .width(segDp)
-                            .height(6.dp)
-                            .background(
-                                color = segment.color.copy(alpha = 0.75f),
-                                shape = RoundedCornerShape(8.dp)
-                            )
-                    )
-                }
-            }
-
-            //Generate chapter dots
-            val chapters = playbackData?.chapters ?: listOf()
-            chapters.forEach { chapter ->
-                val chapterDuration = chapter.time.toDuration(DurationUnit.SECONDS)
-                    .toDouble(DurationUnit.SECONDS)
-                val isAfterCurrentPositon = chapterDuration > effectivePosition.toDouble()
-                val segStartMs = max(
-                    0.0,
-                    chapterDuration
-                )
-
-                val durMs = effectiveDuration.toDouble().coerceAtLeast(1.0)
-                val startPx = (width * (segStartMs / durMs)).toFloat()
-
-                val animatedChapterCircleHeight by animateDpAsState(
-                    if (thumbFocused) 1.dp else 6.dp,
-                    label = "Chapter height"
-                )
-
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .padding(horizontal = 2.dp)
-                        .focusable(enabled = false)
-                        .graphicsLayer {
-                            translationX = startPx
-                        }
-                        .width(6.dp)
-                        .height(animatedChapterCircleHeight)
-                        .background(
-                            color = if (isAfterCurrentPositon) Color.White.copy(
-                                alpha = 0.25f
-                            ) else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f),
-                            shape = CircleShape
-                        )
-                )
-            }
+            SegmentAndChapterMarkers(
+                mediaSegments = playbackData?.segments,
+                chapters = playbackData?.chapters ?: emptyList(),
+                width = width,
+                effectiveDuration = effectiveDuration,
+                effectivePosition = effectivePosition,
+                thumbFocused = thumbFocused,
+            )
         }
 
         val animatedThumbHeight by animateDpAsState(
@@ -719,6 +641,93 @@ internal fun RowScope.SimpleProgressBar(
     }
 }
 
+/** Apart from the bar, so that Compose skips it while the thumb is dragged: only the position being picked changes then. */
+@Composable
+private fun BoxScope.SegmentAndChapterMarkers(
+    mediaSegments: List<MediaSegment>?,
+    chapters: List<Chapter>,
+    width: Int,
+    effectiveDuration: Long,
+    effectivePosition: Long,
+    thumbFocused: Boolean,
+) {
+    val density = LocalDensity.current
+
+    if (width > 0 && effectiveDuration.toDuration(DurationUnit.MILLISECONDS) > Duration.ZERO) {
+        mediaSegments?.forEach { segment ->
+            val segStartMs = max(
+                0.0,
+                segment.start.toDuration(DurationUnit.MILLISECONDS)
+                    .toDouble(DurationUnit.MILLISECONDS)
+            )
+            val segEndMs = max(
+                segStartMs,
+                segment.end.toDuration(DurationUnit.MILLISECONDS)
+                    .toDouble(DurationUnit.MILLISECONDS)
+            )
+            val durMs = effectiveDuration.toDouble().coerceAtLeast(1.0)
+
+            if (segStartMs >= durMs) return@forEach
+
+            val startPx = (width * (segStartMs / durMs)).toFloat()
+            val segPx =
+                (width * ((segEndMs - segStartMs) / durMs)).toFloat().coerceAtLeast(1f)
+
+            val segDp = with(density) { segPx.toDp() }
+            Box(
+                modifier = Modifier
+                    .focusable(enabled = false)
+                    .graphicsLayer {
+                        translationX = startPx
+                        translationY = 14.dp.toPx()
+                    }
+                    .width(segDp)
+                    .height(6.dp)
+                    .background(
+                        color = segment.color.copy(alpha = 0.75f),
+                        shape = RoundedCornerShape(8.dp)
+                    )
+            )
+        }
+    }
+
+    //Generate chapter dots
+    chapters.forEach { chapter ->
+        val chapterDuration = chapter.time.toDuration(DurationUnit.SECONDS)
+            .toDouble(DurationUnit.SECONDS)
+        val isAfterCurrentPositon = chapterDuration > effectivePosition.toDouble()
+        val segStartMs = max(
+            0.0,
+            chapterDuration
+        )
+
+        val durMs = effectiveDuration.toDouble().coerceAtLeast(1.0)
+        val startPx = (width * (segStartMs / durMs)).toFloat()
+
+        val animatedChapterCircleHeight by animateDpAsState(
+            if (thumbFocused) 1.dp else 6.dp,
+            label = "Chapter height"
+        )
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(horizontal = 2.dp)
+                .focusable(enabled = false)
+                .graphicsLayer {
+                    translationX = startPx
+                }
+                .width(6.dp)
+                .height(animatedChapterCircleHeight)
+                .background(
+                    color = if (isAfterCurrentPositon) Color.White.copy(
+                        alpha = 0.25f
+                    ) else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f),
+                    shape = CircleShape
+                )
+        )
+    }
+}
 
 val MediaSegment.color: Color
     get() = when (this.type) {

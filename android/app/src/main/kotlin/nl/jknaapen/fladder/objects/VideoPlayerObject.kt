@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import nl.jknaapen.fladder.VideoPlayerActivity
 import nl.jknaapen.fladder.fake.FakeHelperObjects
@@ -32,7 +33,10 @@ object VideoPlayerObject {
     val endTime = combine(position, duration) { pos, dur ->
         val nowMs = System.currentTimeMillis()
         val remainingMs = (dur - pos).coerceAtLeast(0L)
+        // Shown in whole minutes: the milliseconds differ every second, and each new text is a round trip to Flutter.
         val endMs = nowMs + remainingMs
+        endMs - endMs % 60_000L
+    }.distinctUntilChanged().map { endMs ->
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             val instant = java.time.Instant.ofEpochMilli(endMs)
             val zoneId = java.time.ZoneId.systemDefault()

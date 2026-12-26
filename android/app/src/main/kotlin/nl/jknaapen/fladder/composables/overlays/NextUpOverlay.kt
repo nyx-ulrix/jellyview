@@ -2,6 +2,7 @@ package nl.jknaapen.fladder.composables.overlays
 
 import AutoNextType
 import MediaSegmentType
+import PlayableData
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -25,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -285,11 +287,35 @@ private fun MediaInfo() {
 
 @Composable
 private fun showNextUp(): Boolean {
-    val nextType by PlayerSettingsObject.autoNextType.collectAsState(AutoNextType.OFF)
-    val durationMs by VideoPlayerObject.duration.collectAsState(0L)
-    val positionMs by VideoPlayerObject.position.collectAsState(0L)
-    val buffering by VideoPlayerObject.buffering.collectAsState(true)
+    val nextTypeState = PlayerSettingsObject.autoNextType.collectAsState(AutoNextType.OFF)
+    val durationState = VideoPlayerObject.duration.collectAsState(0L)
+    val positionState = VideoPlayerObject.position.collectAsState(0L)
+    val bufferingState = VideoPlayerObject.buffering.collectAsState(true)
 
+    val playbackDataState = VideoPlayerObject.implementation.playbackData.collectAsState()
+
+    // Read inside, so the position only redraws the overlay when the answer changes.
+    val show by remember {
+        derivedStateOf {
+            isNextUpTime(
+                nextTypeState.value,
+                durationState.value,
+                positionState.value,
+                bufferingState.value,
+                playbackDataState.value,
+            )
+        }
+    }
+    return show
+}
+
+private fun isNextUpTime(
+    nextType: AutoNextType,
+    durationMs: Long,
+    positionMs: Long,
+    buffering: Boolean,
+    playbackData: PlayableData?,
+): Boolean {
     val videoDuration = durationMs.toDuration(DurationUnit.MILLISECONDS)
     val videoPosition = positionMs.toDuration(DurationUnit.MILLISECONDS)
 
@@ -297,7 +323,6 @@ private fun showNextUp(): Boolean {
         return false
     }
 
-    val playbackData by VideoPlayerObject.implementation.playbackData.collectAsState()
     val credits =
         (playbackData?.segments ?: listOf()).firstOrNull { it.type == MediaSegmentType.OUTRO }
 

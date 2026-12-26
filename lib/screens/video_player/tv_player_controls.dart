@@ -30,6 +30,7 @@ import 'package:fladder/screens/video_player/components/video_player_seek_indica
 import 'package:fladder/screens/video_player/components/video_player_volume_indicator.dart';
 import 'package:fladder/screens/video_player/components/video_progress_bar.dart';
 import 'package:fladder/screens/video_player/components/video_volume_slider.dart';
+import 'package:fladder/screens/video_player/video_shortcuts.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/input_handler.dart';
@@ -81,7 +82,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
       onPointerSignal: setVolume,
       child: InputHandler(
         autoFocus: true,
-        keyMap: ref.watch(videoPlayerSettingsProvider.select((value) => value.currentShortcuts)),
+        keyMap: videoShortcuts(ref),
         keyMapResult: _onKey,
         child: PopScope(
           canPop: false,
@@ -226,7 +227,8 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
 
   Widget bottomButtons(BuildContext context) {
     return Consumer(builder: (context, ref, child) {
-      final mediaPlayback = ref.watch(mediaPlaybackProvider);
+      // Buffering too: the previous and next buttons read it when they are built.
+      final (playing, _) = ref.watch(mediaPlaybackProvider.select((value) => (value.playing, value.buffering)));
       final bitRateOptions = ref.watch(playBackModel.select((value) => value?.bitRateOptions));
       final isTvModel = ref.watch(playBackModel.select((value) => value.runtimeType == TvPlaybackModel));
       return Container(
@@ -251,7 +253,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: progressBar(mediaPlayback),
+                child: Consumer(builder: (context, ref, child) => progressBar(ref.watch(mediaPlaybackProvider))),
               ),
               const SizedBox(height: 8),
               Row(
@@ -284,7 +286,7 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
                       ref.read(videoPlayerProvider).playOrPause();
                     },
                     icon: AppIcon(
-                      mediaPlayback.playing ? AppGlyph.pause : AppGlyph.play,
+                      playing ? AppGlyph.pause : AppGlyph.play,
                     ),
                   ),
                   if (!isTvModel) ...[

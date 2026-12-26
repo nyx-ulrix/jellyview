@@ -54,6 +54,8 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
   ItemBaseModel? lastItem;
   bool _showLyricsPanel = false;
   Timer? _lyricsPositionTimer;
+  Duration? _lyricsPosition;
+  AudioLyricsState? _lyricsSeen;
 
   Color? dominantColor;
 
@@ -79,6 +81,11 @@ class _AudioPlayerFullScreenState extends ConsumerState<AudioPlayerFullScreen> {
       (_) {
         final position = ref.read(videoPlayerProvider).lastState?.position;
         if (position != null) {
+          // Paused: nothing moved since the last look, so the lines need not be built and searched again.
+          final lyrics = ref.read(audioLyricsProvider);
+          if (position == _lyricsPosition && identical(lyrics, _lyricsSeen)) return;
+          _lyricsPosition = position;
+          _lyricsSeen = lyrics;
           ref.read(audioLyricsProvider.notifier).updatePosition(position);
         }
       },

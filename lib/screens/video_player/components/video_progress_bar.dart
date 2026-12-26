@@ -43,6 +43,16 @@ class VideoProgressBar extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _ChapterProgressSliderState();
 }
 
+typedef _MarkerInputs = ({
+  MediaSegmentsModel? segments,
+  List<Chapter> chapters,
+  Duration position,
+  Duration duration,
+  BoxConstraints constraints,
+  double sliderHeight,
+  ColorScheme colors,
+});
+
 class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   bool onHoverStart = false;
   bool onDragStart = false;
@@ -67,15 +77,24 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Chapter> chapters = ref.read(playBackModel.select((value) => value?.chapters ?? []));
+    final List<Chapter> chapters = ref.read(playBackModel)?.chapters ?? const [];
     final isVisible = (onDragStart ? true : onHoverStart);
     final player = ref.watch(videoPlayerProvider);
     final position = onDragStart ? currentDuration : widget.position;
-    final MediaSegmentsModel? mediaSegments = ref.read(playBackModel.select((value) => value?.mediaSegments));
+    final MediaSegmentsModel? mediaSegments = ref.read(playBackModel)?.mediaSegments;
     final relativeFraction = position.inMilliseconds / widget.duration.inMilliseconds;
     return LayoutBuilder(
       builder: (context, constraints) {
         final sliderHeight = SliderTheme.of(context).trackHeight ?? (constraints.maxHeight / 3);
+        final (segmentMarkers, chapterMarkers) = _markersFor((
+          segments: mediaSegments,
+          chapters: widget.buffering ? const [] : chapters,
+          position: widget.position,
+          duration: widget.duration,
+          constraints: constraints,
+          sliderHeight: sliderHeight,
+          colors: Theme.of(context).colorScheme,
+        ));
         final bufferWidth = calculateFractionWidth(constraints, widget.buffer);
         final bufferFraction = relativeFraction / (bufferWidth / constraints.maxWidth);
         // Until the length is known, any tap would mean 0:00 and lose the place to resume from.
@@ -164,22 +183,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      ...?mediaSegments?.segments.map(
-                        (segment) => Positioned(
-                          left: calculateStartOffset(constraints, segment.start),
-                          right: calculateRightOffset(constraints, segment.end),
-                          bottom: 0,
-                          child: Container(
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: segment.type.color,
-                              borderRadius: BorderRadius.circular(
-                                100,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      ...segmentMarkers,
                       if (!widget.buffering) ...{
                         //VideoBufferBar
                         Positioned(
@@ -208,32 +212,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                             ),
                           ),
                         ),
-                      if (chapters.isNotEmpty && !widget.buffering) ...{
-                        ...chapters.map(
-                          (chapter) {
-                            final offset = constraints.maxWidth /
-                                (widget.duration.inMilliseconds / chapter.startPosition.inMilliseconds)
-                                    .clamp(1, constraints.maxWidth);
-                            final activePosition = chapter.startPosition < widget.position;
-                            if (chapter.startPosition.inSeconds == 0) return null;
-                            return Positioned(
-                              left: offset,
-                              child: IgnorePointer(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: activePosition
-                                        ? Theme.of(context).colorScheme.onPrimary
-                                        : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-                                  ),
-                                  height: constraints.maxHeight,
-                                  width: sliderHeight - (activePosition ? 2 : 4),
-                                ),
-                              ),
-                            );
-                          },
-                        ).nonNulls,
-                      },
+                      ...chapterMarkers,
                     ],
                   ),
                 ),
@@ -270,6 +249,66 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
               ],
             ));
       },
+    );
+  }
+
+  _MarkerInputs? _markerInputs;
+  (List<Widget>, List<Widget>) _markers = const ([], []);
+
+  /// The segments and chapter dots. They don't depend on the pointer, so while it moves the same widgets are given
+  /// again and Flutter skips them.
+  (List<Widget>, List<Widget>) _markersFor(_MarkerInputs inputs) {
+    if (inputs == _markerInputs) return _markers;
+    _markerInputs = inputs;
+    final constraints = inputs.constraints;
+    final passed = inputs.colors.onPrimary;
+    final ahead = inputs.colors.onSurface.withValues(alpha: 0.5);
+    return _markers = (
+      [
+        for (final segment in inputs.segments?.segments ?? const <MediaSegment>[])
+          Positioned(
+            left: calculateStartOffset(constraints, segment.start),
+            right: calculateRightOffset(constraints, segment.end),
+            bottom: 0,
+            child: Container(
+              height: 6,
+              decoration: BoxDecoration(
+                color: segment.type.color,
+                borderRadius: BorderRadius.circular(
+                  100,
+                ),
+              ),
+            ),
+          ),
+      ],
+      [
+        for (final chapter in inputs.chapters)
+          if (chapter.startPosition.inSeconds != 0)
+            _chapterMarker(
+              constraints,
+              chapter.startPosition,
+              inputs.sliderHeight,
+              chapter.startPosition < inputs.position ? passed : null,
+              ahead,
+            ),
+      ],
+    );
+  }
+
+  Widget _chapterMarker(BoxConstraints constraints, Duration start, double sliderHeight, Color? passed, Color ahead) {
+    return Positioned(
+      left:
+          constraints.maxWidth / (widget.duration.inMilliseconds / start.inMilliseconds).clamp(1, constraints.maxWidth),
+      child: IgnorePointer(
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: passed ?? ahead,
+          ),
+          height: constraints.maxHeight,
+          width: sliderHeight - (passed != null ? 2 : 4),
+        ),
+      ),
     );
   }
 

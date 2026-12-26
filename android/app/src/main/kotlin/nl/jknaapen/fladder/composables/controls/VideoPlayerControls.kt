@@ -423,7 +423,7 @@ fun PlaybackButtons(
     bottomControlFocusRequester: FocusRequester,
     onPause: () -> Unit,
 ) {
-    val state by VideoPlayerObject.videoPlayerState.collectAsState(null)
+    val isPlaying by VideoPlayerObject.playing.collectAsState(false)
 
     val forwardSpeed by PlayerSettingsObject.forwardSpeed.collectAsState(30.seconds)
     val backwardSpeed by PlayerSettingsObject.backwardSpeed.collectAsState(15.seconds)
@@ -431,8 +431,6 @@ fun PlaybackButtons(
     val playbackData by VideoPlayerObject.implementation.playbackData.collectAsState(null)
     val nextVideo = playbackData?.nextVideo
     val previousVideo = playbackData?.previousVideo
-
-    val isPlaying = state?.playing ?: false
 
     val isTVMode by VideoPlayerObject.implementation.isTVMode.collectAsState(false)
 
