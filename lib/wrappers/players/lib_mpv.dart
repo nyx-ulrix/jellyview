@@ -34,8 +34,6 @@ class LibMPV extends BasePlayer {
   /// True when the current subtitle is plain text drawn by the Flutter overlay (so it can move above
   /// the controls and use the user's styling) instead of being burned in by libass.
   final ValueNotifier<bool> _overlayText = ValueNotifier(false);
-  bool _displaySync = false;
-  AppLifecycleListener? _lifecycle;
 
   /// Bitmap subs (DVD/PGS/DVB) jump to the top of the frame under sub-pos, so they are never lifted.
   final ValueNotifier<bool> _bitmapSub = ValueNotifier(false);
@@ -106,6 +104,10 @@ class LibMPV extends BasePlayer {
         _player!,
         configuration: VideoControllerConfiguration(
           enableHardwareAcceleration: settings.hardwareAccel,
+          // Frames stay on the graphics chip; the default copies each one through the processor first.
+          hwdec: defaultTargetPlatform == TargetPlatform.android && settings.hardwareAccel
+              ? 'mediacodec,mediacodec-copy'
+              : null,
         ),
       );
       _setupPlayerStreams(_player!);
@@ -150,8 +152,6 @@ class LibMPV extends BasePlayer {
 
   @override
   Future<void> dispose() async {
-    _lifecycle?.dispose();
-    _lifecycle = null;
     unawaited(_audioSession?.setActive(false));
     _fadeTimer?.cancel();
     _fadeTimer = null;
@@ -187,7 +187,10 @@ class LibMPV extends BasePlayer {
         setState(lastState.update(playing: value));
       }),
       player.stream.buffering.listen((value) => setState(lastState.update(buffering: value))),
-      player.stream.position.listen((value) => setState(lastState.update(position: value))),
+      // Every frame has a position: a few a second are enough for everything that follows it.
+      player.stream.position
+          .where((value) => (value - lastState.position).abs() >= const Duration(milliseconds: 200))
+          .listen((value) => setState(lastState.update(position: value))),
       player.stream.duration.listen((value) => setState(lastState.update(duration: value))),
       player.stream.volume.listen((value) {
         setState(lastState.update(volume: value));
@@ -298,28 +301,6 @@ class LibMPV extends BasePlayer {
     // Per-episode reset: sub-delay is a player property but the UI offset resets per video.
     _subtitleOffset = Duration.zero;
     await native.setProperty('sub-delay', '0');
-
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      // mpv can't see the vsync behind Flutter's texture, so it timed frames off the audio clock and they
-      // landed on uneven vsyncs (judder). Sync to the display, re-read per video since the panel can change
-      // rate; fall back to audio timing when the rate is unknown.
-      final view = WidgetsBinding.instance.platformDispatcher.views.firstOrNull;
-      final refresh = view?.display.refreshRate ?? 0;
-      _displaySync = refresh >= 30;
-      _lifecycle ??= AppLifecycleListener(onStateChange: (state) {
-        // Display sync blocks on a surface nobody presents (screen off/background): use audio timing there.
-        final p = _player?.platform;
-        if (p is! mpv.NativePlayer) return;
-        (p as dynamic).setProperty(
-            'video-sync', state == AppLifecycleState.resumed && _displaySync ? 'display-resample' : 'audio');
-      });
-      if (_displaySync) {
-        await native.setProperty('override-display-fps', refresh.toStringAsFixed(2));
-        await native.setProperty('video-sync', 'display-resample');
-      } else {
-        await native.setProperty('video-sync', 'audio');
-      }
-    }
   }
 
   @override
