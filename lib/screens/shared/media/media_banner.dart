@@ -40,8 +40,10 @@ class _MediaBannerState extends ConsumerState<MediaBanner> {
   double slidePosition = 1;
 
   late final RestartableTimer timer = RestartableTimer(const Duration(seconds: 8), () {
-    // Covered by another page or the player: don't crossfade where nobody can see it.
-    TickerMode.getValuesNotifier(context).value.enabled ? nextSlide() : timer.reset();
+    // Covered by another page or the player, or scrolled away: don't crossfade where nobody can see it.
+    final scroll = Scrollable.maybeOf(context)?.position;
+    final gone = scroll != null && scroll.hasPixels && scroll.pixels >= widget.maxHeight;
+    TickerMode.getValuesNotifier(context).value.enabled && !gone ? nextSlide() : timer.reset();
   });
 
   @override

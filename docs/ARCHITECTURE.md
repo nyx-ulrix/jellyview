@@ -83,7 +83,8 @@ A lock prevents two runs at once.
 | Audio boost | mpv's volume is cubic, so the boost is applied as a cube root. mpv's limit is raised to 300 |
 | Buffering | For HTTP streams, mpv pauses when the buffer is empty and waits for four seconds of video. Local files never pause |
 | Scaling | On mobile, mpv uses bilinear scaling and skips dithering and other costly steps |
-| Frame timing | On Android, mpv follows the display's refresh rate, and returns to audio timing in the background |
+| Frame timing | On Android, mpv follows the sound and draws each film frame once, not once per screen refresh |
+| Decoding | On Android, decoded frames stay on the graphics chip. mpv falls back to copying them, then to the processor, when the format has no hardware decoder |
 | Text subtitles | Drawn by Flutter, so they follow the user's style and move above the controls. Bitmap subtitles stay where they are |
 | Next episode | Starts as soon as an episode ends |
 | Intros, recaps, credits | Skipped after a 5 second countdown; touching the screen cancels it |
