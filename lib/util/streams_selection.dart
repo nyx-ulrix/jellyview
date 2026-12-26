@@ -94,30 +94,6 @@ Set<String> languageKeywords(String preference) {
   return _languageAliases.firstWhere((a) => a.contains(p), orElse: () => [p]).toSet();
 }
 
-/// Picks the best subtitle whose language / title contains a keyword for [preference].
-/// Prefers full subtitles over "forced"/"signs" tracks. Returns null if none match.
-int? subtitleIndexByKeyword(List<AudioAndSubStreamModel> subs, String? preference) {
-  if (preference == null || preference.trim().isEmpty) return null;
-  final keys = languageKeywords(preference);
-  int? best;
-  var bestScore = 0;
-  for (final s in subs) {
-    if (s.index == -1) continue;
-    final tokens = '${s.language} ${s.name} ${s.displayTitle}'.toLowerCase().split(_notLetters).toSet();
-    // Two-letter codes only count in the language tag ("hi" in "English (HI)" is not Hindi).
-    final language = s.language.toLowerCase().trim();
-    final matches = keys.any((k) => k.length > 2 ? tokens.contains(k) : k == language);
-    if (!matches) continue;
-    final partial = tokens.contains('forced') || tokens.contains('signs') || tokens.contains('songs');
-    final score = partial ? 1 : 2;
-    if (score > bestScore) {
-      best = s.index;
-      bestScore = score;
-    }
-  }
-  return best;
-}
-
 /// An audio or subtitle track the user picked, saved so the rest of the show can follow it.
 class TrackChoice {
   final String language;
@@ -170,3 +146,53 @@ int? trackIndexForChoice(TrackChoice? choice, List<AudioAndSubStreamModel>? stre
   }
   return best;
 }
+
+// ---------------------------------------------------------------- what the subtitle menus show
+// Only English is used here, so every subtitle menu lists one track, named just "English": the best full English
+// subtitle (a separate file first, as the server checks those are complete; then text over picture tracks; then
+// regular over SDH/hearing-impaired). Forced/signs-only and commentary tracks are left out, and so is every other
+// language. A track with no language tag is shown (as "Unknown") only when a video has no English at all.
+// The full list stays in the models: the players match tracks to the video file by position, so only menus filter.
+
+Set<String> _subTokens(SubStreamModel s) =>
+    '${s.language} ${s.name} ${s.displayTitle}'.toLowerCase().split(_notLetters).toSet();
+
+bool _subUntagged(SubStreamModel s) =>
+    const {'', 'unknown', 'und', 'undefined', 'zxx'}.contains(s.language.toLowerCase().trim());
+
+bool isEnglishSub(SubStreamModel s) {
+  final l = s.language.toLowerCase().trim();
+  return l == 'eng' || l == 'en' || l == 'english' || (_subUntagged(s) && _subTokens(s).contains('english'));
+}
+
+bool _subPartial(SubStreamModel s) {
+  final t = _subTokens(s);
+  return s.isForced || t.contains('forced') || t.contains('signs') || t.contains('songs') || t.contains('commentary');
+}
+
+int _subScore(SubStreamModel s) {
+  final t = _subTokens(s);
+  final hi = s.isHearingImpaired || t.contains('sdh') || t.contains('cc') || t.contains('hearing') || t.contains('hi');
+  const text = {'subrip', 'srt', 'ass', 'ssa', 'webvtt', 'vtt', 'mov_text', 'text', 'ttml'};
+  return (s.isExternal ? 4 : 0) + (text.contains(s.codec.toLowerCase()) ? 2 : 0) + (hi ? 0 : 1);
+}
+
+/// The subtitles a menu lists (without "Off"): the one English track, or untagged tracks when there is no English.
+List<SubStreamModel> shownSubtitles(Iterable<SubStreamModel>? subs) {
+  final real = (subs ?? const <SubStreamModel>[]).where((s) => s.index != -1).toList();
+  final english = real.where(isEnglishSub).toList();
+  final full = english.where((s) => !_subPartial(s)).toList();
+  final pool = full.isNotEmpty ? full : english;
+  if (pool.isNotEmpty) {
+    return [pool.reduce((a, b) => _subScore(b) > _subScore(a) ? b : a)];
+  }
+  return real.where(_subUntagged).toList();
+}
+
+/// A subtitle's name in menus. A hidden track can still be the server's default, so it keeps its own title.
+String subtitleName(SubStreamModel s, String off) => switch (s) {
+      _ when s.index == -1 => off,
+      _ when isEnglishSub(s) => 'English',
+      _ when _subUntagged(s) => 'Unknown',
+      _ => s.displayTitle,
+    };

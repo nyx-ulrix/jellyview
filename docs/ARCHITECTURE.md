@@ -92,10 +92,10 @@ A lock prevents two runs at once.
 | Intros, recaps, credits | Skipped after a 5 second countdown; touching the screen cancels it |
 | Seek bar preview | `FrameGrabber` runs a second, silent mpv player that reads one small frame at a time. The server's own trickplay images are used when it has them |
 
-`subtitleIndexByKeyword` picks a subtitle track. It groups the names of 17
-languages, prefers full tracks over "forced" or "signs" tracks, and accepts
-two-letter codes only from the language tag. "English (HI)" is therefore not
-mistaken for Hindi.
+`shownSubtitles` picks the one English track the menus list: a separate file first,
+then text over bitmap tracks, then regular over hearing-impaired ones. Forced and
+signs-only tracks count only when there is no full one. The models keep every
+track, because the players match tracks to the video file by position.
 
 ## Settings sync
 

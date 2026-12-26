@@ -25,6 +25,8 @@ import 'package:fladder/screens/video_player/components/video_subtitle_controls.
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/device_orientation_extension.dart';
 import 'package:fladder/util/list_padding.dart';
+import 'package:fladder/util/streams_selection.dart';
+import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/map_bool_helper.dart';
 import 'package:fladder/util/refresh_state.dart';
@@ -469,16 +471,17 @@ Future<void> showSubSelection(BuildContext context) {
                       icon: const Icon(Icons.display_settings_rounded))
               ],
             ),
-            children: playbackModel?.subStreams?.mapIndexed(
+            // Only the English track is listed (see shownSubtitles), named just "English".
+            children: (playbackModel?.subStreams == null
+                    ? null
+                    : <SubStreamModel>[SubStreamModel.no(), ...shownSubtitles(playbackModel!.subStreams)])
+                ?.mapIndexed(
               (index, subModel) {
-                final selected = playbackModel.mediaStreams?.defaultSubStreamIndex == subModel.index;
+                final selected = playbackModel!.mediaStreams?.defaultSubStreamIndex == subModel.index;
                 return ListTile(
                   title: Text(subModel.label(context)),
                   tileColor: selected ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3) : null,
                   trailing: selected ? const Icon(Icons.check_rounded) : null,
-                  subtitle: subModel.language.isNotEmpty
-                      ? Opacity(opacity: 0.6, child: Text(subModel.language.capitalize()))
-                      : null,
                   onTap: () async {
                     final newModel = await playbackModel.setSubtitle(subModel, player);
                     ref.read(playBackModel.notifier).update((state) => newModel);

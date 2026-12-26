@@ -41,12 +41,12 @@ before its 0.12.0 release.
 | Look | Pink and green on near-black (a light theme too), icon-only navigation, a hero banner (Liked, Next up or Continue watching) and 16:9 rows | [`home_banner_widget.dart`](lib/screens/dashboard/home_banner_widget.dart), [`client_settings_model.dart`](lib/models/settings/client_settings_model.dart) |
 | Customize page | Theme, poster size and subtitle style with a live preview | [`customize_page.dart`](lib/screens/settings/customize_page.dart) |
 | Next episode and skipping | The next episode starts as soon as one ends. Intros, recaps and credits skip themselves after 5 seconds unless you touch the screen | [`video_player_controls.dart`](lib/screens/video_player/video_player_controls.dart) |
-| Language per show | The audio or subtitle language picked in one episode is used for the rest of the show, on every device | [`show_tracks_provider.dart`](lib/providers/show_tracks_provider.dart) |
+| Language per show | The audio language picked in one episode, and subtitles on or off, are used for the rest of the show, on every device | [`show_tracks_provider.dart`](lib/providers/show_tracks_provider.dart) |
 | Seek bar preview | Shows the picture at that point while you hover or drag | [`frame_grabber.dart`](lib/util/frame_grabber.dart) |
 | Mini viewer | Back shrinks the video to a small player inside the app. On Windows it can float over other windows, see-through if you like | [`mini_viewer_controls.dart`](lib/screens/video_player/components/mini_viewer_controls.dart) |
 | Related | Films of the same series come first, oldest first | [`related_titles.dart`](lib/util/related_titles.dart) |
 | Player gestures | Swipe across the screen to seek. Fladder's hold for 2x speed is now on by default | [`video_player_controls.dart`](lib/screens/video_player/video_player_controls.dart) |
-| Sound and subtitles | Audio boost, and subtitles picked by keyword ("eng", "English") | [`media_control_wrapper.dart`](lib/wrappers/media_control_wrapper.dart), [`streams_selection.dart`](lib/util/streams_selection.dart) |
+| Sound and subtitles | Audio boost, and one English subtitle track picked from all the video has | [`media_control_wrapper.dart`](lib/wrappers/media_control_wrapper.dart), [`streams_selection.dart`](lib/util/streams_selection.dart) |
 | Smoother streams | Pauses and rebuffers when the connection drops, instead of stuttering | [`lib_mpv.dart`](lib/wrappers/players/lib_mpv.dart) |
 | Downloads | Choice of quality, resuming after a drop, downloading with the app closed (Android), one notification, a progress ring on each button that also cancels | [`media_downloads.dart`](lib/providers/sync/media_downloads.dart), [`episode_download_button.dart`](lib/screens/shared/media/episode_download_button.dart) |
 | Automatic downloads | Optionally deletes watched episodes and fetches the next ones | [`auto_sync_provider.dart`](lib/providers/sync/auto_sync_provider.dart) |
@@ -205,6 +205,7 @@ ios/ linux/ macos/ web/   Platform folders inherited from Fladder
 - The Get tab needs a separate dashboard server that is not part of this
   repository.
 - Some new screens are in English only.
+- Subtitle menus list only an English track; other subtitle languages are hidden.
 
 ## Credits
 

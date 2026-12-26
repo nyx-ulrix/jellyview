@@ -16,6 +16,7 @@ import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/list_padding.dart';
+import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/position_provider.dart';
 import 'package:fladder/widgets/shared/ensure_visible.dart';
@@ -173,10 +174,10 @@ class OverviewHeader extends ConsumerWidget {
               ),
             ],
           ),
-          itemBuilder: (context) => [SubStreamModel.no(), ...mediaStreamHelper!.mediaStream.subStreams]
+          itemBuilder: (context) => [SubStreamModel.no(), ...shownSubtitles(mediaStreamHelper!.mediaStream.subStreams)]
               .mapIndexed((index, e) => ItemActionButton(
                     selected: mediaStreamHelper!.mediaStream.currentSubStream == e,
-                    label: Text(e.displayTitle),
+                    label: Text(e.label(context)),
                     action: () {
                       final newItem = mediaStreamHelper!.mediaStream.copyWith(
                         defaultSubStreamIndex: e.index,

@@ -13,25 +13,58 @@ AudioAndSubStreamModel sub(int index, String language, String title) => AudioAnd
       language: language,
     );
 
+SubStreamModel full(int index, String language, String title,
+        {String codec = 'srt', bool external = false, bool forced = false, bool hearing = false}) =>
+    SubStreamModel(
+      name: title,
+      id: '$index',
+      title: title,
+      displayTitle: title,
+      language: language,
+      codec: codec,
+      isDefault: false,
+      isExternal: external,
+      index: index,
+      isForced: forced,
+      isHearingImpaired: hearing,
+    );
+
 void main() {
-  test('eng / ENG / English / en all match an "eng" preference', () {
-    for (final s in [sub(3, 'eng', 'Track'), sub(3, 'ENG', 'Track'), sub(3, 'und', 'English'), sub(3, 'en', 'x')]) {
-      expect(subtitleIndexByKeyword([sub(1, 'jpn', 'Japanese'), s], 'eng'), 3);
-    }
-  });
+  group('the subtitle menus list one English track', () {
+    List<int> shown(List<SubStreamModel> subs) =>
+        shownSubtitles([SubStreamModel.no(), ...subs]).map((s) => s.index).toList();
 
-  test('prefers full subtitles over forced, and English preference phrased as a word', () {
-    final subs = [sub(1, 'eng', 'English (Forced)'), sub(2, 'eng', 'English SDH'), sub(4, 'spa', 'Spanish')];
-    expect(subtitleIndexByKeyword(subs, 'English'), 2);
-  });
+    test('a full one over forced, regular over SDH, text over pictures, a file first', () {
+      final forced = full(1, 'eng', 'Track', forced: true);
+      final sdh = full(2, 'eng', 'English SDH');
+      final regular = full(3, 'eng', 'English');
+      final pictures = full(4, 'eng', 'English', codec: 'pgssub');
+      expect(shown([forced, full(9, 'ger', 'German')]), [1]);
+      expect(shown([forced, pictures]), [4]);
+      expect(shown([forced, pictures, sdh]), [2]);
+      expect(shown([forced, pictures, sdh, regular]), [3]);
+      expect(shown([regular, full(5, 'eng', 'English SDH', external: true)]), [5]);
+    });
 
-  test('no match / no preference returns null', () {
-    expect(subtitleIndexByKeyword([sub(1, 'jpn', 'Japanese')], 'eng'), isNull);
-    expect(subtitleIndexByKeyword([sub(1, 'eng', 'English')], ''), isNull);
-    // "english" must not match a word that merely contains "en" (e.g. "Kitchen").
-    expect(subtitleIndexByKeyword([sub(1, 'und', 'Kitchen commentary')], 'eng'), isNull);
-    // Two-letter codes only match the language tag: "English (HI)" is not Hindi.
-    expect(subtitleIndexByKeyword([sub(1, 'eng', 'English (HI)')], 'hin'), isNull);
+    test('untagged tracks only without English; nothing for other languages', () {
+      expect(shown([full(1, 'und', 'Track'), full(2, 'eng', 'English')]), [2]);
+      expect(shown([full(1, 'und', 'Track'), full(2, 'ger', 'German')]), [1]);
+      expect(shown([full(2, 'ger', 'German')]), isEmpty);
+      expect(shownSubtitles(null), isEmpty);
+    });
+
+    test('a language picked earlier in the show never turns on a hidden track', () {
+      final subs = [full(1, 'ger', 'German'), full(2, 'eng', 'English')];
+      expect(trackIndexForChoice(TrackChoice.of(subs[0]), shownSubtitles(subs)), isNull);
+      expect(trackIndexForChoice(TrackChoice.of(subs[1]), shownSubtitles(subs)), 2);
+    });
+
+    test('names', () {
+      expect(subtitleName(SubStreamModel.no(), 'Off'), 'Off');
+      expect(subtitleName(full(1, 'eng', 'English - SRT - Default'), 'Off'), 'English');
+      expect(subtitleName(full(1, 'und', 'Track'), 'Off'), 'Unknown');
+      expect(subtitleName(full(1, 'ger', 'German'), 'Off'), 'German');
+    });
   });
 
   group('a track picked in one episode carries over to the next', () {

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/screens/details_screens/components/label_title_item.dart';
 import 'package:fladder/util/localization_helper.dart';
+import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/widgets/shared/enum_selection.dart';
 import 'package:fladder/widgets/shared/item_actions.dart';
 
@@ -83,14 +84,14 @@ class MediaStreamInformation extends ConsumerWidget {
         if (mediaStream.subStreams.isNotEmpty)
           _StreamOptionSelect(
             label: Text(context.localized.subtitles),
-            current: mediaStream.currentSubStream?.displayTitle ?? "",
-            itemBuilder: (context) => [SubStreamModel.no(), ...mediaStream.subStreams]
+            current: mediaStream.currentSubStream?.label(context) ?? "",
+            itemBuilder: (context) => [SubStreamModel.no(), ...shownSubtitles(mediaStream.subStreams)]
                 .map(
                   (e) => ItemActionButton(
                     selected: mediaStream.currentSubStream?.index == e.index,
                     label: textWidget(
                       context,
-                      label: e.displayTitle,
+                      label: e.label(context),
                     ),
                     action: () => onSubIndexChanged?.call(e.index),
                   ),

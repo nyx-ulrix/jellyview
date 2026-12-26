@@ -25,15 +25,16 @@ The next episode starts by itself. Intros, recaps and credits skip themselves
 after 5 seconds; touch the screen to keep watching. Hover over or drag the seek bar
 to see the picture at that point.
 
-Pick another audio or subtitle language in one episode and the rest of the show
-uses it, on all your devices.
+Pick another audio language, or turn subtitles off, in one episode and the rest of
+the show follows, on all your devices.
 
 Each gesture can be turned off in the player settings. Audio boost is there too.
 Subtitle delay is in the player's subtitle controls and changes in steps of
 250 ms.
 
-**Subtitles.** Set a preferred language, such as "eng" or "English". JellyView
-picks the matching track and avoids "forced" ones when a full track exists.
+**Subtitles.** The menu lists only Off and one track named "English": the best full
+English one the video has. Tracks in other languages are hidden. If a video has no
+English subtitles, tracks without a language tag are listed as "Unknown".
 
 ## Download
 

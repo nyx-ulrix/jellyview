@@ -64,6 +64,9 @@ fun SubtitlePicker(
             subTitles.forEachIndexed { index, serverSub ->
                 val isOffTrack = index == 0
                 val selected = serverSub.index == selectedIndex.toLong()
+                // Tracks the app hides (only English is shown) arrive with an empty name. They stay in the list,
+                // because a track's position is what matches it to the player's own tracks, but get no button.
+                if (!isOffTrack && serverSub.name.isBlank()) return@forEachIndexed
 
                 item {
                     TrackButton(

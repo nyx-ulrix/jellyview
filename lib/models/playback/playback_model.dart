@@ -265,7 +265,7 @@ class PlaybackModelHelper {
       syncedQueue: children,
       mediaStreams: streams?.copyWith(
         defaultAudioStreamIndex: trackIndexForChoice(showTracks.audio, streams.audioStreams),
-        defaultSubStreamIndex: trackIndexForChoice(showTracks.subtitle, syncedItem.subtitles),
+        defaultSubStreamIndex: trackIndexForChoice(showTracks.subtitle, shownSubtitles(syncedItem.subtitles)),
       ),
     );
   }
@@ -443,11 +443,13 @@ class PlaybackModelHelper {
               newStreamModel?.audioStreams,
               newStreamModel?.defaultAudioStreamIndex);
 
-      final subStreamIndex = trackIndexForChoice(showTracks.subtitle, newStreamModel?.subStreams) ??
+      // Only the track the menus show, never a hidden one.
+      final shownSubs = newStreamModel == null ? null : shownSubtitles(newStreamModel.subStreams);
+      final subStreamIndex = trackIndexForChoice(showTracks.subtitle, shownSubs) ??
           selectSubStream(
               ref.read(userProvider.select((value) => value?.userConfiguration?.rememberSubtitleSelections ?? true)),
               oldModel?.mediaStreams?.currentSubStream,
-              newStreamModel?.subStreams,
+              shownSubs,
               newStreamModel?.defaultSubStreamIndex);
 
 //Native player does not allow for loading external subtitles with transcoding
@@ -626,7 +628,9 @@ class PlaybackModelHelper {
     final subIndex = selectSubStream(
         ref.read(userProvider.select((value) => value?.userConfiguration?.rememberSubtitleSelections ?? true)),
         playbackModel.mediaStreams?.currentSubStream,
-        playbackModel.subStreams,
+        playbackModel.subStreams == null
+            ? null
+            : shownSubtitles(playbackModel.subStreams), // only the shown English track
         playbackModel.mediaStreams?.defaultSubStreamIndex);
 
     Response<PlaybackInfoResponse> response = await api.itemsItemIdPlaybackInfoPost(

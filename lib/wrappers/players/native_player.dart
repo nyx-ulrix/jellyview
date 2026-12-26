@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import 'package:fladder/models/items/media_streams_model.dart';
+import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/models/playback/direct_playback_model.dart';
 import 'package:fladder/models/playback/offline_playback_model.dart';
 import 'package:fladder/models/playback/playback_model.dart';
@@ -146,6 +147,7 @@ class NativePlayer extends BasePlayer implements VideoPlayerListenerCallback {
       _ => model.item.toSimpleItem(context),
     };
 
+    final shown = shownSubtitles(model.subStreams);
     final playableData = PlayableData(
       currentItem: nativeCurrentItem,
       startPosition: startPosition.inMilliseconds,
@@ -166,10 +168,12 @@ class NativePlayer extends BasePlayer implements VideoPlayerListenerCallback {
               .toList() ??
           [],
       defaultSubtrack: model.mediaStreams?.defaultSubStreamIndex ?? 1,
+      // Every track is passed (the native picker matches them to the file's tracks by position); the ones the menus
+      // hide (see shownSubtitles) get an empty name, which the native picker skips. "Off" (index -1) keeps its name.
       subtitleTracks: model.subStreams
               ?.map(
                 (sub) => SubtitleTrack(
-                  name: sub.displayTitle,
+                  name: sub.index == -1 || shown.contains(sub) ? subtitleName(sub, sub.displayTitle) : '',
                   languageCode: sub.language,
                   codec: sub.codec,
                   index: sub.index,

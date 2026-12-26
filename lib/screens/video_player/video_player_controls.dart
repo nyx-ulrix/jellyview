@@ -46,6 +46,7 @@ import 'package:fladder/util/auto_skip_countdown.dart';
 import 'package:fladder/util/duration_extensions.dart';
 import 'package:fladder/util/input_handler.dart';
 import 'package:fladder/util/list_padding.dart';
+import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/util/localization_helper.dart';
 import 'package:fladder/util/string_extensions.dart';
 import 'package:fladder/widgets/full_screen_helpers/full_screen_wrapper.dart';
@@ -1187,7 +1188,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     if (subStreams == null || subStreams.isEmpty) return;
 
     // Filter out the "off" track (index == -1)
-    final availableSubtitles = subStreams.where((s) => s.index != -1).toList();
+    final availableSubtitles = shownSubtitles(subStreams);
     if (availableSubtitles.isEmpty) return;
 
     final currentIndex = playbackModel?.mediaStreams?.defaultSubStreamIndex ?? -1;
