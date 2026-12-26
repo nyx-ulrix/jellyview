@@ -127,7 +127,7 @@ class LibMPV extends BasePlayer {
       if (defaultTargetPlatform == TargetPlatform.android) {
         await nativePlayer.setProperty('ao', 'audiotrack');
         // mpv's "fast" profile: desktop-grade scalers (lanczos, dithering, linear downscaling) can't keep
-        // up on a mobile GPU at tablet resolution after mediacodec-copy, which dropped ~1 in 5 frames.
+        // up on a mobile GPU at tablet resolution.
         for (final entry in const {
           'scale': 'bilinear',
           'dscale': 'bilinear',
