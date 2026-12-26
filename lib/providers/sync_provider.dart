@@ -966,10 +966,13 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     try {
       if (kIsWeb) return;
       if (!mainDirectory.existsSync()) return;
-      final entries = await _db.getAllItems.get();
-      final missingEntries = entries.where((entry) => !entry.directory.existsSync()).toList();
-      if (missingEntries.isEmpty) return;
-      await _db.deleteAllItems(missingEntries);
+      final folders = await _db.getFolders();
+      final missing = [
+        for (final MapEntry(key: id, value: folder) in folders.entries)
+          if (!Directory(folder).existsSync()) id,
+      ];
+      if (missing.isEmpty) return;
+      await _db.deleteIds(missing);
     } catch (e) {
       log('Error cleaning up empty database entries: ${e.toString()}');
     }

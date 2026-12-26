@@ -87,6 +87,8 @@ const _languageAliases = <List<String>>[
   ['ar', 'ara', 'arabic'],
 ];
 
+final _notLetters = RegExp(r'[^a-z]+');
+
 Set<String> languageKeywords(String preference) {
   final p = preference.trim().toLowerCase();
   return _languageAliases.firstWhere((a) => a.contains(p), orElse: () => [p]).toSet();
@@ -101,7 +103,7 @@ int? subtitleIndexByKeyword(List<AudioAndSubStreamModel> subs, String? preferenc
   var bestScore = 0;
   for (final s in subs) {
     if (s.index == -1) continue;
-    final tokens = '${s.language} ${s.name} ${s.displayTitle}'.toLowerCase().split(RegExp(r'[^a-z]+')).toSet();
+    final tokens = '${s.language} ${s.name} ${s.displayTitle}'.toLowerCase().split(_notLetters).toSet();
     // Two-letter codes only count in the language tag ("hi" in "English (HI)" is not Hindi).
     final language = s.language.toLowerCase().trim();
     final matches = keys.any((k) => k.length > 2 ? tokens.contains(k) : k == language);
@@ -141,7 +143,7 @@ class TrackChoice {
 const _unknownLanguages = {'', 'und', 'unknown'};
 
 bool _isPartial(String title) =>
-    title.toLowerCase().split(RegExp(r'[^a-z]+')).any(const {'forced', 'signs', 'songs'}.contains);
+    title.toLowerCase().split(_notLetters).any(const {'forced', 'signs', 'songs'}.contains);
 
 /// The track in [streams] that best matches what the user picked earlier in the show: -1 for "off",
 /// null when there is no choice or this episode has no such track (the normal default then applies).

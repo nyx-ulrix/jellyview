@@ -53,6 +53,8 @@ class MediaDownloads {
   static const _localSlots = 3;
   static const _remoteSlots = 1;
 
+  static const _writeBytes = 256 * 1024;
+
   final Ref ref;
   static const _channel = MethodChannel('jellyview/media_downloads');
   static bool get _android => !kIsWeb && Platform.isAndroid;
@@ -499,20 +501,40 @@ class MediaDownloads {
         DownloadStream(id: job.itemId, task: job.itemId, status: TaskStatus.running, progress: job.progress));
     report();
     final file = await job.part.open(mode: code == 206 ? FileMode.append : FileMode.write);
-    var lastUpdate = DateTime.now();
+    final sinceUpdate = Stopwatch()..start();
+    // Network chunks are small and every write is a trip to another thread, so they are gathered first.
+    final buffer = Uint8List(_writeBytes);
+    var held = 0;
     try {
       await for (final chunk in response.stream.timeout(silence)) {
         job.receiving = true;
-        await file.writeFrom(chunk); // waiting for the disk keeps a fast network from piling up in memory
+        if (held + chunk.length > _writeBytes) {
+          // Waiting for the disk keeps a fast network from piling up in memory.
+          final full = held;
+          held = 0;
+          await file.writeFrom(buffer, 0, full);
+        }
+        if (chunk.length >= _writeBytes) {
+          await file.writeFrom(chunk);
+        } else {
+          buffer.setAll(held, chunk);
+          held += chunk.length;
+        }
         job.done += chunk.length;
-        if (DateTime.now().difference(lastUpdate) > const Duration(milliseconds: 500)) {
-          lastUpdate = DateTime.now();
+        if (sinceUpdate.elapsedMilliseconds > 500) {
+          sinceUpdate.reset();
           if (_desktop[job.itemId] == job) report();
         }
       }
     } finally {
       job.receiving = false;
-      await file.close(); // Windows can't rename or delete a file that is still open
+      try {
+        // After a drop too: the next try goes on from what is in the file. Not after a cancel: the same file may
+        // already be downloading again.
+        if (held > 0 && !job.cancelled.isCompleted) await file.writeFrom(buffer, 0, held);
+      } finally {
+        await file.close(); // Windows can't rename or delete a file that is still open
+      }
     }
     if (job.total > 0 && job.done < job.total) throw HttpException('ended at ${job.done} of ${job.total} bytes');
     return job.done;

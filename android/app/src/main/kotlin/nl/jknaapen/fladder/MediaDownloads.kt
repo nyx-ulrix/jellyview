@@ -419,14 +419,26 @@ class DownloadEngine private constructor(private val context: Context) {
                 part.parentFile?.mkdirs()
                 FileOutputStream(part, append).use { out ->
                     c.inputStream.use { input ->
+                        // One read gives a few KB, however big the buffer: it is filled before it is written.
                         val buffer = ByteArray(256 * 1024)
-                        while (!w.cancelled) {
-                            val n = input.read(buffer)
-                            if (n < 0) break
-                            out.write(buffer, 0, n)
-                            have += n
-                            e.done = have
-                            backoff = 2_000L // data arrived: the next drop retries quickly again
+                        var held = 0
+                        try {
+                            while (!w.cancelled) {
+                                val n = input.read(buffer, held, buffer.size - held)
+                                if (n < 0) break
+                                held += n
+                                have += n
+                                e.done = have
+                                backoff = 2_000L // data arrived: the next drop retries quickly again
+                                if (held == buffer.size) {
+                                    held = 0
+                                    out.write(buffer)
+                                }
+                            }
+                        } finally {
+                            // After a drop too: the next try goes on from what is in the file. Not after a cancel:
+                            // another worker may already be continuing it.
+                            if (held > 0 && !w.cancelled) out.write(buffer, 0, held)
                         }
                     }
                     out.fd.sync()
@@ -579,6 +591,13 @@ class DownloadService : Service() {
         private var running = false
         private val finishedTitles = mutableListOf<String>()
 
+        /** Opens the app; asked from Android once, not for every update of the notification. */
+        @Volatile
+        private var openApp: PendingIntent? = null
+
+        @Volatile
+        private var channelMade = false
+
         fun start(context: Context) {
             if (running) return
             try {
@@ -606,14 +625,15 @@ class DownloadService : Service() {
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         private fun builder(context: Context): Notification.Builder {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !channelMade) {
                 manager(context).createNotificationChannel(
                     NotificationChannel(CHANNEL, "Downloads", NotificationManager.IMPORTANCE_LOW)
                 )
+                channelMade = true
             }
-            val open = context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
+            val open = openApp ?: context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
                 PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_IMMUTABLE)
-            }
+            }?.also { openApp = it }
             @Suppress("DEPRECATION")
             val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(context, CHANNEL)
             else Notification.Builder(context)

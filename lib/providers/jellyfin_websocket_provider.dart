@@ -47,10 +47,11 @@ class JellyfinUserDataChanged extends JellyfinWebSocketEvent {
   final String? userId;
   final List<UserItemDataDto> items;
 
-  Map<String, UserData> get userDataByItemId => {
-        for (final item in items)
-          if (item.itemId?.isNotEmpty == true) item.itemId!: UserData.fromDto(item),
-      };
+  /// Read by every open list, once per message.
+  late final Map<String, UserData> userDataByItemId = {
+    for (final item in items)
+      if (item.itemId?.isNotEmpty == true) item.itemId!: UserData.fromDto(item),
+  };
 
   bool isForUser(String? currentUserId) => userId == null || _normalizeId(userId!) == _normalizeId(currentUserId ?? '');
 }
