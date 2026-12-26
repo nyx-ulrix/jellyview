@@ -11,6 +11,7 @@ import VideoPlayerApi
 import VideoPlayerControlsCallback
 import VideoPlayerListenerCallback
 import android.annotation.SuppressLint
+import android.app.PictureInPictureParams
 import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
@@ -43,6 +44,12 @@ class MainActivity : AudioServiceFragmentActivity(), NativeVideoActivity {
         super.onResume()
         // Android may have ended the downloads' daily time while the app was in the background.
         DownloadEngine.get(applicationContext).resume()
+    }
+
+    // The Flutter engine outlives this screen (audio_service keeps it), and the pip plugin clears its settings
+    // when the engine ends. On a destroyed activity Android answers that with a crash.
+    override fun setPictureInPictureParams(params: PictureInPictureParams) {
+        if (!isDestroyed) super.setPictureInPictureParams(params)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
