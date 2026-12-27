@@ -174,12 +174,14 @@ class DelugeApi {
   Future<Map<String, dynamic>> pauseState() async => Map<String, dynamic>.from(await get('/api/paused') as Map);
 
   /// [seasons] is used when [scope] is 'pick'.
-  Future<Map<String, dynamic>> estimate(String kind, int id, String scope, bool uhd, {List<int>? seasons}) async =>
+  Future<Map<String, dynamic>> estimate(String kind, int id, String scope, bool uhd,
+          {bool dub = false, List<int>? seasons}) async =>
       Map<String, dynamic>.from(await get('/api/estimate', {
         'kind': kind,
         'id': '$id',
         'scope': scope,
         'uhd': uhd ? '1' : '0',
+        'dub': dub ? '1' : '0',
         if (seasons != null) 'seasons': seasons.join(','),
       }) as Map);
 
@@ -221,6 +223,9 @@ class DelugeApi {
   Future<dynamic> allowUpgrades(String kind, int id) => post('/api/allow-upgrades', {'kind': kind, 'id': id});
 
   Future<dynamic> setUhd(String kind, int id, bool uhd) => post('/api/quality', {'kind': kind, 'id': id, 'uhd': uhd});
+
+  /// Anime only. On: every episode without English audio is replaced by one that has it.
+  Future<dynamic> setDub(String kind, int id, bool on) => post('/api/dub', {'kind': kind, 'id': id, 'on': on});
 
   Future<dynamic> subtitles(String kind, int id) => post('/api/subtitles', {'kind': kind, 'id': id});
 

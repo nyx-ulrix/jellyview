@@ -91,12 +91,13 @@ class ViewsNotifier extends StateNotifier<ViewsModel> {
             ItemFields.overview,
           ],
         );
-        // A show with a single new episode comes back as that episode (e.g. S06E41), which then opens/plays
-        // mid-show. Show the series instead; its page starts at the earliest unwatched episode.
+        // A show with a single new episode comes back as that episode (e.g. S06E41), and one with several from the same
+        // season as that season. Show the series instead; its page starts at the earliest unwatched episode.
         final dtos = recents.body ?? [];
+        bool ofShow(BaseItemDto d) => d.type == BaseItemKind.episode || d.type == BaseItemKind.season;
         final seriesIds = {
           for (final d in dtos)
-            if (d.type == BaseItemKind.episode && d.seriesId != null) d.seriesId!
+            if (ofShow(d) && d.seriesId != null) d.seriesId!
         };
         final series = <String, ItemBaseModel>{};
         if (seriesIds.isNotEmpty) {
@@ -112,8 +113,7 @@ class ViewsNotifier extends StateNotifier<ViewsModel> {
         final seen = <String>{};
         final items = <ItemBaseModel>[];
         for (final d in dtos) {
-          final item =
-              (d.type == BaseItemKind.episode ? series[d.seriesId] : null) ?? ItemBaseModel.fromBaseDto(d, ref);
+          final item = (ofShow(d) ? series[d.seriesId] : null) ?? ItemBaseModel.fromBaseDto(d, ref);
           if (seen.add(item.id)) items.add(item);
         }
         return MapEntry(e.id, items);

@@ -67,6 +67,9 @@ double _usualEpisode(Json show) =>
     intOf(show['have']) == 0 ? perEpisode(show) : (show['size'] as num? ?? 0) / intOf(show['have']);
 
 /// [what] is a job name: missing (optionally one [season]), upgrade or upgrade4k.
+/// Episodes that are here without English audio, in a show set to English dub (or [asked] to be).
+int dubsWanted(Json x, {bool asked = false}) => asked || x['dub'] == true ? intOf(x['dubNeed']) : 0;
+
 SizeEstimate libEstimate(String kind, Json x, String what, {int? season}) {
   final movie = kind == 'movie';
   if (what == 'upgrade4k') {
@@ -74,7 +77,10 @@ SizeEstimate libEstimate(String kind, Json x, String what, {int? season}) {
   }
   if (movie) return SizeEstimate(1, perMovie(x));
   if (what == 'upgrade') return SizeEstimate(intOf(x['lowres']), perEpisode(x));
-  if (season == null) return SizeEstimate(intOf(x['airedOn']) - intOf(x['haveOn']), _usualEpisode(x));
+  if (season == null) {
+    return SizeEstimate(
+        intOf(x['airedOn']) - intOf(x['haveOn']) + dubsWanted(x, asked: what == 'dub'), _usualEpisode(x));
+  }
   final row = seasonsOf(x).where((r) => r['n'] == season).firstOrNull ?? const {};
   return SizeEstimate(intOf(row['aired']) - intOf(row['have']), _usualEpisode(x));
 }

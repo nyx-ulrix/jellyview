@@ -61,6 +61,11 @@ void main() {
     expect(of('upgrade4k').total, closeTo(5 * 2.7e9 * 2.5, 1));
     expect(libEstimate('show', {...show, 'have': 0, 'size': 0, 'runtime': 0}, 'missing').each, closeTo(1.35e9, 1));
     expect(libEstimate('movie', {'runtime': 0}, 'missing').total, closeTo(7.2e9, 1));
+    // English dub: episodes that are here without English audio are fetched again.
+    final undubbed = {...show, 'dub': false, 'dubNeed': 5};
+    final missing = libEstimate('show', undubbed, 'missing').count;
+    expect(libEstimate('show', undubbed, 'dub').count, missing + 5);
+    expect(libEstimate('show', {...undubbed, 'dub': true}, 'missing').count, missing + 5);
     expect(libEstimate('movie', {'runtime': 10}, 'upgrade4k').total, closeTo(5e9, 1));
     expect(seasonsEstimate(show, {2, 3}).count, 7);
   });

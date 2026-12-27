@@ -38,7 +38,6 @@ import 'package:fladder/screens/details_screens/book_detail_screen.dart';
 import 'package:fladder/screens/details_screens/channel_detail_screen.dart';
 import 'package:fladder/screens/details_screens/details_screens.dart';
 import 'package:fladder/screens/details_screens/episode_detail_screen.dart';
-import 'package:fladder/screens/details_screens/season_detail_screen.dart';
 import 'package:fladder/screens/library_search/library_search_screen.dart';
 import 'package:fladder/screens/photo_viewer/photo_viewer_screen.dart';
 import 'package:fladder/src/video_player_helper.g.dart' show SimpleItemModel;
@@ -169,8 +168,8 @@ class ItemBaseModel with ItemBaseModelMappable {
     switch (this) {
       case PersonModel _:
         return PersonDetailScreen(person: Person(id: id, image: images?.primary));
-      case SeasonModel _:
-        return SeasonDetailScreen(item: this);
+      case SeasonModel season:
+        return SeriesDetailScreen(item: season.parentBaseModel);
       case FolderModel _:
       case BoxSetModel _:
       case PlaylistModel _:
@@ -238,10 +237,13 @@ class ItemBaseModel with ItemBaseModelMappable {
       case EpisodeModel model:
         context.router.push(DetailsRoute(id: model.parentId ?? id, item: model.parentBaseModel, tag: tag));
         break;
+      // Seasons have no page of their own: Home lists one when several of its episodes are new.
+      case SeasonModel season:
+        context.router.push(DetailsRoute(id: season.seriesId, item: season.parentBaseModel, tag: tag));
+        break;
       case BookModel _:
       case MovieModel _:
       case SeriesModel _:
-      case SeasonModel _:
       case PersonModel _:
       default:
         context.router.push(DetailsRoute(id: id, item: this, tag: tag));

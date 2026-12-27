@@ -47,7 +47,8 @@ calls. The dashboard defines the full contract.
 
 | Endpoint | Body | Use |
 |---|---|---|
-| `POST /api/get` | `kind`, `id`, `anime`, `scope`, `uhd` | Request a title |
+| `POST /api/get` | `kind`, `id`, `anime`, `scope`, `uhd`, `dub` | Request a title |
+| `POST /api/dub` | `kind`, `id`, `on` | Anime: English dub for every episode, or subtitles only |
 | `POST /api/missing` | `kind`, `id`, optional `season` | Search for missing episodes |
 | `POST /api/item` | `hash`, `action` | Change one download |
 | `POST /api/cancel` | `hash` or `group` | Cancel downloads |

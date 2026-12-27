@@ -69,6 +69,9 @@ address under **Away, without Tailscale**. It must start with `https://`, and yo
 Jellyfin sign-in is sent to it.
 
 - **Search** for a title, pick the episodes and quality, then choose **Get**.
+- **English dub** appears when **Anime** is on. Every episode then needs English audio: ones you already have
+  without it are replaced, and ones with no dubbed release yet wait for it. For anime you already have, it is
+  also in the **⋮** menu of **Manage library**.
 - **Queue:** pause, reorder or cancel downloads, or choose another copy.
 - **Coming up:** episodes that air soon.
 - **Manage library:** track shows, change quality, find subtitles or delete.

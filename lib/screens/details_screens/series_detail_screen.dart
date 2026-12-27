@@ -19,7 +19,6 @@ import 'package:fladder/screens/shared/media/expanding_text.dart';
 import 'package:fladder/screens/shared/media/external_urls.dart';
 import 'package:fladder/screens/shared/media/people_row.dart';
 import 'package:fladder/screens/shared/media/poster_row.dart';
-import 'package:fladder/screens/shared/media/season_row.dart';
 import 'package:fladder/screens/shared/media/special_features_row.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/item_base_model/item_base_model_extensions.dart';
@@ -251,12 +250,6 @@ class _SeriesDetailScreenState extends ConsumerState<SeriesDetailScreen> {
               else
                 const SizedBox(height: 32),
               ...[
-              // Touch uses the season chips above the episodes; the poster row is for TV remotes.
-              if ((details.seasons?.isNotEmpty ?? false) && AdaptiveLayout.inputDeviceOf(context) == InputDevice.dPad)
-                SeasonsRow(
-                  contentPadding: padding,
-                  seasons: details.seasons,
-                ),
               if (details.specialFeatures?.isNotEmpty ?? false)
                 SpecialFeaturesRow(
                     contentPadding: padding,

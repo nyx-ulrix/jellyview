@@ -188,8 +188,10 @@ class _GetLibraryScreenState extends ConsumerState<GetLibraryScreen> {
         'missing' => api.missing(kind, id, season: season),
         'upgrade' => api.upgrade(kind, id),
         'upgrade4k' => api.get4k(kind, id),
+        'dub' => api.setDub(kind, id, true),
         _ => api.subtitles(kind, id),
       };
+      if (what == 'dub') await load();
       Timer(Duration(seconds: what == 'subs' ? 8 : 4), () => mounted ? loadJobs() : null);
     } catch (e) {
       if (!mounted) return;
@@ -238,6 +240,9 @@ class _GetLibraryScreenState extends ConsumerState<GetLibraryScreen> {
         await act(() => api.allowUpgrades(kind, id), '$title can be upgraded again');
       case 'uhd':
         await act(() => api.setUhd(kind, id, !uhd), uhd ? '$title set to 1080p' : '$title set to 4K');
+      case 'dub':
+        if (x['dub'] != true) return run(x, 'dub');
+        await act(() => api.setDub(kind, id, false), '$title set to subtitles only. Your files are kept');
       case 'delete':
         final gone =
             await showDialog<bool>(context: context, builder: (_) => DeleteDialog(api: api, kind: kind, item: x));
@@ -537,6 +542,7 @@ class _LibraryRow extends StatelessWidget {
 
   String get kind => isShow ? 'show' : 'movie';
   bool get uhd => item['uhd'] == true;
+  bool get dub => item['dub'] == true;
   int get lowres => intOf(item['lowres']);
   int get noUpgrade => intOf(item['noUpgrade']);
 
@@ -558,6 +564,9 @@ class _LibraryRow extends StatelessWidget {
             if (isShow)
               item['monitored'] == true ? const LibraryTag('Tracked', positive: true) : const LibraryTag('Not tracked'),
             LibraryTag('Up to ${uhd ? '4K' : '1080p'}'),
+            if (dub)
+              LibraryTag('English dub${isShow ? ' ${intOf(item['dubHave'])}/${intOf(item['have'])}' : ''}',
+                  positive: intOf(item['dubNeed']) == 0),
             if (noUpgrade > 0) LibraryTag('Not upgradable${isShow ? ' · $noUpgrade' : ''}'),
           ],
         ),
@@ -653,7 +662,8 @@ class _LibraryRow extends StatelessWidget {
     final haveOn = intOf(item['haveOn']), airedOn = intOf(item['airedOn']);
     final have = item['have'] == true, released = item['released'] == true;
     final subs = intOf(item['subsMissing']), below4k = intOf(item['below4k']);
-    final missing = isShow ? airedOn - haveOn : (!have && released ? 1 : 0);
+    final dubs = isShow ? dubsWanted(item) : 0;
+    final missing = isShow ? airedOn - haveOn + dubs : (!have && released ? 1 : 0);
     String n(String label, int count) => isShow ? '$label · $count' : label;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -673,7 +683,14 @@ class _LibraryRow extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            if (missing > 0) _job('missing', isShow ? 'Get $missing missing' : 'Search again'),
+            if (missing > 0)
+              _job(
+                  'missing',
+                  !isShow
+                      ? 'Search again'
+                      : dubs == missing
+                          ? 'Get ${plural(dubs, 'English dub')}'
+                          : 'Get $missing missing'),
             if (lowres > 0) _job('upgrade', isShow ? 'Upgrade $lowres to 1080p' : 'Upgrade to 1080p'),
             if (subs > 0) _job('subs', n('Get subtitles', subs)),
             if (uhd && below4k > 0 && (isShow || have)) _job('upgrade4k', n('Get 4K', below4k)),
@@ -715,6 +732,8 @@ class _LibraryRow extends StatelessWidget {
         ],
         const PopupMenuItem(value: 'upload', child: Text('Upload your own files')),
         PopupMenuItem(value: 'uhd', child: Text(uhd ? 'Use 1080p' : 'Allow 4K')),
+        if (item['animeProfile'] == true)
+          PopupMenuItem(value: 'dub', child: Text(dub ? 'Subtitles only' : 'English dub for every episode')),
         if (lowres > 0) const PopupMenuItem(value: 'noupgrade', child: Text('Not upgradable (stop offering upgrades)')),
         if (noUpgrade > 0) const PopupMenuItem(value: 'allowupgrade', child: Text('Allow upgrades')),
         PopupMenuItem(

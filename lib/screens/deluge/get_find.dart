@@ -27,7 +27,7 @@ class _ResultRowState extends State<ResultRow> {
   final picked = {1};
   late bool anime = x['anime'] == true;
   bool uhd = false;
-  bool dub = false;
+  late bool dub = x['dub'] == true;
   bool busy = false;
   String? problem;
   String? done;
@@ -75,8 +75,8 @@ class _ResultRowState extends State<ResultRow> {
   Future<bool> confirm(List<int>? seasonsPicked) async {
     Json? estimate;
     try {
-      estimate =
-          await widget.api.estimate(x['kind'], x['id'], choosesScope ? scope : 'all', uhd, seasons: seasonsPicked);
+      estimate = await widget.api
+          .estimate(x['kind'], x['id'], choosesScope ? scope : 'all', uhd, dub: anime && dub, seasons: seasonsPicked);
     } catch (_) {/* no estimate: ask without a size */}
     if (!mounted) return false;
     final size = sizeNotice(estimate, !isShow, widget.free);
@@ -88,7 +88,7 @@ class _ResultRowState extends State<ResultRow> {
           [
             if (choosesScope) seasonsPicked == null ? scopes[scope] : 'Seasons ${seasonsPicked.join(', ')}',
             uhd ? '4K' : '1080p',
-            if (anime) dub ? 'Dub and sub' : 'Sub only',
+            if (anime) dub ? 'English dub' : 'Subtitles only',
           ].join(' · '),
           if (size != null) '${size.title}\n${size.detail}',
         ].join('\n\n')),
@@ -189,11 +189,11 @@ class _ResultRowState extends State<ResultRow> {
                           selected: uhd,
                           onSelected: (on) => setState(() => uhd = on),
                         ),
-                      // Dual audio (English dub plus Japanese with English subs) instead of subs only.
+                      // Every episode with both English and Japanese audio, instead of Japanese with English subtitles.
                       if (anime)
                         FilterChip(
-                          label: const Text('Dub'),
-                          tooltip: 'English dub as well as subtitles',
+                          label: const Text('English dub'),
+                          tooltip: 'Every episode with English audio as well as Japanese',
                           side: ring,
                           selected: dub,
                           onSelected: (on) => setState(() => dub = on),
