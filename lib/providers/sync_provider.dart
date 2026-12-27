@@ -823,6 +823,8 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
     final trickPlayFile = isAudioItem ? null : await saveTrickPlayData(item, directory);
     final mediaSegments = isAudioItem ? null : (await api.mediaSegmentsGet(id: syncItem.id))?.body;
 
+    if (!skipDownload && !isAudioItem) await _flagRewatch(syncItem);
+
     final chapters = cancelled() ? null : await saveChapterImages(item.overview.chapters, directory);
     if (cancelled()) {
       await _discardLeftovers(syncItem);
@@ -864,6 +866,16 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
       await refresh();
     } else {
       await deleteFullSyncFiles(item, null);
+    }
+  }
+
+  /// Downloading something already watched is to watch it again: it isn't deleted for having been watched.
+  Future<void> _flagRewatch(SyncedItem item) async {
+    try {
+      final watched = (await api.usersUserIdItemsItemIdGetBaseItem(itemId: item.id)).body?.userData?.played;
+      if (watched != null) await item.rewatchFile.writeAsString('$watched');
+    } catch (e) {
+      log('${item.id}: could not check whether it was already watched', name: 'sync', level: 900, error: e);
     }
   }
 

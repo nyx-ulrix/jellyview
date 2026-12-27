@@ -73,6 +73,12 @@ abstract class SyncedItem with _$SyncedItem {
   File get overlayFile => File(joinAll(["$path", "overlay.json"]));
   File get lyricsFile => File(joinAll(["$path", "lyrics.json"]));
 
+  /// Says whether this had already been watched when it was downloaded.
+  File get rewatchFile => File(joinAll(["$path", "rewatch"]));
+
+  /// Downloaded to watch again: kept until it is deleted by hand. Null when it was never noted.
+  bool? get isRewatch => rewatchFile.existsSync() ? rewatchFile.readAsStringSync() == 'true' : null;
+
   Future<List<String>> getPlaylistChildIdsAsync() async {
     if (!overlayFile.existsSync()) return [];
     try {
@@ -143,6 +149,7 @@ abstract class SyncedItem with _$SyncedItem {
       File('${videoFile.path}.part.tag'),
       overlayFile,
       lyricsFile,
+      rewatchFile,
       Directory(joinAll([directory.path, trickPlayPath])),
       Directory(joinAll([directory.path, chaptersPath])),
     ]) {

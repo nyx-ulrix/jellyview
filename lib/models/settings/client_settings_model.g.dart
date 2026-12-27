@@ -38,7 +38,7 @@ _ClientSettingsModel _$ClientSettingsModelFromJson(Map<String, dynamic> json) =>
       expandSideBar: json['expandSideBar'] as bool? ?? false,
       showAllCollectionTypes: json['showAllCollectionTypes'] as bool? ?? false,
       maxConcurrentDownloads: (json['maxConcurrentDownloads'] as num?)?.toInt() ?? 2,
-      autoDeleteWatched: json['autoDeleteWatched'] as bool? ?? false,
+      autoDeleteWatched: json['deleteWatchedDownloads'] as bool? ?? true,
       autoDownloadNextEpisodes: json['autoDownloadNextEpisodes'] as bool? ?? false,
       autoDownloadEpisodeCount: (json['autoDownloadEpisodeCount'] as num?)?.toInt() ?? 2,
       schemeVariant:
@@ -85,7 +85,7 @@ Map<String, dynamic> _$ClientSettingsModelToJson(_ClientSettingsModel instance) 
       'expandSideBar': instance.expandSideBar,
       'showAllCollectionTypes': instance.showAllCollectionTypes,
       'maxConcurrentDownloads': instance.maxConcurrentDownloads,
-      'autoDeleteWatched': instance.autoDeleteWatched,
+      'deleteWatchedDownloads': instance.autoDeleteWatched,
       'autoDownloadNextEpisodes': instance.autoDownloadNextEpisodes,
       'autoDownloadEpisodeCount': instance.autoDownloadEpisodeCount,
       'schemeVariant': _$DynamicSchemeVariantEnumMap[instance.schemeVariant]!,

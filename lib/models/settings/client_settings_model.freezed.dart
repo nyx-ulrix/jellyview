@@ -788,7 +788,7 @@ class _ClientSettingsModel extends ClientSettingsModel with DiagnosticableTreeMi
       this.requireWifi = true,
       this.expandSideBar = false,
       this.showAllCollectionTypes = false,
-      this.maxConcurrentDownloads = 2, this.autoDeleteWatched = false, this.autoDownloadNextEpisodes = false, this.autoDownloadEpisodeCount = 2,
+      this.maxConcurrentDownloads = 2, @JsonKey(name: 'deleteWatchedDownloads') this.autoDeleteWatched = true, this.autoDownloadNextEpisodes = false, this.autoDownloadEpisodeCount = 2,
       this.schemeVariant = DynamicSchemeVariant.rainbow,
       this.backgroundImage = BackgroundType.blurred,
       this.enableBlurEffects = false,
@@ -874,7 +874,7 @@ class _ClientSettingsModel extends ClientSettingsModel with DiagnosticableTreeMi
   @JsonKey()
   final int maxConcurrentDownloads;
   @override
-  @JsonKey()
+  @JsonKey(name: 'deleteWatchedDownloads')
   final bool autoDeleteWatched;
   @override
   @JsonKey()

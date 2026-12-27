@@ -66,7 +66,7 @@ const _deviceOnly = {
     'timeOut',
     'requireWifi',
     'checkForUpdates',
-    'autoDeleteWatched',
+    'deleteWatchedDownloads',
     'autoDownloadNextEpisodes',
     'autoDownloadEpisodeCount',
   ],

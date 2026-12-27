@@ -107,7 +107,9 @@ abstract class ClientSettingsModel with _$ClientSettingsModel {
     @Default(false) bool expandSideBar,
     @Default(false) bool showAllCollectionTypes,
     @Default(2) int maxConcurrentDownloads,
-    @Default(false) bool autoDeleteWatched,
+    // Saved under a new name since it became on by default: every device has the old default (off) saved.
+    // ignore: invalid_annotation_target
+    @JsonKey(name: 'deleteWatchedDownloads') @Default(true) bool autoDeleteWatched,
     @Default(false) bool autoDownloadNextEpisodes,
     @Default(2) int autoDownloadEpisodeCount,
     @Default(DynamicSchemeVariant.rainbow) DynamicSchemeVariant schemeVariant,

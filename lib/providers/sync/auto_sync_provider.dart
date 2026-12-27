@@ -63,12 +63,6 @@ class AutoSync {
     _deleteSoon = Timer(const Duration(seconds: 3), deleteWatched);
   }
 
-  /// Watched to the end since it was downloaded. One that had already been watched was downloaded to see it again.
-  static bool watchedSince(UserItemDataDto? data, DateTime downloaded) =>
-      data?.played == true &&
-      (data?.playbackPositionTicks ?? 0) == 0 &&
-      (data?.lastPlayedDate?.isAfter(downloaded) ?? false);
-
   /// Asks the server which downloads were watched, on any device, and deletes those from this device only.
   Future<void> deleteWatched() async {
     if (kIsWeb || _deleting || !ref.read(clientSettingsProvider).autoDeleteWatched) return;
@@ -94,8 +88,16 @@ class AutoSync {
         for (final dto in response.body?.items ?? const <BaseItemDto>[]) {
           final file = files[dto.id];
           if (file == null || (dto.type != BaseItemKind.episode && dto.type != BaseItemKind.movie)) continue;
-          if (!file.existsSync() || !watchedSince(dto.userData, file.lastModifiedSync())) continue;
-          await _delete(dto.id!);
+          final data = dto.userData;
+          final synced = await sync.getSyncedItem(dto.id);
+          if (data?.played == null || synced == null || !file.existsSync()) continue;
+          // Downloaded before this was noted: the dates tell. They can't once it is noted, as ticking something
+          // as watched keeps the date it was last played.
+          if (synced.isRewatch == null) {
+            final since = data!.lastPlayedDate?.isAfter(file.lastModifiedSync()) ?? false;
+            await synced.rewatchFile.writeAsString('${data.played! && !since}');
+          }
+          if (data!.played! && (data.playbackPositionTicks ?? 0) == 0) await _delete(dto.id!);
         }
       }
     } catch (e) {
@@ -110,7 +112,7 @@ class AutoSync {
     if (!stopped && ref.read(playBackModel)?.item.id == id) return;
     final sync = ref.read(syncProvider.notifier);
     final synced = await sync.getSyncedItem(id);
-    if (synced == null || !synced.videoFile.existsSync()) return;
+    if (synced == null || !synced.videoFile.existsSync() || synced.isRewatch == true) return;
     try {
       await sync.removeWatched(synced);
       log('$id: watched, deleted from this device', name: 'sync');

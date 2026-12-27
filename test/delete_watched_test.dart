@@ -13,6 +13,7 @@ import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/models/credentials_model.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
+import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
@@ -117,7 +118,15 @@ void main() {
     await Future.delayed(const Duration(milliseconds: 400));
     final auto = container.read(Provider(AutoSync.new));
 
-    // Off: nothing is even asked.
+    // On unless switched off, also where the old default (off) was saved. Off: nothing is even asked.
+    Map<String, dynamic> saved() => jsonDecode(jsonEncode(container.read(clientSettingsProvider).toJson()));
+    final before = saved()
+      ..remove('deleteWatchedDownloads')
+      ..['autoDeleteWatched'] = false;
+    expect(ClientSettingsModel.fromJson(before).autoDeleteWatched, isTrue);
+    expect(container.read(clientSettingsProvider).autoDeleteWatched, isTrue);
+    container.read(clientSettingsProvider.notifier).update((c) => c.copyWith(autoDeleteWatched: false));
+    expect(ClientSettingsModel.fromJson(saved()).autoDeleteWatched, isFalse);
     await auto.deleteWatched();
     expect(_requests, isEmpty);
     expect(watched.existsSync(), isTrue);
@@ -130,6 +139,20 @@ void main() {
     for (final kept in [halfway, again, rewatching, unknown]) {
       expect(kept.existsSync(), isTrue, reason: kept.path);
     }
+
+    // Ticked as watched elsewhere, which keeps the old date: it was downloaded unwatched, so it goes.
+    (_items.firstWhere((e) => e['Id'] == 'halfway')['UserData'] as Map)
+      ..['Played'] = true
+      ..['PlaybackPositionTicks'] = 0
+      ..['LastPlayedDate'] = DateTime.utc(2026, 12, 10).toIso8601String();
+    await auto.deleteWatched();
+    expect(halfway.existsSync(), isFalse);
+
+    // Downloaded to watch again: kept, also after watching it again.
+    (_items.firstWhere((e) => e['Id'] == 'again')['UserData'] as Map)['LastPlayedDate'] =
+        DateTime.utc(2026, 12, 25).toIso8601String();
+    await auto.deleteWatched();
+    expect(again.existsSync(), isTrue);
 
     // The server was only read, never changed.
     expect(_requests, isNotEmpty);
