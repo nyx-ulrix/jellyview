@@ -852,6 +852,21 @@ class SyncNotifier extends StateNotifier<SyncSettingsModel> {
 
   /// Details saved for a title after it was removed; a title that still has its record keeps everything, whoever's
   /// it is: signing out in the middle also ends up here.
+  /// The downloaded file of every item, by id (the file may not be there).
+  Future<Map<String, String>> mediaPaths() => _db.getMediaPaths();
+
+  /// Deletes a watched download from this device. The server is never told: its copy stays.
+  Future<void> removeWatched(SyncedItem item) async {
+    // First, and on its own: a file still open elsewhere fails here, before anything else is changed.
+    await item.videoFile.delete();
+    if (item.parentId == null) {
+      await _deleteSyncedItemAndFiles(item);
+      await refresh();
+    } else {
+      await deleteFullSyncFiles(item, null);
+    }
+  }
+
   Future<void> _discardLeftovers(SyncedItem item) async {
     try {
       if (await isKnownDownload(item.id) || !await item.directory.exists()) return;

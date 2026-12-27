@@ -1,26 +1,44 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/episode_model.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
+import 'package:fladder/models/items/movie_model.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
 import 'package:fladder/providers/incognito_mode_provider.dart';
+import 'package:fladder/providers/jellyfin_websocket_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/sync_provider.dart';
 import 'package:fladder/providers/user_provider.dart';
+import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/util/app_log.dart';
 
-/// Auto-delete watched episodes + keep the next N episodes of in-progress shows downloaded.
+/// Delete watched downloads from this device (watched here or on another one) + keep the next N episodes of in-progress shows downloaded.
 final autoSyncProvider = Provider<AutoSync>((ref) {
   final autoSync = AutoSync(ref);
   ref.listen(connectivityStatusProvider, (previous, next) {
-    if (previous == ConnectionState.offline && next != ConnectionState.offline) autoSync.downloadNextEpisodes();
+    if (previous == ConnectionState.offline && next != ConnectionState.offline) autoSync.catchUp();
   });
-  // Top up at start-up too (covers episodes watched on another device).
-  Future(autoSync.downloadNextEpisodes);
+  // The server says so when something is watched on another device.
+  ref.listen(jellyfinWebSocketProvider, (_, next) {
+    switch (next.valueOrNull) {
+      case JellyfinUserDataChanged change
+          when change.isForUser(ref.read(userProvider)?.id) && change.items.any((e) => e.played == true):
+      case JellyfinWebSocketReconnected _:
+        autoSync.deleteWatchedSoon();
+      default:
+    }
+  });
+  ref.onDispose(autoSync.dispose);
+  // At start-up too (covers what was watched on another device meanwhile).
+  Future(autoSync.catchUp);
   return autoSync;
 });
 
@@ -29,27 +47,88 @@ class AutoSync {
 
   final Ref ref;
   bool _running = false;
+  bool _deleting = false;
+  Timer? _deleteSoon;
+
+  void dispose() => _deleteSoon?.cancel();
+
+  Future<void> catchUp() async {
+    await deleteWatched();
+    await downloadNextEpisodes();
+  }
+
+  /// Marking a season as watched sends many messages: one look after the last of them.
+  void deleteWatchedSoon() {
+    _deleteSoon?.cancel();
+    _deleteSoon = Timer(const Duration(seconds: 3), deleteWatched);
+  }
+
+  /// Watched to the end since it was downloaded. One that had already been watched was downloaded to see it again.
+  static bool watchedSince(UserItemDataDto? data, DateTime downloaded) =>
+      data?.played == true &&
+      (data?.playbackPositionTicks ?? 0) == 0 &&
+      (data?.lastPlayedDate?.isAfter(downloaded) ?? false);
+
+  /// Asks the server which downloads were watched, on any device, and deletes those from this device only.
+  Future<void> deleteWatched() async {
+    if (kIsWeb || _deleting || !ref.read(clientSettingsProvider).autoDeleteWatched) return;
+    final userId = ref.read(userProvider)?.id;
+    if (userId == null || ref.read(connectivityStatusProvider) == ConnectionState.offline) return;
+    _deleting = true;
+    try {
+      final sync = ref.read(syncProvider.notifier);
+      final files = {
+        for (final MapEntry(key: id, value: path) in (await sync.mediaPaths()).entries)
+          if (File(path).existsSync()) id: File(path),
+      };
+      final ids = files.keys.toList();
+      for (var i = 0; i < ids.length; i += 100) {
+        final response = await ref.read(jellyApiProvider).api.usersUserIdItemsGet(
+              userId: userId,
+              ids: ids.skip(i).take(100).toList(),
+              enableUserData: true,
+              enableImages: false,
+            );
+        // Another account was chosen meanwhile.
+        if (ref.read(userProvider)?.id != userId) return;
+        for (final dto in response.body?.items ?? const <BaseItemDto>[]) {
+          final file = files[dto.id];
+          if (file == null || (dto.type != BaseItemKind.episode && dto.type != BaseItemKind.movie)) continue;
+          if (!file.existsSync() || !watchedSince(dto.userData, file.lastModifiedSync())) continue;
+          await _delete(dto.id!);
+        }
+      }
+    } catch (e) {
+      log('Could not check for watched downloads', name: 'sync', level: 900, error: e);
+    } finally {
+      _deleting = false;
+    }
+  }
+
+  Future<void> _delete(String id, {bool stopped = false}) async {
+    // Never the one on screen.
+    if (!stopped && ref.read(playBackModel)?.item.id == id) return;
+    final sync = ref.read(syncProvider.notifier);
+    final synced = await sync.getSyncedItem(id);
+    if (synced == null || !synced.videoFile.existsSync()) return;
+    try {
+      await sync.removeWatched(synced);
+      log('$id: watched, deleted from this device', name: 'sync');
+    } catch (e) {
+      log('$id: could not delete the watched download', name: 'sync', level: 900, error: e);
+    }
+  }
 
   Future<void> onPlaybackStopped(ItemBaseModel item, Duration position, Duration? total) async {
-    if (item is! EpisodeModel || ref.read(incognitoModeProvider)) return;
+    if ((item is! EpisodeModel && item is! MovieModel) || ref.read(incognitoModeProvider)) return;
     // A zero length (stopped while loading) must not count as "watched": fall back to the runtime.
     final length = (total != null && total > Duration.zero) ? total : (item.overview.runTime ?? Duration.zero);
     if (length <= Duration.zero) return;
     final played = UserData.isPlayed(position, length) ?? false;
     if (!played) return;
 
-    if (ref.read(clientSettingsProvider).autoDeleteWatched) {
-      final sync = ref.read(syncProvider.notifier);
-      final synced = await sync.getSyncedItem(item.id);
-      try {
-        if (synced != null && await synced.videoFile.exists()) {
-          await sync.deleteFullSyncFiles(synced, null);
-        }
-      } catch (e) {
-        log('Auto delete failed: $e');
-      }
-    }
-    await downloadNextEpisodes(alsoSeriesId: item.parentBaseModel.id);
+    if (ref.read(clientSettingsProvider).autoDeleteWatched) await _delete(item.id, stopped: true);
+    if (item is EpisodeModel) await downloadNextEpisodes(alsoSeriesId: item.parentBaseModel.id);
   }
 
   /// Tops up only shows that already have downloads (plus [alsoSeriesId], the show just watched), so

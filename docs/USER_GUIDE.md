@@ -50,10 +50,14 @@ Options in **Settings → Downloads**:
 
 | Option | Default |
 |---|---|
-| Delete watched episodes automatically | Off |
+| Delete watched downloads | Off |
 | Download the next episodes automatically | Off |
 | How many episodes to keep | 2 |
 | Include subtitles | On |
+
+**Delete watched downloads** removes an episode or movie from this device once it
+is watched to the end, here or on another device. The server keeps its copy. A
+download you had already watched before downloading it stays until you watch it again.
 
 When the server cannot be reached, the app opens Downloads so you can keep
 watching.

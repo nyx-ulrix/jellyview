@@ -166,15 +166,12 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
           ),
           SettingsListTile(
             leading: const AppIcon(AppGlyph.trash),
-            label: const Text("Auto-delete watched episodes"),
-            subLabel: const Text("Remove the download once you finish an episode"),
-            onTap: () => ref
-                .read(clientSettingsProvider.notifier)
-                .update((c) => c.copyWith(autoDeleteWatched: !clientSettings.autoDeleteWatched)),
+            label: const Text("Delete watched downloads"),
+            subLabel: const Text("From this device, once watched on any device. The server keeps its copy."),
+            onTap: () => _setDeleteWatched(ref, !clientSettings.autoDeleteWatched),
             trailing: Switch(
               value: clientSettings.autoDeleteWatched,
-              onChanged: (value) =>
-                  ref.read(clientSettingsProvider.notifier).update((c) => c.copyWith(autoDeleteWatched: value)),
+              onChanged: (value) => _setDeleteWatched(ref, value),
             ),
           ),
           SettingsListTile(
@@ -225,4 +222,9 @@ List<Widget> buildClientSettingsDownload(BuildContext context, WidgetRef ref, Fu
       const SizedBox(height: 12),
     ],
   ];
+}
+
+void _setDeleteWatched(WidgetRef ref, bool value) {
+  ref.read(clientSettingsProvider.notifier).update((c) => c.copyWith(autoDeleteWatched: value));
+  if (value) ref.read(autoSyncProvider).deleteWatched();
 }
