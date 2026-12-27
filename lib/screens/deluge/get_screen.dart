@@ -429,7 +429,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
     );
 
     final active = pause?['active'];
-    final free = library?['free'], total = library?['total'];
+    final free = library?['free'];
     final main = <Widget>[
       if (error != null) _ErrorCard(message: error!, onRetry: refresh, onEdit: editUrl),
       const DriveAlert(),
@@ -448,6 +448,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
             },
           ),
       ] else ...[
+        if (free is num && free > 0) Text('${gb(free)} left', style: theme.textTheme.titleLarge),
         GetHeading(
           'Downloading',
           action: active is num
@@ -502,18 +503,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
                 // Above the tab bar DefaultSliverTopBadding adds nothing, so clear the status bar here.
                 padding: padding.copyWith(
                     top: 16 + (usesBottomNav(context) ? MediaQuery.paddingOf(context).top : 0), bottom: 16),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 12,
-                    children: [
-                      if (free is num && total is num && total > 0)
-                        Text('${gb(free)} free of ${gb(total)}',
-                            textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
-                      header,
-                    ],
-                  ),
-                ),
+                sliver: SliverToBoxAdapter(child: header),
               ),
               SliverPadding(
                 padding: padding,
