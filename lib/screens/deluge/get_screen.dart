@@ -79,11 +79,12 @@ class _GetScreenState extends ConsumerState<GetScreen> {
       if (titles.isNotEmpty && mounted) toast('Now tracking ${titles.join(', ')} (you liked them)');
     }).catchError((_) {});
     // ponytail: fixed 5 s poll while the tab is open; a push channel if the server ever grows one
-    poll = Timer.periodic(const Duration(seconds: 5), (_) async {
+    poll = Timer.periodic(const Duration(seconds: 5), (timer) async {
       // Not behind another page or the player, not while the app is out of sight, and one at a time.
       final app = WidgetsBinding.instance.lifecycleState;
       final hidden = app == AppLifecycleState.hidden || app == AppLifecycleState.paused;
       if (polling || hidden || !TickerMode.getValuesNotifier(context).value.enabled) return;
+      if (timer.tick % 6 == 0) loadLibrary(); // the drive fills up while things download
       polling = true;
       await refreshQueue().whenComplete(() => polling = false);
     });
@@ -428,6 +429,7 @@ class _GetScreenState extends ConsumerState<GetScreen> {
     );
 
     final active = pause?['active'];
+    final free = library?['free'], total = library?['total'];
     final main = <Widget>[
       if (error != null) _ErrorCard(message: error!, onRetry: refresh, onEdit: editUrl),
       const DriveAlert(),
@@ -500,7 +502,18 @@ class _GetScreenState extends ConsumerState<GetScreen> {
                 // Above the tab bar DefaultSliverTopBadding adds nothing, so clear the status bar here.
                 padding: padding.copyWith(
                     top: 16 + (usesBottomNav(context) ? MediaQuery.paddingOf(context).top : 0), bottom: 16),
-                sliver: SliverToBoxAdapter(child: header),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 12,
+                    children: [
+                      if (free is num && total is num && total > 0)
+                        Text('${gb(free)} free of ${gb(total)}',
+                            textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
+                      header,
+                    ],
+                  ),
+                ),
               ),
               SliverPadding(
                 padding: padding,

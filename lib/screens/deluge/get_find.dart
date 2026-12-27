@@ -238,7 +238,7 @@ class _ResultRowState extends State<ResultRow> {
       );
 }
 
-/// Library counts and free space: what the dashboard shows before a search.
+/// Library counts: what the dashboard shows before a search.
 class LibrariesPanel extends StatelessWidget {
   final Json library;
   final VoidCallback onOpenLibrary;
@@ -249,14 +249,13 @@ class LibrariesPanel extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = mutedStyle(context);
     final libraries = List<Json>.from(library['libraries'] as List? ?? const []);
-    final free = library['free'], total = library['total'];
     final unfollowed = libraries
         .where((l) => l['kind'] == 'show')
         .fold<num>(0, (n, l) => n + (l['count'] as num) - (l['following'] as num));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GetHeading('Libraries', note: free is num && total is num ? '${gb(free)} free of ${gb(total)}' : null),
+        const GetHeading('Libraries'),
         for (final l in libraries)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
