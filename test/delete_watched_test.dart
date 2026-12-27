@@ -13,10 +13,12 @@ import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart';
 import 'package:fladder/models/account_model.dart';
 import 'package:fladder/models/credentials_model.dart';
 import 'package:fladder/models/items/item_shared_models.dart';
+import 'package:fladder/models/playback/offline_playback_model.dart';
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/api_provider.dart';
 import 'package:fladder/providers/connectivity_provider.dart';
+import 'package:fladder/providers/incognito_mode_provider.dart';
 import 'package:fladder/providers/service_provider.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
@@ -151,6 +153,24 @@ void main() {
     // Downloaded to watch again: kept, also after watching it again.
     (_items.firstWhere((e) => e['Id'] == 'again')['UserData'] as Map)['LastPlayedDate'] =
         DateTime.utc(2026, 12, 25).toIso8601String();
+    await auto.deleteWatched();
+    expect(again.existsSync(), isTrue);
+
+    // Stopped halfway: a rewatch stays marked as watched and only its place moves; anything else is unwatched.
+    container.read(incognitoModeProvider.notifier).state = false; // on in debug builds
+    final ref = container.read(Provider((ref) => ref));
+    Future<UserData?> stopHalfway(String id) async {
+      final synced = (await downloads.getSyncedItem(id))!;
+      final item = synced.itemModel!.copyWith(userData: const UserData(played: true));
+      await OfflinePlaybackModel(syncedItem: synced, item: item, media: null)
+          .playbackStopped(const Duration(minutes: 30), const Duration(hours: 1), ref);
+      return (await downloads.getSyncedItem(id))?.userData;
+    }
+
+    final rewatched = await stopHalfway('again');
+    expect(rewatched?.played, isTrue);
+    expect(rewatched?.playBackPosition, const Duration(minutes: 30));
+    expect((await stopHalfway('unknown'))?.played, isFalse);
     await auto.deleteWatched();
     expect(again.existsSync(), isTrue);
 

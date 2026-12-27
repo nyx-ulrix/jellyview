@@ -38,6 +38,9 @@ class OfflinePlaybackModel extends PlaybackModel {
   /// Kept: the downloaded item builds a new list each time it is asked, and the seek bar asks on every pointer move.
   late final List<Chapter> _chapters = syncedItem.chapters;
 
+  /// Watching it again only moves the place to resume from; it stays marked as watched.
+  late final bool _staysWatched = syncedItem.isRewatch == true && item.userData.played;
+
   @override
   List<Chapter>? get chapters => _chapters;
 
@@ -83,7 +86,7 @@ class OfflinePlaybackModel extends PlaybackModel {
     final userData = syncedItem.userData?.copyWith(
       playbackPositionTicks: isPlayed != false ? 0 : effectivePosition.toRuntimeTicks,
       progress: isPlayed != false ? 0.0 : progress,
-      played: isPlayed,
+      played: _staysWatched ? true : isPlayed,
       lastPlayed: DateTime.now().toUtc(),
     );
     final newItem = syncedItem.copyWith(
@@ -102,7 +105,7 @@ class OfflinePlaybackModel extends PlaybackModel {
     final userData = syncedItem.userData?.copyWith(
       playbackPositionTicks: isPlayed != false ? 0 : position.toRuntimeTicks,
       progress: isPlayed != false ? 0.0 : progress,
-      played: isPlayed,
+      played: _staysWatched ? true : isPlayed,
       lastPlayed: DateTime.now().toUtc(),
     );
     final newItem = syncedItem.copyWith(

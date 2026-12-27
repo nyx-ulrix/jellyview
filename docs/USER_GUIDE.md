@@ -12,7 +12,8 @@ You need your own Jellyfin server. JellyView does not provide any media.
 
 ## Watch
 
-Home shows a banner and rows such as Continue watching and Next up.
+Home shows a banner and rows such as Continue watching and Next up. A title in
+Continue watching is left out of Recently added.
 
 | Gesture in the player | Action |
 |---|---|
@@ -58,7 +59,8 @@ Options in **Settings → Downloads**:
 **Delete watched downloads** removes an episode or movie from this device once it
 is watched to the end, here or on another device. The server keeps its copy.
 Something you had already watched when you downloaded it counts as a rewatch and
-stays until you delete it yourself.
+stays until you delete it yourself. Watching it again keeps it marked as watched and
+only moves the place you resume from.
 
 When the server cannot be reached, the app opens Downloads so you can keep
 watching.

@@ -43,6 +43,13 @@ import 'package:fladder/widgets/shared/pinch_poster_zoom.dart';
 import 'package:fladder/widgets/shared/poster_size_slider.dart';
 import 'package:fladder/widgets/shared/pull_to_refresh.dart';
 
+List<ItemBaseModel> withoutContinued(List<ItemBaseModel> items, List<ItemBaseModel> continued) {
+  final ids = {
+    for (final item in continued) ...[item.id, item.parentId]
+  };
+  return items.where((item) => !ids.contains(item.id)).toList();
+}
+
 /// Next Up / Continue Watching cards: 3:2 landscape, ~260pt wide image, plus room for the title lines.
 const double _wideCardRatio = 3 / 2;
 const double _wideCardRowHeight = 260 / _wideCardRatio + 66;
@@ -152,6 +159,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         DashboardSorting.defaultSorting;
 
     final allResume = [...resumeVideo, ...resumeAudio, ...resumeBooks].toList();
+
+    // Already in Continue Watching (a show through one of its episodes): not repeated under Recently added.
+    final continued = homeSettings.nextUp == HomeNextUp.nextUp ? const <ItemBaseModel>[] : allResume;
+    final recentlyAdded = [
+      for (final view in views.dashboardViews)
+        if (view.collectionType != CollectionType.livetv)
+          view.copyWith(recentlyAdded: withoutContinued(view.recentlyAdded, continued)),
+    ];
 
     final favourites = ref.watch(favouritesProvider.select((value) => value.favourites));
     if (const {HomeCarouselSettings.favourites, HomeCarouselSettings.combined}
@@ -329,13 +344,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                               ),
                           ],
                         DashboardSorting.recentlyAdded => [
-                            ...views.dashboardViews
-                                .where(
-                                  (element) =>
-                                      element.recentlyAdded.isNotEmpty &&
-                                      element.collectionType != CollectionType.livetv,
-                                )
-                                .map(
+                            ...recentlyAdded.where((element) => element.recentlyAdded.isNotEmpty).map(
                                   (view) => PosterRow(
                                     tvMode: useTVExpandedLayout,
                                     contentPadding: padding,
