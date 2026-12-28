@@ -95,7 +95,7 @@ class SkipSegmentButton extends ConsumerWidget {
               clipBehavior: Clip.antiAlias,
               style: OutlinedButton.styleFrom(
                 padding: EdgeInsets.zero,
-                side: const BorderSide(color: _white),
+                side: BorderSide.none,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
               ),
               child: counting
@@ -110,8 +110,6 @@ class SkipSegmentButton extends ConsumerWidget {
           : const SizedBox.shrink(key: Key("Other")),
     );
   }
-
-  static const _white = Color(0x80FFFFFF);
 
   /// Dark on the [filled] part of the width and white on the rest, so the label reads on both sides of the edge.
   Widget _face(BuildContext context, double filled) {
@@ -128,20 +126,22 @@ class SkipSegmentButton extends ConsumerWidget {
             ],
           ),
         );
-    return Stack(
-      children: [
-        ClipRect(
-          clipper: _FillClipper(filled, 1),
-          child: label(Colors.white, shadows: const [Shadow(color: Colors.black54, blurRadius: 4)]),
-        ),
-        ExcludeSemantics(
-          child: ClipRect(
-            clipper: _FillClipper(0, filled),
-            child: ColoredBox(color: _white, child: label(Colors.black)),
-          ),
-        ),
-      ],
-    );
+    return CustomPaint(
+        painter: _FillPainter(filled),
+        child: Stack(
+          children: [
+            ClipRect(
+              clipper: _FillClipper(filled, 1),
+              child: label(Colors.white, shadows: const [Shadow(color: Colors.black54, blurRadius: 4)]),
+            ),
+            ExcludeSemantics(
+              child: ClipRect(
+                clipper: _FillClipper(0, filled),
+                child: label(Colors.black),
+              ),
+            ),
+          ],
+        ));
   }
 }
 
@@ -157,4 +157,28 @@ class _FillClipper extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(_FillClipper old) => old.from != from || old.to != to;
+}
+
+/// Filled up to [filled] of the width, an outline after that: never one on top of the other, so both are one colour.
+class _FillPainter extends CustomPainter {
+  const _FillPainter(this.filled);
+
+  final double filled;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = const Color(0x80FFFFFF);
+    final shape = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(5));
+    final edge = size.width * filled;
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTRB(0, 0, edge, size.height))
+      ..drawRRect(shape, paint)
+      ..restore()
+      ..clipRect(Rect.fromLTRB(edge, 0, size.width, size.height))
+      ..drawDRRect(shape, shape.deflate(1), paint);
+  }
+
+  @override
+  bool shouldRepaint(_FillPainter old) => old.filled != filled;
 }
