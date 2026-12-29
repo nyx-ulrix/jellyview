@@ -26,6 +26,10 @@ The next episode starts by itself. Intros, recaps and credits skip themselves
 after 5 seconds; touch the screen to keep watching. Hover over or drag the seek bar
 to see the picture at that point.
 
+Movies and shows start with English audio, anime with Japanese. A video without that
+language starts with the server's default track. Anime is anything in a folder named
+"anime", with "Anime" as a genre or tag, or animation made in Japan.
+
 Pick another audio language, or turn subtitles off, in one episode and the rest of
 the show follows, on all your devices.
 

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/models/item_base_model.dart';
@@ -62,8 +63,19 @@ class OfflinePlaybackModel extends PlaybackModel {
     return copyWith(mediaStreams: () => mediaStreams?.copyWith(defaultSubStreamIndex: newIndex));
   }
 
+  /// A shrunk download carries only the audio track it was asked for, and the players pick tracks by position.
+  late final bool _oneAudioTrack = syncedItem.isTranscoded;
+
   @override
-  List<AudioStreamModel> get audioStreams => [AudioStreamModel.no(), ...mediaStreams?.audioStreams ?? []];
+  List<AudioStreamModel> get audioStreams {
+    final all = mediaStreams?.audioStreams ?? [];
+    if (!_oneAudioTrack) return [AudioStreamModel.no(), ...all];
+    AudioStreamModel? track(int? index) => all.firstWhereOrNull((e) => e.index == index);
+    final only = track(mediaStreams?.defaultAudioStreamIndex) ??
+        track(mediaStreams?.currentVersionStream?.defaultAudioStreamIndex) ??
+        all.firstOrNull;
+    return [AudioStreamModel.no(), if (only != null) only];
+  }
 
   @override
   Future<OfflinePlaybackModel>? setAudio(AudioStreamModel? model, MediaControlsWrapper player) async {

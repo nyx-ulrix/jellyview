@@ -97,6 +97,11 @@ then text over bitmap tracks, then regular over hearing-impaired ones. Forced an
 signs-only tracks count only when there is no full one. The models keep every
 track, because the players match tracks to the video file by position.
 
+`mainAudioIndex` picks the starting audio: English, or Japanese when `isAnime` says so,
+never commentary or audio description. A track picked earlier in the show comes first;
+the server's default is used when the language is missing. `MediaStreamsModel` applies
+it, so streams, transcodes, downloads and every player start the same way.
+
 ## Settings sync
 
 Settings are saved on the Jellyfin server as display preferences for the user,

@@ -17,6 +17,7 @@ import 'package:fladder/models/items/overview_model.dart';
 import 'package:fladder/models/items/special_feature_model.dart';
 import 'package:fladder/screens/details_screens/movie_detail_screen.dart';
 import 'package:fladder/util/humanize_duration.dart';
+import 'package:fladder/util/streams_selection.dart';
 
 part 'movie_model.mapper.dart';
 
@@ -137,7 +138,8 @@ class MovieModel extends ItemStreamModel with MovieModelMappable {
       parentImages: ImagesData.fromBaseItemParent(item, ref),
       canDelete: item.canDelete,
       canDownload: item.canDownload,
-      mediaStreams: MediaStreamsModel.fromMediaStreamsList(item.mediaSources, ref),
+      mediaStreams:
+          MediaStreamsModel.fromMediaStreamsList(item.mediaSources, ref, audioLanguage: startingAudioLanguage(item)),
       providerIds: item.providerIds,
     );
   }

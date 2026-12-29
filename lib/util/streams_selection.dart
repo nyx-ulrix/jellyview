@@ -1,3 +1,4 @@
+import 'package:fladder/jellyfin/jellyfin_open_api.swagger.dart' show BaseItemDto;
 import 'package:fladder/models/items/media_streams_model.dart';
 
 int? selectAudioStream(
@@ -145,6 +146,42 @@ int? trackIndexForChoice(TrackChoice? choice, List<AudioAndSubStreamModel>? stre
     }
   }
   return best;
+}
+
+// ---------------------------------------------------------------- the audio a video starts with
+
+final _animeFolder = RegExp(r'(^|[\\/])anime[\\/]', caseSensitive: false);
+
+/// Filed in a folder named "anime" (episodes carry no genres of their own), or marked as anime by its details.
+bool isAnime(BaseItemDto item) {
+  bool has(List<String>? values, String word) => values?.any((v) => v.trim().toLowerCase() == word) ?? false;
+  return has(item.genres, 'anime') ||
+      has(item.tags, 'anime') ||
+      (has(item.genres, 'animation') && has(item.productionLocations, 'japan')) ||
+      (item.mediaSources?.any((source) => _animeFolder.hasMatch(source.path ?? '')) ?? false);
+}
+
+/// Movies and shows start in English, anime in Japanese, until the user picks something else.
+String startingAudioLanguage(BaseItemDto item) => isAnime(item) ? 'jpn' : 'eng';
+
+/// The main track in [language]: the file's default one if it qualifies, else the first. Null when there is only
+/// commentary or audio description in that language, or nothing.
+int? mainAudioIndex(String? language, List<AudioAndSubStreamModel> streams) {
+  if (language == null) return null;
+  final keys = languageKeywords(language);
+  int? first;
+  for (final stream in streams) {
+    final tag = stream.language.trim().toLowerCase();
+    final title = '${stream.name} ${stream.displayTitle}'.toLowerCase().split(_notLetters).toSet();
+    // Without a language tag only a full name in the title counts: "en" is also a French word.
+    final matches = _unknownLanguages.contains(tag)
+        ? title.any((word) => word.length > 2 && keys.contains(word))
+        : keys.contains(tag.split(_notLetters).first);
+    if (!matches || title.any(const {'commentary', 'description', 'descriptive', 'described'}.contains)) continue;
+    if (stream.isDefault) return stream.index;
+    first ??= stream.index;
+  }
+  return first;
 }
 
 // ---------------------------------------------------------------- what the subtitle menus show

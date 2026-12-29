@@ -17,6 +17,7 @@ import 'package:fladder/models/items/media_streams_model.dart';
 import 'package:fladder/models/items/overview_model.dart';
 import 'package:fladder/models/items/series_model.dart';
 import 'package:fladder/util/humanize_duration.dart';
+import 'package:fladder/util/streams_selection.dart';
 import 'package:fladder/util/string_extensions.dart';
 
 part 'episode_model.mapper.dart';
@@ -233,7 +234,12 @@ class EpisodeModel extends ItemStreamModel with EpisodeModelMappable {
       parentImages: ImagesData.fromBaseItemParent(item, ref),
       canDelete: item.canDelete,
       canDownload: item.canDownload,
-      mediaStreams: MediaStreamsModel.fromMediaStreamsList(item.mediaSources, ref, seriesId: item.seriesId),
+      mediaStreams: MediaStreamsModel.fromMediaStreamsList(
+        item.mediaSources,
+        ref,
+        seriesId: item.seriesId,
+        audioLanguage: startingAudioLanguage(item),
+      ),
       jellyType: item.type,
     );
   }

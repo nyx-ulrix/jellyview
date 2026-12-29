@@ -69,6 +69,14 @@ extension PlaybackModelExtension on PlaybackModel? {
         AudioStreamModel.no();
   }
 
+  /// The track the next video follows. A track nobody picked gives way when that video has one in the language it
+  /// should start in.
+  AudioStreamModel? audioToFollow({required bool nextHasLanguageAudio}) {
+    final playing = this?.mediaStreams;
+    final picked = playing?.defaultAudioStreamIndex != this?.item.streamModel?.defaultAudioStreamIndex;
+    return picked || !nextHasLanguageAudio ? playing?.currentAudioStream : null;
+  }
+
   String? label(BuildContext context) => switch (this) {
         DirectPlaybackModel _ => PlaybackType.directStream.name(context),
         TranscodePlaybackModel _ => PlaybackType.transcode.name(context),
@@ -417,7 +425,8 @@ class PlaybackModelHelper {
       final segments = api.mediaSegmentsGet(id: item.id)..ignore();
       final trickPlayRequest = api.getTrickPlay(item: item, ref: ref)..ignore();
 
-      final newStreamModel = streamModel ?? item.streamModel;
+      // Items from a list can come without their tracks: those of the full item are used then.
+      final newStreamModel = streamModel?.versionStreams.isNotEmpty == true ? streamModel : item.streamModel;
       final videoPlayerSettings = ref.read(videoPlayerSettingsProvider);
       final maxBitRate = selectPlaybackBitrate(
         homeInternet: ref.read(connectivityStatusProvider).homeInternet,
@@ -436,12 +445,18 @@ class PlaybackModelHelper {
       // What was picked earlier in this show comes first, then the usual server / previous-episode rules.
       final showTracks = ref.read(showTracksProvider).forItem(item);
 
+      // Lists also lack the details that mark a movie as anime, so the starting track comes from the full item.
+      final fullVersion = item.streamModel?.versionStreams.elementAtOrNull(newStreamModel?.versionStreamIndex ?? 0);
+      final startingAudio = newStreamModel?.audioPicked == true
+          ? newStreamModel?.defaultAudioStreamIndex
+          : fullVersion?.defaultAudioStreamIndex ?? newStreamModel?.defaultAudioStreamIndex;
+
       final audioStreamIndex = trackIndexForChoice(showTracks.audio, newStreamModel?.audioStreams) ??
           selectAudioStream(
               ref.read(userProvider.select((value) => value?.userConfiguration?.rememberAudioSelections ?? true)),
-              oldModel?.mediaStreams?.currentAudioStream,
+              oldModel.audioToFollow(nextHasLanguageAudio: fullVersion?.hasLanguageAudio ?? false),
               newStreamModel?.audioStreams,
-              newStreamModel?.defaultAudioStreamIndex);
+              startingAudio);
 
       // Only the track the menus show, never a hidden one.
       final shownSubs = newStreamModel == null ? null : shownSubtitles(newStreamModel.subStreams);

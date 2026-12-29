@@ -43,6 +43,9 @@ class MediaStreamsModel {
     return audioStreams.isNotEmpty && subStreams.isNotEmpty;
   }
 
+  /// Another audio track was picked on the details page than the one this version starts with.
+  bool get audioPicked => defaultAudioStreamIndex != currentVersionStream?.defaultAudioStreamIndex;
+
   AudioStreamModel? get currentAudioStream {
     if (defaultAudioStreamIndex == -1 || defaultAudioStreamIndex == null) {
       return AudioStreamModel.no();
@@ -104,6 +107,7 @@ class MediaStreamsModel {
     List<dto.MediaSourceInfo>? mediaSource,
     Ref ref, {
     String? seriesId,
+    String? audioLanguage,
   }) {
     final showTracks = ref.read(showTracksProvider).forShow(seriesId);
     final config = ref.read(userProvider)?.userConfiguration;
@@ -123,12 +127,15 @@ class MediaStreamsModel {
                 .where((element) => element.type == dto.MediaStreamType.audio)
                 .map((e) => AudioStreamModel.fromMediaStream(e))
                 .sortByExternal();
+            final languageAudio = mainAudioIndex(audioLanguage, audioStreams);
             return VersionStreamModel(
                 name: element.name ?? "",
                 index: index,
                 id: element.id,
-                defaultAudioStreamIndex:
-                    trackIndexForChoice(showTracks.audio, audioStreams) ?? element.defaultAudioStreamIndex,
+                defaultAudioStreamIndex: trackIndexForChoice(showTracks.audio, audioStreams) ??
+                    languageAudio ??
+                    element.defaultAudioStreamIndex,
+                hasLanguageAudio: languageAudio != null,
                 // Subtitles on: the one English track the menus show (none: off, never a hidden track).
                 defaultSubStreamIndex: trackIndexForChoice(showTracks.subtitle, shownSubtitles(subStreams)) ??
                     (subPreference == null
@@ -214,6 +221,9 @@ class VersionStreamModel {
   final String? id;
   final int? defaultAudioStreamIndex;
   final int? defaultSubStreamIndex;
+
+  /// Has a track in the language it should start in (see [startingAudioLanguage]).
+  final bool hasLanguageAudio;
   final List<VideoStreamModel> videoStreams;
   final List<AudioStreamModel> audioStreams;
   final List<SubStreamModel> subStreams;
@@ -232,6 +242,7 @@ class VersionStreamModel {
     this.id,
     required this.defaultAudioStreamIndex,
     required this.defaultSubStreamIndex,
+    this.hasLanguageAudio = false,
     required this.videoStreams,
     required this.audioStreams,
     required this.subStreams,
