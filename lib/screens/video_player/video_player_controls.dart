@@ -435,25 +435,42 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     );
   }
 
+  /// Phones and tablets: slim bars over a light fade, so the video stays visible behind them.
+  bool get _compact => !AdaptiveLayout.of(context).isDesktop;
+
+  /// With the light fade, a dark edge is what keeps white text and icons readable over a white picture.
+  List<Shadow>? get _edge => _compact ? List.filled(2, const Shadow(blurRadius: 4)) : null;
+
+  /// Previous, next and both seek buttons.
+  double get _sideIconSize => _compact || AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30;
+
+  /// Fits the seconds inside the seek arrow.
+  TextStyle? get _seekLabelStyle => Theme.of(context)
+      .textTheme
+      .bodySmall
+      ?.copyWith(fontSize: _sideIconSize * 0.375, fontWeight: FontWeight.bold, height: 1, shadows: _edge);
+
+  LinearGradient _barFade({required Alignment from, required Alignment to}) => LinearGradient(
+        begin: from,
+        end: to,
+        stops: [0, _compact ? 0.5 : 0.8, 1],
+        colors: [
+          for (final alpha in _compact ? const [0.4, 0.25, 0.0] : const [0.85, 0.8, 0.0])
+            Colors.black.withValues(alpha: alpha),
+        ],
+      );
+
   Widget topButtons(BuildContext context) {
     final currentItem = ref.watch(playBackModel.select((value) => value?.item));
-    final maxHeight = 150.clamp(50, (MediaQuery.sizeOf(context).height * 0.25).clamp(51, double.maxFinite)).toDouble();
+    final maxHeight = _compact
+        ? 56.0
+        : 150.clamp(50, (MediaQuery.sizeOf(context).height * 0.25).clamp(51, double.maxFinite)).toDouble();
+    final textTheme = Theme.of(context).textTheme;
     return Container(
-      decoration: BoxDecoration(
-          gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        // Dark enough behind the text that it stays readable over a white picture.
-        stops: const [0, 0.8, 1],
-        colors: [
-          Colors.black.withValues(alpha: 0.85),
-          Colors.black.withValues(alpha: 0.8),
-          Colors.black.withValues(alpha: 0),
-        ],
-      )),
+      decoration: BoxDecoration(gradient: _barFade(from: Alignment.topCenter, to: Alignment.bottomCenter)),
       child: Padding(
         // The fade ends below the text, not behind it.
-        padding: MediaQuery.paddingOf(context).copyWith(bottom: 28, top: 0),
+        padding: MediaQuery.paddingOf(context).copyWith(bottom: _compact ? 12 : 28, top: 0),
         child: Container(
           alignment: Alignment.topCenter,
           child: Column(
@@ -473,7 +490,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                     IconButton(
                       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                       onPressed: leavePlayer,
-                      icon: const Icon(Icons.arrow_back_rounded, size: 26),
+                      icon: Icon(Icons.arrow_back_rounded, size: 26, shadows: _edge),
                     ),
                     if (currentItem != null)
                       Expanded(
@@ -487,7 +504,8 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                                 child: ItemLogo(
                                   item: currentItem,
                                   imageAlignment: Alignment.topLeft,
-                                  textStyle: Theme.of(context).textTheme.headlineLarge,
+                                  textStyle: (_compact ? textTheme.titleLarge : textTheme.headlineLarge)
+                                      ?.copyWith(shadows: _edge),
                                 ),
                               ),
                             ),
@@ -511,158 +529,155 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
       final size = MediaQuery.sizeOf(context);
       // Narrower, the full row of buttons runs into the middle ones.
       final isPhone = size.width < 720;
-      final short = size.height < 420;
+      final short = _compact || size.height < 420;
       return Container(
         key: _bottomControlsKey,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          // Dark enough behind the text that it stays readable over a white picture.
-          stops: const [0, 0.8, 1],
-          colors: [
-            Colors.black.withValues(alpha: 0.85),
-            Colors.black.withValues(alpha: 0.8),
-            Colors.black.withValues(alpha: 0),
-          ],
-        )),
+        decoration: BoxDecoration(gradient: _barFade(from: Alignment.bottomCenter, to: Alignment.topCenter)),
         child: Padding(
           padding: MediaQuery.paddingOf(context).copyWith(top: 0).add(
                 EdgeInsets.symmetric(horizontal: isPhone ? 4 : 16)
                     .copyWith(top: short ? 8 : 36, bottom: short ? 0 : 12),
               ),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Consumer(
-                  builder: (context, ref, child) {
-                    return progressBar(ref.watch(mediaPlaybackProvider.select(_playbackForBar)));
-                  },
-                ),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    flex: 2,
-                    child: Row(
-                      children: <Widget>[
-                        IconButton(
-                            tooltip: context.localized.moreOptions,
-                            constraints: isPhone ? const BoxConstraints(minWidth: 36, minHeight: 48) : null,
-                            padding: isPhone ? EdgeInsets.zero : null,
-                            onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
-                            icon: const AppIcon(AppGlyph.more)),
-                        if (pipPlatformSupported &&
-                            ((pipIsDesktopWindow && !isPhone) ||
-                                MediaQuery.orientationOf(context) == Orientation.landscape))
-                          IconButton(
-                            tooltip: context.localized.pictureInPictureTitle,
-                            onPressed: () async {
-                              final ok = await ref.read(pipManagerProvider).enter();
-                              if (!ok && context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text(context.localized.pictureInPictureNotSupported)),
-                                );
-                              }
-                            },
-                            icon: const Icon(IconsaxPlusLinear.screenmirroring),
-                          ),
-                        if (!isPhone && AdaptiveLayout.layoutOf(context) == ViewSize.tablet) ...[
-                          IconButton(
-                            tooltip: context.localized.subtitles,
-                            onPressed: () => showSubSelection(context),
-                            icon: const Icon(IconsaxPlusLinear.subtitle),
-                          ),
-                          IconButton(
-                            tooltip: context.localized.audio(1),
-                            onPressed: () => showAudioSelection(context),
-                            icon: const Icon(IconsaxPlusLinear.volume_high),
-                          ),
-                        ],
-                        if (AdaptiveLayout.layoutOf(context) >= ViewSize.desktop) ...[
-                          Flexible(
-                            child: ElevatedButton.icon(
-                              onPressed: () => showSubSelection(context),
-                              icon: const Icon(IconsaxPlusLinear.subtitle),
-                              label: Text(
-                                ref.watch(playBackModel.select((value) {
-                                      final language = value?.mediaStreams?.currentSubStream?.language;
-                                      return language?.isEmpty == true ? context.localized.off : language;
-                                    }))?.capitalize() ??
-                                    "",
-                                maxLines: 1,
-                              ),
-                            ),
-                          ),
-                          Flexible(
-                            child: ElevatedButton.icon(
-                              onPressed: () => showAudioSelection(context),
-                              icon: const Icon(IconsaxPlusLinear.volume_high),
-                              label: Text(
-                                ref.watch(playBackModel.select((value) {
-                                      final language = value?.mediaStreams?.currentAudioStream?.language;
-                                      return language?.isEmpty == true ? context.localized.off : language;
-                                    }))?.capitalize() ??
-                                    "",
-                                maxLines: 1,
-                              ),
-                            ),
-                          )
-                        ],
-                      ].addInBetween(const SizedBox(
-                        width: 4,
-                      )),
-                    ),
-                  ),
-                  previousButton,
-                  seekBackwardButton(ref),
-                  IconButton(
-                    iconSize: isPhone ? 32 : 38,
-                    onPressed: () {
-                      ref.read(videoPlayerProvider).playOrPause();
+          child: IconTheme.merge(
+            data: IconThemeData(shadows: _edge),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Consumer(
+                    builder: (context, ref, child) {
+                      return progressBar(ref.watch(mediaPlaybackProvider.select(_playbackForBar)));
                     },
-                    icon: AppIcon(
-                      playing ? AppGlyph.pause : AppGlyph.play,
-                    ),
                   ),
-                  seekForwardButton(ref),
-                  nextVideoButton,
-                  if (size.width >= 360)
+                ),
+                if (!_compact) const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
                     Flexible(
                       flex: 2,
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          const Spacer(),
-                          if (!isPhone &&
-                              AdaptiveLayout.viewSizeOf(context) >= ViewSize.tablet &&
-                              ref.read(videoPlayerProvider).hasPlayer) ...{
-                            if (bitRateOptions?.isNotEmpty == true)
-                              Tooltip(
-                                message: context.localized.qualityOptionsTitle,
-                                child: IconButton(
-                                  onPressed: () => openQualityOptions(context),
-                                  icon: const Icon(IconsaxPlusLinear.speedometer),
+                        children: <Widget>[
+                          IconButton(
+                              tooltip: context.localized.moreOptions,
+                              constraints:
+                                  isPhone ? BoxConstraints(minWidth: size.width < 360 ? 32 : 48, minHeight: 48) : null,
+                              style: isPhone
+                                  ? IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap)
+                                  : null,
+                              padding: isPhone ? EdgeInsets.zero : null,
+                              onPressed: () => showVideoPlayerOptions(context, () => minimizePlayer(context)),
+                              icon: const AppIcon(AppGlyph.more)),
+                          if (pipPlatformSupported &&
+                              ((pipIsDesktopWindow && !isPhone) ||
+                                  MediaQuery.orientationOf(context) == Orientation.landscape))
+                            IconButton(
+                              tooltip: context.localized.pictureInPictureTitle,
+                              onPressed: () async {
+                                final ok = await ref.read(pipManagerProvider).enter();
+                                if (!ok && context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text(context.localized.pictureInPictureNotSupported)),
+                                  );
+                                }
+                              },
+                              icon: const Icon(IconsaxPlusLinear.screenmirroring),
+                            ),
+                          if (!isPhone && AdaptiveLayout.layoutOf(context) == ViewSize.tablet) ...[
+                            IconButton(
+                              tooltip: context.localized.subtitles,
+                              onPressed: () => showSubSelection(context),
+                              icon: const Icon(IconsaxPlusLinear.subtitle),
+                            ),
+                            IconButton(
+                              tooltip: context.localized.audio(1),
+                              onPressed: () => showAudioSelection(context),
+                              icon: const Icon(IconsaxPlusLinear.volume_high),
+                            ),
+                          ],
+                          if (AdaptiveLayout.layoutOf(context) >= ViewSize.desktop) ...[
+                            Flexible(
+                              child: ElevatedButton.icon(
+                                onPressed: () => showSubSelection(context),
+                                icon: const Icon(IconsaxPlusLinear.subtitle),
+                                label: Text(
+                                  ref.watch(playBackModel.select((value) {
+                                        final language = value?.mediaStreams?.currentSubStream?.language;
+                                        return language?.isEmpty == true ? context.localized.off : language;
+                                      }))?.capitalize() ??
+                                      "",
+                                  maxLines: 1,
                                 ),
                               ),
-                          },
-                          if ((initInputDevice == InputDevice.pointer || AdaptiveLayout.of(context).isDesktop) &&
-                              AdaptiveLayout.viewSizeOf(context) > ViewSize.phone) ...[
-                            if (!isPhone)
-                              VideoVolumeSlider(
-                                onChanged: () => resetTimer(),
+                            ),
+                            Flexible(
+                              child: ElevatedButton.icon(
+                                onPressed: () => showAudioSelection(context),
+                                icon: const Icon(IconsaxPlusLinear.volume_high),
+                                label: Text(
+                                  ref.watch(playBackModel.select((value) {
+                                        final language = value?.mediaStreams?.currentAudioStream?.language;
+                                        return language?.isEmpty == true ? context.localized.off : language;
+                                      }))?.capitalize() ??
+                                      "",
+                                  maxLines: 1,
+                                ),
                               ),
-                            const FullScreenButton(),
-                          ]
-                        ].addInBetween(const SizedBox(width: 8)),
+                            )
+                          ],
+                        ].addInBetween(const SizedBox(
+                          width: 4,
+                        )),
                       ),
                     ),
-                ].addInBetween(SizedBox(width: isPhone ? 0 : 6)),
-              ),
-            ],
+                    previousButton,
+                    seekBackwardButton(ref),
+                    IconButton(
+                      iconSize: isPhone || _compact ? 32 : 38,
+                      onPressed: () {
+                        ref.read(videoPlayerProvider).playOrPause();
+                      },
+                      icon: AppIcon(
+                        playing ? AppGlyph.pause : AppGlyph.play,
+                      ),
+                    ),
+                    seekForwardButton(ref),
+                    nextVideoButton,
+                    if (_compact || size.width >= 360)
+                      Flexible(
+                        flex: 2,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            const Spacer(),
+                            if (_compact) const ChapterButton(iconOnly: true),
+                            if (!isPhone &&
+                                AdaptiveLayout.viewSizeOf(context) >= ViewSize.tablet &&
+                                ref.read(videoPlayerProvider).hasPlayer) ...{
+                              if (bitRateOptions?.isNotEmpty == true)
+                                Tooltip(
+                                  message: context.localized.qualityOptionsTitle,
+                                  child: IconButton(
+                                    onPressed: () => openQualityOptions(context),
+                                    icon: const Icon(IconsaxPlusLinear.speedometer),
+                                  ),
+                                ),
+                            },
+                            if ((initInputDevice == InputDevice.pointer || AdaptiveLayout.of(context).isDesktop) &&
+                                AdaptiveLayout.viewSizeOf(context) > ViewSize.phone) ...[
+                              if (!isPhone)
+                                VideoVolumeSlider(
+                                  onChanged: () => resetTimer(),
+                                ),
+                              const FullScreenButton(),
+                            ]
+                          ].addInBetween(SizedBox(width: isPhone ? 0 : 8)),
+                        ),
+                      ),
+                  ].addInBetween(SizedBox(width: isPhone ? 0 : 6)),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -680,7 +695,31 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
         )));
         // No length yet: no time left or end time to show.
         final lengthKnown = mediaPlayback.duration > Duration.zero;
-        final titleStyle = Theme.of(context).textTheme.titleMedium;
+        final textTheme = Theme.of(context).textTheme;
+        final titleStyle = (_compact ? textTheme.titleSmall : textTheme.titleMedium)?.copyWith(shadows: _edge);
+        final timeStyle = textTheme.bodyMedium?.copyWith(
+          shadows: _edge,
+          // Digits of one width: beside the bar, its ends would move every second.
+          fontFeatures: const [FontFeature.tabularFigures()],
+        );
+        final elapsed = Text(mediaPlayback.position.readAbleDuration, style: timeStyle);
+        final left = Text(
+          lengthKnown ? "-${(mediaPlayback.duration - mediaPlayback.position).readAbleDuration}" : "",
+          style: timeStyle,
+        );
+        final bar = SizedBox(
+          height: 25,
+          child: VideoProgressBar(
+            wasPlayingChanged: (value) => wasPlaying = value,
+            wasPlaying: wasPlaying,
+            duration: mediaPlayback.duration,
+            position: mediaPlayback.position,
+            buffer: mediaPlayback.buffer,
+            buffering: mediaPlayback.buffering,
+            timerReset: () => timer.reset(),
+            onPositionChanged: (position) => ref.read(videoPlayerProvider).seek(position),
+          ),
+        );
         return Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -728,35 +767,17 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
                 },
               ].addPadding(const EdgeInsets.symmetric(horizontal: 4)),
             ),
-            const SizedBox(height: 4),
-            SizedBox(
-              height: 25,
-              child: VideoProgressBar(
-                wasPlayingChanged: (value) => wasPlaying = value,
-                wasPlaying: wasPlaying,
-                duration: mediaPlayback.duration,
-                position: mediaPlayback.position,
-                buffer: mediaPlayback.buffer,
-                buffering: mediaPlayback.buffering,
-                timerReset: () => timer.reset(),
-                onPositionChanged: (position) => ref.read(videoPlayerProvider).seek(position),
+            if (_compact)
+              Row(spacing: 12, children: [elapsed, Expanded(child: bar), left])
+            else ...[
+              const SizedBox(height: 4),
+              bar,
+              const SizedBox(height: 4),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [elapsed, const Flexible(child: ChapterButton()), left],
               ),
-            ),
-            const SizedBox(height: 4),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  mediaPlayback.position.readAbleDuration,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const Flexible(child: ChapterButton()),
-                Text(
-                  lengthKnown ? "-${(mediaPlayback.duration - mediaPlayback.position).readAbleDuration}" : "",
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
-            ),
+            ],
           ],
         );
       },
@@ -777,7 +798,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           textStyle: Theme.of(context).textTheme.labelLarge,
           child: IconButton(
             onPressed: loadPreviousVideo(ref, video: previousVideo),
-            iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30,
+            iconSize: _sideIconSize,
             icon: const Icon(
               IconsaxPlusLinear.backward,
             ),
@@ -807,7 +828,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
           textStyle: Theme.of(context).textTheme.labelLarge,
           child: IconButton(
             onPressed: loadNextVideo(ref, video: nextVideo),
-            iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 24 : 30,
+            iconSize: _sideIconSize,
             icon: const Icon(
               IconsaxPlusLinear.forward,
             ),
@@ -829,19 +850,19 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     return IconButton(
       onPressed: () => seekBack(ref, seconds: backwardSpeed),
       tooltip: "-$backwardSpeed",
-      iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 32 : 40,
+      iconSize: _sideIconSize,
       icon: Stack(
         alignment: Alignment.center,
         children: [
           Icon(
             IconsaxPlusBroken.refresh,
-            size: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 36 : 45,
+            size: _sideIconSize,
           ),
           Transform.translate(
             offset: const Offset(0, 1),
             child: Text(
-              "-$backwardSpeed",
-              style: Theme.of(context).textTheme.bodySmall,
+              "$backwardSpeed",
+              style: _seekLabelStyle,
             ),
           ),
         ],
@@ -855,7 +876,7 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
     return IconButton(
       onPressed: () => seekForward(ref, seconds: forwardSpeed),
       tooltip: forwardSpeed.toString(),
-      iconSize: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 32 : 40,
+      iconSize: _sideIconSize,
       icon: Stack(
         alignment: Alignment.center,
         children: [
@@ -863,14 +884,14 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
             flipX: true,
             child: Icon(
               IconsaxPlusBroken.refresh,
-              size: AdaptiveLayout.viewSizeOf(context) == ViewSize.phone ? 36 : 45,
+              size: _sideIconSize,
             ),
           ),
           Transform.translate(
             offset: const Offset(0, 1),
             child: Text(
               forwardSpeed.toString(),
-              style: Theme.of(context).textTheme.bodySmall,
+              style: _seekLabelStyle,
             ),
           ),
         ],

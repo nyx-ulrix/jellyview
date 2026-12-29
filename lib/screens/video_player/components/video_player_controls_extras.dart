@@ -12,25 +12,37 @@ import 'package:fladder/util/localization_helper.dart';
 
 /// Opens the list of chapters. Hidden when the video has none.
 class ChapterButton extends ConsumerWidget {
-  const ChapterButton({super.key});
+  final bool iconOnly;
+  const ChapterButton({this.iconOnly = false, super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentChapters = ref.watch(playBackModel.select((value) => value?.chapters));
     if (currentChapters?.isNotEmpty == true) {
-      return ElevatedButton.icon(
-        onPressed: () {
-          showPlayerChapterDialogue(
+      void open() => showPlayerChapterDialogue(
             context,
-            chapters: currentChapters,
+            chapters: currentChapters!,
             currentPosition: ref.read(mediaPlaybackProvider).position,
             onChapterTapped: (chapter) => ref.read(videoPlayerProvider).seek(
                   chapter.startPosition,
                 ),
           );
-        },
+      final label = context.localized.chapter(currentChapters!.length);
+      if (iconOnly) {
+        return IconButton(
+          tooltip: label,
+          // On the narrowest phones there is no room for the usual 48 across.
+          constraints: BoxConstraints(minWidth: MediaQuery.sizeOf(context).width < 360 ? 32 : 48, minHeight: 48),
+          style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+          padding: EdgeInsets.zero,
+          onPressed: open,
+          icon: const Icon(Icons.toc_rounded),
+        );
+      }
+      return ElevatedButton.icon(
+        onPressed: open,
         icon: const Icon(Icons.toc_rounded),
-        label: Text(context.localized.chapter(currentChapters!.length), maxLines: 1, overflow: TextOverflow.ellipsis),
+        label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
       );
     } else {
       return const SizedBox.shrink();

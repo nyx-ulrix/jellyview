@@ -49,7 +49,7 @@ class _NoPlayer extends MediaControlsWrapper {
 void main() {
   late ProviderContainer container;
 
-  Future<void> show(WidgetTester tester, Widget child) async {
+  Future<void> show(WidgetTester tester, Widget child, {Size size = const Size(1200, 700)}) async {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     container = ProviderContainer(overrides: [
@@ -57,8 +57,9 @@ void main() {
       videoPlayerProvider.overrideWith(_SilentNotifier.new),
     ]);
     addTearDown(container.dispose);
-    await tester.binding.setSurfaceSize(const Size(1200, 700));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
     container.read(playBackModel.notifier).state = DirectPlaybackModel(
       item: episode(1),
       media: null,
@@ -210,6 +211,17 @@ void main() {
     await mouse.removePointer();
     await leave(tester);
   });
+
+  for (final size in const [Size(320, 640), Size(360, 880), Size(880, 360)]) {
+    testWidgets('on a ${size.width.toInt()} wide phone the bars fit, stay low and keep the chapters', (tester) async {
+      await show(tester, const DesktopControls(), size: size);
+      expect(tester.takeException(), isNull);
+      final barsTop = tester.getRect(find.byType(VideoProgressBar)).top;
+      expect(size.height - barsTop, lessThan(90));
+      expect(find.byIcon(Icons.toc_rounded).hitTestable(), findsOneWidget);
+      await leave(tester);
+    });
+  }
 
   testWidgets('the next-up screen opens near the end and is gone once the player is small', (tester) async {
     var nextUp = false;
