@@ -46,16 +46,16 @@ class _QualityOptionsDialogue extends ConsumerWidget {
                         (entry) => RadioGroup(
                             groupValue: true,
                             onChanged: (value) async {
-                              final newModel = await playbackModel?.setQualityOption(
-                                qualityOptions.map(
-                                  (key, value) => MapEntry(key, key == entry.key ? true : false),
-                                ),
-                              );
-                              ref.read(playBackModel.notifier).update((state) => newModel);
-                              if (newModel != null) {
-                                await ref.read(playbackModelHelper).shouldReload(newModel);
-                              }
+                              // Loading the other quality can take long: the menu doesn't wait for it.
+                              final helper = ref.read(playbackModelHelper);
                               context.router.maybePop();
+                              await helper.change(
+                                  playbackModel,
+                                  playbackModel?.setQualityOption(
+                                    qualityOptions.map(
+                                      (key, value) => MapEntry(key, key == entry.key ? true : false),
+                                    ),
+                                  ));
                             },
                             child: RadioListTile(
                               value: entry.value,

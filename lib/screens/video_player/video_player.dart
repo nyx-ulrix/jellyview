@@ -29,8 +29,6 @@ class VideoPlayer extends ConsumerStatefulWidget {
 class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingObserver {
   double lastScale = 0.0;
 
-  bool errorPlaying = false;
-
   late PlaybackModel? currentPlaybackModel = ref.read(playBackModel);
 
   @override
@@ -45,29 +43,46 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
   }
 
   /// Upright or sideways when the player opened, so leaving it can put the screen back that way.
-  final bool _openedUpright = () {
+  late final bool _openedUpright = () {
+    // Opened over another player, which has turned the screen already.
+    final under = _current;
+    if (under != null && under != this) return under._openedUpright;
+    // Opened again before the screen had turned back: it isn't held this way, the last player turned it.
+    if (_followPhone?.isActive ?? false) return _leftUpright;
     final view = WidgetsBinding.instance.platformDispatcher.views.first;
     return view.physicalSize.height >= view.physicalSize.width;
   }();
 
+  static _VideoPlayerState? _current;
+  static Timer? _followPhone;
+  static bool _leftUpright = true;
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+    // Another player has the screen.
+    if (_current != this) return;
+    _current = null;
+    _leftUpright = _openedUpright;
     SystemChrome.setPreferredOrientations(_openedUpright
         ? const [DeviceOrientation.portraitUp]
         : const [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
     // Then hand rotation back to the system once the screen has turned back. An empty list means "follow the
     // phone's own auto-rotate setting"; listing all four orientations forced full-sensor rotation and so turned
     // the whole app's rotation on even with the phone's rotation lock on. Only the player rotates.
-    Future.delayed(const Duration(milliseconds: 1500), () => SystemChrome.setPreferredOrientations(const []));
-    super.dispose();
+    _followPhone = Timer(const Duration(milliseconds: 1500), () => SystemChrome.setPreferredOrientations(const []));
   }
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _openedUpright; // Read now, before the screen turns.
+    _current = this;
+    _followPhone?.cancel();
     Future.microtask(() {
+      if (!mounted) return;
       ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.fullScreen));
       SystemChrome.setPreferredOrientations(ref.read(videoPlayerSettingsProvider).playerOrientations.toList());
       return ref.read(videoPlayerSettingsProvider.notifier).setSavedBrightness();
@@ -90,7 +105,6 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
         if (previous.runtimeType != next.runtimeType) {
           setState(() {
             currentPlaybackModel = next;
-            errorPlaying = false;
           });
         }
       },
@@ -153,11 +167,10 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
                   _ => VideoPlayerNextWrapper(
                       video: player,
                       controlsBuilder: (nextUpVisible) => DesktopControls(nextUpVisible: nextUpVisible),
-                      overlays: [
-                        if (errorPlaying) const _VideoErrorWidget(),
-                      ],
                     ),
-                }
+                },
+                if (ref.watch(mediaPlaybackProvider.select((value) => value.errorPlaying)))
+                  const IgnorePointer(child: _VideoErrorWidget()),
               ]),
             ),
           ),

@@ -54,7 +54,16 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
     }
   }
 
+  AppLifecycleListener? _lifecycle;
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+
   Future<void> init() async {
+    _lifecycle ??= AppLifecycleListener(onPause: () => state.leaveApp(), onResume: () => state.returnToApp());
     await state.stop();
     await state.dispose();
     await state.init();
@@ -70,13 +79,24 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
       updatePlaying(value.playing);
       updatePosition(value.position);
       updateDuration(value.duration);
+      if (value.failed && !playbackState.errorPlaying && playbackState.state != VideoPlayerState.disposed) {
+        // The mini player and the music player have nowhere to show it.
+        if (playbackState.state == VideoPlayerState.minimized || ref.read(playBackModel)?.item is AudioModel) {
+          state.stop();
+        } else {
+          mediaState.update((state) => state.copyWith(errorPlaying: true));
+        }
+      }
     });
 
     subscriptions.add(subscription);
   }
 
-  Future<void> updateBuffering(bool event) async =>
-      mediaState.update((state) => state.buffering == event ? state : state.copyWith(buffering: event));
+  Future<void> updateBuffering(bool event) async {
+    // The old video is paused, not loading, while the next one is asked for.
+    final buffering = event || ref.read(playbackModelHelper).preparing;
+    mediaState.update((state) => state.buffering == buffering ? state : state.copyWith(buffering: buffering));
+  }
 
   Future<void> updateBuffer(Duration buffer) async {
     mediaState.update(
@@ -89,6 +109,8 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
   }
 
   Future<void> updateDuration(Duration duration) async {
+    // Not known yet while a video is opened: skipping ahead in it would go to 0:00.
+    if (duration == Duration.zero) return;
     mediaState.update((state) {
       return (state.duration - duration).inSeconds.abs() < 1
           ? state
@@ -137,18 +159,58 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
     }
   }
 
-  Future<bool> loadPlaybackItem(PlaybackModel model, Duration startPosition) async {
-    final before = ref.read(mediaPlaybackProvider);
+  /// Goes up with each video that is loaded: an older one that is still loading gives way.
+  int _loads = 0;
+
+  /// Music still being set up. It brings its own player, so nothing else loads before that is done.
+  Future<void>? _musicLoading;
+
+  /// How the player was shown when a load stopped it: a second load started meanwhile only sees it closed.
+  ({VideoPlayerState state, int stopRequests})? _stoppedByLoad;
+
+  Future<bool> loadPlaybackItem(PlaybackModel model, Duration startPosition, {bool play = true}) async {
+    final load = ++_loads;
     final stopRequests = state.stopRequests;
-    ref.read(playBackModel)?.dispose();
+    var before = playbackState.state;
+    if (before == VideoPlayerState.disposed && _stoppedByLoad?.stopRequests == stopRequests) {
+      before = _stoppedByLoad!.state;
+    }
+    // Only a video keeps the next one small: music has no other place to be.
+    if (before == VideoPlayerState.minimized && ref.read(playBackModel)?.item is AudioModel) {
+      before = VideoPlayerState.disposed;
+    }
+    _stoppedByLoad = (state: before, stopRequests: stopRequests);
+    bool givesWay() => load != _loads || state.stopRequests != stopRequests;
+    await _musicLoading;
+    if (givesWay()) return false;
+    final playing = ref.read(playBackModel);
+    // One that was closed stays there until the server has heard about it.
+    final sameItem = before != VideoPlayerState.disposed && playing?.item.id == model.item.id;
+    playing?.dispose();
     await state.stop(keepMediaSession: true);
-    if (state.stopRequests != stopRequests) return false;
-    ref.read(playbackRateProvider.notifier).state = 1.0;
+    // No player opens after a failure, unless one is open: pages holding back their updates would wait forever.
+    // Its page can also have been left for the mini player meanwhile.
+    bool open(VideoPlayerState now) => before == VideoPlayerState.fullScreen && now == VideoPlayerState.fullScreen;
+    void failed() => mediaState.update((state) => state.copyWith(
+          state: open(state.state) ? VideoPlayerState.fullScreen : VideoPlayerState.disposed,
+          fullScreen: open(state.state),
+          buffering: false,
+          errorPlaying: true,
+        ));
+    if (givesWay()) return false;
+    // The same video again, in another quality for one, keeps its speed.
+    if (!sameItem) {
+      ref.read(playbackRateProvider.notifier).state = 1.0;
+      unawaited(state.setSpeed(1.0));
+    }
     ref.read(subtitleTimingOffsetProvider.notifier).state = Duration.zero; //reset subtitle offset on new video
 
-    final useMinimizedPlayer =
-        model.item.type == FladderItemType.audio || model.mediaStreams?.videoStreams.isEmpty == true;
+    // In the mini player the next video stays there: full screen has no screen of its own then.
+    final useMinimizedPlayer = before == VideoPlayerState.minimized ||
+        model.item.type == FladderItemType.audio ||
+        model.mediaStreams?.videoStreams.isEmpty == true;
     final effectiveStartPosition = await model.resolvedStartPosition(startPosition);
+    if (givesWay()) return false;
 
     mediaState.update((state) => state.copyWith(
           state: useMinimizedPlayer ? VideoPlayerState.minimized : VideoPlayerState.fullScreen,
@@ -157,6 +219,7 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
           errorPlaying: false,
           skippedSegments: {},
           position: effectiveStartPosition,
+          duration: model.item.overview.runTime ?? Duration.zero,
           lastPosition: effectiveStartPosition,
         ));
 
@@ -166,35 +229,35 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
     if (media != null) {
       ref.read(playBackModel.notifier).update((state) => newPlaybackModel);
       try {
-        await state.loadVideo(model, effectiveStartPosition, true);
+        await state.loadVideo(model, effectiveStartPosition, play);
       } catch (_) {
-        // No player opens now: pages holding back their updates while one is open would wait forever.
-        mediaState
-            .update((state) => state.copyWith(state: before.state, fullScreen: before.fullScreen, errorPlaying: true));
+        if (!givesWay()) {
+          failed();
+          if (playbackState.state == VideoPlayerState.disposed) await state.stop();
+        } else if (load == _loads) {
+          await state.stop(); // Closed meanwhile.
+        }
         rethrow;
       }
       if (state.stopRequests != stopRequests) {
-        await state.stop();
+        if (load == _loads) await state.stop();
         return false;
       }
+      if (givesWay()) return false;
       await state.setVolume(ref.read(videoPlayerSettingsProvider).volume);
+      if (sameItem) await state.setSpeed(ref.read(playbackRateProvider)); // MDK opens every video at 1x.
+      if (givesWay()) return false;
 
       await state.setAudioTrack(null, model);
+      if (givesWay()) return false;
       await state.setSubtitleTrack(null, model);
-      if (state.stopRequests != stopRequests) return false;
+      if (givesWay()) return false;
 
-      ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(
-            state: useMinimizedPlayer ? VideoPlayerState.minimized : VideoPlayerState.fullScreen,
-            buffering: true,
-            errorPlaying: false,
-            skippedSegments: {},
-          ));
-
-      await state.play();
+      if (play && state.wantsPlaying) await state.play();
       return true;
     }
 
-    mediaState.update((state) => state.copyWith(errorPlaying: true));
+    failed();
     return false;
   }
 
@@ -204,6 +267,10 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
     int currentIndex,
     Duration startPosition,
   ) async {
+    final load = ++_loads; // A video still loading gives way to the music.
+    final stopRequests = state.stopRequests;
+    bool givesWay() => load != _loads || state.stopRequests != stopRequests;
+    await _musicLoading;
     final currentPlayerState = ref.read(mediaPlaybackProvider).state;
     final keepFullScreenLayout = currentPlayerState == VideoPlayerState.fullScreen;
     final playbackSettings = ref.read(mediaPlaybackProvider);
@@ -216,6 +283,14 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
     );
     final queuedModel = model.updatePlaybackQueue(initializedQueueState);
     final effectiveStartPosition = await queuedModel.resolvedStartPosition(startPosition);
+    if (givesWay()) return false;
+
+    // A video makes way for it, and its place is saved.
+    final playing = ref.read(playBackModel);
+    if (playing != null && playing.item is! AudioModel) {
+      await state.stop(keepMediaSession: true);
+      if (givesWay()) return false;
+    }
 
     ref.read(playBackModel.notifier).update((state) => queuedModel);
     ref.read(playbackRateProvider.notifier).state = 1.0;
@@ -226,15 +301,21 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
           buffering: true,
           errorPlaying: false,
           skippedSegments: {},
+          position: effectiveStartPosition,
           duration: queuedModel.item.overview.runTime ?? Duration.zero,
         ));
 
-    await state.loadAudioQueue(queue, currentIndex, effectiveStartPosition, true);
+    final loading = state.loadAudioQueue(queue, currentIndex, effectiveStartPosition, true, givesWay: givesWay);
+    _musicLoading = loading.then((_) {}, onError: (_) {});
+    await loading;
+    if (givesWay()) return false;
+    await state.setSpeed(1.0);
     await state.setVolume(ref.read(videoPlayerSettingsProvider).volume);
 
+    final plays = state.wantsPlaying;
     mediaState.update((state) => state.copyWith(
           buffering: false,
-          playing: true,
+          playing: plays,
           position: effectiveStartPosition,
           duration: queuedModel.item.overview.runTime ?? Duration.zero,
         ));
@@ -250,6 +331,18 @@ class VideoPlayerNotifier extends StateNotifier<MediaControlsWrapper> {
   }
 
   Future<void> addToTemporaryQueue(List<ItemBaseModel> items) async {
+    if (items.isEmpty) return;
+    // What was closed stays there until the server has heard about it.
+    bool nothingPlaying() => ref.read(playBackModel) == null || playbackState.state == VideoPlayerState.disposed;
+    if (nothingPlaying()) {
+      final stopRequests = state.stopRequests;
+      final model = await ref.read(playbackModelHelper).createPlaybackModel(null, items.first, libraryQueue: items);
+      if (model == null || state.stopRequests != stopRequests) return;
+      if (nothingPlaying()) {
+        await loadAudioPlaybackItem(model, items, 0, Duration.zero);
+        return;
+      }
+    }
     await state.addToTemporaryQueue(items);
   }
 

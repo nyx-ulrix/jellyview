@@ -16,6 +16,9 @@ abstract class BasePlayer {
   Stream<PlayerState> get stateStream;
   PlayerState lastState = PlayerState();
 
+  /// False when the video was paused, also while it was still loading.
+  bool get wantsPlaying => true;
+
   Future<void> init(VideoPlayerSettingsModel settings, {bool lowResourceMode = false});
   Widget? videoWidget(Key key, BoxFit fit);
   Widget? subtitles(bool showOverlay, {GlobalKey? controlsKey});

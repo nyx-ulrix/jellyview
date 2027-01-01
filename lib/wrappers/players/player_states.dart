@@ -8,6 +8,9 @@ class PlayerState {
   bool buffering;
   Duration buffer;
 
+  /// The video could not be opened, and trying again has stopped.
+  bool failed = false;
+
   PlayerState({
     this.playing = false,
     this.completed = false,
@@ -28,6 +31,7 @@ class PlayerState {
     double? volume,
     double? rate,
     Duration? buffer,
+    bool? failed,
   }) {
     if (playing != null) this.playing = playing;
     if (completed != null) this.completed = completed;
@@ -37,6 +41,7 @@ class PlayerState {
     if (volume != null) this.volume = volume;
     if (rate != null) this.rate = rate;
     if (buffer != null) this.buffer = buffer;
+    if (failed != null) this.failed = failed;
     return this;
   }
 }

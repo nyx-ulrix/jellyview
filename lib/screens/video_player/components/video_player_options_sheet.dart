@@ -483,11 +483,9 @@ Future<void> showSubSelection(BuildContext context) {
                   tileColor: selected ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3) : null,
                   trailing: selected ? const Icon(Icons.check_rounded) : null,
                   onTap: () async {
-                    final newModel = await playbackModel.setSubtitle(subModel, player);
-                    ref.read(playBackModel.notifier).update((state) => newModel);
-                    if (newModel != null) {
-                      await ref.read(playbackModelHelper).shouldReload(newModel);
-                    }
+                    await ref
+                        .read(playbackModelHelper)
+                        .change(playbackModel, playbackModel.setSubtitle(subModel, player), subtitle: true);
                   },
                 );
               },
@@ -525,11 +523,9 @@ Future<void> showAudioSelection(BuildContext context) {
                         ? Opacity(opacity: 0.6, child: Text(audioStream.language.capitalize()))
                         : null,
                     onTap: () async {
-                      final newModel = await playbackModel.setAudio(audioStream, player);
-                      ref.read(playBackModel.notifier).update((state) => newModel);
-                      if (newModel != null) {
-                        await ref.read(playbackModelHelper).shouldReload(newModel);
-                      }
+                      await ref
+                          .read(playbackModelHelper)
+                          .change(playbackModel, playbackModel.setAudio(audioStream, player), audio: true);
                     });
               },
             ).toList(),

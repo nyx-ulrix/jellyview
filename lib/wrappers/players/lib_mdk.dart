@@ -23,6 +23,13 @@ class LibMDK extends BasePlayer {
 
   bool externalSubEnabled = false;
   bool _lowResourceMode = false;
+  bool _wantsPlaying = false;
+
+  /// Completes when the video is closed: one disposed while it opens never says it is done.
+  Completer<void> _closed = Completer();
+
+  @override
+  bool get wantsPlaying => _wantsPlaying;
 
   final StreamController<PlayerState> _stateController = StreamController.broadcast();
 
@@ -64,14 +71,20 @@ class LibMDK extends BasePlayer {
 
   @override
   Future<void> dispose() async {
-    final oldController = _controller;
+    _close();
+  }
+
+  void _close() {
+    _controller?.dispose();
     _controller = null;
-    oldController?.dispose();
+    _closed.complete();
+    _closed = Completer();
   }
 
   @override
   Future<void> loadVideo(String url, bool play, {Duration startPosition = Duration.zero}) async {
-    _controller?.dispose();
+    _wantsPlaying = play;
+    _close();
 
     final validUrl = isValidUrl(url);
     if (validUrl != null) {
@@ -80,14 +93,16 @@ class LibMDK extends BasePlayer {
       _controller = VideoPlayerController.file(File(url));
     }
 
-    await _controller?.initialize();
-    _controller?.addListener(() => updateState());
+    final controller = _controller!;
+    await Future.any([controller.initialize(), _closed.future]);
+    if (_controller != controller) return;
+    controller.addListener(() => updateState());
 
     if (startPosition != Duration.zero) {
       await _controller?.seekTo(startPosition);
     }
 
-    if (play) {
+    if (_wantsPlaying) {
       await _controller?.play();
     }
     _controller?.setBufferRange(
@@ -95,7 +110,7 @@ class LibMDK extends BasePlayer {
       max: Duration(seconds: _lowResourceMode ? 15 : 30).inMilliseconds,
     );
     return setState(lastState.update(
-      buffering: true,
+      buffering: _wantsPlaying, // Paused, nothing would say when it is done.
     ));
   }
 
@@ -137,12 +152,14 @@ class LibMDK extends BasePlayer {
 
   @override
   Future<void> pause() async {
+    _wantsPlaying = false;
     await _controller?.pause();
     updateState();
   }
 
   @override
   Future<void> play() async {
+    _wantsPlaying = true;
     await _controller?.play();
     updateState();
   }
@@ -221,7 +238,11 @@ class LibMDK extends BasePlayer {
   }
 
   @override
-  Future<void> stop() async => dispose();
+  Future<void> stop() async {
+    // The next video was given this one's place when it failed to open.
+    lastState.update(playing: false, completed: false, position: Duration.zero, duration: Duration.zero);
+    await dispose();
+  }
 
   @override
   Widget? videoWidget(

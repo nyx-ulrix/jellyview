@@ -164,22 +164,60 @@ final playbackModelHelper = Provider<PlaybackModelHelper>((ref) {
 });
 
 class PlaybackModelHelper {
-  const PlaybackModelHelper({required this.ref});
+  PlaybackModelHelper({required this.ref});
 
   final Ref ref;
 
   JellyService get api => ref.read(jellyApiProvider);
 
-  static String? _loadingItemId;
+  /// The video, and the stops before it was asked for: one that was closed doesn't stand in the way of the next.
+  static (String, int)? _loading;
+  static int _channelRequests = 0;
+  static int _reloadRequests = 0;
+
+  /// A video whose stream broke off: whichever request comes last has to load it again.
+  static (String, int)? _broken;
+
+  /// What is being watched. A channel's item is its programme, which changes while it plays.
+  String? get _watchingId => switch (ref.read(playBackModel)) {
+        TvPlaybackModel model => model.channel.id,
+        final model => model?.item.id,
+      };
+
+  (Object, int, String?)? _preparing;
+
+  /// Whether the next video or channel is being asked for, while the last one is still open.
+  bool get preparing {
+    final preparing = _preparing;
+    return preparing != null &&
+        preparing.$2 == ref.read(videoPlayerProvider).stopRequests &&
+        preparing.$3 == _watchingId;
+  }
+
+  Future<T> _prepare<T>(Future<T> Function() make) async {
+    final mine = _preparing = (Object(), ref.read(videoPlayerProvider).stopRequests, _watchingId);
+    try {
+      return await make();
+    } finally {
+      if (_preparing == mine) _preparing = null;
+    }
+  }
 
   Future<PlaybackModel?> loadNewVideo(ItemBaseModel newItem) async {
     // The next-up countdown and the end of the video can both ask for the same episode.
-    if (_loadingItemId == newItem.id) return null;
-    _loadingItemId = newItem.id;
+    final loading = (newItem.id, ref.read(videoPlayerProvider).stopRequests);
+    if (_loading == loading) return null;
+    _loading = loading;
     try {
       return await _loadNewVideo(newItem);
+    } catch (e, stackTrace) {
+      log('Could not load ${newItem.id}', name: 'player', error: e, stackTrace: stackTrace);
+      if (_loading == loading) {
+        ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: false));
+      }
+      return null;
     } finally {
-      if (_loadingItemId == newItem.id) _loadingItemId = null;
+      if (_loading == loading) _loading = null;
     }
   }
 
@@ -188,18 +226,25 @@ class PlaybackModelHelper {
     ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: true));
     final stopRequests = ref.read(videoPlayerProvider).stopRequests;
     final currentModel = ref.read(playBackModel);
-    final newModel = (await createPlaybackModel(
+    final watching = _watchingId;
+    final newModel = await _prepare(() async =>
+        await createPlaybackModel(
           null,
           newItem,
           oldModel: currentModel,
-        )) ??
+        ) ??
         await _createOfflinePlaybackModel(
           newItem,
           null,
           await ref.read(syncProvider.notifier).getSyncedItem(newItem.id),
           oldModel: currentModel,
-        );
-    if (ref.read(videoPlayerProvider).stopRequests != stopRequests) return null;
+        ));
+    // Closed, or another video was picked meanwhile.
+    if (ref.read(videoPlayerProvider).stopRequests != stopRequests ||
+        _loading != (newItem.id, stopRequests) ||
+        _watchingId != watching) {
+      return null;
+    }
     if (newModel == null) {
       ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: false));
       return null;
@@ -212,34 +257,47 @@ class PlaybackModelHelper {
 
   Future<void> loadTVChannel(ChannelModel? channel) async {
     if (channel == null) return;
+    final request = ++_channelRequests;
     ref.read(videoPlayerProvider).pause();
     ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: true));
+    final stopRequests = ref.read(videoPlayerProvider).stopRequests;
     final currentModel = ref.read(playBackModel);
+    final watching = _watchingId;
 
-    PlaybackModel? serverModel;
-    try {
-      serverModel = await createPlaybackModel(
-        null,
-        channel,
-        forcedPlaybackType: PlaybackType.tv,
-        oldModel: currentModel,
-      ).timeout(const Duration(seconds: 8), onTimeout: () {
-        return null;
-      });
-    } catch (e) {
-      serverModel = null;
-    }
-
-    final newModel = serverModel ??
-        await _createOfflinePlaybackModel(
-          channel,
+    final newModel = await _prepare<PlaybackModel?>(() async {
+      PlaybackModel? serverModel;
+      try {
+        serverModel = await createPlaybackModel(
           null,
-          await ref.read(syncProvider.notifier).getSyncedItem(channel.id),
+          channel,
+          forcedPlaybackType: PlaybackType.tv,
           oldModel: currentModel,
-        );
+        ).timeout(const Duration(seconds: 8), onTimeout: () {
+          return null;
+        });
+      } catch (e) {
+        serverModel = null;
+      }
 
-    if (newModel == null) return;
-    ref.read(videoPlayerProvider.notifier).loadPlaybackItem(newModel, Duration.zero);
+      return serverModel ??
+          await _createOfflinePlaybackModel(
+            channel,
+            null,
+            await ref.read(syncProvider.notifier).getSyncedItem(channel.id),
+            oldModel: currentModel,
+          );
+    });
+
+    if (request != _channelRequests ||
+        ref.read(videoPlayerProvider).stopRequests != stopRequests ||
+        _watchingId != watching) {
+      return;
+    }
+    if (newModel == null) {
+      ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(buffering: false));
+      return;
+    }
+    await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(newModel, Duration.zero);
   }
 
   Future<OfflinePlaybackModel?> _createOfflinePlaybackModel(
@@ -622,9 +680,41 @@ class PlaybackModelHelper {
     return Response(response.base, (response.body?.items?.map((e) => EpisodeModel.fromBaseDto(e, ref)).toList() ?? []));
   }
 
+  /// Puts [from] with another track or quality in place, and loads it again where that is needed. False when it was
+  /// closed or replaced meanwhile: the late answer would put it over the video playing by then.
+  /// [audio] or [subtitle] says which track it is about: the other may have been changed while this one waited.
+  Future<bool> change(
+    PlaybackModel? from,
+    Future<PlaybackModel?>? changing, {
+    bool audio = false,
+    bool subtitle = false,
+  }) async {
+    final stopRequests = ref.read(videoPlayerProvider).stopRequests;
+    bool stillPlaying() =>
+        ref.read(videoPlayerProvider).stopRequests == stopRequests && ref.read(playBackModel)?.item.id == from?.item.id;
+    final made = await changing;
+    if (made == null || !stillPlaying()) return false;
+    final now = ref.read(playBackModel);
+    final streams = now?.mediaStreams?.copyWith(
+      defaultAudioStreamIndex: (audio ? made : now).mediaStreams?.defaultAudioStreamIndex,
+      defaultSubStreamIndex: (subtitle ? made : now).mediaStreams?.defaultSubStreamIndex,
+    );
+    final bitRates = audio || subtitle ? null : made.bitRateOptions;
+    final changed = switch (now) {
+      DirectPlaybackModel now => now.copyWith(mediaStreams: () => streams, bitRateOptions: bitRates),
+      TranscodePlaybackModel now => now.copyWith(mediaStreams: () => streams, bitRateOptions: bitRates),
+      OfflinePlaybackModel now => now.copyWith(mediaStreams: () => streams),
+      _ => made,
+    };
+    ref.read(playBackModel.notifier).update((state) => changed);
+    await shouldReload(changed);
+    return stillPlaying();
+  }
+
   /// Asks for the stream again after a change of quality; [always] also when it stays the same kind of stream.
-  Future<void> shouldReload(PlaybackModel playbackModel, {bool always = false}) async {
-    if (playbackModel is OfflinePlaybackModel) {
+  Future<void> shouldReload(PlaybackModel playbackModel, {bool always = false, Duration? position}) async {
+    // A channel has no other quality or tracks to ask for.
+    if (playbackModel is OfflinePlaybackModel || (playbackModel is TvPlaybackModel && !always)) {
       return;
     }
 
@@ -633,7 +723,10 @@ class PlaybackModelHelper {
     final userId = ref.read(userProvider)?.id;
     if (userId?.isEmpty == true) return;
 
-    final currentPosition = ref.read(mediaPlaybackProvider.select((value) => value.position));
+    final currentPosition = position ?? ref.read(mediaPlaybackProvider).position;
+    final stopRequests = ref.read(videoPlayerProvider).stopRequests;
+    final request = ++_reloadRequests;
+    if (always) _broken = (item.id, stopRequests);
 
     final audioIndex = selectAudioStream(
         ref.read(userProvider.select((value) => value?.userConfiguration?.rememberAudioSelections ?? true)),
@@ -728,8 +821,21 @@ class PlaybackModelHelper {
       );
     }
     if (newModel == null) return;
-    if (always || newModel.runtimeType != playbackModel.runtimeType || newModel is TranscodePlaybackModel) {
-      ref.read(videoPlayerProvider.notifier).loadPlaybackItem(newModel, currentPosition);
+    // Closed or changed while the server answered: it would play on with no screen to see it on.
+    if (request != _reloadRequests ||
+        ref.read(videoPlayerProvider).stopRequests != stopRequests ||
+        ref.read(playBackModel)?.item.id != item.id) {
+      return;
+    }
+    final broken = _broken == (item.id, stopRequests);
+    if (broken || newModel.runtimeType != playbackModel.runtimeType || newModel is TranscodePlaybackModel) {
+      _broken = null;
+      await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(
+            newModel,
+            // It played on, or was moved, while the server answered.
+            broken ? currentPosition : ref.read(mediaPlaybackProvider).position,
+            play: ref.read(videoPlayerProvider).wantsPlaying,
+          );
     }
   }
 }

@@ -993,7 +993,11 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   void minimizePlayer(BuildContext context) {
     clearOverlaySettings();
-    ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
+    if (ref.read(mediaPlaybackProvider).errorPlaying) {
+      ref.read(videoPlayerProvider).stop(); // Nothing to show in the mini player.
+    } else {
+      ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
+    }
     Navigator.of(context).pop();
   }
 
@@ -1244,11 +1248,9 @@ class _DesktopControlsState extends ConsumerState<DesktopControls> {
 
   void _setSubtitleTrack(SubStreamModel subModel, PlaybackModel? playbackModel, dynamic player) async {
     if (playbackModel == null) return;
-    final newModel = await playbackModel.setSubtitle(subModel, player);
-    ref.read(playBackModel.notifier).update((state) => newModel);
-    if (newModel != null) {
-      await ref.read(playbackModelHelper).shouldReload(newModel);
-    }
+    await ref
+        .read(playbackModelHelper)
+        .change(playbackModel, playbackModel.setSubtitle(subModel, player), subtitle: true);
   }
 
   bool _onKey(VideoHotKeys value) {

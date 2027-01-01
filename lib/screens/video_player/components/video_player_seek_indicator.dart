@@ -47,6 +47,12 @@ class VideoPlayerSeekIndicatorState extends ConsumerState<VideoPlayerSeekIndicat
     widget.controller?._seekBy = onSeekStart;
   }
 
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
   void onSeekEnd() {
     setState(() {
       visible = false;

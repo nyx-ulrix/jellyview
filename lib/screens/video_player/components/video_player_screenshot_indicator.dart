@@ -20,10 +20,17 @@ class VideoPlayerScreenshotIndicator extends ConsumerStatefulWidget {
 
 class VideoPlayerScreenshotIndicatorState extends ConsumerState<VideoPlayerScreenshotIndicator> {
   RestartableTimer? timer;
+  bool _hidingSubtitles = false;
 
   bool visible = false;
   bool screenshotTaken = false;
   bool isCleanScreenshot = false;
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
 
   void onTimerEnd() {
     setState(() {
@@ -35,31 +42,46 @@ class VideoPlayerScreenshotIndicatorState extends ConsumerState<VideoPlayerScree
   }
 
   void onTakeScreenshot(bool cleanScreenshot) async {
+    if (cleanScreenshot && _hidingSubtitles) return;
     bool result;
+    final current = ref.read(playBackModel.notifier);
+    final helper = ref.read(playbackModelHelper);
+    final players = ref.read(videoPlayerProvider.notifier);
 
-    if (cleanScreenshot) {
-      final playbackModel = ref.watch(playBackModel);
-      final player = ref.watch(videoPlayerProvider);
-      final selectedSubs = playbackModel?.mediaStreams?.currentSubStream;
-      final noSubsModel = await playbackModel?.setSubtitle(SubStreamModel.no(), player);
+    final playbackModel = ref.read(playBackModel);
+    final selectedSubs = playbackModel?.mediaStreams?.currentSubStream ?? SubStreamModel.no();
+    if (cleanScreenshot && selectedSubs.index != -1) {
+      final player = ref.read(videoPlayerProvider);
+      final stopRequests = player.stopRequests;
+      bool stillPlaying() => player.stopRequests == stopRequests && current.state?.item.id == playbackModel?.item.id;
+      Future<void> pick(SubStreamModel track) =>
+          helper.change(playbackModel, player.withoutRemembering(() => playbackModel?.setSubtitle(track, player)),
+              subtitle: true);
+      _hidingSubtitles = true;
+      try {
+        await pick(SubStreamModel.no());
+        // A converted stream starts over without them: there is no picture until it plays again, or is ready if paused.
+        bool starting() {
+          final state = player.lastState;
+          return state != null && state.position == Duration.zero && (state.playing || state.buffering);
+        }
 
-      ref.read(playBackModel.notifier).update((state) => noSubsModel);
-
-      if (noSubsModel != null) {
-        await ref.read(playbackModelHelper).shouldReload(noSubsModel);
-      }
-
-      result = await ref.read(videoPlayerProvider.notifier).takeScreenshot();
-
-      final restoredModel = await playbackModel?.setSubtitle(selectedSubs, player);
-      ref.read(playBackModel.notifier).update((state) => restoredModel);
-
-      if (restoredModel != null) {
-        await ref.read(playbackModelHelper).shouldReload(restoredModel);
+        for (var i = 0; i < 100 && stillPlaying() && starting(); i++) {
+          await Future.delayed(const Duration(milliseconds: 100));
+        }
+        result = await players.takeScreenshot();
+      } finally {
+        try {
+          if (stillPlaying()) await pick(selectedSubs);
+        } finally {
+          _hidingSubtitles = false;
+        }
       }
     } else {
-      result = await ref.read(videoPlayerProvider.notifier).takeScreenshot();
+      result = await players.takeScreenshot();
     }
+
+    if (!mounted) return;
 
     if (timer == null) {
       timer = RestartableTimer(const Duration(milliseconds: 500), () => onTimerEnd());

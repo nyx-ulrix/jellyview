@@ -84,6 +84,7 @@ A lock prevents two runs at once.
 |---|---|
 | Audio boost | mpv's volume is cubic, so the boost is applied as a cube root. mpv's limit is raised to 300 |
 | Buffering | For HTTP streams, mpv pauses when the buffer is empty and waits for four seconds of video. Local files never pause |
+| Opening | mpv settings are sent without waiting for the answer, which froze the screen while a video opened. A failed open is tried again for about a minute, then the player stops and shows an error |
 | Scaling | On mobile, mpv uses bilinear scaling and skips dithering and other costly steps |
 | Frame timing | On Android, mpv follows the sound and draws each film frame once, not once per screen refresh |
 | Decoding | On Android, decoded frames stay on the graphics chip. mpv falls back to copying them, then to the processor, when the format has no hardware decoder |

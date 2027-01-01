@@ -162,6 +162,34 @@ class PlaybackQueueState {
     );
   }
 
+  /// This step, [from] one queue on [to] a track, taken in the [latest] one: what was added, removed, moved, shuffled or
+  /// set to repeat since stays.
+  PlaybackQueueState onto(PlaybackQueueState latest, {required PlaybackQueueState from, required ItemBaseModel to}) {
+    final played = from.nextUpQueue.map((e) => e.id).toList();
+    for (final item in nextUpQueue) {
+      played.remove(item.id);
+    }
+    final nextUp = latest.nextUpQueue.where((e) => !played.remove(e.id)).toList();
+    if (playingFromNextUp && nextUp.firstOrNull?.id != to.id) {
+      final index = nextUp.indexWhere((e) => e.id == to.id);
+      if (index > 0) nextUp.removeAt(index);
+      nextUp.insert(0, to);
+    }
+    // Shuffled around the track before this one: what landed in between is still to come.
+    var queue = latest.queue;
+    final at = queue.indexWhere((e) => e.id == to.id);
+    if (latest.shuffleEnabled && !from.shuffleEnabled && mainQueueCurrentId == to.id && at > 0) {
+      queue = List.from(queue)..removeAt(at);
+      queue.insert(queue.first.id == from.mainQueueCurrentId ? 1 : 0, latest.queue[at]);
+    }
+    return latest.copyWith(
+      queue: queue,
+      nextUpQueue: nextUp,
+      mainQueueCurrentId: mainQueueCurrentId,
+      playingFromNextUp: playingFromNextUp,
+    );
+  }
+
   PlaybackQueueState addToNextUp(List<ItemBaseModel> items) {
     if (items.isEmpty) return this;
     return copyWith(nextUpQueue: [...nextUpQueue, ...items]);

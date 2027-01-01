@@ -28,11 +28,9 @@ import 'package:fladder/widgets/shared/progress_floating_button.dart';
 class VideoPlayerNextWrapper extends ConsumerStatefulWidget {
   final Widget video;
   final Widget Function(bool nextUpVisible) controlsBuilder;
-  final List<Widget> overlays;
   const VideoPlayerNextWrapper({
     required this.video,
     required this.controlsBuilder,
-    this.overlays = const [],
     super.key,
   });
 
@@ -43,8 +41,12 @@ class VideoPlayerNextWrapper extends ConsumerStatefulWidget {
 class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper> {
   bool show = false;
   bool showOverwrite = false;
-  late RestartableTimerController timerController =
-      RestartableTimerController(const Duration(seconds: 30), const Duration(milliseconds: 33), onTimeout: onTimeOut);
+  late RestartableTimerController timerController = RestartableTimerController(
+      const Duration(seconds: 30), const Duration(milliseconds: 33),
+      onTimeout: onTimeOut, keepsScreenOn: false);
+
+  /// The countdown waits while the video is paused.
+  bool _waiting = false;
 
   void onTimeOut() {
     timerController.cancel();
@@ -66,6 +68,7 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
 
     setState(() {
       show = true;
+      _waiting = false;
       timerController.reset();
       timerController.play();
     });
@@ -74,6 +77,8 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
   void determineShow(MediaPlaybackModel model) {
     // Runs on every position update. A ref.watch here would add one more subscription each time.
     if (model.state != VideoPlayerState.fullScreen) {
+      // Counting on, it skipped the episode that started meanwhile.
+      if (show) timerController.cancel();
       showOverwrite = false;
       show = false;
       return;
@@ -81,9 +86,24 @@ class _VideoPlayerNextWrapperState extends ConsumerState<VideoPlayerNextWrapper>
 
     final nextType = ref.read(videoPlayerSettingsProvider.select((value) => value.nextVideoType));
     if (nextType == AutoNextType.off || model.duration < const Duration(seconds: 40)) {
+      if (show) timerController.cancel();
       showOverwrite = false;
       show = false;
       return;
+    }
+
+    if (show) {
+      // The position shown can be a while behind the end.
+      final player = ref.read(videoPlayerProvider);
+      final ended = player.wantsPlaying &&
+          (player.lastState?.completed == true || model.duration - model.position < const Duration(seconds: 1));
+      if (!model.playing && !model.buffering && !ended && timerController.timerIsActive) {
+        _waiting = true;
+        timerController.cancel();
+      } else if (_waiting && model.playing) {
+        _waiting = false;
+        timerController.play();
+      }
     }
 
     final credits = ref.read(playBackModel)?.mediaSegments?.outro;

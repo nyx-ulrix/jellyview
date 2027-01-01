@@ -131,6 +131,8 @@ class TvPlaybackModel extends PlaybackModel {
       final currentChannelPrograms = await ref.read(liveTvProvider.notifier).fetchPrograms(updatedChannel);
       final channelWithPrograms = updatedChannel.copyChannelWith(programs: currentChannelPrograms);
 
+      if (_tickTimer == null) return; // Closed meanwhile.
+
       final now = DateTime.now();
       final prog = channelWithPrograms.currentProgram;
 
@@ -145,6 +147,8 @@ class TvPlaybackModel extends PlaybackModel {
         _stopTimers();
         return;
       }
+      // Another channel by now: these programmes aren't its.
+      if (latestModel.channel.id != currentModel.channel.id) return;
 
       final newModel = latestModel.copyWith(
         channel: channelWithPrograms,
@@ -281,8 +285,6 @@ class TvPlaybackModel extends PlaybackModel {
 
   @override
   Future<PlaybackModel?> playbackStopped(Duration position, Duration? totalDuration, Ref ref) async {
-    stopTracking();
-
     await ref.read(jellyApiProvider).sessionsPlayingStoppedPost(
           body: PlaybackStopInfo(
             itemId: item.id,

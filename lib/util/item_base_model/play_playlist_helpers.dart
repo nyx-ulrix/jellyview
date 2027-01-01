@@ -78,6 +78,11 @@ extension PlaylistModelPlayback on PlaylistModel? {
 
     final result = await op.valueOrCancellation(null);
 
+    // A video keeps the box until it plays.
+    if (!op.isCanceled && result?.model != null && !result!.isAudio) {
+      return _playVideo(context, current: result.model, startPosition: startPosition, ref: ref, cancelOperation: op);
+    }
+
     if (!op.isCanceled) {
       _closeLoadingIndicator();
     }
@@ -117,25 +122,9 @@ extension PlaylistModelPlayback on PlaylistModel? {
     final model = result.model!;
     final queue = result.queue;
 
-    if (result.isAudio) {
-      final currentIndex = queue.indexWhere((e) => e.id == model.item.id).clamp(0, queue.length - 1);
-      final actualStartPosition = startPosition ?? await model.startDuration() ?? Duration.zero;
-      await ref
-          .read(videoPlayerProvider.notifier)
-          .loadAudioPlaybackItem(model, queue, currentIndex, actualStartPosition);
-    } else {
-      final actualStartPosition = startPosition ?? await model.startDuration() ?? Duration.zero;
-      final loadedCorrectly = await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(model, actualStartPosition);
-      if (!loadedCorrectly) {
-        if (context.mounted) FladderSnack.show(context.localized.errorOpeningMedia, context: context);
-        return;
-      }
-      await ref.read(videoPlayerProvider.notifier).openPlayer(context);
-      if (AdaptiveLayout.of(context).isDesktop && defaultTargetPlatform != TargetPlatform.macOS) {
-        fullScreenHelper.closeFullScreen(ref);
-      }
-      if (context.mounted) await context.refreshData();
-    }
+    final currentIndex = queue.indexWhere((e) => e.id == model.item.id).clamp(0, queue.length - 1);
+    final actualStartPosition = startPosition ?? await model.startDuration() ?? Duration.zero;
+    await ref.read(videoPlayerProvider.notifier).loadAudioPlaybackItem(model, queue, currentIndex, actualStartPosition);
   }
 }
 
@@ -197,37 +186,14 @@ Future<void> _playPlaylistVideos(BuildContext context, WidgetRef ref, String pla
           classified.playable.firstOrNull,
           libraryQueue: classified.playable,
         );
-    if (model == null) return null;
-    return (model, classified.playable);
+    return model;
   }));
 
   _showLoadingIndicator(context, null, op);
 
-  final result = await op.valueOrCancellation(null);
-
-  if (!op.isCanceled) {
-    _closeLoadingIndicator();
-  }
-
-  if (op.isCanceled || result == null) {
-    if (!op.isCanceled && context.mounted) {
-      FladderSnack.show(context.localized.unableToPlayMedia, context: context);
-    }
-    return;
-  }
-
-  final (model, queue) = result;
-  final actualStartPosition = await model.startDuration() ?? Duration.zero;
-  final loadedCorrectly = await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(model, actualStartPosition);
-  if (!loadedCorrectly) {
-    if (context.mounted) FladderSnack.show(context.localized.errorOpeningMedia, context: context);
-    return;
-  }
-  await ref.read(videoPlayerProvider.notifier).openPlayer(context);
-  if (AdaptiveLayout.of(context).isDesktop && defaultTargetPlatform != TargetPlatform.macOS) {
-    fullScreenHelper.closeFullScreen(ref);
-  }
-  if (context.mounted) await context.refreshData();
+  final model = await op.valueOrCancellation(null);
+  if (op.isCanceled) return;
+  await _playVideo(context, current: model, ref: ref, cancelOperation: op);
 }
 
 Future<void> _playPlaylistGallery(BuildContext context, WidgetRef ref, String playlistId) async {

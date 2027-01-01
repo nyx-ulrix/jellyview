@@ -67,6 +67,9 @@ class UserData with UserDataMappable {
 
   // Returns null if unplayed with no progress
   static bool? isPlayed(Duration position, Duration totalDuration) {
+    // A video that never opened has no length: every place in it would count as past the end.
+    if (totalDuration <= Duration.zero) return position > Duration.zero ? false : null;
+
     Duration startBuffer = totalDuration * 0.05;
     Duration endBuffer = totalDuration * 0.90;
 

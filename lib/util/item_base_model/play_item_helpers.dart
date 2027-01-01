@@ -31,6 +31,7 @@ import 'package:fladder/screens/library_search/widgets/library_play_options_.dar
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
+import 'package:fladder/util/app_log.dart';
 import 'package:fladder/util/fladder_image.dart';
 import 'package:fladder/util/list_extensions.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -152,6 +153,8 @@ extension ChannelModelExtension on ChannelModel? {
     }
 
     if (model is! TvPlaybackModel) {
+      _closeLoadingIndicator();
+      FladderSnack.show(context.localized.unableToPlayMedia, context: context);
       return;
     }
 
@@ -689,11 +692,10 @@ extension ItemBaseModelsBooleans on List<ItemBaseModel> {
     final PlaybackModel? model = result.$1;
     final List<ItemBaseModel> expandedList = result.$2;
 
+    if (!context.mounted) return _closeLoadingIndicator();
+    await _playVideo(context, ref: ref, queue: expandedList, current: model, cancelOperation: op);
     if (context.mounted) {
-      await _playVideo(context, ref: ref, queue: expandedList, current: model, cancelOperation: op);
-      if (context.mounted) {
-        RefreshState.maybeOf(context)?.refresh();
-      }
+      RefreshState.maybeOf(context)?.refresh();
     }
   }
 
@@ -782,14 +784,19 @@ Future<void> _showLoadingIndicator(BuildContext context, ItemBaseModel? item, Ca
     builder: (context) => _LoadIndicatorCancelable(op: op, item: item),
   );
   _loadingIndicator = indicator;
+  // Nobody closes it when getting the video fails.
+  op.valueOrCancellation().then((_) {}, onError: (Object e, StackTrace stackTrace) {
+    log('Could not get what to play', name: 'player', error: e, stackTrace: stackTrace);
+    _closeLoadingIndicator(indicator);
+  });
   return navigator.push(indicator);
 }
 
 /// Closes the box itself, never what is under it: a plain pop after Back had closed it removed the app's own page and
 /// left a black screen.
-void _closeLoadingIndicator() {
-  final indicator = _loadingIndicator;
-  _loadingIndicator = null;
+void _closeLoadingIndicator([DialogRoute<void>? own]) {
+  final indicator = own ?? _loadingIndicator;
+  if (indicator == _loadingIndicator) _loadingIndicator = null;
   if (indicator == null || !indicator.isActive) return;
   if (indicator.isCurrent) {
     indicator.navigator?.pop();
@@ -922,23 +929,35 @@ Future<void> _playVideo(
   CancelableOperation? cancelOperation,
 }) async {
   if (current == null) {
-    if (context.mounted) {
-      _closeLoadingIndicator();
-      FladderSnack.show(context.localized.unableToPlayMedia, context: context);
-    }
+    _closeLoadingIndicator();
+    if (context.mounted) FladderSnack.show(context.localized.unableToPlayMedia, context: context);
     return;
   }
 
   if (cancelOperation?.isCanceled ?? false) return;
 
-  final actualStartPosition = startPosition ?? await current.startDuration() ?? Duration.zero;
-
   final indicator = _loadingIndicator;
-  final container = ProviderScope.containerOf(context, listen: false);
-  final loadedCorrectly = await ref.read(videoPlayerProvider.notifier).loadPlaybackItem(
-        current,
-        actualStartPosition,
-      );
+  // The button that was pressed can be gone by the time the video has loaded (its page refreshed), the navigator isn't.
+  final root = indicator?.navigator?.context ?? Navigator.of(context, rootNavigator: true).context;
+  final container = ProviderScope.containerOf(root, listen: false);
+  final player = container.read(videoPlayerProvider.notifier);
+  // Closing the box stops the video at once, not when it has finished loading.
+  var loading = true;
+  indicator?.popped.then((_) {
+    if (loading) container.read(videoPlayerProvider).stop();
+  });
+  bool loadedCorrectly;
+  try {
+    final start = startPosition ?? await current.startDuration() ?? Duration.zero;
+    loadedCorrectly = await player.loadPlaybackItem(current, start);
+  } catch (e, stackTrace) {
+    log('Could not open the video', name: 'player', error: e, stackTrace: stackTrace);
+    loadedCorrectly = false;
+    // It may already be playing, with no screen to close it from.
+    if (identical(container.read(playBackModel), current)) await container.read(videoPlayerProvider).stop();
+  }
+
+  loading = false;
 
   // Back or the close button while the video was being opened: it stays closed.
   if (indicator != null && !indicator.isActive) {
@@ -946,11 +965,16 @@ Future<void> _playVideo(
     return;
   }
 
+  // Something else was picked meanwhile, and the box is now about that.
+  if (_loadingIndicator != indicator) {
+    _closeLoadingIndicator(indicator);
+    if (identical(container.read(playBackModel), current)) await container.read(videoPlayerProvider).stop();
+    return;
+  }
+
   if (!loadedCorrectly) {
-    if (context.mounted) {
-      _closeLoadingIndicator();
-      FladderSnack.show(context.localized.errorOpeningMedia, context: context);
-    }
+    _closeLoadingIndicator();
+    if (context.mounted) FladderSnack.show(context.localized.errorOpeningMedia, context: context);
     return;
   }
 
@@ -960,12 +984,11 @@ Future<void> _playVideo(
 
   if (cancelOperation?.isCanceled ?? false) return;
 
-  await ref.read(videoPlayerProvider.notifier).openPlayer(context);
-  if (AdaptiveLayout.of(context).isDesktop && defaultTargetPlatform != TargetPlatform.macOS) {
-    fullScreenHelper.closeFullScreen(ref);
-  }
-
+  await player.openPlayer(root);
   if (context.mounted) {
+    if (AdaptiveLayout.of(context).isDesktop && defaultTargetPlatform != TargetPlatform.macOS) {
+      fullScreenHelper.closeFullScreen(ref);
+    }
     if (cancelOperation?.isCanceled ?? false) return;
     await context.refreshData();
   }

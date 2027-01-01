@@ -59,7 +59,11 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   double _chapterPosition = 0.0;
   final double chapterCardWidth = 200;
   bool _previewWanted = false;
+  Timer? _previewSoon;
+  String? _previewUrl;
   Timer? _holding;
+  bool _resume = false;
+  int _drags = 0;
 
   /// The controls stay while a finger rests on the bar.
   void _hold(bool holding) {
@@ -70,6 +74,7 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   @override
   void dispose() {
     _hold(false);
+    _previewSoon?.cancel();
     super.dispose();
   }
 
@@ -152,12 +157,18 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                                 widget.duration.inMilliseconds.toDouble(),
                               ),
                           onChangeEnd: (e) async {
+                            final stopRequests = player.stopRequests;
+                            final drag = _drags;
                             currentDuration = Duration(milliseconds: e.toInt());
                             widget.onPositionChanged.call(Duration(milliseconds: e.toInt()));
                             await Future.delayed(const Duration(milliseconds: 250));
-                            if (widget.wasPlaying) {
-                              player.play();
-                            }
+                            // Dragged again by now.
+                            if (drag != _drags) return;
+                            // Resumes too when the controls are gone by now, but not a video that was closed, or left
+                            // for another app.
+                            if (_resume && !player.away && player.stopRequests == stopRequests) player.play();
+                            _resume = false;
+                            if (!mounted) return;
                             widget.timerReset.call();
                             setState(() {
                               onHoverStart = false;
@@ -167,6 +178,8 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                             setState(() {
                               onHoverStart = true;
                             });
+                            _drags++;
+                            _resume |= player.lastState?.playing ?? false;
                             widget.wasPlayingChanged.call(player.lastState?.playing ?? false);
                             player.pause();
                           },
@@ -216,8 +229,9 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
                     ],
                   ),
                 ),
+                // Stays while the video buffers: its preview would have to be opened all over again.
+                if (widget.duration > Duration.zero) chapterCard(context, constraints, isVisible && !widget.buffering),
                 if (!widget.buffering) ...[
-                  chapterCard(context, constraints, isVisible),
                   Positioned(
                     left: (constraints.maxWidth / (widget.duration.inMilliseconds / position.inMilliseconds))
                         .clamp(1, constraints.maxWidth),
@@ -332,8 +346,17 @@ class _ChapterProgressSliderState extends ConsumerState<VideoProgressBar> {
   Widget chapterCard(BuildContext context, BoxConstraints constraints, bool visible) {
     final currentStream = ref.watch(playBackModel);
     final chapterName = (currentStream?.chapters ?? []).getChapterFromDuration(currentDuration)?.name ?? '';
-    // Opened once the video plays, since opening it on a slow connection takes seconds.
-    _previewWanted |= visible || widget.position > Duration.zero;
+    if (_previewUrl != currentStream?.media?.url) {
+      _previewUrl = currentStream?.media?.url;
+      _previewWanted = false;
+      _previewSoon?.cancel();
+      _previewSoon = null;
+    }
+    _previewWanted |= visible;
+    // Opening it on a slow connection takes seconds, so it is done ahead; but not while the video itself is starting.
+    if (!_previewWanted && !widget.buffering && widget.position > Duration.zero) {
+      _previewSoon ??= Timer(const Duration(seconds: 8), () => setState(() => _previewWanted = true));
+    }
     return Positioned(
       left: _chapterPosition.clamp(0, math.max(0, constraints.maxWidth - chapterCardWidth)),
       bottom: constraints.maxHeight + 8,

@@ -91,7 +91,8 @@ class OfflinePlaybackModel extends PlaybackModel {
   @override
   Future<PlaybackModel?> playbackStopped(Duration position, Duration? totalDuration, Ref ref) async {
     if (ref.read(incognitoModeProvider) == true) return null;
-    final effectiveDuration = totalDuration ?? item.overview.runTime ?? Duration.zero;
+    final effectiveDuration =
+        totalDuration != null && totalDuration > Duration.zero ? totalDuration : item.overview.runTime ?? Duration.zero;
     final effectivePosition = resolvedStopPosition(position, totalDuration);
     final progress = _progressFor(effectivePosition, effectiveDuration);
     final isPlayed = UserData.isPlayed(effectivePosition, effectiveDuration);

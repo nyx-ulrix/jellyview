@@ -635,7 +635,11 @@ class _TvPlayerControlsState extends ConsumerState<TvPlayerControls> {
 
   void minimizePlayer(BuildContext context) {
     clearOverlaySettings();
-    ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
+    if (ref.read(mediaPlaybackProvider).errorPlaying) {
+      ref.read(videoPlayerProvider).stop(); // Nothing to show in the mini player.
+    } else {
+      ref.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
+    }
     Navigator.of(context).pop();
   }
 

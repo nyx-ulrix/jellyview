@@ -6,11 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fladder/l10n/generated/app_localizations.dart';
+import 'package:fladder/models/item_base_model.dart';
 import 'package:fladder/models/items/chapters_model.dart';
 import 'package:fladder/models/items/media_segments_model.dart';
 import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/playback/direct_playback_model.dart';
 import 'package:fladder/models/playback/offline_playback_model.dart';
+import 'package:fladder/models/playback/playback_model.dart';
 import 'package:fladder/models/syncing/sync_item.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/providers/shared_provider.dart';
@@ -24,6 +26,7 @@ import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout_model.dart';
 import 'package:fladder/util/poster_defaults.dart';
 import 'package:fladder/wrappers/media_control_wrapper.dart';
+import 'package:fladder/wrappers/players/player_states.dart';
 
 import 'next_episode_at_end_test.dart' show episode;
 
@@ -33,8 +36,26 @@ class _SilentNotifier extends VideoPlayerNotifier {
   }
 }
 
+class _Opened extends PlaybackModelHelper {
+  _Opened({required super.ref});
+
+  final opened = <ItemBaseModel>[];
+
+  @override
+  Future<PlaybackModel?> loadNewVideo(ItemBaseModel newItem) async {
+    opened.add(newItem);
+    return null;
+  }
+}
+
 class _NoPlayer extends MediaControlsWrapper {
   _NoPlayer({required super.ref});
+
+  @override
+  PlayerState? lastState;
+
+  @override
+  bool wantsPlaying = true;
 
   @override
   bool get hasPlayer => true;
@@ -55,6 +76,7 @@ void main() {
     container = ProviderContainer(overrides: [
       sharedPreferencesProvider.overrideWithValue(preferences),
       videoPlayerProvider.overrideWith(_SilentNotifier.new),
+      playbackModelHelper.overrideWith((ref) => _Opened(ref: ref)),
     ]);
     addTearDown(container.dispose);
     tester.view.devicePixelRatio = 1;
@@ -223,6 +245,53 @@ void main() {
     });
   }
 
+  testWidgets('the next-up countdown waits while the video is paused', (tester) async {
+    await show(tester, VideoPlayerNextWrapper(video: const SizedBox(), controlsBuilder: (_) => const SizedBox()));
+    void playing(bool value) =>
+        container.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(playing: value));
+    List<ItemBaseModel> opened() => (container.read(playbackModelHelper) as _Opened).opened;
+    playTo(const Duration(minutes: 29, seconds: 40));
+    await tester.pump();
+    playing(false);
+    await tester.pump(const Duration(seconds: 40));
+    expect(opened(), isEmpty);
+    playing(true);
+    await tester.pump();
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(opened(), hasLength(1));
+    await leave(tester);
+  });
+
+  testWidgets('the next-up countdown waits when the video is paused in its last moment', (tester) async {
+    await show(tester, VideoPlayerNextWrapper(video: const SizedBox(), controlsBuilder: (_) => const SizedBox()));
+    playTo(const Duration(minutes: 29, seconds: 40));
+    await tester.pump();
+    playTo(const Duration(minutes: 29, seconds: 59, milliseconds: 500));
+    await tester.pump();
+    (container.read(videoPlayerProvider) as _NoPlayer).wantsPlaying = false;
+    container.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(playing: false));
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect((container.read(playbackModelHelper) as _Opened).opened, isEmpty);
+    await leave(tester);
+  });
+
+  testWidgets('the next-up countdown goes on when the video ends first', (tester) async {
+    await show(tester, VideoPlayerNextWrapper(video: const SizedBox(), controlsBuilder: (_) => const SizedBox()));
+    playTo(const Duration(minutes: 29, seconds: 40));
+    await tester.pump();
+    (container.read(videoPlayerProvider) as _NoPlayer).lastState = PlayerState(completed: true);
+    container.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(playing: false));
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect((container.read(playbackModelHelper) as _Opened).opened, hasLength(1));
+    await leave(tester);
+  });
+
   testWidgets('the next-up screen opens near the end and is gone once the player is small', (tester) async {
     var nextUp = false;
     await show(
@@ -241,6 +310,8 @@ void main() {
     container.read(mediaPlaybackProvider.notifier).update((state) => state.copyWith(state: VideoPlayerState.minimized));
     await tester.pump();
     expect(nextUp, isFalse);
+    await tester.pump(const Duration(seconds: 31));
+    expect((container.read(playbackModelHelper) as _Opened).opened, isEmpty, reason: 'its countdown went on');
     await leave(tester);
   });
 }

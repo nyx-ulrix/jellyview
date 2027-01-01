@@ -18,8 +18,9 @@ import 'package:fladder/wrappers/media_control_wrapper.dart';
 
 import 'next_episode_at_end_test.dart' show episode;
 
-final _model = Completer<PlaybackModel?>();
-final _loaded = Completer<bool>();
+var _model = Completer<PlaybackModel?>();
+var _loaded = Completer<bool>();
+final _pageShown = ValueNotifier(true);
 int _stops = 0, _loads = 0, _opened = 0;
 
 class _Helper extends Fake implements PlaybackModelHelper {
@@ -34,7 +35,7 @@ class _Player extends VideoPlayerNotifier {
   }
 
   @override
-  Future<bool> loadPlaybackItem(PlaybackModel model, Duration startPosition) {
+  Future<bool> loadPlaybackItem(PlaybackModel model, Duration startPosition, {bool play = true}) {
     _loads++;
     ref.read(playBackModel.notifier).state = model;
     return _loaded.future;
@@ -52,7 +53,16 @@ class _Wrapper extends MediaControlsWrapper {
 }
 
 void main() {
-  testWidgets('Back while a video is loading closes only the loading box', (tester) async {
+  setUp(() {
+    _stops = _loads = _opened = 0;
+    _pageShown.value = true;
+  });
+
+  /// Presses play and waits until the video is being opened.
+  Future<void> startLoading(WidgetTester tester) async {
+    // Made here, not in setUp: they have to run on the test's own clock.
+    _model = Completer();
+    _loaded = Completer();
     final EpisodeModel item = episode(1);
     await tester.pumpWidget(ProviderScope(
       overrides: [
@@ -75,9 +85,15 @@ void main() {
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(onPressed: () => item.play(context, ref), child: const Text('page')),
+          home: Scaffold(
+            body: ValueListenableBuilder(
+              valueListenable: _pageShown,
+              builder: (context, shown, _) => !shown
+                  ? const Text('refreshed')
+                  : Consumer(
+                      builder: (context, ref, _) =>
+                          TextButton(onPressed: () => item.play(context, ref), child: const Text('page')),
+                    ),
             ),
           ),
         ),
@@ -90,6 +106,32 @@ void main() {
     _model.complete(DirectPlaybackModel(item: item, media: null, queue: [item]));
     await tester.pump(const Duration(milliseconds: 300));
     expect(_loads, 1);
+  }
+
+  testWidgets('a video that fails while opening is stopped and the loading box goes', (tester) async {
+    await startLoading(tester);
+    _loaded.completeError(StateError('track'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(Dialog), findsNothing);
+    expect(_opened, 0);
+    expect(_stops, greaterThan(0));
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('the player opens even when the pressed button is gone by then', (tester) async {
+    await startLoading(tester);
+    _pageShown.value = false;
+    await tester.pump();
+    _loaded.complete(true);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(Dialog), findsNothing);
+    expect(_opened, 1);
+  });
+
+  testWidgets('Back while a video is loading closes only the loading box', (tester) async {
+    await startLoading(tester);
 
     await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 500));

@@ -48,6 +48,7 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
       }
       return;
     }
+    final ownWindow = AdaptiveLayout.of(context).isDesktop || kIsWeb;
     await Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute(
         builder: (context) {
@@ -55,7 +56,7 @@ class _CurrentlyPlayingBarState extends ConsumerState<FloatingPlayerBar> {
         },
       ),
     );
-    if (AdaptiveLayout.of(context).isDesktop || kIsWeb) {
+    if (ownWindow) {
       final fullScreen = await windowManager.isFullScreen();
       if (fullScreen) {
         await windowManager.setFullScreen(false);

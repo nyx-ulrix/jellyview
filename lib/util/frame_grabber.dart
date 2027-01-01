@@ -2,6 +2,9 @@ import 'dart:typed_data';
 
 import 'package:media_kit/media_kit.dart' as mpv;
 
+import 'package:fladder/wrappers/players/mpv_platform.dart'
+    if (dart.library.js_interop) 'package:fladder/stubs/web/mpv_platform_web.dart';
+
 /// The url to read [url]'s original file from. A converted stream is made on demand by the server, and asking for
 /// another part of it would interrupt the one being watched.
 String originalFileUrl(String url) {
@@ -48,8 +51,8 @@ class FrameGrabber {
 
   Future<bool> _open() async {
     mpv.MediaKit.ensureInitialized();
-    final player = _player = mpv.Player(
-      configuration: const mpv.PlayerConfiguration(bufferSize: 4 * 1024 * 1024, muted: true),
+    final player = _player = createMpvPlayer(
+      const mpv.PlayerConfiguration(bufferSize: 4 * 1024 * 1024, muted: true),
     );
     final native = player.platform as dynamic;
     for (final entry in const {
@@ -62,25 +65,30 @@ class FrameGrabber {
     }.entries) {
       await native.setProperty(entry.key, entry.value);
     }
+    await picturesReady(player);
     await player.open(mpv.Media(url), play: false);
     int width = 0, height = 0;
+    // Asking mpv itself this often would hold up the screen while the video next to it starts.
     final known = await _until(() async {
-      width = int.tryParse(await native.getProperty('video-params/dw') as String) ?? 0;
-      height = int.tryParse(await native.getProperty('video-params/dh') as String) ?? 0;
-      return width > 0 && height > 0;
+      width = player.state.videoParams.dw ?? 0;
+      height = player.state.videoParams.dh ?? 0;
+      return width > 0 && height > 0 && await picturesReady(player) > 0;
     }, seconds: 45);
     if (!known || _disposed) return false;
     // mpv's own filter: the Android build has no lavfi scaler.
+    final before = await picturesReady(player);
     await native.setProperty('vf', 'format=convert=yes:w=320:h=${(160 * height / width).round() * 2}');
-    return true;
+    // mpv shows the picture again with the filter: counted later, it passed for the first one asked for.
+    await _until(() async => await picturesReady(player) > before, seconds: 2);
+    return !_disposed;
   }
 
   Future<Uint8List?> _grab(Duration position) async {
     if (!await (_opening ??= _open()) || _disposed) return null;
     final player = _player!;
-    final native = player.platform as dynamic;
+    final before = await picturesReady(player);
     await player.seek(position);
-    if (!await _until(() async => await native.getProperty('seeking') == 'no') || _disposed) return null;
+    if (!await _until(() async => await picturesReady(player) > before) || _disposed) return null;
     return player.screenshot();
   }
 
