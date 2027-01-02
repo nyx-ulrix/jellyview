@@ -13,7 +13,11 @@ You need your own Jellyfin server. JellyView does not provide any media.
 ## Watch
 
 Home shows a banner and rows such as Continue watching and Next up. A title in
-Continue watching is left out of Recently added.
+Continue watching is left out of Recently added. When you have nothing in progress,
+next up or liked, the banner shows the newest titles instead.
+
+On Windows, the pop-up player's bottom-right button switches transparency on and off.
+Right-click it to choose how see-through the window is.
 
 | Gesture in the player | Action |
 |---|---|

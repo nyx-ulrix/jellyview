@@ -50,6 +50,13 @@ List<ItemBaseModel> withoutContinued(List<ItemBaseModel> items, List<ItemBaseMod
   return items.where((item) => !ids.contains(item.id)).toList();
 }
 
+/// What the slideshow shows when nothing is being watched, next up or liked: the newest of each library in turn.
+List<ItemBaseModel> newestForBanner(List<List<ItemBaseModel>> libraries) => [
+      for (var i = 0; i < 5; i++)
+        for (final items in libraries)
+          if (i < items.length) items[i],
+    ].take(10).toList();
+
 /// Next Up / Continue Watching cards: 3:2 landscape, ~260pt wide image, plus room for the title lines.
 const double _wideCardRatio = 3 / 2;
 const double _wideCardRowHeight = 260 / _wideCardRatio + 66;
@@ -177,7 +184,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       // Liked titles load lazily (normally on the Favourites tab); fetch once for the hero.
       Future.microtask(() => ref.read(favouritesProvider.notifier).fetchFavourites());
     }
-    final homeCarouselItems = switch (homeSettings.carouselSettings) {
+    final chosenItems = switch (homeSettings.carouselSettings) {
       HomeCarouselSettings.nextUp => dashboardData.nextUp,
       // Everything: what you're watching, what's next, then what you've liked; each show only once.
       HomeCarouselSettings.combined => () {
@@ -198,6 +205,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ...?favourites[FladderItemType.series],
         ],
     };
+
+    final homeCarouselItems = chosenItems.isNotEmpty
+        ? chosenItems
+        : newestForBanner([
+            for (final view in views.dashboardViews)
+              if (const {CollectionType.movies, CollectionType.tvshows}.contains(view.collectionType))
+                view.recentlyAdded,
+          ]);
 
     final showsBanner = homeBanner && homeCarouselItems.isNotEmpty;
 

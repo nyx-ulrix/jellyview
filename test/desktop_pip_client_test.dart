@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -7,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fladder/l10n/generated/app_localizations.dart';
 import 'package:fladder/providers/pip_provider.dart';
+import 'package:fladder/providers/shared_provider.dart';
 import 'package:fladder/screens/video_player/components/mini_viewer_controls.dart';
 import 'package:fladder/wrappers/desktop_pip_client.dart';
 import 'package:fladder/wrappers/pip_manager.dart';
@@ -18,14 +20,21 @@ class _FakeClient extends DesktopPipClient {
 }
 
 void main() {
-  testWidgets('mini viewer controls: slider sets transparency, Esc goes back, close stops', (tester) async {
+  testWidgets(
+      'mini viewer controls: click toggles transparency, right-click shows its slider, Esc goes back, close stops',
+      (tester) async {
     tester.view.physicalSize = const Size(240, 135);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     final client = _FakeClient();
     var closed = 0;
     await tester.pumpWidget(ProviderScope(
-      overrides: [pipManagerProvider.overrideWithValue(PipManager(client: client))],
+      overrides: [
+        pipManagerProvider.overrideWithValue(PipManager(client: client)),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -33,8 +42,19 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(Slider), const Offset(300, 0));
+    final toggle = find.byTooltip('Transparency');
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(DesktopPipClient.transparent.value, isTrue);
+    expect(find.byType(Slider), findsOneWidget); // only the seek bar
+    await tester.tap(toggle, buttons: kSecondaryButton);
+    await tester.pumpAndSettle();
+    expect(DesktopPipClient.transparent.value, isTrue);
+    await tester.drag(find.byType(Slider).last, const Offset(300, 0));
     expect(DesktopPipClient.opacity.value, closeTo(DesktopPipClient.minOpacity, .01));
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape); // closes the slider
+    await tester.pump();
+    expect([find.byType(Slider).evaluate().length, client.stops], [1, 0]);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump();
     expect(client.stops, 1);

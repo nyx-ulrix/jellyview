@@ -32,6 +32,11 @@ void main() {
     ];
     expect(withoutContinued(recent, continued).map((e) => e.id), ['new movie', 'new show']);
     expect(withoutContinued(recent, const []), hasLength(4));
+
+    // Nothing watched or liked: the banner takes turns between the libraries.
+    expect(newestForBanner([recent, continued]).map((e) => e.id),
+        ['movie', 'movie', 'new movie', 'episode', 'show', 'new show']);
+    expect(newestForBanner(const []), isEmpty);
   });
 }
 

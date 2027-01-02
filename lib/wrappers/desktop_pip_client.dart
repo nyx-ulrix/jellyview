@@ -8,19 +8,48 @@ import 'package:fladder/wrappers/pip_manager.dart';
 /// The mini viewer on a computer: the app's window made small, kept on top and optionally see-through.
 class DesktopPipClient implements PipClient {
   static const minOpacity = 0.2;
+  static const maxOpacity = 0.9;
   static const _opacityKey = 'miniViewerOpacity';
+  static const _transparentKey = 'miniViewerTransparent';
 
   /// True while the window is the mini viewer, so its size and place aren't saved as the app's own.
   static bool active = false;
-  static final opacity = ValueNotifier<double>(1);
 
-  static Future<void> setOpacity(double value) async {
-    opacity.value = value.clamp(minOpacity, 1.0);
-    if (active) await windowManager.setOpacity(opacity.value);
+  /// How solid the window is while [transparent] is on; kept while it is off.
+  static final opacity = ValueNotifier<double>(0.5);
+  static final transparent = ValueNotifier<bool>(false);
+
+  static Future<void> _apply() async {
+    if (active) await windowManager.setOpacity(transparent.value ? opacity.value : 1);
   }
 
-  static Future<void> saveOpacity() async =>
-      (await SharedPreferences.getInstance()).setDouble(_opacityKey, opacity.value);
+  /// Also turns transparency on, so the change can be seen.
+  static Future<void> setOpacity(double value) {
+    opacity.value = value.clamp(minOpacity, maxOpacity);
+    transparent.value = true;
+    return _apply();
+  }
+
+  static Future<void> toggleTransparent() async {
+    transparent.value = !transparent.value;
+    await _apply();
+    await save();
+  }
+
+  static Future<void> save() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(_opacityKey, opacity.value);
+    await prefs.setBool(_transparentKey, transparent.value);
+  }
+
+  static Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getDouble(_opacityKey);
+    // Older versions had no switch: anything below solid meant on.
+    final seeThrough = saved != null && saved < 1;
+    opacity.value = seeThrough ? saved.clamp(minOpacity, maxOpacity) : 0.5;
+    transparent.value = prefs.getBool(_transparentKey) ?? seeThrough;
+  }
 
   void Function(bool isInPip)? _observer;
   Rect? _bounds;
@@ -65,7 +94,8 @@ class DesktopPipClient implements PipClient {
     await windowManager.setAlignment(Alignment.bottomRight);
     await windowManager.setAspectRatio(_aspect);
     await windowManager.setAlwaysOnTop(true);
-    await setOpacity((await SharedPreferences.getInstance()).getDouble(_opacityKey) ?? 1);
+    await _load();
+    await _apply();
     return true;
   }
 

@@ -10,7 +10,7 @@ page covers what differs here.
 | Flutter | 3.47.7, pinned in [`.fvmrc`](../.fvmrc) |
 | Android SDK | compile and target SDK 36 |
 | Device | arm64 Android phone or tablet, or a 64-bit Windows 10/11 PC |
-| Windows builds | Visual Studio with "Desktop development with C++"; [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer |
+| Windows builds | Visual Studio 2022 or its Build Tools, with "Desktop development with C++" and ATL; [Rust](https://rustup.rs); [7-Zip](https://www.7-zip.org) on `PATH`; nuget.org as a NuGet source; [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer |
 
 ## Set up and run
 
